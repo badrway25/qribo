@@ -6,7 +6,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import ValidationError
 from django.http import Http404, HttpResponseRedirect
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.views import View
@@ -15,8 +15,8 @@ from django.views.generic import ListView
 
 from apps.listings.models import Listing
 
-from .forms import InquiryForm
-from .models import Inquiry
+from .forms import InquiryForm, QuoteRequestForm
+from .models import Inquiry, QuoteRequest
 
 
 # ---------------------------------------------------------------------------
@@ -138,3 +138,143 @@ class InquiryTransitionView(LoginRequiredMixin, View):
                     % {"state": inquiry.get_status_display()},
                 )
         return redirect("inquiries:provider_inbox")
+
+
+# ===========================================================================
+# Quote requests — structured leads
+# ===========================================================================
+def _customer_initials(user) -> dict:
+    """Sensible defaults for the quote-request form's contact fields."""
+    profile = getattr(user, "profile", None)
+    name = (profile.display_name if profile else "") or user.email.split("@", 1)[0]
+    return {"customer_name": name, "customer_email": user.email}
+
+
+def quote_request_create(request, slug: str):
+    """GET renders the structured form; POST creates the QuoteRequest.
+    Anonymous users get redirected to login with `?next=` pointing at this
+    same page so they can pick up where they left off after authenticating.
+    """
+    listing = get_object_or_404(Listing, slug=slug)
+    if not listing.is_publicly_visible:
+        raise Http404("Listing is not publicly visible.")
+
+    if not request.user.is_authenticated:
+        login_url = reverse("account_login")
+        return HttpResponseRedirect(
+            f"{login_url}?{urlencode({'next': reverse('inquiries:quote_create', kwargs={'slug': slug})})}"
+        )
+
+    if request.method == "POST":
+        form = QuoteRequestForm(request.POST)
+        if form.is_valid():
+            qr: QuoteRequest = form.save(commit=False)
+            qr.customer = request.user
+            qr.listing = listing
+            qr.provider = listing.provider  # denormalised at create-time
+            qr.status = QuoteRequest.Status.NEW
+            qr.full_clean()  # enforce budget_max ≥ budget_min
+            qr.save()
+            messages.success(
+                request,
+                _(
+                    "Your quote request was sent. The provider will reach out "
+                    "with an estimate."
+                ),
+            )
+            return redirect("inquiries:my_quote_requests")
+        # Form invalid — fall through to render with errors.
+    else:
+        initial = _customer_initials(request.user)
+        # Pre-select the listing's first event/category as a sensible default,
+        # but do not constrain the choice.
+        ev = listing.events.filter(is_active=True).first()
+        cat = listing.categories.filter(is_active=True).first()
+        if ev:
+            initial["event"] = ev
+        if cat:
+            initial["category"] = cat
+        if listing.currency_code:
+            initial["currency_code"] = listing.currency_code
+        form = QuoteRequestForm(initial=initial)
+
+    return render(
+        request,
+        "inquiries/quote_request_form.html",
+        {"form": form, "listing": listing, "provider": listing.provider},
+    )
+
+
+class MyQuoteRequestsView(LoginRequiredMixin, ListView):
+    template_name = "inquiries/my_quote_requests.html"
+    context_object_name = "quote_requests"
+    paginate_by = None
+
+    def get_queryset(self):
+        return (
+            QuoteRequest.objects.filter(customer=self.request.user)
+            .select_related("listing", "provider", "event", "category")
+            .order_by("-created_at")
+        )
+
+
+class ProviderQuoteInboxView(LoginRequiredMixin, ListView):
+    template_name = "inquiries/provider_quote_inbox.html"
+    context_object_name = "quote_requests"
+    paginate_by = None
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated and getattr(
+            request.user, "provider_profile", None
+        ) is None:
+            return redirect("providers:onboarding")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_queryset(self):
+        return (
+            QuoteRequest.objects.filter(provider=self.request.user.provider_profile)
+            .select_related("customer", "listing", "event", "category")
+            .order_by("-created_at")
+        )
+
+
+class QuoteRequestTransitionView(LoginRequiredMixin, View):
+    """POST-only. Owner-scoped at the queryset layer."""
+
+    http_method_names = ["post"]
+
+    def post(self, request, pk: int, *args, **kwargs):
+        if getattr(request.user, "provider_profile", None) is None:
+            return redirect("providers:onboarding")
+        qr = get_object_or_404(
+            QuoteRequest.objects.filter(provider=request.user.provider_profile),
+            pk=pk,
+        )
+        target = request.POST.get("to", "")
+        if target not in QuoteRequest.Status.values:
+            messages.error(request, _("Unknown target status."))
+            return redirect("inquiries:provider_quote_inbox")
+        try:
+            changed = qr.transition_to(target)
+        except ValidationError as exc:
+            detail = "; ".join(
+                str(m) for lst in exc.message_dict.values() for m in lst
+            )
+            messages.error(
+                request,
+                _("Could not change status: %(detail)s") % {"detail": detail},
+            )
+        else:
+            if changed:
+                messages.success(
+                    request,
+                    _("Quote request marked %(state)s.")
+                    % {"state": qr.get_status_display()},
+                )
+            else:
+                messages.info(
+                    request,
+                    _("Quote request was already %(state)s.")
+                    % {"state": qr.get_status_display()},
+                )
+        return redirect("inquiries:provider_quote_inbox")

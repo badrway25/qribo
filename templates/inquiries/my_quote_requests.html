@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My quote requests" %} — Souk{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
+  <span class="eyebrow">{% trans "My account" %}</span>
+  <h1 class="mt-3 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
+    {% trans "My quote requests" %}
+  </h1>
+  <p class="mt-2 text-ink-500">{% trans "Structured estimate requests you've sent to providers." %}</p>
+</section>
+
+<section class="max-w-4xl mx-auto px-6 lg:px-10 pb-24">
+  {% if quote_requests %}
+    <div class="space-y-4">
+      {% for qr in quote_requests %}
+        <article class="card p-5 lg:p-6">
+          <header class="flex items-start justify-between gap-4 flex-wrap">
+            <div class="min-w-0">
+              <p class="text-xs uppercase tracking-widest text-ink-400">{{ qr.created_at|date:"j M Y, H:i" }}</p>
+              <h2 class="mt-1 font-display text-base font-semibold text-ink-900 truncate">
+                <a href="{{ qr.listing.get_absolute_url }}" class="hover:text-primary-700">{{ qr.listing.title_en }}</a>
+              </h2>
+              <p class="mt-1 text-sm text-ink-500">
+                {% trans "To" %} <a href="{{ qr.provider.get_absolute_url }}" class="text-primary-700 font-medium hover:text-primary-800">{{ qr.provider.business_name }}</a>
+              </p>
+            </div>
+            <span class="state-badge state-badge-{% if qr.status == 'new' %}pending{% elif qr.status == 'responded' %}approved{% elif qr.status == 'closed' %}suspended{% else %}pending{% endif %}">{{ qr.get_status_display }}</span>
+          </header>
+
+          <dl class="mt-4 grid gap-3 sm:grid-cols-2 text-sm">
+            {% if qr.event %}<div><dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "Event" %}</dt><dd class="mt-0.5 text-ink-700">{{ qr.event.name }}</dd></div>{% endif %}
+            {% if qr.category %}<div><dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "Category" %}</dt><dd class="mt-0.5 text-ink-700">{{ qr.category.name }}</dd></div>{% endif %}
+            {% if qr.event_date %}<div><dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "Date" %}</dt><dd class="mt-0.5 text-ink-700">{{ qr.event_date|date:"j M Y" }}{% if qr.flexible_date %} <span class="text-ink-400">({% trans "flexible" %})</span>{% endif %}</dd></div>
+            {% elif qr.flexible_date %}<div><dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "Date" %}</dt><dd class="mt-0.5 text-ink-700">{% trans "Flexible" %}</dd></div>{% endif %}
+            {% if qr.guest_count %}<div><dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "Guests" %}</dt><dd class="mt-0.5 text-ink-700">{{ qr.guest_count }}</dd></div>{% endif %}
+            {% if qr.has_budget %}<div><dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "Budget" %}</dt><dd class="mt-0.5 text-ink-700">{{ qr.budget_summary }}</dd></div>{% endif %}
+          </dl>
+
+          <p class="mt-4 text-sm leading-relaxed text-ink-700 whitespace-pre-line line-clamp-4">{{ qr.message }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% trans "No quote requests yet" as et %}
+    {% trans "Open any listing and use 'Request a quote' to send a structured request to the provider." as em %}
+    {% include "partials/_empty_state.html" with title=et message=em %}
+  {% endif %}
+</section>
+{% endblock %}

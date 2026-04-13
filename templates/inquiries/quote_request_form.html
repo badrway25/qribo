@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Request a quote" %} — {{ listing.title }} — Souk{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'vendor/tom-select/tom-select.min.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/flatpickr/flatpickr.min.css' %}" />
+  <style>
+    .ts-control { min-height: 2.6rem; border-color: #D8D1C3 !important; border-radius: 0.5rem !important; }
+    .ts-wrapper.focus .ts-control { border-color: #26513A !important; box-shadow: 0 0 0 3px rgba(38,81,58,0.12); }
+    .ts-dropdown { border-radius: 0.75rem !important; border-color: #D8D1C3 !important; }
+    .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange {
+      background: #26513A; border-color: #26513A;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
+  <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+    <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
+      <li><a href="{{ listing.get_absolute_url }}" class="hover:text-primary-700">{{ listing.title }}</a></li>
+      <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
+      <li><span aria-current="page" class="text-ink-700 font-medium">{% trans "Request a quote" %}</span></li>
+    </ol>
+  </nav>
+
+  <span class="eyebrow mt-4">{% trans "Structured estimate" %}</span>
+  <h1 class="mt-3 font-display text-3xl lg:text-4xl font-semibold tracking-tight text-ink-900">
+    {% blocktrans with title=listing.title %}Request a quote: {{ title }}{% endblocktrans %}
+  </h1>
+  <p class="mt-2 text-ink-500">
+    {% blocktrans with name=provider.business_name %}{{ name }} will receive your details and reach out with an estimate.{% endblocktrans %}
+  </p>
+</section>
+
+<section class="max-w-3xl mx-auto px-6 lg:px-10 pb-24">
+  <form method="post" novalidate class="card p-6 lg:p-10 form-elegant">
+    {% csrf_token %}
+
+    <fieldset>
+      <legend>{% trans "Event context" %}</legend>
+      <div class="grid gap-5 md:grid-cols-2">
+        <div>
+          <label for="{{ form.event.id_for_label }}">{{ form.event.label }}</label>
+          {{ form.event }}
+          <small>{{ form.event.help_text }}</small>
+          {{ form.event.errors }}
+        </div>
+        <div>
+          <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+          {{ form.category }}
+          <small>{{ form.category.help_text }}</small>
+          {{ form.category.errors }}
+        </div>
+        <div>
+          <label for="{{ form.event_date.id_for_label }}">{{ form.event_date.label }}</label>
+          {{ form.event_date }}
+          {{ form.event_date.errors }}
+        </div>
+        <div>
+          <label class="inline-flex items-center gap-2 mt-7">
+            {{ form.flexible_date }}
+            <span>{% trans "Dates are flexible" %}</span>
+          </label>
+          {{ form.flexible_date.errors }}
+        </div>
+        <div>
+          <label for="{{ form.guest_count.id_for_label }}">{{ form.guest_count.label }}</label>
+          {{ form.guest_count }}
+          {{ form.guest_count.errors }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% trans "Budget" %}</legend>
+      <p class="text-xs text-ink-500 mb-4">{% trans "Optional — but a budget range helps the provider quote accurately." %}</p>
+      <div class="grid gap-5 md:grid-cols-3">
+        <div>
+          <label for="{{ form.budget_min.id_for_label }}">{{ form.budget_min.label }}</label>
+          {{ form.budget_min }}
+          {{ form.budget_min.errors }}
+        </div>
+        <div>
+          <label for="{{ form.budget_max.id_for_label }}">{{ form.budget_max.label }}</label>
+          {{ form.budget_max }}
+          {{ form.budget_max.errors }}
+        </div>
+        <div>
+          <label for="{{ form.currency_code.id_for_label }}">{{ form.currency_code.label }}</label>
+          {{ form.currency_code }}
+          <small>{{ form.currency_code.help_text }}</small>
+          {{ form.currency_code.errors }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% trans "How should we reach you?" %}</legend>
+      <div class="grid gap-5 md:grid-cols-2">
+        <div>
+          <label for="{{ form.customer_name.id_for_label }}">{{ form.customer_name.label }}</label>
+          {{ form.customer_name }}
+          {{ form.customer_name.errors }}
+        </div>
+        <div>
+          <label for="{{ form.customer_email.id_for_label }}">{{ form.customer_email.label }}</label>
+          {{ form.customer_email }}
+          {{ form.customer_email.errors }}
+        </div>
+        <div>
+          <label for="{{ form.customer_phone.id_for_label }}">{{ form.customer_phone.label }} <span class="text-ink-400 font-normal">({% trans "optional" %})</span></label>
+          {{ form.customer_phone }}
+          {{ form.customer_phone.errors }}
+        </div>
+        <div>
+          <label for="{{ form.preferred_contact_method.id_for_label }}">{{ form.preferred_contact_method.label }}</label>
+          {{ form.preferred_contact_method }}
+          {{ form.preferred_contact_method.errors }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% trans "Message" %}</legend>
+      <div>
+        <label for="{{ form.message.id_for_label }}" class="sr-only">{{ form.message.label }}</label>
+        {{ form.message }}
+        {{ form.message.errors }}
+      </div>
+    </fieldset>
+
+    {% if form.non_field_errors %}<div class="flash flash-error mt-4">{{ form.non_field_errors }}</div>{% endif %}
+
+    <div class="mt-6 pt-6 border-t border-ink-100 flex items-center justify-between gap-3 flex-wrap">
+      <a href="{{ listing.get_absolute_url }}" class="btn btn-ghost">{% trans "Cancel" %}</a>
+      <button type="submit" class="btn btn-primary">{% trans "Send quote request" %}</button>
+    </div>
+  </form>
+
+  <p class="mt-3 text-xs text-ink-500 text-center">
+    {% trans "Looking for a quick question instead? Use the inquiry form on the listing page." %}
+  </p>
+</section>
+
+<script defer src="{% static 'vendor/tom-select/tom-select.complete.min.js' %}"></script>
+<script defer src="{% static 'vendor/flatpickr/flatpickr.min.js' %}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.TomSelect) {
+      document.querySelectorAll('select.tom-select-single').forEach((el) => {
+        new TomSelect(el, { allowEmptyOption: true, maxOptions: 500 });
+      });
+    }
+    if (window.flatpickr) {
+      flatpickr('.flatpickr-date', { dateFormat: 'Y-m-d', altInput: true, altFormat: 'd M Y', minDate: 'today' });
+    }
+  });
+</script>
+{% endblock %}

@@ -19,6 +19,9 @@ const files = [
    'tom-select/tom-select.complete.min.js'],
   ['node_modules/tom-select/dist/css/tom-select.min.css',
    'tom-select/tom-select.min.css'],
+  // Flatpickr (premium date picker — used on the quote-request form).
+  ['node_modules/flatpickr/dist/flatpickr.min.js',  'flatpickr/flatpickr.min.js'],
+  ['node_modules/flatpickr/dist/flatpickr.min.css', 'flatpickr/flatpickr.min.css'],
 ];
 
 for (const [src, rel] of files) {

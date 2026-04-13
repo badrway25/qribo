@@ -27,13 +27,15 @@ Souk's visual system aims to feel **premium, warm, and modern** — heritage-adj
 | Interactions       | **Alpine.js 3.14.1** served locally from `static/js/alpine.min.js`.       |
 | Carousels          | **Swiper 11** — served locally from `static/vendor/swiper/` via `npm run vendor`. Used on the listing detail gallery when ≥2 images. |
 | Searchable selects | **Tom Select 2** — served locally from `static/vendor/tom-select/` via `npm run vendor`. Replaces the 50+-option event/category checkbox panels on the listing dashboard form with an auto-complete chip picker. |
+| Date pickers       | **Flatpickr 4** — served locally from `static/vendor/flatpickr/` via `npm run vendor`. Used on the quote-request form's `event_date` field for a premium calendar experience that beats the bare `<input type="date">`. |
 | Progressive enhancement | **HTMX** reserved for later milestones.                              |
 
 ### Why these libraries
 
 - **Swiper** — the listing gallery is one of the highest-impact surfaces in any marketplace. Hand-rolling a touch-friendly, keyboard-accessible, RTL-aware carousel isn't worth the maintenance. Swiper is ~150 kB minified, zero runtime deps, works with server-rendered HTML.
 - **Tom Select** — a searchable multi-select for 70+ categories/events is the difference between "provider fills the form" and "provider abandons the form". Tom Select is 40 kB minified, no framework deps, plays nicely with Django's standard `<select multiple>` element so we don't need custom form widgets.
-- **We did not add**: Flatpickr (no date inputs shipped yet), Chart.js (dashboard analytics defer to richer data later), HTMX (no flow currently benefits materially from partial replacement over full-page reloads).
+- **Flatpickr** (added in M7.5) — the quote-request form has a single date input (`event_date`) that's the most important field on the page after the message. Native `<input type="date">` is functional but flat; Flatpickr's calendar overlay matches the premium feel everywhere else on the form (Tom Select chips for event/category, brand-tinted card shell). 12 KB minified, no framework deps, picks up the brand colors via a tiny inline CSS override.
+- **We did not add**: Chart.js (dashboard analytics defer to richer data later), HTMX (no flow currently benefits materially from partial replacement over full-page reloads).
 
 ### Build pipeline
 

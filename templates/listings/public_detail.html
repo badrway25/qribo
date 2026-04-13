@@ -119,10 +119,33 @@
         </a>
       </div>
 
-      {# ---- Inquiry form ---- #}
-      <div class="mt-6 card p-6">
-        <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Send an inquiry" %}</h2>
-        <p class="mt-1 text-sm text-ink-500">{% trans "Tell the provider about your event. They'll get an email and can reply directly." %}</p>
+      {# ---- Quote request CTA (high-intent) ---- #}
+      <div class="mt-6 card p-6 bg-primary-50 border-primary-200">
+        <div class="flex items-start gap-3">
+          <span class="shrink-0 w-9 h-9 rounded-xl bg-primary-700 text-sand-50 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+          </span>
+          <div class="min-w-0">
+            <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Request a quote" %}</h2>
+            <p class="mt-1 text-sm text-ink-700">{% trans "Send a structured request — date, headcount, budget — and get a tailored estimate." %}</p>
+          </div>
+        </div>
+        {% if user.is_authenticated %}
+          <a href="{% url 'inquiries:quote_create' slug=listing.slug %}" class="mt-4 btn btn-primary w-full justify-center">
+            {% trans "Request a quote" %}
+          </a>
+        {% else %}
+          {% url 'account_login' as login_url %}
+          <a href="{{ login_url }}?next={% url 'inquiries:quote_create' slug=listing.slug %}" class="mt-4 btn btn-primary w-full justify-center">
+            {% trans "Sign in to request a quote" %}
+          </a>
+        {% endif %}
+      </div>
+
+      {# ---- Quick inquiry form (lower-intent) ---- #}
+      <div class="mt-4 card p-6">
+        <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Or just send a quick question" %}</h2>
+        <p class="mt-1 text-sm text-ink-500">{% trans "Faster — but the provider may need to ask follow-up details." %}</p>
 
         {% if user.is_authenticated %}
           <form method="post" action="{% url 'inquiries:create' slug=listing.slug %}" class="mt-4 form-elegant">
@@ -130,7 +153,7 @@
             <label for="{{ inquiry_form.message.id_for_label }}" class="sr-only">{{ inquiry_form.message.label }}</label>
             {{ inquiry_form.message }}
             {{ inquiry_form.message.errors }}
-            <button type="submit" class="mt-4 btn btn-primary w-full justify-center">
+            <button type="submit" class="mt-4 btn btn-secondary w-full justify-center">
               {% trans "Send inquiry" %}
             </button>
           </form>

@@ -31,7 +31,7 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         from django.db.models import Count
 
-        from apps.inquiries.models import Inquiry
+        from apps.inquiries.models import Inquiry, QuoteRequest
         from apps.listings.models import Listing
         from apps.reviews.models import Review
         from apps.reviews.views import review_summary
@@ -40,8 +40,6 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
         profile = self.request.user.provider_profile
         ctx["profile"] = profile
 
-        # Cheap aggregate queries — one dashboard load per session, liveness
-        # beats the complexity of a cached column.
         state_counts = dict(
             Listing.objects.filter(provider=profile)
             .values_list("state")
@@ -55,6 +53,10 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
             "inquiries_open": Inquiry.objects.filter(
                 provider=profile,
                 status__in=[Inquiry.Status.NEW, Inquiry.Status.READ],
+            ).count(),
+            "quote_requests_open": QuoteRequest.objects.filter(
+                provider=profile,
+                status__in=[QuoteRequest.Status.NEW, QuoteRequest.Status.VIEWED],
             ).count(),
             "review_summary": review_summary(
                 Review.objects.filter(provider=profile, status=Review.Status.PUBLISHED)
