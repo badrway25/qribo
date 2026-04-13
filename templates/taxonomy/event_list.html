@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Events" %} — Souk{% endblock %}
+
+{% block content %}
+<section class="taxonomy-index">
+  <header>
+    <h1>{% trans "Events" %}</h1>
+    <p>{% trans "Start from a life or faith event, then narrow by need." %}</p>
+  </header>
+
+  {% if groups %}
+    <ul class="event-groups">
+      {% for group in groups %}
+        <li class="event-group">
+          <h2><a href="{{ group.get_absolute_url }}">{{ group.name }}</a></h2>
+          {% with children=group.children.all %}
+            {% if children %}
+              <ul class="event-group__children">
+                {% for child in children %}
+                  {% if child.is_active %}
+                    <li><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% endif %}
+          {% endwith %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p><em>{% trans "No events yet." %}</em></p>
+  {% endif %}
+</section>
+{% endblock %}

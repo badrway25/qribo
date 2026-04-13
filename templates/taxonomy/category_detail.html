@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ category.name }} — Souk{% endblock %}
+
+{% block content %}
+<article class="category-detail">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'taxonomy:category_list' %}">{% trans "Categories" %}</a>
+    {% if category.parent %}
+      &rsaquo; <a href="{{ category.parent.get_absolute_url }}">{{ category.parent.name }}</a>
+    {% endif %}
+    &rsaquo; <span aria-current="page">{{ category.name }}</span>
+  </nav>
+
+  <header>
+    <h1>{{ category.name }}</h1>
+    <p class="applies-to"><small>{{ category.get_applies_to_display }}</small></p>
+    {% if category.description %}
+      <p>{{ category.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if category.is_top_level and children %}
+    <section class="category-children">
+      <h2>{% trans "Sub-categories" %}</h2>
+      <ul>
+        {% for child in children %}
+          <li><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section class="listings-grid" aria-label="{% trans 'Listings' %}">
+    <h2>{% trans "Listings" %}</h2>
+    {% if listings %}
+      {# Real listings will populate from M3 onwards. #}
+    {% else %}
+      <p class="empty-state"><em>{% trans "Listings in this category will appear here once providers start publishing." %}</em></p>
+    {% endif %}
+  </section>
+</article>
+{% endblock %}

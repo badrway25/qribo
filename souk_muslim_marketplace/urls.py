@@ -15,6 +15,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("accounts/", include("allauth.urls")),
     path("me/", include("apps.accounts.urls", namespace="accounts")),
+    path("", include("apps.taxonomy.urls", namespace="taxonomy")),
 ]
 
 if settings.DEBUG:

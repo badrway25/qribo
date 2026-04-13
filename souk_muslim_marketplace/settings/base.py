@@ -52,6 +52,7 @@ LOCAL_APPS = [
     "apps.common",
     "apps.core",
     "apps.accounts",
+    "apps.taxonomy",
     "apps.providers",
     "apps.catalog",
     "apps.geo",

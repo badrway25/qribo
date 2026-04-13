@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ event.name }} — Souk{% endblock %}
+
+{% block content %}
+<article class="event-detail">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'taxonomy:event_list' %}">{% trans "Events" %}</a>
+    {% if event.group %}
+      &rsaquo; <a href="{{ event.group.get_absolute_url }}">{{ event.group.name }}</a>
+    {% endif %}
+    &rsaquo; <span aria-current="page">{{ event.name }}</span>
+  </nav>
+
+  <header>
+    <h1>{{ event.name }}</h1>
+    {% if event.description %}
+      <p>{{ event.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if event.is_group and children %}
+    <section class="event-children">
+      <h2>{% trans "Specific events" %}</h2>
+      <ul>
+        {% for child in children %}
+          <li><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section class="listings-grid" aria-label="{% trans 'Listings' %}">
+    <h2>{% trans "Listings" %}</h2>
+    {% if listings %}
+      {# Real listings will populate from M3 onwards. #}
+    {% else %}
+      <p class="empty-state"><em>{% trans "Listings for this event will appear here once providers start publishing." %}</em></p>
+    {% endif %}
+  </section>
+</article>
+{% endblock %}

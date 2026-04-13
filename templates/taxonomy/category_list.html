@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Categories" %} — Souk{% endblock %}
+
+{% block content %}
+<section class="taxonomy-index">
+  <header>
+    <h1>{% trans "Categories" %}</h1>
+    <p>{% trans "Browse providers and products by the kind of need." %}</p>
+  </header>
+
+  {% if top_levels %}
+    <ul class="category-tree">
+      {% for top in top_levels %}
+        <li class="category-top">
+          <h2><a href="{{ top.get_absolute_url }}">{{ top.name }}</a></h2>
+          <small class="applies-to">{{ top.get_applies_to_display }}</small>
+          {% with children=top.children.all %}
+            {% if children %}
+              <ul class="category-top__children">
+                {% for child in children %}
+                  {% if child.is_active %}
+                    <li><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% endif %}
+          {% endwith %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p><em>{% trans "No categories yet." %}</em></p>
+  {% endif %}
+</section>
+{% endblock %}
