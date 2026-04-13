@@ -20,6 +20,26 @@ def test_user_profile_auto_created_via_signal():
     user = UserFactory()
     assert hasattr(user, "profile")
     assert user.profile is not None
+    assert user.profile.preferred_language == "en"
+
+
+def test_profile_not_duplicated_on_subsequent_saves():
+    """Signal only creates on `created=True` — re-saving must not duplicate."""
+    user = UserFactory()
+    original_profile_id = user.profile.pk
+    user.is_active = True
+    user.save()
+    user.refresh_from_db()
+    assert user.profile.pk == original_profile_id
+
+
+def test_profile_str_falls_back_to_email():
+    user = UserFactory(email="nodisplay@example.com")
+    # No display_name set -> __str__ falls back to email.
+    assert str(user.profile) == "nodisplay@example.com"
+    user.profile.display_name = "Aisha"
+    user.profile.save()
+    assert str(user.profile) == "Aisha"
 
 
 def test_create_superuser_sets_flags():
