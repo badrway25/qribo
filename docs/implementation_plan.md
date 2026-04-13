@@ -17,8 +17,9 @@ This is a blank slate — good news, nothing to refactor around.
 | Area              | Choice                                                      | Notes                                                                 |
 |-------------------|-------------------------------------------------------------|-----------------------------------------------------------------------|
 | Framework         | Django 5.2 LTS                                              | Overwrite the 6.0.4-generated settings.                               |
-| Database          | PostgreSQL 16 + PostGIS 3                                   | Required for GeoDjango.                                              |
-| Spatial           | `django.contrib.gis` (GeoDjango)                            | `PointField`, `MultiPolygonField`, distance lookups.                 |
+| Database (local)  | **SQLite** through M0–M3                                    | Zero-config, Windows-friendly, no native deps. Swapped at M4.         |
+| Database (M4+)    | PostgreSQL 16 + PostGIS 3                                   | Introduced only when GeoDjango is turned on.                          |
+| Spatial           | `django.contrib.gis` (GeoDjango) — **activated at M4**      | `PointField`, `MultiPolygonField`, distance lookups. Not in INSTALLED_APPS before M4. |
 | Auth              | `django-allauth`                                            | Email verification, password reset, future social providers.         |
 | Forms             | `django-crispy-forms` + `crispy-tailwind`                   | Tailwind-native form rendering.                                      |
 | Frontend CSS      | Tailwind CSS (via `django-tailwind` or standalone CLI)      | RTL plugin enabled.                                                  |
@@ -71,12 +72,12 @@ Rationale:
 - Add `.gitignore`, `README.md`, `requirements.txt` / `pyproject.toml`.
 - Pin Django 5.2 LTS; regenerate settings aligned to 5.2 conventions.
 - Split settings into `base.py` / `dev.py` / `prod.py`; introduce `django-environ` + `.env.example`.
-- Dockerfile + `docker-compose.yml` for Postgres+PostGIS + app.
+- Local DB is **SQLite**. `django.contrib.gis` / PostGIS are explicitly deferred to M4 to keep Windows dev friction-free — no Docker, no GDAL/GEOS native deps.
 - Add `ruff`, `black`, `pytest-django`, `pre-commit`.
-- Wire up `INSTALLED_APPS` for the empty `apps.*` skeleton (create empty apps with only `apps.py`).
+- Wire up `INSTALLED_APPS` for the empty `apps.*` skeleton (create empty apps with only `apps.py`). `apps.geo` exists as a placeholder but holds no models until M4.
 - First `git init` + initial commit.
 
-**Exit criteria**: `docker compose up` runs migrations on a PostGIS-enabled Postgres, `pytest` runs (zero tests, but passes), `ruff check` passes.
+**Exit criteria**: `python manage.py migrate` succeeds on SQLite, `python manage.py runserver` boots, `pytest` runs (zero tests, but passes), `ruff check` passes.
 
 ### M1 — Accounts & core
 - `apps.core`: `TimeStamped`, `UUIDPrimaryKey` abstract bases, slug utilities, base templates.
@@ -103,6 +104,11 @@ Rationale:
 **Exit criteria**: a provider can sign up, submit profile, get approved, create a listing, publish it; it appears on event/category pages.
 
 ### M4 — Geo
+This is where GeoDjango is **first** introduced. Until this milestone, SQLite is fine; from here on, local dev switches to Postgres + PostGIS.
+
+- Switch local `DATABASE_URL` to `postgis://…` (via the existing `docker-compose.yml`, or a host Postgres+PostGIS install).
+- Add `django.contrib.gis` to `INSTALLED_APPS`.
+- Install GDAL/GEOS locally (on Windows: OSGeo4W, or Conda-provided GDAL — documented at that milestone).
 - Enable PostGIS in migrations.
 - `apps.geo`: `StorefrontAddress`, `ServiceArea` (center + radius at MVP).
 - Wire address/service-area into the listing create/edit form.
@@ -141,7 +147,7 @@ Rationale:
 
 | Risk                                                              | Mitigation                                                                 |
 |-------------------------------------------------------------------|----------------------------------------------------------------------------|
-| PostGIS setup friction (Windows dev environments)                 | Dockerise Postgres+PostGIS from day one; don't rely on host installs.      |
+| PostGIS setup friction (Windows dev environments)                 | Defer GeoDjango to M4; use SQLite for M0–M3 so contributors can run the app on Windows with no native deps. |
 | Taxonomy churn after launch (events added/renamed)                | Events are slugged + parented; renames preserve slug; admin-curated.        |
 | Arabic transliteration search misses (aqiqah vs aqeeqah)          | Trigram + unaccent + seeded synonyms list (later).                         |
 | Service-area modelling complexity creeping in                     | MVP = center + radius only; defer polygons to phase 2.                     |

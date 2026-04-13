@@ -38,7 +38,9 @@ DJANGO_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sites",
-    "django.contrib.gis",
+    # NOTE: django.contrib.gis is intentionally NOT enabled at M0/M1.
+    # GeoDjango / PostGIS is deferred to M4 (proximity search) to keep
+    # local dev friction-free on Windows without GDAL/GEOS native deps.
 ]
 
 THIRD_PARTY_APPS: list[str] = [
@@ -97,11 +99,13 @@ ASGI_APPLICATION = "souk_muslim_marketplace.asgi.application"
 # ---------------------------------------------------------------------------
 # Database
 # ---------------------------------------------------------------------------
-# Uses the postgis scheme so ENGINE is set to the GIS backend automatically.
+# Default to SQLite for frictionless local dev on Windows (no native deps,
+# no services to run). Override via DATABASE_URL for Postgres in prod or
+# when PostGIS is enabled in M4.
 DATABASES = {
     "default": env.db(
         "DATABASE_URL",
-        default="postgis://souk:souk@localhost:5432/souk",
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
     ),
 }
 

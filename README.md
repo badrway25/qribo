@@ -20,7 +20,8 @@ Product docs live in [`/docs`](./docs):
 
 - Python 3.12 (3.10+ supported)
 - Django 5.2 LTS
-- PostgreSQL 16 + PostGIS 3.4 (via Docker for local dev)
+- **SQLite** for local dev (zero-config, Windows-friendly). PostgreSQL in prod.
+- **GeoDjango / PostGIS deferred to M4** — not required at M0/M1. See [`docs/implementation_plan.md`](./docs/implementation_plan.md) for the GIS rollout plan.
 - `django-environ` for env-driven config
 - `pytest` + `pytest-django`
 - `ruff` for lint and format
@@ -48,7 +49,7 @@ Product docs live in [`/docs`](./docs):
 │   ├── wsgi.py
 │   └── asgi.py
 ├── templates/                   # Project-level templates
-├── docker-compose.yml           # Local PostGIS service
+├── docker-compose.yml           # Reference-only PostGIS service (used from M4 onwards, not required now)
 ├── manage.py
 ├── pyproject.toml               # ruff + pytest config
 ├── .pre-commit-config.yaml
@@ -92,36 +93,16 @@ pip install -r requirements/dev.txt
 cp .env.example .env
 ```
 
-Edit `.env` if you need to deviate from the defaults. The defaults match the
-local `docker-compose` database service.
+The defaults target **SQLite** at `./db.sqlite3` — no database server required.
+You only need to touch `.env` if you want to override the defaults.
 
-### 5. Start PostGIS via Docker
-
-```bash
-docker compose up -d db
-```
-
-The container exposes Postgres on `localhost:5432` with user/password/db all set to `souk`.
-
-To stop:
-
-```bash
-docker compose down
-```
-
-To wipe the DB volume:
-
-```bash
-docker compose down -v
-```
-
-### 6. Install the pre-commit hooks
+### 5. Install the pre-commit hooks
 
 ```bash
 pre-commit install
 ```
 
-### 7. Run migrations and start the dev server
+### 6. Run migrations and start the dev server
 
 ```bash
 python manage.py makemigrations accounts
@@ -133,6 +114,9 @@ python manage.py runserver
 `makemigrations accounts` is only needed the first time you clone — the custom
 `User` and `UserProfile` migration isn't committed yet. After that, `migrate`
 alone is enough on subsequent pulls.
+
+The SQLite file (`db.sqlite3`) is created next to `manage.py` and is gitignored.
+Delete it to start from a clean DB.
 
 Visit <http://127.0.0.1:8000/> — you should see the home page with a nav bar
 exposing **Log in** / **Sign up**.
@@ -157,8 +141,6 @@ exposing **Log in** / **Sign up**.
 | Format                   | `ruff format .`                                      |
 | Run pre-commit over repo | `pre-commit run --all-files`                         |
 | Open Django shell        | `python manage.py shell`                             |
-| Start DB (docker)        | `docker compose up -d db`                            |
-| Stop DB (docker)         | `docker compose down`                                |
 
 ## Settings selection
 
@@ -173,8 +155,9 @@ export DJANGO_SETTINGS_MODULE=souk_muslim_marketplace.settings.prod
 ## Assumptions for M0 / M1
 
 - **Python 3.12** is the target runtime. Django 5.2 supports 3.10+, but pinning ruff's `target-version = "py312"` keeps linting consistent.
-- **Docker is available locally** for PostGIS. There is no SQLite fallback because GIS features depend on PostGIS; installing PostGIS on a host OS (especially Windows) is error-prone and discouraged.
-- **No app Dockerfile at M0.** The app runs on the host venv; only the database is containerised. A full Dockerised app image belongs to the deployment milestone.
+- **SQLite is the local dev database** through M0–M3. This keeps Windows setup friction-free — no Docker, no Postgres service, no GDAL/GEOS native libraries.
+- **GeoDjango / PostGIS is deferred to M4.** `django.contrib.gis` is not in `INSTALLED_APPS` yet, and no models use `PointField`. When M4 lands, we switch `DATABASE_URL` to `postgis://…` and add `django.contrib.gis` back — the `apps/geo` app is the deliberate home for that change.
+- **`docker-compose.yml` is reference-only for now.** It stays in-tree as a preview of the M4 PostGIS service, but nothing in M0/M1 requires it.
 - **`.env` is authoritative** for local config. Entry points default `DJANGO_SETTINGS_MODULE` to `settings.dev` so `manage.py` works without any shell env mangling.
 - **`apps/common` vs `apps/core`**: `common` holds framework-level utilities (context processors, template tags, base views); `core` holds shared domain primitives (abstract models, mixins such as `TimeStampedModel`).
 - **Email is the sole login identifier.** `User` has no username field; allauth is configured with `ACCOUNT_LOGIN_METHODS = {"email"}`.
