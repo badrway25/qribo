@@ -47,7 +47,11 @@
   </div>
   <div class="mt-6">
     {% if listings %}
-      {# Real listings will populate from M4 onwards. #}
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {% for listing in listings %}
+          {% include "partials/_listing_tile.html" with listing=listing %}
+        {% endfor %}
+      </div>
     {% else %}
       {% trans "Listings are on the way." as elt %}
       {% trans "Providers will publish listings in this category soon. Browse events or related categories in the meantime." as elm %}

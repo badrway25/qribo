@@ -70,7 +70,11 @@
   </div>
   <div class="mt-6">
     {% if listings %}
-      {# Listings wire in from M4. #}
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {% for listing in listings %}
+          {% include "partials/_listing_tile.html" with listing=listing %}
+        {% endfor %}
+      </div>
     {% else %}
       {% trans "Listings are on the way." as elt %}
       {% trans "Providers will start publishing listings for this event soon. In the meantime, explore related events or categories." as elm %}

@@ -1,0 +1,84 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - generic [ref=e13]:
+          - link "Log in" [ref=e14] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Sign up" [ref=e15] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e16]:
+    - generic [ref=e17]:
+      - img [ref=e19]
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - generic [ref=e22]: Verified provider
+          - img [ref=e23]
+        - heading "QA Approved Biz" [level=1] [ref=e25]
+        - paragraph [ref=e26]: QA Approved Biz â€” QA provider.
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - heading "Contact" [level=2] [ref=e30]
+        - list [ref=e31]:
+          - listitem [ref=e32]:
+            - img [ref=e34]
+            - generic [ref=e37]:
+              - paragraph [ref=e38]: Email
+              - link "hello-qa-approved@qa.souk.local" [ref=e39] [cursor=pointer]:
+                - /url: mailto:hello-qa-approved@qa.souk.local
+          - listitem [ref=e40]:
+            - img [ref=e42]
+            - generic [ref=e44]:
+              - paragraph [ref=e45]: Phone
+              - link "+441234567890" [ref=e46] [cursor=pointer]:
+                - /url: tel:+441234567890
+      - generic [ref=e47]:
+        - generic [ref=e48]:
+          - heading "Listings" [level=2] [ref=e49]
+          - generic [ref=e50]: Coming soon
+        - link "QA Approved Published image Service QA Approved Published GBP 500.00 View listing" [ref=e53] [cursor=pointer]:
+          - /url: /listings/qa-app-published/
+          - generic [ref=e54]:
+            - img "QA Approved Published image" [ref=e55]
+            - generic [ref=e56]: Service
+          - generic [ref=e57]:
+            - heading "QA Approved Published" [level=3] [ref=e58]
+            - paragraph [ref=e59]: GBP 500.00
+            - generic [ref=e60]:
+              - text: View listing
+              - img [ref=e61]
+  - contentinfo [ref=e63]:
+    - generic [ref=e64]:
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - img [ref=e69]
+            - generic [ref=e71]: Souk
+          - paragraph [ref=e72]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e73]:
+          - heading "Browse" [level=3] [ref=e74]
+          - list [ref=e75]:
+            - listitem [ref=e76]:
+              - link "Events" [ref=e77] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e78]:
+              - link "Categories" [ref=e79] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e80]:
+          - heading "For providers" [level=3] [ref=e81]
+          - list [ref=e82]:
+            - listitem [ref=e83]:
+              - link "Become a provider" [ref=e84] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e85]:
+        - paragraph [ref=e86]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e87]: Built with care for family, faith, and community.

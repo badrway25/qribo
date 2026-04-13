@@ -1,0 +1,187 @@
+from __future__ import annotations
+
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import ValidationError
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
+from django.views import View
+from django.views.generic import CreateView, DetailView, ListView, UpdateView
+
+from .forms import ListingForm, ListingImageFormSet
+from .models import Listing
+
+
+# ---------------------------------------------------------------------------
+# Shared provider-scoped mixin
+# ---------------------------------------------------------------------------
+class ProviderRequiredMixin(LoginRequiredMixin):
+    """Require a ProviderProfile. Unauthenticated users get the LoginRequired
+    redirect; authenticated users without a profile are sent to onboarding."""
+
+    require_approved = False
+
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return super().dispatch(request, *args, **kwargs)
+        profile = getattr(request.user, "provider_profile", None)
+        if profile is None:
+            return redirect("providers:onboarding")
+        if self.require_approved and not profile.is_approved:
+            messages.warning(
+                request,
+                _("Your provider profile must be approved before you can do that."),
+            )
+            return redirect("providers:dashboard")
+        return super().dispatch(request, *args, **kwargs)
+
+
+# ---------------------------------------------------------------------------
+# Dashboard: list / create / update
+# ---------------------------------------------------------------------------
+class DashboardListingListView(ProviderRequiredMixin, ListView):
+    template_name = "listings/dashboard_list.html"
+    context_object_name = "listings"
+
+    def get_queryset(self):
+        return (
+            self.request.user.provider_profile.listings
+            .prefetch_related("images", "categories", "events")
+            .order_by("-updated_at")
+        )
+
+
+class _ListingFormMixin:
+    """Shared form+formset plumbing for create and update."""
+
+    model = Listing
+    form_class = ListingForm
+    template_name = "listings/dashboard_form.html"
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        if self.request.method == "POST":
+            ctx["image_formset"] = ListingImageFormSet(
+                self.request.POST, self.request.FILES, instance=self.object
+            )
+        else:
+            ctx["image_formset"] = ListingImageFormSet(instance=self.object)
+        return ctx
+
+    def form_valid(self, form):
+        # Bind the listing to the current provider before saving so the M2Ms
+        # can be associated and the formset can reference a saved instance.
+        if self.object is None:
+            form.instance.provider = self.request.user.provider_profile
+        response = super().form_valid(form)
+        # ``self.object`` is now set by CreateView/UpdateView.
+        ctx = self.get_context_data()
+        formset = ListingImageFormSet(
+            self.request.POST, self.request.FILES, instance=self.object
+        )
+        if formset.is_valid():
+            formset.save()
+        else:
+            # Invalid image rows — render the form with errors instead of
+            # silently discarding them.
+            ctx["image_formset"] = formset
+            return self.render_to_response(ctx)
+        return response
+
+    def get_success_url(self) -> str:
+        return reverse("listings:dashboard_edit", kwargs={"slug": self.object.slug})
+
+
+class DashboardListingCreateView(ProviderRequiredMixin, _ListingFormMixin, CreateView):
+    require_approved = True  # Only approved providers can create listings.
+    object = None
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["is_create"] = True
+        return ctx
+
+
+class DashboardListingUpdateView(ProviderRequiredMixin, _ListingFormMixin, UpdateView):
+    slug_url_kwarg = "slug"
+
+    def get_queryset(self):
+        # Ownership enforced at queryset level: non-owners get 404 naturally.
+        return Listing.objects.filter(provider=self.request.user.provider_profile)
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["is_create"] = False
+        listing: Listing = self.object
+        allowed = listing.ALLOWED_TRANSITIONS.get(listing.state, set())
+        ctx["allowed_transitions"] = sorted(allowed)
+        ctx["publish_ok"], ctx["publish_reasons"] = listing.can_publish()
+        return ctx
+
+
+class DashboardListingTransitionView(ProviderRequiredMixin, View):
+    """POST-only endpoint that transitions a listing's lifecycle state."""
+
+    http_method_names = ["post"]
+
+    def post(self, request, slug: str, *args, **kwargs):
+        listing = get_object_or_404(
+            Listing.objects.filter(provider=request.user.provider_profile),
+            slug=slug,
+        )
+        target = request.POST.get("to", "")
+        if target not in Listing.State.values:
+            messages.error(request, _("Unknown target state."))
+            return redirect("listings:dashboard_edit", slug=listing.slug)
+        try:
+            changed = listing.transition_to(target)
+        except ValidationError as exc:
+            # Flatten into a single human-readable line.
+            detail = "; ".join(
+                str(m) for lst in exc.message_dict.values() for m in lst
+            )
+            messages.error(request, _("Could not change state: %(detail)s") % {"detail": detail})
+        else:
+            if changed:
+                messages.success(
+                    request,
+                    _("Listing is now %(state)s.") % {"state": listing.get_state_display()},
+                )
+            else:
+                messages.info(
+                    request,
+                    _("Listing is already %(state)s.") % {"state": listing.get_state_display()},
+                )
+        return redirect("listings:dashboard_edit", slug=listing.slug)
+
+
+# ---------------------------------------------------------------------------
+# Public detail
+# ---------------------------------------------------------------------------
+class PublicListingDetailView(DetailView):
+    model = Listing
+    template_name = "listings/public_detail.html"
+    context_object_name = "listing"
+    slug_field = "slug"
+    slug_url_kwarg = "slug"
+
+    def get_object(self, queryset=None) -> Listing:
+        listing = get_object_or_404(
+            Listing.objects.select_related("provider", "provider__user")
+            .prefetch_related("images", "categories", "events"),
+            slug=self.kwargs["slug"],
+        )
+        if not listing.is_publicly_visible:
+            raise Http404("Listing is not publicly visible.")
+        return listing
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        listing: Listing = ctx["listing"]
+        ctx["provider"] = listing.provider
+        # Only show images whose backing file is actually present, so missing
+        # uploads don't render as broken/alt-text-only frames.
+        ctx["gallery"] = listing.existing_images()
+        return ctx

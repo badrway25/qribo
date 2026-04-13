@@ -1,0 +1,80 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - generic [ref=e15]:
+          - link "My account" [ref=e16] [cursor=pointer]:
+            - /url: /me/
+          - button "Log out" [ref=e18] [cursor=pointer]
+  - main [ref=e19]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e23]: For providers
+        - heading "My listings" [level=1] [ref=e24]
+        - paragraph [ref=e25]: Draft, publish, and manage the services and products you offer.
+      - link "New listing" [ref=e26] [cursor=pointer]:
+        - /url: /dashboard/listings/new/
+        - img [ref=e27]
+        - text: New listing
+    - table [ref=e30]:
+      - rowgroup [ref=e31]:
+        - row "Title Type State Updated Manage" [ref=e32]:
+          - columnheader "Title" [ref=e33]
+          - columnheader "Type" [ref=e34]
+          - columnheader "State" [ref=e35]
+          - columnheader "Updated" [ref=e36]
+          - columnheader "Manage" [ref=e37]
+      - rowgroup [ref=e38]:
+        - row "QA Pending Published qa-pen-published-bypass Service Published 13 Apr 2026 Edit View public" [ref=e39]:
+          - cell "QA Pending Published qa-pen-published-bypass" [ref=e40]:
+            - paragraph [ref=e41]: QA Pending Published
+            - paragraph [ref=e42]: qa-pen-published-bypass
+          - cell "Service" [ref=e43]:
+            - generic [ref=e44]: Service
+          - cell "Published" [ref=e45]:
+            - generic [ref=e46]: Published
+          - cell "13 Apr 2026" [ref=e47]
+          - cell "Edit View public" [ref=e48]:
+            - link "Edit" [ref=e49] [cursor=pointer]:
+              - /url: /dashboard/listings/qa-pen-published-bypass/edit/
+            - link "View public" [ref=e50] [cursor=pointer]:
+              - /url: /listings/qa-pen-published-bypass/
+  - contentinfo [ref=e51]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - generic [ref=e55]:
+            - img [ref=e57]
+            - generic [ref=e59]: Souk
+          - paragraph [ref=e60]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e61]:
+          - heading "Browse" [level=3] [ref=e62]
+          - list [ref=e63]:
+            - listitem [ref=e64]:
+              - link "Events" [ref=e65] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e66]:
+              - link "Categories" [ref=e67] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e68]:
+          - heading "For providers" [level=3] [ref=e69]
+          - list [ref=e70]:
+            - listitem [ref=e71]:
+              - link "Provider dashboard" [ref=e72] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e73]:
+        - paragraph [ref=e74]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e75]: Built with care for family, faith, and community.

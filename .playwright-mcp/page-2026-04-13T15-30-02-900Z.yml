@@ -1,0 +1,103 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - generic [ref=e15]:
+          - link "My account" [ref=e16] [cursor=pointer]:
+            - /url: /me/
+          - button "Log out" [ref=e18] [cursor=pointer]
+  - main [ref=e19]:
+    - navigation "Breadcrumb" [ref=e21]:
+      - list [ref=e22]:
+        - listitem [ref=e23]:
+          - link "Events" [ref=e24] [cursor=pointer]:
+            - /url: /events/
+        - listitem [ref=e25]:
+          - img [ref=e26]
+        - listitem [ref=e28]: Wedding
+    - generic [ref=e30]:
+      - generic [ref=e31]:
+        - generic [ref=e32]: Event hub
+        - heading "Wedding" [level=1] [ref=e33]
+      - generic [ref=e35]:
+        - heading "How Souk works" [level=2] [ref=e36]
+        - list [ref=e37]:
+          - listitem [ref=e38]:
+            - generic [ref=e39]: "1"
+            - text: Pick a moment in the event hub.
+          - listitem [ref=e40]:
+            - generic [ref=e41]: "2"
+            - text: Filter by category and proximity (coming in M4).
+          - listitem [ref=e42]:
+            - generic [ref=e43]: "3"
+            - text: Contact providers directly. No middleware fees.
+    - generic [ref=e44]:
+      - heading "Specific events in this hub" [level=2] [ref=e46]
+      - list [ref=e47]:
+        - listitem [ref=e48]:
+          - link "Nikah" [ref=e49] [cursor=pointer]:
+            - /url: /events/nikah/
+        - listitem [ref=e50]:
+          - link "Walima" [ref=e51] [cursor=pointer]:
+            - /url: /events/walima/
+        - listitem [ref=e52]:
+          - link "Henna night (Wedding)" [ref=e53] [cursor=pointer]:
+            - /url: /events/henna-night-wedding/
+        - listitem [ref=e54]:
+          - link "Pre-wedding gifts" [ref=e55] [cursor=pointer]:
+            - /url: /events/pre-wedding-gifts/
+    - generic [ref=e56]:
+      - generic [ref=e57]:
+        - heading "Listings" [level=2] [ref=e58]
+        - generic [ref=e59]: Coming soon
+      - link "Service QA Approved Published QA Approved Biz £500 View listing" [ref=e62] [cursor=pointer]:
+        - /url: /listings/qa-app-published/
+        - generic [ref=e63]:
+          - img [ref=e64]
+          - generic [ref=e65]: Service
+        - generic [ref=e66]:
+          - heading "QA Approved Published" [level=3] [ref=e67]
+          - paragraph [ref=e68]: QA Approved Biz
+          - paragraph [ref=e69]: £500
+          - generic [ref=e70]:
+            - text: View listing
+            - img [ref=e71]
+  - contentinfo [ref=e73]:
+    - generic [ref=e74]:
+      - generic [ref=e75]:
+        - generic [ref=e76]:
+          - generic [ref=e77]:
+            - img [ref=e79]
+            - generic [ref=e81]: Souk
+          - paragraph [ref=e82]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e83]:
+          - heading "Browse" [level=3] [ref=e84]
+          - list [ref=e85]:
+            - listitem [ref=e86]:
+              - link "Events" [ref=e87] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e88]:
+              - link "Categories" [ref=e89] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e90]:
+          - heading "For providers" [level=3] [ref=e91]
+          - list [ref=e92]:
+            - listitem [ref=e93]:
+              - link "Provider dashboard" [ref=e94] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e95]:
+        - paragraph [ref=e96]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e97]: Built with care for family, faith, and community.

@@ -16,6 +16,7 @@
         <a href="{% url 'taxonomy:category_list' %}" class="px-3 py-2 rounded-lg hover:bg-primary-50 hover:text-primary-700 transition-colors">{% trans "Categories" %}</a>
         {% if user.is_authenticated and user.provider_profile %}
           <a href="{% url 'providers:dashboard' %}" class="px-3 py-2 rounded-lg hover:bg-primary-50 hover:text-primary-700 transition-colors">{% trans "Provider dashboard" %}</a>
+          <a href="{% url 'listings:dashboard_list' %}" class="px-3 py-2 rounded-lg hover:bg-primary-50 hover:text-primary-700 transition-colors">{% trans "My listings" %}</a>
         {% endif %}
       </div>
 

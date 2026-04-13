@@ -1,0 +1,37 @@
+{% load i18n static %}
+{% comment %}
+  Tile for a published listing. Mirrors _event_tile.html shape and motion.
+  Expects: listing (Listing). Optional: show_provider (bool, default True).
+{% endcomment %}
+<a href="{{ listing.get_absolute_url }}"
+   class="tile card group relative overflow-hidden flex flex-col h-full">
+  <div class="relative aspect-[4/3] overflow-hidden rounded-t-2xl bg-ink-100">
+    {% with cover=listing.cover_image %}
+      {% if cover %}
+        <img src="{{ cover.image.url }}" alt="{{ cover.alt_text|default:listing.title }}" loading="lazy"
+             class="absolute inset-0 w-full h-full object-cover" />
+      {% else %}
+        <img src="{% static 'img/placeholders/tile-sand.svg' %}" alt="" aria-hidden="true" loading="lazy"
+             class="absolute inset-0 w-full h-full object-cover" />
+      {% endif %}
+    {% endwith %}
+    <span class="absolute top-3 left-3 chip chip-accent">{{ listing.get_listing_type_display }}</span>
+  </div>
+  <div class="flex-1 flex flex-col p-5 lg:p-6">
+    <h3 class="font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors">
+      {{ listing.title }}
+    </h3>
+    {% if show_provider|default_if_none:True %}
+      <p class="mt-1 text-sm text-ink-500 truncate">{{ listing.provider.business_name }}</p>
+    {% endif %}
+    {% if listing.has_price %}
+      <p class="mt-2 text-sm font-semibold text-ink-900">{{ listing.display_price }}</p>
+    {% else %}
+      <p class="mt-2 text-sm text-ink-400">{% trans "Contact for quote" %}</p>
+    {% endif %}
+    <span class="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">
+      {% trans "View listing" %}
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </span>
+  </div>
+</a>

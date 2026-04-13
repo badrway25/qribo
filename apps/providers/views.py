@@ -76,7 +76,16 @@ class ProviderPublicDetailView(DetailView):
         return profile
 
     def get_context_data(self, **kwargs):
+        from apps.listings.models import Listing  # local import avoids an
+        # apps.providers ↔ apps.listings import cycle at module load.
+
         ctx = super().get_context_data(**kwargs)
-        # Real listings land in M4+. Empty grid placeholder for now.
-        ctx["listings"] = []
+        profile: ProviderProfile = ctx["profile"]
+        ctx["listings"] = (
+            Listing.objects.filter(
+                provider=profile, state=Listing.State.PUBLISHED
+            )
+            .prefetch_related("images", "categories", "events")
+            .order_by("-updated_at")
+        )
         return ctx

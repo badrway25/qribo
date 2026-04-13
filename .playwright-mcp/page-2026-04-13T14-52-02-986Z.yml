@@ -1,0 +1,80 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - generic [ref=e13]:
+          - link "Log in" [ref=e14] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Sign up" [ref=e15] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e16]:
+    - navigation "Breadcrumb" [ref=e18]:
+      - list [ref=e19]:
+        - listitem [ref=e20]:
+          - link "Events" [ref=e21] [cursor=pointer]:
+            - /url: /events/
+        - listitem [ref=e22]:
+          - img [ref=e23]
+        - listitem [ref=e25]: QA Approved Published
+    - generic [ref=e27]:
+      - img "QA Approved Published image" [ref=e31]
+      - generic [ref=e32]:
+        - generic [ref=e33]: Service
+        - heading "QA Approved Published" [level=1] [ref=e34]
+        - paragraph [ref=e35]:
+          - text: by
+          - link "QA Approved Biz" [ref=e36] [cursor=pointer]:
+            - /url: /providers/qa-approved/
+        - generic [ref=e37]:
+          - link "Nikah" [ref=e38] [cursor=pointer]:
+            - /url: /events/nikah/
+          - link "Wedding" [ref=e39] [cursor=pointer]:
+            - /url: /events/wedding/
+          - link "Food & Catering" [ref=e40] [cursor=pointer]:
+            - /url: /categories/food-and-catering/
+          - link "Sweets & desserts" [ref=e41] [cursor=pointer]:
+            - /url: /categories/sweets-and-desserts/
+        - generic [ref=e42]:
+          - paragraph [ref=e43]: Starting from
+          - paragraph [ref=e44]: GBP 500.00
+          - link "Contact provider" [ref=e45] [cursor=pointer]:
+            - /url: /providers/qa-approved/
+          - paragraph [ref=e46]: Inquiries and quote flows arrive in a later milestone.
+    - generic [ref=e47]:
+      - heading "About this listing" [level=2] [ref=e48]
+      - paragraph [ref=e50]: "QA test listing: QA Approved Published."
+  - contentinfo [ref=e51]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - generic [ref=e55]:
+            - img [ref=e57]
+            - generic [ref=e59]: Souk
+          - paragraph [ref=e60]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e61]:
+          - heading "Browse" [level=3] [ref=e62]
+          - list [ref=e63]:
+            - listitem [ref=e64]:
+              - link "Events" [ref=e65] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e66]:
+              - link "Categories" [ref=e67] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e68]:
+          - heading "For providers" [level=3] [ref=e69]
+          - list [ref=e70]:
+            - listitem [ref=e71]:
+              - link "Become a provider" [ref=e72] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e73]:
+        - paragraph [ref=e74]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e75]: Built with care for family, faith, and community.

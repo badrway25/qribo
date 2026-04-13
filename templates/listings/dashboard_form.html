@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if is_create %}{% trans "New listing" %}{% else %}{% trans "Edit listing" %}{% endif %} — Souk{% endblock %}
+
+{% block content %}
+<section class="max-w-5xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
+  <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+    <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
+      <li><a href="{% url 'providers:dashboard' %}" class="hover:text-primary-700">{% trans "Provider dashboard" %}</a></li>
+      <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
+      <li><a href="{% url 'listings:dashboard_list' %}" class="hover:text-primary-700">{% trans "My listings" %}</a></li>
+      <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
+      <li><span aria-current="page" class="text-ink-700 font-medium">{% if is_create %}{% trans "New" %}{% else %}{{ object.title_en }}{% endif %}</span></li>
+    </ol>
+  </nav>
+
+  <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+    <h1 class="font-display text-3xl lg:text-4xl font-semibold tracking-tight text-ink-900">
+      {% if is_create %}{% trans "New listing" %}{% else %}{% trans "Edit listing" %}{% endif %}
+    </h1>
+    {% if not is_create %}
+      <span class="state-badge state-badge-{% if object.state == 'published' %}approved{% elif object.state == 'archived' %}suspended{% else %}pending{% endif %}">{{ object.get_state_display }}</span>
+    {% endif %}
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 lg:px-10 pb-24">
+  <form method="post" enctype="multipart/form-data" novalidate class="card p-6 lg:p-10 form-elegant">
+    {% csrf_token %}
+
+    <fieldset>
+      <legend>{% trans "Title" %}</legend>
+      <div class="grid gap-5 md:grid-cols-3">
+        <div>
+          <label for="{{ form.title_en.id_for_label }}">{{ form.title_en.label }}</label>
+          {{ form.title_en }}
+          {{ form.title_en.errors }}
+        </div>
+        <div>
+          <label for="{{ form.title_ar.id_for_label }}">{{ form.title_ar.label }}</label>
+          {{ form.title_ar }}
+          {{ form.title_ar.errors }}
+        </div>
+        <div>
+          <label for="{{ form.title_fr.id_for_label }}">{{ form.title_fr.label }}</label>
+          {{ form.title_fr }}
+          {{ form.title_fr.errors }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% trans "Description" %}</legend>
+      <div class="grid gap-5 md:grid-cols-3">
+        <div>
+          <label for="{{ form.description_en.id_for_label }}">{{ form.description_en.label }}</label>
+          {{ form.description_en }}
+          {{ form.description_en.errors }}
+        </div>
+        <div>
+          <label for="{{ form.description_ar.id_for_label }}">{{ form.description_ar.label }}</label>
+          {{ form.description_ar }}
+          {{ form.description_ar.errors }}
+        </div>
+        <div>
+          <label for="{{ form.description_fr.id_for_label }}">{{ form.description_fr.label }}</label>
+          {{ form.description_fr }}
+          {{ form.description_fr.errors }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% trans "Type & pricing" %}</legend>
+      <div class="grid gap-5 md:grid-cols-3">
+        <div>
+          <label for="{{ form.listing_type.id_for_label }}">{{ form.listing_type.label }}</label>
+          {{ form.listing_type }}
+          {{ form.listing_type.errors }}
+        </div>
+        <div>
+          <label for="{{ form.price_amount.id_for_label }}">{{ form.price_amount.label }}</label>
+          {{ form.price_amount }}
+          <small>{{ form.price_amount.help_text }}</small>
+          {{ form.price_amount.errors }}
+        </div>
+        <div>
+          <label for="{{ form.currency_code.id_for_label }}">{{ form.currency_code.label }}</label>
+          {{ form.currency_code }}
+          <small>{{ form.currency_code.help_text }}</small>
+          {{ form.currency_code.errors }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% trans "Taxonomy" %}</legend>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div>
+          <p class="font-semibold text-sm text-ink-700 mb-2">{{ form.events.label }}</p>
+          <p class="text-xs text-ink-500 mb-3">{{ form.events.help_text }}</p>
+          <div class="max-h-64 overflow-y-auto border border-ink-100 rounded-lg p-3 scroll-x-clean space-y-1 text-sm">
+            {{ form.events }}
+          </div>
+          {{ form.events.errors }}
+        </div>
+        <div>
+          <p class="font-semibold text-sm text-ink-700 mb-2">{{ form.categories.label }}</p>
+          <p class="text-xs text-ink-500 mb-3">{{ form.categories.help_text }}</p>
+          <div class="max-h-64 overflow-y-auto border border-ink-100 rounded-lg p-3 scroll-x-clean space-y-1 text-sm">
+            {{ form.categories }}
+          </div>
+          {{ form.categories.errors }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% trans "Images" %}</legend>
+      <p class="text-sm text-ink-500 mb-4">{% trans "At least one image is required to publish. Drag on order number to reorder." %}</p>
+      {{ image_formset.management_form }}
+      <div class="space-y-4">
+        {% for subform in image_formset %}
+          <div class="rounded-xl border border-ink-100 p-4 bg-sand-50/60">
+            <div class="grid gap-4 md:grid-cols-[1fr_2fr_auto_auto] items-end">
+              <div>
+                <label for="{{ subform.image.id_for_label }}" class="text-xs uppercase tracking-widest text-ink-400">{% trans "Image" %}</label>
+                {{ subform.image }}
+                {{ subform.image.errors }}
+              </div>
+              <div>
+                <label for="{{ subform.alt_text.id_for_label }}" class="text-xs uppercase tracking-widest text-ink-400">{% trans "Alt text" %}</label>
+                {{ subform.alt_text }}
+              </div>
+              <div>
+                <label for="{{ subform.order.id_for_label }}" class="text-xs uppercase tracking-widest text-ink-400">{% trans "Order" %}</label>
+                {{ subform.order }}
+              </div>
+              {% if subform.instance.pk %}
+                <label class="text-sm text-ink-500 inline-flex items-center gap-2">
+                  {{ subform.DELETE }} {% trans "Delete" %}
+                </label>
+              {% endif %}
+              {{ subform.id }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    {% if form.non_field_errors %}<div class="flash flash-error mt-4">{{ form.non_field_errors }}</div>{% endif %}
+    {% if image_formset.non_form_errors %}<div class="flash flash-error mt-4">{{ image_formset.non_form_errors }}</div>{% endif %}
+
+    <div class="mt-4 pt-6 border-t border-ink-100 flex items-center justify-between gap-3 flex-wrap">
+      <a href="{% url 'listings:dashboard_list' %}" class="btn btn-ghost">{% trans "Back to listings" %}</a>
+      <button type="submit" class="btn btn-primary">
+        {% if is_create %}{% trans "Create listing" %}{% else %}{% trans "Save changes" %}{% endif %}
+      </button>
+    </div>
+  </form>
+
+  {% if not is_create %}
+    <div class="mt-8 card p-6 lg:p-8">
+      <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Lifecycle" %}</h2>
+      {% if not publish_ok and 'published' in allowed_transitions %}
+        <div class="mt-4 flash flash-warning">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 mt-0.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <p class="font-semibold">{% trans "Publish preconditions not met" %}</p>
+            <ul class="mt-1 list-disc ms-5 text-sm space-y-0.5">
+              {% for reason in publish_reasons %}<li>{{ reason }}</li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+      {% endif %}
+      <div class="mt-4 flex flex-wrap gap-3">
+        {% for target in allowed_transitions %}
+          <form method="post" action="{% url 'listings:dashboard_transition' slug=object.slug %}">
+            {% csrf_token %}
+            <input type="hidden" name="to" value="{{ target }}" />
+            <button type="submit"
+                    class="btn {% if target == 'published' %}btn-accent{% elif target == 'archived' %}btn-secondary{% else %}btn-ghost{% endif %}"
+                    {% if target == 'published' and not publish_ok %}disabled aria-disabled="true"{% endif %}>
+              {% if target == 'published' %}{% trans "Publish" %}
+              {% elif target == 'archived' %}{% trans "Archive" %}
+              {% elif target == 'draft' %}{% trans "Move to draft" %}
+              {% else %}{{ target|title }}{% endif %}
+            </button>
+          </form>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

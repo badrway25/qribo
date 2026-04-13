@@ -1,0 +1,387 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - generic [ref=e15]:
+          - link "My account" [ref=e16] [cursor=pointer]:
+            - /url: /me/
+          - button "Log out" [ref=e18] [cursor=pointer]
+  - main [ref=e19]:
+    - generic [ref=e20]:
+      - navigation "Breadcrumb" [ref=e21]:
+        - list [ref=e22]:
+          - listitem [ref=e23]:
+            - link "Provider dashboard" [ref=e24] [cursor=pointer]:
+              - /url: /dashboard/
+          - listitem [ref=e25]:
+            - img [ref=e26]
+          - listitem [ref=e28]:
+            - link "My listings" [ref=e29] [cursor=pointer]:
+              - /url: /dashboard/listings/
+          - listitem [ref=e30]:
+            - img [ref=e31]
+          - listitem [ref=e33]: QA Approved No Image
+      - generic [ref=e34]:
+        - heading "Edit listing" [level=1] [ref=e35]
+        - generic [ref=e36]: Draft
+    - generic [ref=e37]:
+      - generic [ref=e38]:
+        - group "Title" [ref=e39]:
+          - generic [ref=e40]: Title
+          - generic [ref=e41]:
+            - generic [ref=e42]:
+              - generic [ref=e43]: Title (EN)
+              - textbox "Title (EN)" [ref=e44]: QA Approved No Image
+            - generic [ref=e45]:
+              - generic [ref=e46]: Title (AR)
+              - textbox "Title (AR)" [ref=e47]
+            - generic [ref=e48]:
+              - generic [ref=e49]: Title (FR)
+              - textbox "Title (FR)" [ref=e50]
+        - group "Description" [ref=e51]:
+          - generic [ref=e52]: Description
+          - generic [ref=e53]:
+            - generic [ref=e54]:
+              - generic [ref=e55]: Description (EN)
+              - textbox "Description (EN)" [ref=e56]: "QA test listing: QA Approved No Image."
+            - generic [ref=e57]:
+              - generic [ref=e58]: Description (AR)
+              - textbox "Description (AR)" [ref=e59]
+            - generic [ref=e60]:
+              - generic [ref=e61]: Description (FR)
+              - textbox "Description (FR)" [ref=e62]
+        - group "Type & pricing" [ref=e63]:
+          - generic [ref=e64]: Type & pricing
+          - generic [ref=e65]:
+            - generic [ref=e66]:
+              - generic [ref=e67]: Type
+              - combobox "Type" [ref=e68]:
+                - option "Product"
+                - option "Service" [selected]
+                - option "Hybrid"
+            - generic [ref=e69]:
+              - generic [ref=e70]: Price amount
+              - spinbutton "Price amount" [ref=e71]
+              - text: Leave blank for 'contact for quote'.
+            - generic [ref=e72]:
+              - generic [ref=e73]: Currency
+              - textbox "Currency" [ref=e74]: GBP
+              - text: ISO 4217 code (e.g. GBP, EUR, USD, AED).
+        - group "Taxonomy" [ref=e75]:
+          - generic [ref=e76]: Taxonomy
+          - generic [ref=e77]:
+            - generic [ref=e78]:
+              - paragraph [ref=e79]: Events
+              - paragraph [ref=e80]: Select every event this listing is relevant for.
+              - generic [ref=e82]:
+                - generic [ref=e84]:
+                  - checkbox "Birth & Family" [ref=e85]
+                  - text: Birth & Family
+                - generic [ref=e87]:
+                  - checkbox "Engagement" [ref=e88]
+                  - text: Engagement
+                - generic [ref=e90]:
+                  - checkbox "Wedding" [checked] [ref=e91]
+                  - text: Wedding
+                - generic [ref=e93]:
+                  - checkbox "Ramadan" [ref=e94]
+                  - text: Ramadan
+                - generic [ref=e96]:
+                  - checkbox "Eid al-Fitr" [ref=e97]
+                  - text: Eid al-Fitr
+                - generic [ref=e99]:
+                  - checkbox "Eid al-Adha / Qurbani" [ref=e100]
+                  - text: Eid al-Adha / Qurbani
+                - generic [ref=e102]:
+                  - checkbox "Community & Guests" [ref=e103]
+                  - text: Community & Guests
+                - generic [ref=e105]:
+                  - checkbox "Newborn welcome" [ref=e106]
+                  - text: Newborn welcome
+                - generic [ref=e108]:
+                  - checkbox "Aqiqah" [ref=e109]
+                  - text: Aqiqah
+                - generic [ref=e111]:
+                  - checkbox "Tahneek gifts" [ref=e112]
+                  - text: Tahneek gifts
+                - generic [ref=e114]:
+                  - checkbox "Khitbah" [ref=e115]
+                  - text: Khitbah
+                - generic [ref=e117]:
+                  - checkbox "Henna night (Engagement)" [ref=e118]
+                  - text: Henna night (Engagement)
+                - generic [ref=e120]:
+                  - checkbox "Nikah" [checked] [ref=e121]
+                  - text: Nikah
+                - generic [ref=e123]:
+                  - checkbox "Walima" [ref=e124]
+                  - text: Walima
+                - generic [ref=e126]:
+                  - checkbox "Henna night (Wedding)" [ref=e127]
+                  - text: Henna night (Wedding)
+                - generic [ref=e129]:
+                  - checkbox "Pre-wedding gifts" [ref=e130]
+                  - text: Pre-wedding gifts
+                - generic [ref=e132]:
+                  - checkbox "Suhoor" [ref=e133]
+                  - text: Suhoor
+                - generic [ref=e135]:
+                  - checkbox "Iftar" [ref=e136]
+                  - text: Iftar
+                - generic [ref=e138]:
+                  - checkbox "Ramadan decor" [ref=e139]
+                  - text: Ramadan decor
+                - generic [ref=e141]:
+                  - checkbox "Ramadan gifting" [ref=e142]
+                  - text: Ramadan gifting
+                - generic [ref=e144]:
+                  - checkbox "Taraweeh essentials" [ref=e145]
+                  - text: Taraweeh essentials
+                - generic [ref=e147]:
+                  - checkbox "Eid gifts (Fitr)" [ref=e148]
+                  - text: Eid gifts (Fitr)
+                - generic [ref=e150]:
+                  - checkbox "Eid outfits (Fitr)" [ref=e151]
+                  - text: Eid outfits (Fitr)
+                - generic [ref=e153]:
+                  - checkbox "Eid sweets" [ref=e154]
+                  - text: Eid sweets
+                - generic [ref=e156]:
+                  - checkbox "Eid decor (Fitr)" [ref=e157]
+                  - text: Eid decor (Fitr)
+                - generic [ref=e159]:
+                  - checkbox "Qurbani / Udhiya" [ref=e160]
+                  - text: Qurbani / Udhiya
+                - generic [ref=e162]:
+                  - checkbox "Eid gifts (Adha)" [ref=e163]
+                  - text: Eid gifts (Adha)
+                - generic [ref=e165]:
+                  - checkbox "Eid outfits (Adha)" [ref=e166]
+                  - text: Eid outfits (Adha)
+                - generic [ref=e168]:
+                  - checkbox "Family gathering catering" [ref=e169]
+                  - text: Family gathering catering
+                - generic [ref=e171]:
+                  - checkbox "Majlis / hosting" [ref=e172]
+                  - text: Majlis / hosting
+                - generic [ref=e174]:
+                  - checkbox "Dinner gatherings" [ref=e175]
+                  - text: Dinner gatherings
+                - generic [ref=e177]:
+                  - checkbox "Welcoming guests" [ref=e178]
+                  - text: Welcoming guests
+            - generic [ref=e179]:
+              - paragraph [ref=e180]: Categories
+              - paragraph [ref=e181]: At least one category is required to publish.
+              - generic [ref=e183]:
+                - generic [ref=e185]:
+                  - checkbox "Food & Catering" [checked] [ref=e186]
+                  - text: Food & Catering
+                - generic [ref=e188]:
+                  - checkbox "Beauty & Adornment" [ref=e189]
+                  - text: Beauty & Adornment
+                - generic [ref=e191]:
+                  - checkbox "Clothing & Attire" [ref=e192]
+                  - text: Clothing & Attire
+                - generic [ref=e194]:
+                  - checkbox "Gifts & Keepsakes" [ref=e195]
+                  - text: Gifts & Keepsakes
+                - generic [ref=e197]:
+                  - checkbox "Home & Decor" [ref=e198]
+                  - text: Home & Decor
+                - generic [ref=e200]:
+                  - checkbox "Events & Entertainment" [ref=e201]
+                  - text: Events & Entertainment
+                - generic [ref=e203]:
+                  - checkbox "Education & Faith" [ref=e204]
+                  - text: Education & Faith
+                - generic [ref=e206]:
+                  - checkbox "Travel & Logistics" [ref=e207]
+                  - text: Travel & Logistics
+                - generic [ref=e209]:
+                  - checkbox "Sweets & desserts" [checked] [ref=e210]
+                  - text: Sweets & desserts
+                - generic [ref=e212]:
+                  - checkbox "Full catering" [ref=e213]
+                  - text: Full catering
+                - generic [ref=e215]:
+                  - checkbox "Butchery / Qurbani meat" [ref=e216]
+                  - text: Butchery / Qurbani meat
+                - generic [ref=e218]:
+                  - checkbox "Iftar boxes" [ref=e219]
+                  - text: Iftar boxes
+                - generic [ref=e221]:
+                  - checkbox "Dates & Ramadan pantry" [ref=e222]
+                  - text: Dates & Ramadan pantry
+                - generic [ref=e224]:
+                  - checkbox "Henna artists" [ref=e225]
+                  - text: Henna artists
+                - generic [ref=e227]:
+                  - checkbox "Bridal makeup" [ref=e228]
+                  - text: Bridal makeup
+                - generic [ref=e230]:
+                  - checkbox "Hair styling" [ref=e231]
+                  - text: Hair styling
+                - generic [ref=e233]:
+                  - checkbox "Skincare & perfumes" [ref=e234]
+                  - text: Skincare & perfumes
+                - generic [ref=e236]:
+                  - checkbox "Modest fashion" [ref=e237]
+                  - text: Modest fashion
+                - generic [ref=e239]:
+                  - checkbox "Abayas & jilbabs" [ref=e240]
+                  - text: Abayas & jilbabs
+                - generic [ref=e242]:
+                  - checkbox "Thobes" [ref=e243]
+                  - text: Thobes
+                - generic [ref=e245]:
+                  - checkbox "Kids' Eid outfits" [ref=e246]
+                  - text: Kids' Eid outfits
+                - generic [ref=e248]:
+                  - checkbox "Bridal wear" [ref=e249]
+                  - text: Bridal wear
+                - generic [ref=e251]:
+                  - checkbox "Islamic calligraphy" [ref=e252]
+                  - text: Islamic calligraphy
+                - generic [ref=e254]:
+                  - checkbox "Personalised gifts" [ref=e255]
+                  - text: Personalised gifts
+                - generic [ref=e257]:
+                  - checkbox "Gift boxes" [ref=e258]
+                  - text: Gift boxes
+                - generic [ref=e260]:
+                  - checkbox "Prayer essentials" [ref=e261]
+                  - text: Prayer essentials
+                - generic [ref=e263]:
+                  - checkbox "Ramadan decor" [ref=e264]
+                  - text: Ramadan decor
+                - generic [ref=e266]:
+                  - checkbox "Eid decor" [ref=e267]
+                  - text: Eid decor
+                - generic [ref=e269]:
+                  - checkbox "Wedding decor" [ref=e270]
+                  - text: Wedding decor
+                - generic [ref=e272]:
+                  - checkbox "Majlis setup" [ref=e273]
+                  - text: Majlis setup
+                - generic [ref=e275]:
+                  - checkbox "Officiants & reciters" [ref=e276]
+                  - text: Officiants & reciters
+                - generic [ref=e278]:
+                  - checkbox "Photography & videography" [ref=e279]
+                  - text: Photography & videography
+                - generic [ref=e281]:
+                  - checkbox "Event planning" [ref=e282]
+                  - text: Event planning
+                - generic [ref=e284]:
+                  - checkbox "DJs / Nasheed performers" [ref=e285]
+                  - text: DJs / Nasheed performers
+                - generic [ref=e287]:
+                  - checkbox "Kids' entertainment" [ref=e288]
+                  - text: Kids' entertainment
+                - generic [ref=e290]:
+                  - checkbox "Quran tutors" [ref=e291]
+                  - text: Quran tutors
+                - generic [ref=e293]:
+                  - checkbox "Arabic tutors" [ref=e294]
+                  - text: Arabic tutors
+                - generic [ref=e296]:
+                  - checkbox "Islamic coaching" [ref=e297]
+                  - text: Islamic coaching
+                - generic [ref=e299]:
+                  - checkbox "Nikah counselling" [ref=e300]
+                  - text: Nikah counselling
+                - generic [ref=e302]:
+                  - checkbox "Event transport" [ref=e303]
+                  - text: Event transport
+                - generic [ref=e305]:
+                  - checkbox "Accommodation for guests" [ref=e306]
+                  - text: Accommodation for guests
+        - group "Images" [ref=e307]:
+          - generic [ref=e308]: Images
+          - paragraph [ref=e309]: At least one image is required to publish. Drag on order number to reorder.
+          - generic [ref=e310]:
+            - generic [ref=e312]:
+              - generic [ref=e313]:
+                - generic [ref=e314]: Image
+                - button "Image" [ref=e315]
+              - generic [ref=e316]:
+                - generic [ref=e317]: Alt text
+                - textbox "Alt text" [ref=e318]
+              - generic [ref=e319]:
+                - generic [ref=e320]: Order
+                - spinbutton "Order" [ref=e321]: "0"
+            - generic [ref=e323]:
+              - generic [ref=e324]:
+                - generic [ref=e325]: Image
+                - button "Image" [ref=e326]
+              - generic [ref=e327]:
+                - generic [ref=e328]: Alt text
+                - textbox "Alt text" [ref=e329]
+              - generic [ref=e330]:
+                - generic [ref=e331]: Order
+                - spinbutton "Order" [ref=e332]: "0"
+            - generic [ref=e334]:
+              - generic [ref=e335]:
+                - generic [ref=e336]: Image
+                - button "Image" [ref=e337]
+              - generic [ref=e338]:
+                - generic [ref=e339]: Alt text
+                - textbox "Alt text" [ref=e340]
+              - generic [ref=e341]:
+                - generic [ref=e342]: Order
+                - spinbutton "Order" [ref=e343]: "0"
+        - generic [ref=e344]:
+          - link "Back to listings" [ref=e345] [cursor=pointer]:
+            - /url: /dashboard/listings/
+          - button "Save changes" [ref=e346] [cursor=pointer]
+      - generic [ref=e347]:
+        - heading "Lifecycle" [level=2] [ref=e348]
+        - generic [ref=e349]:
+          - img [ref=e350]
+          - generic [ref=e352]:
+            - paragraph [ref=e353]: Publish preconditions not met
+            - list [ref=e354]:
+              - listitem [ref=e355]: Add at least one image.
+        - generic [ref=e356]:
+          - button "Archive" [ref=e358] [cursor=pointer]
+          - button "Publish" [disabled] [ref=e360] [cursor=pointer]
+  - contentinfo [ref=e361]:
+    - generic [ref=e362]:
+      - generic [ref=e363]:
+        - generic [ref=e364]:
+          - generic [ref=e365]:
+            - img [ref=e367]
+            - generic [ref=e369]: Souk
+          - paragraph [ref=e370]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e371]:
+          - heading "Browse" [level=3] [ref=e372]
+          - list [ref=e373]:
+            - listitem [ref=e374]:
+              - link "Events" [ref=e375] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e376]:
+              - link "Categories" [ref=e377] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e378]:
+          - heading "For providers" [level=3] [ref=e379]
+          - list [ref=e380]:
+            - listitem [ref=e381]:
+              - link "Provider dashboard" [ref=e382] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e383]:
+        - paragraph [ref=e384]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e385]: Built with care for family, faith, and community.

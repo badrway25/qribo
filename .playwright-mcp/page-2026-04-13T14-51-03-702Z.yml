@@ -1,0 +1,113 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - generic [ref=e13]:
+          - link "Log in" [ref=e14] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Sign up" [ref=e15] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e16]:
+    - navigation "Breadcrumb" [ref=e18]:
+      - list [ref=e19]:
+        - listitem [ref=e20]:
+          - link "Events" [ref=e21] [cursor=pointer]:
+            - /url: /events/
+        - listitem [ref=e22]:
+          - img [ref=e23]
+        - listitem [ref=e25]: Wedding
+    - generic [ref=e27]:
+      - generic [ref=e28]:
+        - generic [ref=e29]: Event hub
+        - heading "Wedding" [level=1] [ref=e30]
+      - generic [ref=e32]:
+        - heading "How Souk works" [level=2] [ref=e33]
+        - list [ref=e34]:
+          - listitem [ref=e35]:
+            - generic [ref=e36]: "1"
+            - text: Pick a moment in the event hub.
+          - listitem [ref=e37]:
+            - generic [ref=e38]: "2"
+            - text: Filter by category and proximity (coming in M4).
+          - listitem [ref=e39]:
+            - generic [ref=e40]: "3"
+            - text: Contact providers directly. No middleware fees.
+    - generic [ref=e41]:
+      - heading "Specific events in this hub" [level=2] [ref=e43]
+      - list [ref=e44]:
+        - listitem [ref=e45]:
+          - link "Nikah" [ref=e46] [cursor=pointer]:
+            - /url: /events/nikah/
+        - listitem [ref=e47]:
+          - link "Walima" [ref=e48] [cursor=pointer]:
+            - /url: /events/walima/
+        - listitem [ref=e49]:
+          - link "Henna night (Wedding)" [ref=e50] [cursor=pointer]:
+            - /url: /events/henna-night-wedding/
+        - listitem [ref=e51]:
+          - link "Pre-wedding gifts" [ref=e52] [cursor=pointer]:
+            - /url: /events/pre-wedding-gifts/
+    - generic [ref=e53]:
+      - generic [ref=e54]:
+        - heading "Listings" [level=2] [ref=e55]
+        - generic [ref=e56]: Coming soon
+      - generic [ref=e58]:
+        - link "QA Approved Published image Service QA Approved Published QA Approved Biz GBP 500.00 View listing" [ref=e59] [cursor=pointer]:
+          - /url: /listings/qa-app-published/
+          - generic [ref=e60]:
+            - img "QA Approved Published image" [ref=e61]
+            - generic [ref=e62]: Service
+          - generic [ref=e63]:
+            - heading "QA Approved Published" [level=3] [ref=e64]
+            - paragraph [ref=e65]: QA Approved Biz
+            - paragraph [ref=e66]: GBP 500.00
+            - generic [ref=e67]:
+              - text: View listing
+              - img [ref=e68]
+        - link "Animal measure attack dark. Service Smoke Wedding Catering Smoke Catering GBP 450.00 View listing" [ref=e70] [cursor=pointer]:
+          - /url: /listings/smoke-wedding-catering/
+          - generic [ref=e71]:
+            - img "Animal measure attack dark." [ref=e72]
+            - generic [ref=e73]: Service
+          - generic [ref=e74]:
+            - heading "Smoke Wedding Catering" [level=3] [ref=e75]
+            - paragraph [ref=e76]: Smoke Catering
+            - paragraph [ref=e77]: GBP 450.00
+            - generic [ref=e78]:
+              - text: View listing
+              - img [ref=e79]
+  - contentinfo [ref=e81]:
+    - generic [ref=e82]:
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - img [ref=e87]
+            - generic [ref=e89]: Souk
+          - paragraph [ref=e90]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e91]:
+          - heading "Browse" [level=3] [ref=e92]
+          - list [ref=e93]:
+            - listitem [ref=e94]:
+              - link "Events" [ref=e95] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e96]:
+              - link "Categories" [ref=e97] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e98]:
+          - heading "For providers" [level=3] [ref=e99]
+          - list [ref=e100]:
+            - listitem [ref=e101]:
+              - link "Become a provider" [ref=e102] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e103]:
+        - paragraph [ref=e104]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e105]: Built with care for family, faith, and community.

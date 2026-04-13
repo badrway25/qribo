@@ -17,6 +17,7 @@ urlpatterns = [
     path("me/", include("apps.accounts.urls", namespace="accounts")),
     path("", include("apps.taxonomy.urls", namespace="taxonomy")),
     path("", include("apps.providers.urls", namespace="providers")),
+    path("", include("apps.listings.urls", namespace="listings")),
 ]
 
 if settings.DEBUG:

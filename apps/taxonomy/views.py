@@ -1,6 +1,25 @@
 from django.views.generic import DetailView, ListView
 
+from apps.listings.models import Listing
+
 from .models import Category, Event
+
+
+def _published_listings():
+    """Base queryset: published listings whose provider is approved.
+
+    Centralised here so every taxonomy/provider surface applies the same
+    visibility rule. Kept local (not on a Listing manager) to avoid
+    coupling listing ORM internals to taxonomy views.
+    """
+    return (
+        Listing.objects.filter(
+            state=Listing.State.PUBLISHED,
+            provider__verification_state="approved",
+        )
+        .select_related("provider")
+        .prefetch_related("images")
+    )
 
 
 class EventListView(ListView):
@@ -39,8 +58,9 @@ class EventDetailView(DetailView):
             if event.is_group
             else Event.objects.none()
         )
-        # Placeholder until M3 wires Listing ↔ Event.
-        ctx["listings"] = []
+        ctx["listings"] = (
+            _published_listings().filter(events=event).distinct().order_by("-updated_at")
+        )
         return ctx
 
 
@@ -76,5 +96,10 @@ class CategoryDetailView(DetailView):
             if category.is_top_level
             else Category.objects.none()
         )
-        ctx["listings"] = []
+        ctx["listings"] = (
+            _published_listings()
+            .filter(categories=category)
+            .distinct()
+            .order_by("-updated_at")
+        )
         return ctx

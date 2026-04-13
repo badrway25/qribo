@@ -1,0 +1,80 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - generic [ref=e15]:
+          - link "My account" [ref=e16] [cursor=pointer]:
+            - /url: /me/
+          - button "Log out" [ref=e18] [cursor=pointer]
+  - main [ref=e19]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e23]: For providers
+        - heading "My listings" [level=1] [ref=e24]
+        - paragraph [ref=e25]: Draft, publish, and manage the services and products you offer.
+      - generic "Available once your provider profile is approved." [ref=e26]:
+        - img [ref=e27]
+        - text: New listing — awaiting approval
+    - generic [ref=e31]:
+      - img [ref=e32]
+      - generic [ref=e35]: Your provider profile is awaiting approval. You can prepare drafts here, but creating and publishing new listings unlocks once you're approved.
+    - table [ref=e38]:
+      - rowgroup [ref=e39]:
+        - row "Title Type State Updated Manage" [ref=e40]:
+          - columnheader "Title" [ref=e41]
+          - columnheader "Type" [ref=e42]
+          - columnheader "State" [ref=e43]
+          - columnheader "Updated" [ref=e44]
+          - columnheader "Manage" [ref=e45]
+      - rowgroup [ref=e46]:
+        - row "QA Pending Published qa-pen-published-bypass Service Draft 13 Apr 2026 Edit" [ref=e47]:
+          - cell "QA Pending Published qa-pen-published-bypass" [ref=e48]:
+            - paragraph [ref=e49]: QA Pending Published
+            - paragraph [ref=e50]: qa-pen-published-bypass
+          - cell "Service" [ref=e51]:
+            - generic [ref=e52]: Service
+          - cell "Draft" [ref=e53]:
+            - generic [ref=e54]: Draft
+          - cell "13 Apr 2026" [ref=e55]
+          - cell "Edit" [ref=e56]:
+            - link "Edit" [ref=e57] [cursor=pointer]:
+              - /url: /dashboard/listings/qa-pen-published-bypass/edit/
+  - contentinfo [ref=e58]:
+    - generic [ref=e59]:
+      - generic [ref=e60]:
+        - generic [ref=e61]:
+          - generic [ref=e62]:
+            - img [ref=e64]
+            - generic [ref=e66]: Souk
+          - paragraph [ref=e67]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e68]:
+          - heading "Browse" [level=3] [ref=e69]
+          - list [ref=e70]:
+            - listitem [ref=e71]:
+              - link "Events" [ref=e72] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e73]:
+              - link "Categories" [ref=e74] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e75]:
+          - heading "For providers" [level=3] [ref=e76]
+          - list [ref=e77]:
+            - listitem [ref=e78]:
+              - link "Provider dashboard" [ref=e79] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e80]:
+        - paragraph [ref=e81]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e82]: Built with care for family, faith, and community.

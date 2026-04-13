@@ -75,7 +75,11 @@
       </div>
       <div class="mt-6">
         {% if listings %}
-          {# Populated once listings ship. #}
+          <div class="grid gap-5 sm:grid-cols-2">
+            {% for listing in listings %}
+              {% include "partials/_listing_tile.html" with listing=listing show_provider=False %}
+            {% endfor %}
+          </div>
         {% else %}
           {% trans "No listings yet." as et %}
           {% trans "This provider hasn't published any listings yet. Check back soon — or reach out directly using the contact details on the left." as em %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ listing.title }} — Souk{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 lg:pt-14">
+  <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+    <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
+      <li><a href="{% url 'taxonomy:event_list' %}" class="hover:text-primary-700 transition-colors">{% trans "Events" %}</a></li>
+      <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
+      <li><span aria-current="page" class="text-ink-700 font-medium">{{ listing.title }}</span></li>
+    </ol>
+  </nav>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-6 pb-12">
+  <div class="grid gap-8 lg:grid-cols-5 items-start">
+    {# Gallery #}
+    <div class="lg:col-span-3">
+      {% if gallery %}
+        <div class="grid gap-3">
+          <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100">
+            <img src="{{ gallery.0.image.url }}" alt="{{ gallery.0.alt_text|default:listing.title }}"
+                 class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          {% if gallery|length > 1 %}
+            <div class="grid grid-cols-4 gap-3">
+              {% for img in gallery|slice:"1:5" %}
+                <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-ink-100">
+                  <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:listing.title }}" loading="lazy"
+                       class="absolute inset-0 w-full h-full object-cover" />
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="relative aspect-[16/10] overflow-hidden rounded-2xl">
+          <img src="{% static 'img/placeholders/tile-sand.svg' %}" alt="" aria-hidden="true"
+               class="absolute inset-0 w-full h-full object-cover" />
+        </div>
+      {% endif %}
+    </div>
+
+    {# Meta #}
+    <div class="lg:col-span-2">
+      <span class="chip chip-accent">{{ listing.get_listing_type_display }}</span>
+      <h1 class="mt-4 font-display text-3xl lg:text-4xl font-semibold tracking-tight text-ink-900">
+        {{ listing.title }}
+      </h1>
+      <p class="mt-2 text-ink-500">
+        {% trans "by" %}
+        <a href="{{ provider.get_absolute_url }}" class="font-semibold text-primary-700 hover:text-primary-800">{{ provider.business_name }}</a>
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        {% for ev in listing.events.all %}
+          {% if ev.is_active %}<a href="{{ ev.get_absolute_url }}" class="chip chip-ink">{{ ev.name }}</a>{% endif %}
+        {% endfor %}
+        {% for cat in listing.categories.all %}
+          {% if cat.is_active %}<a href="{{ cat.get_absolute_url }}" class="chip">{{ cat.name }}</a>{% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="mt-8 card p-6">
+        {% if listing.has_price %}
+          <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Starting from" %}</p>
+          <p class="mt-1 font-display text-2xl font-semibold text-ink-900">{{ listing.display_price }}</p>
+        {% else %}
+          <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Pricing" %}</p>
+          <p class="mt-1 font-display text-xl font-semibold text-ink-900">{% trans "Contact for quote" %}</p>
+        {% endif %}
+        <a href="{{ provider.get_absolute_url }}" class="mt-5 btn btn-primary w-full justify-center">
+          {% trans "Contact provider" %}
+        </a>
+        <p class="mt-3 text-xs text-ink-500 text-center">{% trans "Inquiries and quote flows arrive in a later milestone." %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if listing.description %}
+  <section class="max-w-4xl mx-auto px-6 lg:px-10 pb-20">
+    <h2 class="font-display text-2xl font-semibold text-ink-900">{% trans "About this listing" %}</h2>
+    <div class="mt-4 prose-sand">
+      <p>{{ listing.description|linebreaksbr }}</p>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
