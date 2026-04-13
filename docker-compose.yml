@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: souk_db
+    environment:
+      POSTGRES_DB: souk
+      POSTGRES_USER: souk
+      POSTGRES_PASSWORD: souk
+    ports:
+      - "5432:5432"
+    volumes:
+      - souk_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U souk -d souk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  souk_pg_data:

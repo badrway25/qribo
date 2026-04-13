@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Edit profile" %} — Souk{% endblock %}
+
+{% block content %}
+  <section>
+    <h1>{% trans "Edit profile" %}</h1>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">{% trans "Save" %}</button>
+      <a href="{% url 'accounts:dashboard' %}">{% trans "Cancel" %}</a>
+    </form>
+  </section>
+{% endblock %}

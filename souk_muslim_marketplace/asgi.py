@@ -1,16 +1,10 @@
-"""
-ASGI config for souk_muslim_marketplace project.
-
-It exposes the ASGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/6.0/howto/deployment/asgi/
-"""
-
+"""ASGI entry point."""
 import os
 
 from django.core.asgi import get_asgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'souk_muslim_marketplace.settings')
+os.environ.setdefault(
+    "DJANGO_SETTINGS_MODULE", "souk_muslim_marketplace.settings.dev"
+)
 
 application = get_asgi_application()

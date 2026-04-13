@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My account" %} — Souk{% endblock %}
+
+{% block content %}
+  <section>
+    <h1>{% trans "My account" %}</h1>
+    <p>{% blocktrans with email=user.email %}Signed in as {{ email }}.{% endblocktrans %}</p>
+
+    <ul>
+      <li><a href="{% url 'accounts:profile_edit' %}">{% trans "Edit profile" %}</a></li>
+    </ul>
+
+    <p><em>{% trans "Favorites, inquiries, quotes, and reviews will appear here as the marketplace grows." %}</em></p>
+  </section>
+{% endblock %}

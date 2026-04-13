@@ -1,0 +1,8 @@
+-r base.txt
+
+pytest>=8.3
+pytest-django>=4.9
+factory_boy>=3.3
+Faker>=28
+ruff>=0.6
+pre-commit>=3.8
