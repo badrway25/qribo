@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "My inquiries" %} — Souk{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
+  <span class="eyebrow">{% trans "My account" %}</span>
+  <h1 class="mt-3 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
+    {% trans "My inquiries" %}
+  </h1>
+  <p class="mt-2 text-ink-500">{% trans "Messages you've sent to providers." %}</p>
+</section>
+
+<section class="max-w-4xl mx-auto px-6 lg:px-10 pb-24">
+  {% if inquiries %}
+    <div class="space-y-4">
+      {% for inquiry in inquiries %}
+        {% include "partials/_inquiry_row.html" with inquiry=inquiry provider_view=False %}
+      {% endfor %}
+    </div>
+  {% else %}
+    {% trans "No inquiries yet" as et %}
+    {% trans "Open any listing and use 'Send an inquiry' to start a conversation with a provider." as em %}
+    {% include "partials/_empty_state.html" with title=et message=em %}
+  {% endif %}
+</section>
+{% endblock %}

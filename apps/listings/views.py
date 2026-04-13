@@ -178,10 +178,22 @@ class PublicListingDetailView(DetailView):
         return listing
 
     def get_context_data(self, **kwargs):
+        # Local imports to avoid an apps.listings ↔ engagement import cycle.
+        from apps.favorites.models import Favorite
+        from apps.inquiries.forms import InquiryForm
+
         ctx = super().get_context_data(**kwargs)
         listing: Listing = ctx["listing"]
         ctx["provider"] = listing.provider
         # Only show images whose backing file is actually present, so missing
         # uploads don't render as broken/alt-text-only frames.
         ctx["gallery"] = listing.existing_images()
+
+        ctx["inquiry_form"] = InquiryForm()
+        if self.request.user.is_authenticated:
+            ctx["is_favorited"] = Favorite.objects.filter(
+                user=self.request.user, listing=listing
+            ).exists()
+        else:
+            ctx["is_favorited"] = False
         return ctx

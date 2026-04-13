@@ -6,3 +6,6 @@ class InquiriesConfig(AppConfig):
     name = "apps.inquiries"
     label = "inquiries"
     verbose_name = "Inquiries"
+
+    def ready(self) -> None:
+        from . import signals  # noqa: F401

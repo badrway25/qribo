@@ -24,6 +24,26 @@
       </div>
     </a>
 
+    <a href="{% url 'favorites:my_favorites' %}" class="card p-6 lg:p-8 tile flex items-start gap-4">
+      <span class="shrink-0 w-12 h-12 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67 10.94 4.6a5.5 5.5 0 0 0-7.78 7.78l1.06 1.07L12 21l7.78-7.78 1.06-1.07a5.5 5.5 0 0 0 0-7.54z"/></svg>
+      </span>
+      <div class="min-w-0">
+        <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "My favorites" %}</h2>
+        <p class="mt-1 text-sm text-ink-500">{% trans "Listings you've saved for later." %}</p>
+      </div>
+    </a>
+
+    <a href="{% url 'inquiries:my_inquiries' %}" class="card p-6 lg:p-8 tile flex items-start gap-4">
+      <span class="shrink-0 w-12 h-12 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </span>
+      <div class="min-w-0">
+        <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "My inquiries" %}</h2>
+        <p class="mt-1 text-sm text-ink-500">{% trans "Messages you've sent to providers." %}</p>
+      </div>
+    </a>
+
     {% if user.provider_profile %}
       <a href="{% url 'providers:dashboard' %}" class="card p-6 lg:p-8 tile flex items-start gap-4">
         <span class="shrink-0 w-12 h-12 rounded-xl bg-accent-400/20 text-accent-600 flex items-center justify-center">
@@ -49,7 +69,7 @@
 
   <div class="mt-10">
     {% trans "More is coming" as et %}
-    {% trans "Favorites, inquiries, quotes, and reviews will appear here as the marketplace grows." as em %}
+    {% trans "Quote requests and reviews will appear here as the marketplace grows." as em %}
     {% include "partials/_empty_state.html" with title=et message=em %}
   </div>
 </section>

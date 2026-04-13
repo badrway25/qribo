@@ -18,6 +18,8 @@ urlpatterns = [
     path("", include("apps.taxonomy.urls", namespace="taxonomy")),
     path("", include("apps.providers.urls", namespace="providers")),
     path("", include("apps.listings.urls", namespace="listings")),
+    path("", include("apps.favorites.urls", namespace="favorites")),
+    path("", include("apps.inquiries.urls", namespace="inquiries")),
 ]
 
 if settings.DEBUG:

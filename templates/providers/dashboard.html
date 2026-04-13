@@ -83,13 +83,18 @@
       </div>
 
       <div>
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+          <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Inquiries" %}</h2>
+          <a href="{% url 'inquiries:provider_inbox' %}" class="btn btn-secondary btn-sm">{% trans "Open inbox" %}</a>
+        </div>
+        <p class="text-sm text-ink-500">{% trans "Customer messages addressed to your published listings. You'll also get an email each time a new inquiry arrives." %}</p>
+      </div>
+
+      <div>
         <h2 class="font-display text-lg font-semibold text-ink-900 mb-5">{% trans "Coming soon" %}</h2>
         <div class="grid gap-5 sm:grid-cols-2">
-        {% trans "Inquiries" as i_t %}
-        {% trans "Messages from customers will land here once listings are published." as i_m %}
-        {% include "partials/_empty_state.html" with title=i_t message=i_m %}
         {% trans "Quotes" as q_t %}
-        {% trans "Respond to quote requests. Arrives with the inquiries milestone." as q_m %}
+        {% trans "Respond to quote requests. Arrives in a later milestone." as q_m %}
         {% include "partials/_empty_state.html" with title=q_t message=q_m %}
         {% trans "Reviews" as r_t %}
         {% trans "Read and reply to customer reviews to build your reputation." as r_m %}
