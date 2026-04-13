@@ -1,0 +1,32 @@
+{% load i18n %}
+{% comment %}
+  Renders one review.
+  Expects: review (Review). Optional flags:
+    show_listing (bool, default True)  — when False, hide the listing reference
+                                          (use on listing detail pages where
+                                          all reviews are scoped to the listing)
+    show_status (bool, default False)  — when True, render the moderation badge
+                                          (use in customer/provider inboxes)
+{% endcomment %}
+<article class="card p-5 lg:p-6">
+  <header class="flex items-start justify-between gap-4 flex-wrap">
+    <div class="min-w-0">
+      <div class="flex items-center gap-2 text-accent-500" aria-label="{% blocktrans with rating=review.rating %}{{ rating }} out of 5{% endblocktrans %}">
+        {% for i in "12345" %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+               fill="{% if forloop.counter <= review.rating %}currentColor{% else %}none{% endif %}"
+               stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        {% endfor %}
+        <span class="ms-1 text-xs font-semibold uppercase tracking-widest text-ink-400">{{ review.rating }}/5</span>
+      </div>
+      <p class="mt-2 font-display text-base font-semibold text-ink-900">{{ review.reviewer_handle }}</p>
+      <p class="text-xs text-ink-500">{{ review.created_at|date:"j M Y" }}{% if show_listing|default_if_none:True and review.listing %} · <a href="{{ review.listing.get_absolute_url }}" class="hover:text-primary-700">{{ review.listing.title_en }}</a>{% endif %}</p>
+    </div>
+    {% if show_status %}
+      <span class="state-badge state-badge-{% if review.status == 'published' %}approved{% elif review.status == 'hidden' %}suspended{% else %}pending{% endif %}">{{ review.get_status_display }}</span>
+    {% endif %}
+  </header>
+  <p class="mt-4 text-sm leading-relaxed text-ink-700 whitespace-pre-line">{{ review.body }}</p>
+</article>

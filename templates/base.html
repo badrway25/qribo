@@ -1,5 +1,5 @@
-{% load i18n static %}<!doctype html>
-<html lang="{{ LANGUAGE_CODE|default:'en' }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,7 +15,10 @@
   {# --- Compiled Tailwind (build: `npm run build-css`; source: static/src/tailwind.css) --- #}
   <link rel="stylesheet" href="{% static 'css/tailwind.css' %}" />
 
-  {# --- Alpine.js (local, served from static) --- #}
+  {# --- Optional vendor styles — only surface pages that use Swiper/TomSelect
+         pull in the CSS via `extra_head`. Base stays lean. --- #}
+
+  {# --- Alpine.js (local) --- #}
   <script defer src="{% static 'js/alpine.min.js' %}"></script>
 
   {% block extra_head %}{% endblock %}

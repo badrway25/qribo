@@ -20,7 +20,7 @@ def test_user_profile_auto_created_via_signal():
     user = UserFactory()
     assert hasattr(user, "profile")
     assert user.profile is not None
-    assert user.profile.preferred_language == "en"
+    assert user.profile.preferred_language == "fr"
 
 
 def test_profile_not_duplicated_on_subsequent_saves():

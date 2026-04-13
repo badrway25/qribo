@@ -1,10 +1,9 @@
 from django.db import models
 from django.urls import reverse
-from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import TimeStampedModel
-from apps.core.utils import unique_slugify
+from apps.core.utils import DEFAULT_LANGS, localised, unique_slugify
 
 
 class TaxonomyNode(TimeStampedModel):
@@ -15,17 +14,23 @@ class TaxonomyNode(TimeStampedModel):
     swap for `django-modeltranslation` later without a data migration.
     """
 
-    LANGS = ("en", "ar", "fr")
+    LANGS = DEFAULT_LANGS  # ("fr","it","ar","en","es")
 
     slug = models.SlugField(max_length=120, unique=True, allow_unicode=False)
 
+    # English remains required as the canonical fallback / data backbone.
+    # Every other language is optional and resolved by `apps.core.utils.localised`.
     name_en = models.CharField(_("name (EN)"), max_length=120)
-    name_ar = models.CharField(_("name (AR)"), max_length=120, blank=True)
     name_fr = models.CharField(_("name (FR)"), max_length=120, blank=True)
+    name_it = models.CharField(_("name (IT)"), max_length=120, blank=True)
+    name_ar = models.CharField(_("name (AR)"), max_length=120, blank=True)
+    name_es = models.CharField(_("name (ES)"), max_length=120, blank=True)
 
     description_en = models.TextField(_("description (EN)"), blank=True)
-    description_ar = models.TextField(_("description (AR)"), blank=True)
     description_fr = models.TextField(_("description (FR)"), blank=True)
+    description_it = models.TextField(_("description (IT)"), blank=True)
+    description_ar = models.TextField(_("description (AR)"), blank=True)
+    description_es = models.TextField(_("description (ES)"), blank=True)
 
     is_active = models.BooleanField(_("active"), default=True)
     order = models.PositiveIntegerField(_("order"), default=0)
@@ -42,19 +47,13 @@ class TaxonomyNode(TimeStampedModel):
             unique_slugify(self, self.name_en)
         super().save(*args, **kwargs)
 
-    def _localised(self, field: str) -> str:
-        lang = (get_language() or "en")[:2]
-        if lang not in self.LANGS:
-            lang = "en"
-        return getattr(self, f"{field}_{lang}", "") or getattr(self, f"{field}_en")
-
     @property
     def name(self) -> str:
-        return self._localised("name")
+        return localised(self, "name", self.LANGS)
 
     @property
     def description(self) -> str:
-        return self._localised("description")
+        return localised(self, "description", self.LANGS)
 
 
 class Event(TaxonomyNode):

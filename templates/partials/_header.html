@@ -20,8 +20,23 @@
         {% endif %}
       </div>
 
+      {# Desktop search input — compact, premium, GET to /search/ #}
+      <form action="{% url 'search:search' %}" method="get" class="hidden lg:flex items-center" role="search">
+        <label class="relative">
+          <span class="sr-only">{% trans "Search" %}</span>
+          <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
+                 placeholder="{% trans 'Search…' %}"
+                 class="ps-9 pe-3 py-2 w-56 rounded-lg border border-ink-200 bg-white text-sm text-ink-900 placeholder:text-ink-400 focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-700/20 transition-colors" />
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-3 top-1/2 -translate-y-1/2 text-ink-400">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </label>
+      </form>
+
       {# Desktop auth / CTA #}
       <div class="hidden lg:flex items-center gap-2">
+        {% include "partials/_language_switcher.html" %}
+        <span class="w-px h-5 bg-ink-100 mx-1" aria-hidden="true"></span>
         {% if user.is_authenticated %}
           <a href="{% url 'accounts:dashboard' %}" class="btn btn-ghost btn-sm">{% trans "My account" %}</a>
           {% if not user.provider_profile %}
@@ -53,6 +68,18 @@
     {# Mobile menu panel #}
     <div id="mobile-menu" class="lg:hidden pb-4" x-show="open" x-transition.origin.top x-cloak>
       <div class="flex flex-col gap-1 py-2">
+        <form action="{% url 'search:search' %}" method="get" class="px-3 py-2" role="search">
+          <label class="relative block">
+            <span class="sr-only">{% trans "Search" %}</span>
+            <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
+                   placeholder="{% trans 'Search…' %}"
+                   class="ps-9 pe-3 py-2 w-full rounded-lg border border-ink-200 bg-white text-sm text-ink-900 placeholder:text-ink-400 focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-700/20" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-3 top-1/2 -translate-y-1/2 text-ink-400">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </label>
+        </form>
+        <div class="px-3 py-2">{% include "partials/_language_switcher.html" %}</div>
         <a href="{% url 'taxonomy:event_list' %}" class="px-3 py-2 rounded-lg text-ink-700 font-medium hover:bg-primary-50 hover:text-primary-700">{% trans "Events" %}</a>
         <a href="{% url 'taxonomy:category_list' %}" class="px-3 py-2 rounded-lg text-ink-700 font-medium hover:bg-primary-50 hover:text-primary-700">{% trans "Categories" %}</a>
         {% if user.is_authenticated %}

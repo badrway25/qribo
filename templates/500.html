@@ -1,0 +1,27 @@
+{% load i18n %}<!doctype html>
+{% comment %}
+500 templates render *without* RequestContext, so we can't rely on `url`,
+context processors, or LocaleMiddleware. Keep it minimal and dependency-free.
+{% endcomment %}
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>500 — Souk</title>
+  <link rel="stylesheet" href="/static/css/tailwind.css" />
+</head>
+<body class="min-h-screen bg-sand-50 text-ink-900 font-sans antialiased flex items-center justify-center">
+  <section class="max-w-2xl mx-auto px-6 py-20 text-center">
+    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-600">500</span>
+    <h1 class="mt-4 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
+      {% trans "Something went wrong on our end." %}
+    </h1>
+    <p class="mt-4 text-base lg:text-lg text-ink-500 max-w-lg mx-auto leading-relaxed">
+      {% trans "We're on it. Please try again in a moment — your work and your account are safe." %}
+    </p>
+    <div class="mt-10">
+      <a href="/" class="btn btn-primary">{% trans "Back to home" %}</a>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}403 — Souk{% endblock %}
+{% block content %}
+  {% trans "You don't have permission for that." as error_title %}
+  {% trans "Try logging in with a different account, or head back home." as error_body %}
+  {% include "errors/_shell.html" with error_code="403" error_title=error_title error_body=error_body %}
+{% endblock %}

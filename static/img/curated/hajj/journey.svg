@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="hj-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A2348"/>
+      <stop offset="60%" stop-color="#6A4418"/>
+      <stop offset="100%" stop-color="#3B1E1A"/>
+    </linearGradient>
+    <radialGradient id="hj-glow" cx="50%" cy="78%" r="40%">
+      <stop offset="0%" stop-color="#D6AD63" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#D6AD63" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#hj-sky)"/>
+  <rect width="1600" height="1000" fill="url(#hj-glow)"/>
+  {# single upright silhouette — symbolic traveler, not literal #}
+  <g fill="#0F0A08" opacity="0.92">
+    <path d="M 760 640
+             c 0 -120 -20 -220 -60 -260
+             c -30 -28 -30 -70 0 -92
+             c 30 -22 70 24 60 92
+             c -8 60 0 140 0 260 z"/>
+  </g>
+  <rect x="0" y="820" width="1600" height="180" fill="#0F0A08" opacity="0.9"/>
+  <line x1="0" y1="820" x2="1600" y2="820" stroke="#D6AD63" stroke-opacity="0.45"/>
+  <g fill="#FDFAF3" opacity="0.55">
+    <circle cx="280" cy="220" r="1.4"/>
+    <circle cx="520" cy="160" r="1.6"/>
+    <circle cx="880" cy="240" r="1.2"/>
+    <circle cx="1220" cy="180" r="1.4"/>
+  </g>
+</svg>

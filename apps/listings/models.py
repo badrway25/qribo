@@ -5,11 +5,10 @@ from decimal import Decimal
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
-from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import TimeStampedModel
-from apps.core.utils import unique_slugify
+from apps.core.utils import DEFAULT_LANGS, localised, unique_slugify
 
 
 class Listing(TimeStampedModel):
@@ -23,7 +22,7 @@ class Listing(TimeStampedModel):
     ``transition_to(PUBLISHED)``.
     """
 
-    LANGS = ("en", "ar", "fr")
+    LANGS = DEFAULT_LANGS  # ("fr","it","ar","en","es")
 
     class Type(models.TextChoices):
         PRODUCT = "product", _("Product")
@@ -65,12 +64,16 @@ class Listing(TimeStampedModel):
     slug = models.SlugField(_("slug"), max_length=160, unique=True, allow_unicode=False)
 
     title_en = models.CharField(_("title (EN)"), max_length=160)
-    title_ar = models.CharField(_("title (AR)"), max_length=160, blank=True)
     title_fr = models.CharField(_("title (FR)"), max_length=160, blank=True)
+    title_it = models.CharField(_("title (IT)"), max_length=160, blank=True)
+    title_ar = models.CharField(_("title (AR)"), max_length=160, blank=True)
+    title_es = models.CharField(_("title (ES)"), max_length=160, blank=True)
 
     description_en = models.TextField(_("description (EN)"), blank=True)
-    description_ar = models.TextField(_("description (AR)"), blank=True)
     description_fr = models.TextField(_("description (FR)"), blank=True)
+    description_it = models.TextField(_("description (IT)"), blank=True)
+    description_ar = models.TextField(_("description (AR)"), blank=True)
+    description_es = models.TextField(_("description (ES)"), blank=True)
 
     listing_type = models.CharField(
         _("type"), max_length=16, choices=Type.choices, default=Type.SERVICE
@@ -111,19 +114,13 @@ class Listing(TimeStampedModel):
         super().save(*args, **kwargs)
 
     # -- i18n ---------------------------------------------------------------
-    def _localised(self, field: str) -> str:
-        lang = (get_language() or "en")[:2]
-        if lang not in self.LANGS:
-            lang = "en"
-        return getattr(self, f"{field}_{lang}", "") or getattr(self, f"{field}_en")
-
     @property
     def title(self) -> str:
-        return self._localised("title")
+        return localised(self, "title", self.LANGS)
 
     @property
     def description(self) -> str:
-        return self._localised("description")
+        return localised(self, "description", self.LANGS)
 
     # -- URL & visibility --------------------------------------------------
     def get_absolute_url(self) -> str:

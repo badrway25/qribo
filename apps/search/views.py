@@ -1,0 +1,154 @@
+from __future__ import annotations
+
+from urllib.parse import urlencode
+
+from django.core.paginator import Paginator
+from django.db.models import Count
+from django.shortcuts import render
+
+from apps.listings.models import Listing
+from apps.taxonomy.models import Category, Event
+
+from .queries import SearchParams, search_listings
+
+PAGE_SIZE = 24
+ALLOWED_TYPES = {choice for choice, _label in Listing.Type.choices}
+
+
+def _parse_params(request) -> SearchParams:
+    """Pull and normalise query params from the request.
+
+    Unknown ``type=`` values are silently dropped — the URL is the public
+    contract, and we'd rather show a friendly result page than 400 on
+    arbitrary input.
+    """
+    return SearchParams(
+        q=(request.GET.get("q") or "").strip(),
+        event_slugs=request.GET.getlist("event"),
+        category_slugs=request.GET.getlist("category"),
+        types=[t for t in request.GET.getlist("type") if t in ALLOWED_TYPES],
+    )
+
+
+def _facet_options() -> dict:
+    """Active taxonomy options for the sidebar checkboxes."""
+    return {
+        "events": list(
+            Event.objects.filter(is_active=True).order_by(
+                "group__order", "group__name_en", "order", "name_en"
+            )
+        ),
+        "categories": list(
+            Category.objects.filter(is_active=True).order_by(
+                "parent__order", "parent__name_en", "order", "name_en"
+            )
+        ),
+        "types": list(Listing.Type.choices),
+    }
+
+
+def _suggestions() -> dict:
+    """Empty-state suggestions: top-level events + categories.
+
+    Cheap query against active taxonomy. Same source as the home page so
+    the visual tone stays consistent.
+    """
+    return {
+        "events": list(
+            Event.objects.filter(is_active=True, group__isnull=True)
+            .order_by("order", "name_en")[:4]
+        ),
+        "categories": list(
+            Category.objects.filter(is_active=True, parent__isnull=True)
+            .order_by("order", "name_en")[:6]
+        ),
+    }
+
+
+def _querystring_for_filter(request, **overrides) -> str:
+    """Build a querystring that mirrors the current request but with one
+    facet toggled. Used by template helpers to render filter links that
+    preserve `q` and other facets.
+    """
+    params = []
+    for key in ("q",):
+        val = request.GET.get(key)
+        if val:
+            params.append((key, val))
+    for key in ("event", "category", "type"):
+        for val in request.GET.getlist(key):
+            params.append((key, val))
+    for key, value in overrides.items():
+        params.append((key, value))
+    return urlencode(params, doseq=True)
+
+
+def search_view(request):
+    params = _parse_params(request)
+    qs = search_listings(params)
+
+    paginator = Paginator(qs, PAGE_SIZE)
+    page_number = request.GET.get("page") or 1
+    page = paginator.get_page(page_number)
+
+    facets = _facet_options()
+    facets_with_counts = _annotate_facet_counts(facets, params)
+
+    # Resolve selected facet slugs → objects so the chip row can display the
+    # human-readable name in the active language without a second query per chip.
+    event_by_slug = {e.slug: e for e in facets["events"]}
+    category_by_slug = {c.slug: c for c in facets["categories"]}
+    type_label_by_code = dict(facets["types"])
+    active_filters = []
+    for slug in params.event_slugs:
+        if slug in event_by_slug:
+            active_filters.append({"key": "event", "value": slug, "label": event_by_slug[slug].name})
+    for slug in params.category_slugs:
+        if slug in category_by_slug:
+            active_filters.append({"key": "category", "value": slug, "label": category_by_slug[slug].name})
+    for code in params.types:
+        if code in type_label_by_code:
+            active_filters.append({"key": "type", "value": code, "label": str(type_label_by_code[code])})
+
+    ctx = {
+        "params": params,
+        "page": page,
+        "results": page.object_list,
+        "result_count": paginator.count,
+        "facets": facets_with_counts,
+        "selected": {
+            "events": set(params.event_slugs),
+            "categories": set(params.category_slugs),
+            "types": set(params.types),
+        },
+        "active_filters": active_filters,
+        "suggestions": _suggestions() if paginator.count == 0 else None,
+        "query_for_form": params.q,
+    }
+    return render(request, "search/results.html", ctx)
+
+
+def _annotate_facet_counts(facets: dict, params: SearchParams) -> dict:
+    """Count visible listings per facet option (under the current text query
+    only — facets themselves don't constrain each other's counts so the user
+    can always *see* what would be available).
+    """
+    base = search_listings(SearchParams(q=params.q))  # text-only filter
+    event_counts = dict(
+        base.values_list("events__slug")
+        .annotate(c=Count("id", distinct=True))
+        .filter(events__slug__isnull=False)
+    )
+    category_counts = dict(
+        base.values_list("categories__slug")
+        .annotate(c=Count("id", distinct=True))
+        .filter(categories__slug__isnull=False)
+    )
+    type_counts = dict(
+        base.values_list("listing_type").annotate(c=Count("id", distinct=True))
+    )
+    return {
+        "events": [(e, event_counts.get(e.slug, 0)) for e in facets["events"]],
+        "categories": [(c, category_counts.get(c.slug, 0)) for c in facets["categories"]],
+        "types": [(code, label, type_counts.get(code, 0)) for code, label in facets["types"]],
+    }

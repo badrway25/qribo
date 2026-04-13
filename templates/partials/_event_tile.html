@@ -1,12 +1,14 @@
-{% load i18n static %}
+{% load i18n static imagery %}
 {% comment %}
   Renders an event (group or specific) as a polished tile.
   Expects: event (Event instance). Optional: tone in {"emerald","sand"} (default sand).
+  The cover image is auto-selected from `static/img/curated/*` based on
+  the event slug via the `topic_image` tag (falls back to sand gradient).
 {% endcomment %}
 <a href="{{ event.get_absolute_url }}"
    class="tile card group relative overflow-hidden flex flex-col h-full">
   <div class="relative aspect-[4/3] overflow-hidden rounded-t-2xl">
-    <img src="{% static 'img/placeholders/' %}{% if tone == 'emerald' %}tile-emerald.svg{% else %}tile-sand.svg{% endif %}"
+    <img src="{% topic_image event.slug %}"
          alt="" aria-hidden="true" loading="lazy"
          class="absolute inset-0 w-full h-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/30 via-transparent to-transparent"></div>

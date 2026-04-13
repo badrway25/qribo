@@ -184,7 +184,7 @@ def test_profile_edit_rejects_invalid_language(client):
         reverse("accounts:profile_edit"),
         {"display_name": "Yusuf", "preferred_language": "zz"},
     )
-    # Form redisplays, no redirect, profile untouched.
+    # Form redisplays, no redirect, profile untouched (still at default).
     assert resp.status_code == 200
     user.profile.refresh_from_db()
-    assert user.profile.preferred_language == "en"
+    assert user.profile.preferred_language == "fr"

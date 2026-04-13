@@ -39,6 +39,46 @@
   {% endif %}
 </section>
 
+{# ---- At a glance — operational strip ---- #}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-6">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <a href="{% url 'listings:dashboard_list' %}" class="card p-5 tile">
+      <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Published listings" %}</p>
+      <p class="mt-2 font-display text-3xl font-semibold text-ink-900">{{ glance.listings_published }}</p>
+      <p class="mt-1 text-xs text-ink-500">
+        {% blocktrans with d=glance.listings_draft a=glance.listings_archived %}{{ d }} draft · {{ a }} archived{% endblocktrans %}
+      </p>
+    </a>
+    <a href="{% url 'inquiries:provider_inbox' %}" class="card p-5 tile">
+      <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Open inquiries" %}</p>
+      <p class="mt-2 font-display text-3xl font-semibold text-ink-900">{{ glance.inquiries_open }}</p>
+      <p class="mt-1 text-xs text-ink-500">{% trans "New and unread" %}</p>
+    </a>
+    <a href="{% url 'reviews:provider_inbox' %}" class="card p-5 tile">
+      <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Average rating" %}</p>
+      <p class="mt-2 font-display text-3xl font-semibold text-ink-900">
+        {% if glance.review_summary.average %}{{ glance.review_summary.average }}{% else %}—{% endif %}
+      </p>
+      <p class="mt-1 text-xs text-ink-500">
+        {% blocktrans count counter=glance.review_summary.count %}{{ counter }} published review{% plural %}{{ counter }} published reviews{% endblocktrans %}
+      </p>
+    </a>
+    {% if profile.is_approved %}
+      <a href="{{ profile.get_absolute_url }}" class="card p-5 tile">
+        <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Status" %}</p>
+        <p class="mt-2 font-display text-lg font-semibold text-primary-700">{% trans "Approved" %}</p>
+        <p class="mt-1 text-xs text-ink-500">{% trans "View your public page →" %}</p>
+      </a>
+    {% else %}
+      <div class="card p-5">
+        <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Status" %}</p>
+        <p class="mt-2 font-display text-lg font-semibold text-ink-900">{{ profile.get_verification_state_display }}</p>
+        <p class="mt-1 text-xs text-ink-500">{% trans "Awaiting approval" %}</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
 <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
   <div class="grid gap-6 lg:grid-cols-3">
     {# Summary card #}
@@ -91,14 +131,22 @@
       </div>
 
       <div>
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+          <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Reviews" %}</h2>
+          <a href="{% url 'reviews:provider_inbox' %}" class="btn btn-secondary btn-sm">{% trans "View reviews" %}</a>
+        </div>
+        <p class="text-sm text-ink-500">{% trans "Customer reviews about your business. Read-only — Souk staff handle moderation." %}</p>
+      </div>
+
+      <div>
         <h2 class="font-display text-lg font-semibold text-ink-900 mb-5">{% trans "Coming soon" %}</h2>
         <div class="grid gap-5 sm:grid-cols-2">
         {% trans "Quotes" as q_t %}
         {% trans "Respond to quote requests. Arrives in a later milestone." as q_m %}
         {% include "partials/_empty_state.html" with title=q_t message=q_m %}
-        {% trans "Reviews" as r_t %}
-        {% trans "Read and reply to customer reviews to build your reputation." as r_m %}
-        {% include "partials/_empty_state.html" with title=r_t message=r_m %}
+        {% trans "Search" as s_t %}
+        {% trans "Discoverability and proximity search land in M7." as s_m %}
+        {% include "partials/_empty_state.html" with title=s_t message=s_m %}
         </div>
       </div>
     </div>

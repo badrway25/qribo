@@ -25,7 +25,15 @@ Souk's visual system aims to feel **premium, warm, and modern** — heritage-adj
 | Typography         | **Plus Jakarta Sans** (Latin) + **Amiri** (Arabic accent), from Google Fonts. |
 | Icons              | **Lucide** SVGs inlined per use (no icon font, no CDN runtime).           |
 | Interactions       | **Alpine.js 3.14.1** served locally from `static/js/alpine.min.js`.       |
-| Progressive enhancement | **HTMX** reserved for M4+ (listings + filters).                       |
+| Carousels          | **Swiper 11** — served locally from `static/vendor/swiper/` via `npm run vendor`. Used on the listing detail gallery when ≥2 images. |
+| Searchable selects | **Tom Select 2** — served locally from `static/vendor/tom-select/` via `npm run vendor`. Replaces the 50+-option event/category checkbox panels on the listing dashboard form with an auto-complete chip picker. |
+| Progressive enhancement | **HTMX** reserved for later milestones.                              |
+
+### Why these libraries
+
+- **Swiper** — the listing gallery is one of the highest-impact surfaces in any marketplace. Hand-rolling a touch-friendly, keyboard-accessible, RTL-aware carousel isn't worth the maintenance. Swiper is ~150 kB minified, zero runtime deps, works with server-rendered HTML.
+- **Tom Select** — a searchable multi-select for 70+ categories/events is the difference between "provider fills the form" and "provider abandons the form". Tom Select is 40 kB minified, no framework deps, plays nicely with Django's standard `<select multiple>` element so we don't need custom form widgets.
+- **We did not add**: Flatpickr (no date inputs shipped yet), Chart.js (dashboard analytics defer to richer data later), HTMX (no flow currently benefits materially from partial replacement over full-page reloads).
 
 ### Build pipeline
 

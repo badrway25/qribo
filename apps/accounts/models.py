@@ -51,7 +51,7 @@ class UserProfile(TimeStampedModel):
         _("preferred language"),
         max_length=8,
         choices=settings.LANGUAGES,
-        default="en",
+        default=settings.LANGUAGE_CODE,
     )
 
     class Meta:

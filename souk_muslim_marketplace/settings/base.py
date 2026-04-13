@@ -55,6 +55,7 @@ LOCAL_APPS = [
     "apps.taxonomy",
     "apps.providers",
     "apps.listings",
+    "apps.search",
     "apps.catalog",
     "apps.geo",
     "apps.inquiries",
@@ -70,6 +71,10 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    # LocaleMiddleware MUST sit after Session and before Common — it reads
+    # the user's language from the session/cookie/Accept-Language header
+    # and activates it for the request thread.
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -150,16 +155,27 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Souk <no-reply@souk.loca
 # ---------------------------------------------------------------------------
 # Internationalisation
 # ---------------------------------------------------------------------------
-LANGUAGE_CODE = "en"
+LANGUAGE_CODE = "fr"
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
+# Order here is the dropdown order in the UI language switcher.
+# `LANG_CODES` is the canonical tuple consumed by structured-content fallback
+# (apps.core.utils.localised) and by every model that exposes per-language
+# fields. Keep the two aligned.
 LANGUAGES = [
-    ("en", "English"),
-    ("ar", "العربية"),
     ("fr", "Français"),
+    ("it", "Italiano"),
+    ("ar", "العربية"),
+    ("en", "English"),
+    ("es", "Español"),
 ]
+LANG_CODES = tuple(code for code, _ in LANGUAGES)
+
+# RTL languages — used by base.html to pick `dir="rtl"`.
+RTL_LANGUAGES = {"ar"}
+
 LOCALE_PATHS = [BASE_DIR / "locale"]
 
 # ---------------------------------------------------------------------------

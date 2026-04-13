@@ -30,8 +30,10 @@ class ListingAdmin(admin.ModelAdmin):
     )
     search_fields = (
         "title_en",
-        "title_ar",
         "title_fr",
+        "title_it",
+        "title_ar",
+        "title_es",
         "slug",
         "provider__business_name",
         "provider__user__email",
@@ -48,8 +50,8 @@ class ListingAdmin(admin.ModelAdmin):
 
     fieldsets = (
         (None, {"fields": ("provider", "slug", "state", "listing_type")}),
-        ("Title", {"fields": ("title_en", "title_ar", "title_fr")}),
-        ("Description", {"fields": ("description_en", "description_ar", "description_fr")}),
+        ("Title", {"fields": ("title_fr", "title_it", "title_ar", "title_en", "title_es")}),
+        ("Description", {"fields": ("description_fr", "description_it", "description_ar", "description_en", "description_es")}),
         ("Pricing", {"fields": ("price_amount", "currency_code")}),
         ("Taxonomy", {"fields": ("events", "categories")}),
     )

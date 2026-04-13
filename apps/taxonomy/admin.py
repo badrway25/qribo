@@ -9,13 +9,13 @@ class _TaxonomyNodeAdmin(admin.ModelAdmin):
 
     prepopulated_fields = {"slug": ("name_en",)}
     list_editable = ("is_active", "order")
-    search_fields = ("name_en", "name_ar", "name_fr", "slug")
+    search_fields = ("name_en", "name_fr", "name_it", "name_ar", "name_es", "slug")
     list_per_page = 50
     save_on_top = True
     fieldsets = (
         (None, {"fields": ("slug", "is_active", "order")}),
-        ("Name", {"fields": ("name_en", "name_ar", "name_fr")}),
-        ("Description", {"fields": ("description_en", "description_ar", "description_fr")}),
+        ("Name", {"fields": ("name_fr", "name_it", "name_ar", "name_en", "name_es")}),
+        ("Description", {"fields": ("description_fr", "description_it", "description_ar", "description_en", "description_es")}),
     )
 
 
@@ -29,8 +29,8 @@ class EventAdmin(_TaxonomyNodeAdmin):
 
     fieldsets = (
         (None, {"fields": ("group", "slug", "is_active", "order")}),
-        ("Name", {"fields": ("name_en", "name_ar", "name_fr")}),
-        ("Description", {"fields": ("description_en", "description_ar", "description_fr")}),
+        ("Name", {"fields": ("name_fr", "name_it", "name_ar", "name_en", "name_es")}),
+        ("Description", {"fields": ("description_fr", "description_it", "description_ar", "description_en", "description_es")}),
     )
 
     @admin.display(description="Event", ordering="name_en")
@@ -50,8 +50,8 @@ class CategoryAdmin(_TaxonomyNodeAdmin):
 
     fieldsets = (
         (None, {"fields": ("parent", "slug", "applies_to", "is_active", "order")}),
-        ("Name", {"fields": ("name_en", "name_ar", "name_fr")}),
-        ("Description", {"fields": ("description_en", "description_ar", "description_fr")}),
+        ("Name", {"fields": ("name_fr", "name_it", "name_ar", "name_en", "name_es")}),
+        ("Description", {"fields": ("description_fr", "description_it", "description_ar", "description_en", "description_es")}),
     )
 
     @admin.display(description="Category", ordering="name_en")

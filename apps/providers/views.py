@@ -29,8 +29,37 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
         return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
+        from django.db.models import Count
+
+        from apps.inquiries.models import Inquiry
+        from apps.listings.models import Listing
+        from apps.reviews.models import Review
+        from apps.reviews.views import review_summary
+
         ctx = super().get_context_data(**kwargs)
-        ctx["profile"] = self.request.user.provider_profile
+        profile = self.request.user.provider_profile
+        ctx["profile"] = profile
+
+        # Cheap aggregate queries — one dashboard load per session, liveness
+        # beats the complexity of a cached column.
+        state_counts = dict(
+            Listing.objects.filter(provider=profile)
+            .values_list("state")
+            .annotate(n=Count("id"))
+            .values_list("state", "n")
+        )
+        ctx["glance"] = {
+            "listings_draft": state_counts.get(Listing.State.DRAFT, 0),
+            "listings_published": state_counts.get(Listing.State.PUBLISHED, 0),
+            "listings_archived": state_counts.get(Listing.State.ARCHIVED, 0),
+            "inquiries_open": Inquiry.objects.filter(
+                provider=profile,
+                status__in=[Inquiry.Status.NEW, Inquiry.Status.READ],
+            ).count(),
+            "review_summary": review_summary(
+                Review.objects.filter(provider=profile, status=Review.Status.PUBLISHED)
+            ),
+        }
         return ctx
 
 
@@ -76,16 +105,31 @@ class ProviderPublicDetailView(DetailView):
         return profile
 
     def get_context_data(self, **kwargs):
-        from apps.listings.models import Listing  # local import avoids an
-        # apps.providers ↔ apps.listings import cycle at module load.
+        # Local imports to avoid providers ↔ {listings, reviews} cycles.
+        from apps.listings.models import Listing
+        from apps.reviews.models import Review
+        from apps.reviews.views import published_reviews_for_provider, review_summary
 
         ctx = super().get_context_data(**kwargs)
         profile: ProviderProfile = ctx["profile"]
-        ctx["listings"] = (
+        listings_qs = (
             Listing.objects.filter(
                 provider=profile, state=Listing.State.PUBLISHED
             )
             .prefetch_related("images", "categories", "events")
             .order_by("-updated_at")
+        )
+        ctx["listings"] = listings_qs
+        ctx["listings_count"] = listings_qs.count()
+
+        reviews_qs = published_reviews_for_provider(profile).order_by("-created_at")
+        ctx["review_summary"] = review_summary(reviews_qs)
+        ctx["reviews"] = reviews_qs[:6]
+        ctx["can_review"] = Review.is_customer_eligible(self.request.user, profile)
+        ctx["already_reviewed"] = (
+            self.request.user.is_authenticated
+            and Review.objects.filter(
+                customer=self.request.user, provider=profile, listing__isnull=True
+            ).exists()
         )
         return ctx

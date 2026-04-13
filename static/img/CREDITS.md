@@ -23,6 +23,10 @@ Neutral gradient SVGs authored for Souk. No third-party rights.
 | `curated/food/sweets.svg`                  | Hand-authored   | Food & catering / sweets (baklava lattice)     | Project-owned, no third-party content.       |
 | `curated/henna/artistry.svg`               | Hand-authored   | Henna artistry / modest fashion                | Project-owned, no third-party content.       |
 | `curated/family/gathering.svg`             | Hand-authored   | Family gatherings / hosting (golden hour)      | Project-owned, no third-party content.       |
+| `curated/eid/morning.svg`                  | Hand-authored   | Eid al-Fitr / Eid al-Adha morning palette      | Project-owned, no third-party content.       |
+| `curated/gifts/boxes.svg`                  | Hand-authored   | Gifts & packaging / favors                     | Project-owned, no third-party content.       |
+| `curated/calligraphy/script.svg`           | Hand-authored   | Calligraphy / invitations / Quran milestones   | Project-owned, no third-party content.       |
+| `curated/hajj/journey.svg`                 | Hand-authored   | Hajj / Umrah preparation                       | Project-owned, no third-party content.       |
 
 These illustrations are composed specifically for Souk's emerald/gold palette and aspect ratios. They are intentionally **swappable** — see `docs/ui_system.md` §"Workflow for replacing a curated SVG with real photography".
 

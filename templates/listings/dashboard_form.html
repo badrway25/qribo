@@ -3,6 +3,17 @@
 
 {% block title %}{% if is_create %}{% trans "New listing" %}{% else %}{% trans "Edit listing" %}{% endif %} — Souk{% endblock %}
 
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'vendor/tom-select/tom-select.min.css' %}" />
+  <style>
+    /* Bring Tom Select's default shell closer to our form-elegant inputs. */
+    .ts-control { min-height: 2.6rem; border-color: #D8D1C3 !important; border-radius: 0.5rem !important; }
+    .ts-wrapper.focus .ts-control { border-color: #26513A !important; box-shadow: 0 0 0 3px rgba(38,81,58,0.12); }
+    .ts-dropdown { border-radius: 0.75rem !important; border-color: #D8D1C3 !important; }
+    .ts-wrapper .item { background: #E1EEE6 !important; color: #26513A !important; border-radius: 9999px; padding: 0.15rem 0.6rem !important; }
+  </style>
+{% endblock %}
+
 {% block content %}
 <section class="max-w-5xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
   <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
@@ -31,43 +42,28 @@
 
     <fieldset>
       <legend>{% trans "Title" %}</legend>
-      <div class="grid gap-5 md:grid-cols-3">
-        <div>
-          <label for="{{ form.title_en.id_for_label }}">{{ form.title_en.label }}</label>
-          {{ form.title_en }}
-          {{ form.title_en.errors }}
-        </div>
-        <div>
-          <label for="{{ form.title_ar.id_for_label }}">{{ form.title_ar.label }}</label>
-          {{ form.title_ar }}
-          {{ form.title_ar.errors }}
-        </div>
-        <div>
-          <label for="{{ form.title_fr.id_for_label }}">{{ form.title_fr.label }}</label>
-          {{ form.title_fr }}
-          {{ form.title_fr.errors }}
-        </div>
+      <p class="text-xs text-ink-500 mb-3">{% trans "English is required and is the canonical fallback. Other languages are optional and will fall back to English when empty." %}</p>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {% for fld in form.title_fields %}
+          <div>
+            <label for="{{ fld.id_for_label }}">{{ fld.label }}</label>
+            {{ fld }}
+            {{ fld.errors }}
+          </div>
+        {% endfor %}
       </div>
     </fieldset>
 
     <fieldset>
       <legend>{% trans "Description" %}</legend>
-      <div class="grid gap-5 md:grid-cols-3">
-        <div>
-          <label for="{{ form.description_en.id_for_label }}">{{ form.description_en.label }}</label>
-          {{ form.description_en }}
-          {{ form.description_en.errors }}
-        </div>
-        <div>
-          <label for="{{ form.description_ar.id_for_label }}">{{ form.description_ar.label }}</label>
-          {{ form.description_ar }}
-          {{ form.description_ar.errors }}
-        </div>
-        <div>
-          <label for="{{ form.description_fr.id_for_label }}">{{ form.description_fr.label }}</label>
-          {{ form.description_fr }}
-          {{ form.description_fr.errors }}
-        </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {% for fld in form.description_fields %}
+          <div>
+            <label for="{{ fld.id_for_label }}">{{ fld.label }}</label>
+            {{ fld }}
+            {{ fld.errors }}
+          </div>
+        {% endfor %}
       </div>
     </fieldset>
 
@@ -100,17 +96,13 @@
         <div>
           <p class="font-semibold text-sm text-ink-700 mb-2">{{ form.events.label }}</p>
           <p class="text-xs text-ink-500 mb-3">{{ form.events.help_text }}</p>
-          <div class="max-h-64 overflow-y-auto border border-ink-100 rounded-lg p-3 scroll-x-clean space-y-1 text-sm">
-            {{ form.events }}
-          </div>
+          {{ form.events }}
           {{ form.events.errors }}
         </div>
         <div>
           <p class="font-semibold text-sm text-ink-700 mb-2">{{ form.categories.label }}</p>
           <p class="text-xs text-ink-500 mb-3">{{ form.categories.help_text }}</p>
-          <div class="max-h-64 overflow-y-auto border border-ink-100 rounded-lg p-3 scroll-x-clean space-y-1 text-sm">
-            {{ form.categories }}
-          </div>
+          {{ form.categories }}
           {{ form.categories.errors }}
         </div>
       </div>
@@ -193,4 +185,18 @@
     </div>
   {% endif %}
 </section>
+
+<script defer src="{% static 'vendor/tom-select/tom-select.complete.min.js' %}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.TomSelect) return;
+    document.querySelectorAll('select.tom-select').forEach((el) => {
+      new TomSelect(el, {
+        plugins: ['remove_button'],
+        maxOptions: 500,
+        placeholder: el.dataset.placeholder || '—',
+      });
+    });
+  });
+</script>
 {% endblock %}

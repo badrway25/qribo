@@ -13,6 +13,7 @@ from apps.common.views import HomeView
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
     path("admin/", admin.site.urls),
+    path("i18n/", include("django.conf.urls.i18n")),  # exposes set_language POST
     path("accounts/", include("allauth.urls")),
     path("me/", include("apps.accounts.urls", namespace="accounts")),
     path("", include("apps.taxonomy.urls", namespace="taxonomy")),
@@ -20,6 +21,8 @@ urlpatterns = [
     path("", include("apps.listings.urls", namespace="listings")),
     path("", include("apps.favorites.urls", namespace="favorites")),
     path("", include("apps.inquiries.urls", namespace="inquiries")),
+    path("", include("apps.reviews.urls", namespace="reviews")),
+    path("", include("apps.search.urls", namespace="search")),
 ]
 
 if settings.DEBUG:

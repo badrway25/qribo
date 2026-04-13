@@ -31,4 +31,4 @@ class UserProfileFactory(factory.django.DjangoModelFactory):
 
     user = factory.SubFactory(UserFactory)
     display_name = factory.Faker("name")
-    preferred_language = "en"
+    preferred_language = "fr"

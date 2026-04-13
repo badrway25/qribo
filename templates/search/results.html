@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load i18n static search_tags %}
+
+{% block title %}
+  {% if params.q %}{% blocktrans with q=params.q %}Search: {{ q }}{% endblocktrans %}
+  {% else %}{% trans "Search" %}{% endif %} — Souk
+{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
+  <span class="eyebrow">{% trans "Search" %}</span>
+  <h1 class="mt-3 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
+    {% if params.q %}
+      {% blocktrans with q=params.q %}Results for "{{ q }}"{% endblocktrans %}
+    {% else %}
+      {% trans "Browse all listings" %}
+    {% endif %}
+  </h1>
+  <p class="mt-2 text-ink-500">
+    {% blocktrans count counter=result_count %}{{ counter }} result{% plural %}{{ counter }} results{% endblocktrans %}
+  </p>
+
+  {% if active_filters %}
+    <div class="mt-5 flex flex-wrap items-center gap-2">
+      <span class="text-xs uppercase tracking-widest text-ink-400">{% trans "Filters:" %}</span>
+      {% for f in active_filters %}
+        <a href="{% facet_toggle_url request f.key f.value %}"
+           class="inline-flex items-center gap-1.5 chip hover:bg-primary-700 hover:text-sand-50 transition-colors"
+           title="{% trans 'Remove filter' %}">
+          <span>{{ f.label }}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {# Search box (mirrors header form for big-screen relevance) #}
+  <form action="{% url 'search:search' %}" method="get" class="mt-6 max-w-2xl">
+    {# Preserve facets across re-queries by re-emitting them as hidden fields. #}
+    {% for slug in params.event_slugs %}<input type="hidden" name="event" value="{{ slug }}" />{% endfor %}
+    {% for slug in params.category_slugs %}<input type="hidden" name="category" value="{{ slug }}" />{% endfor %}
+    {% for t in params.types %}<input type="hidden" name="type" value="{{ t }}" />{% endfor %}
+    <div class="flex gap-2">
+      <input type="search" name="q" value="{{ query_for_form }}" class="input flex-1"
+             placeholder="{% trans 'Search providers, listings, events…' %}"
+             aria-label="{% trans 'Search query' %}" />
+      <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
+    </div>
+  </form>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+  <div class="grid gap-8 lg:grid-cols-4 items-start">
+    {# ---- Filter sidebar ---- #}
+    <aside class="lg:col-span-1" x-data="{ openEvents: true, openCats: true, openTypes: true }">
+      <div class="space-y-5">
+        {# Type facet #}
+        <div class="card p-5">
+          <button type="button" @click="openTypes = !openTypes" class="w-full flex items-center justify-between text-left">
+            <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Type" %}</h2>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="openTypes ? '' : '-rotate-90'" class="transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul x-show="openTypes" class="mt-3 space-y-1.5 text-sm">
+            {% for code, label, count in facets.types %}
+              <li>
+                <a href="{% facet_toggle_url request 'type' code %}"
+                   class="flex items-center justify-between px-2 py-1 rounded-lg {% if code in selected.types %}bg-primary-50 text-primary-700 font-semibold{% else %}text-ink-700 hover:bg-sand-100{% endif %}">
+                  <span class="flex items-center gap-2">
+                    <span class="inline-block w-3.5 h-3.5 rounded border {% if code in selected.types %}bg-primary-700 border-primary-700{% else %}border-ink-300{% endif %}"></span>
+                    {{ label }}
+                  </span>
+                  <span class="text-xs text-ink-400">{{ count }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        {# Event facet #}
+        <div class="card p-5">
+          <button type="button" @click="openEvents = !openEvents" class="w-full flex items-center justify-between text-left">
+            <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Events" %}</h2>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="openEvents ? '' : '-rotate-90'" class="transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul x-show="openEvents" class="mt-3 space-y-1.5 text-sm max-h-80 overflow-y-auto scroll-x-clean pe-1">
+            {% for event, count in facets.events %}
+              <li>
+                <a href="{% facet_toggle_url request 'event' event.slug %}"
+                   class="flex items-center justify-between px-2 py-1 rounded-lg {% if event.slug in selected.events %}bg-primary-50 text-primary-700 font-semibold{% else %}text-ink-700 hover:bg-sand-100{% endif %}">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="inline-block w-3.5 h-3.5 rounded border shrink-0 {% if event.slug in selected.events %}bg-primary-700 border-primary-700{% else %}border-ink-300{% endif %}"></span>
+                    <span class="truncate">{% if event.group_id %}— {% endif %}{{ event.name }}</span>
+                  </span>
+                  <span class="text-xs text-ink-400 shrink-0 ms-2">{{ count }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        {# Category facet #}
+        <div class="card p-5">
+          <button type="button" @click="openCats = !openCats" class="w-full flex items-center justify-between text-left">
+            <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Categories" %}</h2>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="openCats ? '' : '-rotate-90'" class="transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul x-show="openCats" class="mt-3 space-y-1.5 text-sm max-h-80 overflow-y-auto scroll-x-clean pe-1">
+            {% for category, count in facets.categories %}
+              <li>
+                <a href="{% facet_toggle_url request 'category' category.slug %}"
+                   class="flex items-center justify-between px-2 py-1 rounded-lg {% if category.slug in selected.categories %}bg-primary-50 text-primary-700 font-semibold{% else %}text-ink-700 hover:bg-sand-100{% endif %}">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="inline-block w-3.5 h-3.5 rounded border shrink-0 {% if category.slug in selected.categories %}bg-primary-700 border-primary-700{% else %}border-ink-300{% endif %}"></span>
+                    <span class="truncate">{% if category.parent_id %}— {% endif %}{{ category.name }}</span>
+                  </span>
+                  <span class="text-xs text-ink-400 shrink-0 ms-2">{{ count }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        {% if params.has_facets %}
+          <a href="?{% if params.q %}q={{ params.q|urlencode }}{% endif %}" class="btn btn-ghost btn-sm">
+            {% trans "Clear all filters" %}
+          </a>
+        {% endif %}
+      </div>
+    </aside>
+
+    {# ---- Results grid ---- #}
+    <div class="lg:col-span-3">
+      {% if results %}
+        <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {% for listing in results %}
+            {% include "partials/_listing_tile.html" with listing=listing %}
+          {% endfor %}
+        </div>
+
+        {% if page.paginator.num_pages > 1 %}
+          <nav class="mt-10 flex items-center justify-between gap-3" aria-label="{% trans 'Pagination' %}">
+            <p class="text-sm text-ink-500">
+              {% blocktrans with current=page.number total=page.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}
+            </p>
+            <div class="flex gap-2">
+              {% if page.has_previous %}
+                <a href="{% page_url request page.previous_page_number %}" class="btn btn-secondary btn-sm">{% trans "Previous" %}</a>
+              {% endif %}
+              {% if page.has_next %}
+                <a href="{% page_url request page.next_page_number %}" class="btn btn-secondary btn-sm">{% trans "Next" %}</a>
+              {% endif %}
+            </div>
+          </nav>
+        {% endif %}
+
+      {% else %}
+        {# Empty state: no results — but we have suggestions. #}
+        <div class="card p-8 lg:p-12 text-center">
+          <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sand-100 text-accent-600">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <h2 class="mt-4 font-display text-2xl font-semibold text-ink-900">
+            {% if params.q %}
+              {% blocktrans with q=params.q %}No results for "{{ q }}"{% endblocktrans %}
+            {% else %}
+              {% trans "No results" %}
+            {% endif %}
+          </h2>
+          <p class="mt-2 text-ink-500 max-w-md mx-auto">
+            {% trans "Try a different word, clear your filters, or explore one of the suggestions below." %}
+          </p>
+        </div>
+
+        {% if suggestions %}
+          <section class="mt-10">
+            <h3 class="font-display text-lg font-semibold text-ink-900">{% trans "Browse popular events" %}</h3>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {% for event in suggestions.events %}
+                {% include "partials/_event_tile.html" with event=event %}
+              {% endfor %}
+            </div>
+          </section>
+
+          <section class="mt-10">
+            <h3 class="font-display text-lg font-semibold text-ink-900">{% trans "Or by category" %}</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {% for category in suggestions.categories %}
+                <li><a href="{{ category.get_absolute_url }}" class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors">{{ category.name }}</a></li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

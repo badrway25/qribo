@@ -181,6 +181,8 @@ class PublicListingDetailView(DetailView):
         # Local imports to avoid an apps.listings ↔ engagement import cycle.
         from apps.favorites.models import Favorite
         from apps.inquiries.forms import InquiryForm
+        from apps.reviews.models import Review
+        from apps.reviews.views import published_reviews_for_listing, review_summary
 
         ctx = super().get_context_data(**kwargs)
         listing: Listing = ctx["listing"]
@@ -196,4 +198,18 @@ class PublicListingDetailView(DetailView):
             ).exists()
         else:
             ctx["is_favorited"] = False
+
+        # Listing-scoped published reviews + CTA eligibility.
+        listing_reviews = published_reviews_for_listing(listing).order_by("-created_at")
+        ctx["review_summary"] = review_summary(listing_reviews)
+        ctx["reviews"] = listing_reviews[:6]
+        ctx["can_review"] = Review.is_customer_eligible(
+            self.request.user, listing.provider
+        )
+        ctx["already_reviewed"] = (
+            self.request.user.is_authenticated
+            and Review.objects.filter(
+                customer=self.request.user, listing=listing
+            ).exists()
+        )
         return ctx

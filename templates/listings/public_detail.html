@@ -3,6 +3,10 @@
 
 {% block title %}{{ listing.title }} — Souk{% endblock %}
 
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'vendor/swiper/swiper-bundle.min.css' %}" />
+{% endblock %}
+
 {% block content %}
 <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 lg:pt-14">
   <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
@@ -16,24 +20,41 @@
 
 <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-6 pb-12">
   <div class="grid gap-8 lg:grid-cols-5 items-start">
-    {# Gallery #}
+    {# Gallery — Swiper carousel when multiple images, static frame otherwise #}
     <div class="lg:col-span-3">
-      {% if gallery %}
-        <div class="grid gap-3">
-          <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100">
-            <img src="{{ gallery.0.image.url }}" alt="{{ gallery.0.alt_text|default:listing.title }}"
-                 class="absolute inset-0 w-full h-full object-cover" />
+      {% if gallery|length > 1 %}
+        <div class="swiper listing-gallery relative rounded-2xl overflow-hidden bg-ink-100">
+          <div class="swiper-wrapper">
+            {% for img in gallery %}
+              <div class="swiper-slide aspect-[16/10]">
+                <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:listing.title }}"
+                     loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                     class="w-full h-full object-cover" />
+              </div>
+            {% endfor %}
           </div>
-          {% if gallery|length > 1 %}
-            <div class="grid grid-cols-4 gap-3">
-              {% for img in gallery|slice:"1:5" %}
-                <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-ink-100">
-                  <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:listing.title }}" loading="lazy"
-                       class="absolute inset-0 w-full h-full object-cover" />
-                </div>
-              {% endfor %}
-            </div>
-          {% endif %}
+          <div class="swiper-button-prev !text-sand-50"></div>
+          <div class="swiper-button-next !text-sand-50"></div>
+          <div class="swiper-pagination !bottom-3"></div>
+        </div>
+        <script>
+          document.addEventListener('alpine:init', () => {});
+          document.addEventListener('DOMContentLoaded', () => {
+            if (window.Swiper) {
+              new Swiper('.listing-gallery', {
+                loop: true,
+                navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+                pagination: { el: '.swiper-pagination', clickable: true },
+                keyboard: { enabled: true },
+              });
+            }
+          });
+        </script>
+        <script defer src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+      {% elif gallery %}
+        <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100">
+          <img src="{{ gallery.0.image.url }}" alt="{{ gallery.0.alt_text|default:listing.title }}"
+               class="absolute inset-0 w-full h-full object-cover" />
         </div>
       {% else %}
         <div class="relative aspect-[16/10] overflow-hidden rounded-2xl">
@@ -125,11 +146,66 @@
 </section>
 
 {% if listing.description %}
-  <section class="max-w-4xl mx-auto px-6 lg:px-10 pb-20">
+  <section class="max-w-4xl mx-auto px-6 lg:px-10 pb-12">
     <h2 class="font-display text-2xl font-semibold text-ink-900">{% trans "About this listing" %}</h2>
     <div class="mt-4 prose-sand">
       <p>{{ listing.description|linebreaksbr }}</p>
     </div>
   </section>
 {% endif %}
+
+{# ---- Reviews block (listing-scoped) ---- #}
+<section class="max-w-4xl mx-auto px-6 lg:px-10 pb-24">
+  <div class="flex items-end justify-between flex-wrap gap-4">
+    <div>
+      <h2 class="font-display text-2xl font-semibold text-ink-900">{% trans "Reviews of this listing" %}</h2>
+      {% if review_summary.count %}
+        <div class="mt-2 flex items-center gap-3">
+          <div class="flex items-center gap-1 text-accent-500">
+            {% for i in "12345" %}
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                   fill="{% if forloop.counter <= review_summary.average %}currentColor{% else %}none{% endif %}"
+                   stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            {% endfor %}
+          </div>
+          <p class="text-sm text-ink-700"><span class="font-semibold">{{ review_summary.average }}</span>
+            <span class="text-ink-500">· {% blocktrans count counter=review_summary.count %}{{ counter }} review{% plural %}{{ counter }} reviews{% endblocktrans %}</span>
+          </p>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if user.is_authenticated %}
+      {% if already_reviewed %}
+        <span class="btn btn-secondary opacity-60 cursor-not-allowed select-none" aria-disabled="true" title="{% trans 'You have already reviewed this listing.' %}">
+          {% trans "Review submitted" %}
+        </span>
+      {% elif can_review %}
+        <a href="{% url 'reviews:create_for_listing' slug=listing.slug %}" class="btn btn-primary">
+          {% trans "Write a review" %}
+        </a>
+      {% else %}
+        <span class="btn btn-secondary opacity-60 cursor-not-allowed select-none" aria-disabled="true" title="{% trans 'Reviewing unlocks after the provider has replied to or closed an inquiry from you.' %}">
+          {% trans "Write a review" %}
+        </span>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="mt-6">
+    {% if reviews %}
+      <div class="space-y-4">
+        {% for review in reviews %}
+          {% include "partials/_review_card.html" with review=review show_listing=False %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {% trans "No reviews of this listing yet" as et %}
+      {% trans "Be the first to share your experience after working with this provider." as em %}
+      {% include "partials/_empty_state.html" with title=et message=em %}
+    {% endif %}
+  </div>
+</section>
 {% endblock %}

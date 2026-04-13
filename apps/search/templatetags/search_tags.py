@@ -1,0 +1,59 @@
+"""Template helpers for the search results page.
+
+Single tag: ``{% facet_toggle_url request 'event' 'wedding' %}`` —
+returns a querystring (with leading `?`) that mirrors the current request
+but flips the given facet value on or off, while preserving `q` and every
+other facet.
+"""
+from urllib.parse import urlencode
+
+from django import template
+
+register = template.Library()
+
+
+@register.simple_tag
+def facet_toggle_url(request, key: str, value: str) -> str:
+    """Toggle a single facet value in the URL, preserving everything else.
+
+    `key` is one of ``"event" / "category" / "type"``.
+    """
+    params: list[tuple[str, str]] = []
+
+    # Preserve the free-text query verbatim.
+    q = request.GET.get("q")
+    if q:
+        params.append(("q", q))
+
+    for facet in ("event", "category", "type"):
+        for v in request.GET.getlist(facet):
+            if facet == key and v == value:
+                # Drop this exact value — that's the "off" toggle.
+                continue
+            params.append((facet, v))
+
+    # If the value wasn't already in the list, add it (the "on" toggle).
+    if value not in request.GET.getlist(key):
+        params.append((key, value))
+
+    qs = urlencode(params, doseq=True)
+    return f"?{qs}" if qs else "?"
+
+
+@register.simple_tag
+def facet_is_selected(request, key: str, value: str) -> bool:
+    return value in request.GET.getlist(key)
+
+
+@register.simple_tag
+def page_url(request, page_number) -> str:
+    """Querystring with the same `q` + facets but a different `page=`."""
+    params: list[tuple[str, str]] = []
+    q = request.GET.get("q")
+    if q:
+        params.append(("q", q))
+    for facet in ("event", "category", "type"):
+        for v in request.GET.getlist(facet):
+            params.append((facet, v))
+    params.append(("page", str(page_number)))
+    return f"?{urlencode(params, doseq=True)}"

@@ -1,12 +1,12 @@
-{% load i18n static %}
+{% load i18n static imagery %}
 {% comment %}
   Renders a category (top-level or sub) as a polished tile.
-  Expects: category (Category instance). Optional: tone in {"emerald","sand"} (default sand).
+  Cover image auto-resolved from the category slug via `topic_image`.
 {% endcomment %}
 <a href="{{ category.get_absolute_url }}"
    class="tile card group relative overflow-hidden flex flex-col h-full">
   <div class="relative aspect-[4/3] overflow-hidden rounded-t-2xl">
-    <img src="{% static 'img/placeholders/' %}{% if tone == 'emerald' %}tile-emerald.svg{% else %}tile-sand.svg{% endif %}"
+    <img src="{% topic_image category.slug %}"
          alt="" aria-hidden="true" loading="lazy"
          class="absolute inset-0 w-full h-full object-cover" />
     <span class="absolute top-3 left-3 chip">{{ category.get_applies_to_display }}</span>
