@@ -1,0 +1,20 @@
+{% comment %}
+  Usage:
+    {% include "partials/_breadcrumb.html" with items=items %}
+  items is a list of dicts: [{ "label": "…", "url": "…" }, …].
+  The LAST item is rendered as current (no link, aria-current).
+{% endcomment %}
+<nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+  <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
+    {% for item in items %}
+      <li class="flex items-center gap-1.5">
+        {% if not forloop.last and item.url %}
+          <a href="{{ item.url }}" class="hover:text-primary-700 transition-colors">{{ item.label }}</a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg>
+        {% else %}
+          <span aria-current="page" class="text-ink-700 font-medium">{{ item.label }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

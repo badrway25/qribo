@@ -1,0 +1,37 @@
+# Image credits and licensing
+
+This file records the provenance and licence of every curated image shipped in `static/img/`. Keep it current — it's both a licensing audit trail and a contributor onboarding aid.
+
+## Placeholders — generic
+
+| File                                     | Source          | Licence                                              |
+|------------------------------------------|-----------------|------------------------------------------------------|
+| `placeholders/hero-emerald.svg`          | Hand-authored   | Project-owned, no third-party content.               |
+| `placeholders/tile-sand.svg`             | Hand-authored   | Project-owned, no third-party content.               |
+| `placeholders/tile-emerald.svg`          | Hand-authored   | Project-owned, no third-party content.               |
+| `placeholders/pattern-dots.svg`          | Hand-authored   | Project-owned, no third-party content.               |
+
+Neutral gradient SVGs authored for Souk. No third-party rights.
+
+## Curated — topic illustrations (M3.6 first set)
+
+| File                                       | Source          | Topic                                          | Licence                                      |
+|--------------------------------------------|-----------------|------------------------------------------------|----------------------------------------------|
+| `curated/hero/celebration.svg`             | Hand-authored   | Home hero backdrop (warm emerald, gold glow)   | Project-owned, no third-party content.       |
+| `curated/weddings/nikah.svg`               | Hand-authored   | Wedding / Nikah / Walima mood                  | Project-owned, no third-party content.       |
+| `curated/ramadan/iftar.svg`                | Hand-authored   | Ramadan / Iftar / lantern evening palette      | Project-owned, no third-party content.       |
+| `curated/food/sweets.svg`                  | Hand-authored   | Food & catering / sweets (baklava lattice)     | Project-owned, no third-party content.       |
+| `curated/henna/artistry.svg`               | Hand-authored   | Henna artistry / modest fashion                | Project-owned, no third-party content.       |
+| `curated/family/gathering.svg`             | Hand-authored   | Family gatherings / hosting (golden hour)      | Project-owned, no third-party content.       |
+
+These illustrations are composed specifically for Souk's emerald/gold palette and aspect ratios. They are intentionally **swappable** — see `docs/ui_system.md` §"Workflow for replacing a curated SVG with real photography".
+
+## Curated — real photography
+
+_Empty. Real Unsplash imagery will replace the SVGs above topic-by-topic as it is sourced. Append a row below when you add one._
+
+### Template row (append here when adding real imagery)
+
+| File path                                   | Source URL                            | Photographer    | Licence           | Added on    |
+|---------------------------------------------|---------------------------------------|-----------------|-------------------|-------------|
+| `curated/weddings/table-setting.jpg`        | https://unsplash.com/photos/XXXXXXX   | Jane Doe        | Unsplash licence  | 2026-MM-DD  |

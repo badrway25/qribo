@@ -1,0 +1,313 @@
+/* ============================================================================
+   Souk — Tailwind entry point.
+
+   This file is the *source* for the compiled stylesheet. Edit here, then run
+   `npm run build-css` (one-shot) or `npm run watch-css` (dev). The compiled
+   output lands at `static/css/tailwind.css` — that file is served by Django
+   and committed to the repo so first-time clones render correctly without
+   requiring contributors to run the build before `runserver`.
+
+   Do not edit the compiled `static/css/tailwind.css` by hand.
+   ========================================================================= */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------------ */
+/* Base                                                                     */
+/* ------------------------------------------------------------------------ */
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-arabic: "Amiri", "Noto Naskh Arabic", "Segoe UI", serif;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-sand-50 text-ink-900 font-sans;
+  }
+
+  /* Focus ring — only when keyboard-reaching. */
+  :where(a, button, [role="button"], input, select, textarea):focus {
+    outline: none;
+  }
+  :where(a, button, [role="button"], input, select, textarea):focus-visible {
+    outline: 2px solid theme('colors.primary.700');
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+
+  [x-cloak] {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Components                                                               */
+/* ------------------------------------------------------------------------ */
+@layer components {
+
+  /* ---- Typography accents ---- */
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-[0.9375rem] leading-5 border border-transparent whitespace-nowrap;
+    @apply transition-[transform,background-color,color,box-shadow,border-color] duration-200 ease-out;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-primary {
+    @apply bg-primary-700 text-sand-50;
+    box-shadow: 0 8px 20px -10px rgba(38, 81, 58, 0.55);
+  }
+  .btn-primary:hover { @apply bg-primary-800; }
+
+  .btn-secondary {
+    @apply bg-sand-50 text-primary-700 border-ink-200;
+  }
+  .btn-secondary:hover {
+    @apply bg-sand-100 border-accent-500 text-primary-800;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-primary-700;
+  }
+  .btn-ghost:hover {
+    background-color: rgba(38, 81, 58, 0.06);
+  }
+
+  .btn-accent {
+    @apply bg-accent-500 text-ink-900;
+  }
+  .btn-accent:hover {
+    @apply bg-accent-600 text-sand-50;
+  }
+
+  .btn-lg {
+    @apply px-7 py-3.5 text-base rounded-2xl;
+  }
+  .btn-sm {
+    @apply px-3.5 py-1.5 text-[0.8125rem] rounded-lg;
+  }
+
+  /* ---- Form fields ---- */
+  .input,
+  .textarea,
+  .select {
+    @apply block w-full px-3.5 py-2.5 border border-ink-200 rounded-lg bg-white text-ink-900 text-[0.9375rem] leading-normal;
+    @apply transition-[border-color,box-shadow] duration-150 ease-out;
+  }
+  .input:focus,
+  .textarea:focus,
+  .select:focus {
+    @apply border-primary-700 outline-none;
+    box-shadow: 0 0 0 3px rgba(38, 81, 58, 0.12);
+  }
+  .textarea {
+    min-height: 7rem;
+    resize: vertical;
+  }
+  .input::placeholder,
+  .textarea::placeholder {
+    @apply text-ink-300;
+  }
+
+  /* Auto-upgrade native controls inside `.form-elegant` — keeps Django
+     ModelForm rendering clean without hand-classing every widget. */
+  .form-elegant input[type="text"],
+  .form-elegant input[type="email"],
+  .form-elegant input[type="tel"],
+  .form-elegant input[type="url"],
+  .form-elegant input[type="password"],
+  .form-elegant input[type="search"],
+  .form-elegant input[type="number"],
+  .form-elegant input[type="file"],
+  .form-elegant select {
+    @apply block w-full px-3.5 py-2.5 border border-ink-200 rounded-lg bg-white text-ink-900 text-[0.9375rem] leading-normal;
+    @apply transition-[border-color,box-shadow] duration-150 ease-out;
+  }
+  .form-elegant textarea {
+    @apply block w-full px-3.5 py-2.5 border border-ink-200 rounded-lg bg-white text-ink-900 text-[0.9375rem] leading-normal font-sans;
+    @apply transition-[border-color,box-shadow] duration-150 ease-out;
+    min-height: 7rem;
+    resize: vertical;
+  }
+  .form-elegant input:focus,
+  .form-elegant select:focus,
+  .form-elegant textarea:focus {
+    @apply border-primary-700 outline-none;
+    box-shadow: 0 0 0 3px rgba(38, 81, 58, 0.12);
+  }
+  .form-elegant label {
+    @apply block font-semibold text-sm text-ink-700 mb-1.5;
+  }
+  .form-elegant .helptext,
+  .form-elegant small {
+    @apply text-ink-500 text-[0.8125rem];
+  }
+  .form-elegant .errorlist {
+    @apply list-none p-0 m-0 mt-1.5 text-[0.8125rem];
+    color: #A62A2A;
+  }
+  .form-elegant fieldset {
+    @apply border-0 p-0 m-0 mb-6;
+  }
+  .form-elegant legend {
+    @apply font-display font-semibold text-base text-primary-700 mb-3;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    @apply bg-white border border-ink-100 rounded-2xl shadow-soft;
+  }
+  .card-tinted {
+    @apply bg-sand-50 border border-ink-100 rounded-2xl;
+  }
+  .card-plain {
+    @apply bg-transparent border border-ink-100 rounded-2xl;
+  }
+
+  /* ---- Chips ---- */
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-[0.3rem] rounded-full bg-primary-50 text-primary-700 text-xs font-semibold uppercase;
+    letter-spacing: 0.02em;
+  }
+  .chip-accent {
+    background-color: rgba(214, 173, 99, 0.15);
+    @apply text-accent-600;
+  }
+  .chip-ink {
+    @apply bg-ink-100 text-ink-700;
+  }
+
+  /* ---- State badges (provider verification) ---- */
+  .state-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold uppercase;
+    letter-spacing: 0.02em;
+  }
+  .state-badge::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0.85;
+  }
+  .state-badge-pending {
+    background-color: #F7F0DF;
+    color: #8A6820;
+  }
+  .state-badge-approved {
+    background-color: #E1EEE6;
+    color: #26513A;
+  }
+  .state-badge-suspended {
+    background-color: #FBE3E3;
+    color: #9F2B2B;
+  }
+
+  /* ---- Section headers ---- */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase text-accent-600;
+    letter-spacing: 0.14em;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.6;
+  }
+
+  /* ---- Prose ---- */
+  .prose-sand {
+    @apply text-ink-700 text-base;
+    line-height: 1.7;
+  }
+  .prose-sand p + p {
+    @apply mt-4;
+  }
+
+  /* ---- Flash messages ---- */
+  .flash {
+    @apply flex items-start gap-3 px-4 py-3.5 rounded-xl border border-transparent text-[0.9375rem] leading-snug;
+  }
+  .flash-success {
+    background-color: #E1EEE6;
+    border-color: #C3DDCE;
+    color: #1C3E2D;
+  }
+  .flash-info {
+    background-color: #EEF3FB;
+    border-color: #D4DEEF;
+    color: #244A7A;
+  }
+  .flash-warning {
+    background-color: #FBEFD4;
+    border-color: #EED9A7;
+    color: #7A5A1B;
+  }
+  .flash-error {
+    background-color: #FBE3E3;
+    border-color: #F2C0C0;
+    color: #9F2B2B;
+  }
+
+  /* ---- Decorative dotted divider ---- */
+  .dotted-border {
+    border: 1px dashed theme('colors.ink.200');
+    border-radius: 1rem;
+  }
+
+  /* ---- Tile hover motion ---- */
+  .tile {
+    @apply transition-[transform,box-shadow,border-color] duration-200 ease-out;
+  }
+  .tile:hover {
+    transform: translateY(-2px);
+    @apply shadow-raised;
+  }
+
+  /* ---- Clean horizontal scrollbar ---- */
+  .scroll-x-clean {
+    scrollbar-width: thin;
+  }
+  .scroll-x-clean::-webkit-scrollbar {
+    height: 6px;
+  }
+  .scroll-x-clean::-webkit-scrollbar-thumb {
+    background-color: rgba(28, 23, 17, 0.15);
+    border-radius: 9999px;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Utilities beyond Tailwind defaults                                       */
+/* ------------------------------------------------------------------------ */
+@layer utilities {
+  /* Small RTL adjustment for the eyebrow bar. */
+  [dir="rtl"] .eyebrow::before {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}

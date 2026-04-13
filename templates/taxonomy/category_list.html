@@ -4,34 +4,59 @@
 {% block title %}{% trans "Categories" %} — Souk{% endblock %}
 
 {% block content %}
-<section class="taxonomy-index">
-  <header>
-    <h1>{% trans "Categories" %}</h1>
-    <p>{% trans "Browse providers and products by the kind of need." %}</p>
-  </header>
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
+  <span class="eyebrow">{% trans "Browse by need" %}</span>
+  <h1 class="mt-3 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
+    {% trans "Categories" %}
+  </h1>
+  <p class="mt-4 max-w-2xl text-base lg:text-lg text-ink-500 leading-relaxed">
+    {% trans "Browse providers and products by the kind of need. From full catering to henna artistry, each category surfaces providers who specialise." %}
+  </p>
+</section>
 
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
   {% if top_levels %}
-    <ul class="category-tree">
+    <div class="grid gap-5 lg:grid-cols-2">
       {% for top in top_levels %}
-        <li class="category-top">
-          <h2><a href="{{ top.get_absolute_url }}">{{ top.name }}</a></h2>
-          <small class="applies-to">{{ top.get_applies_to_display }}</small>
+        <article class="card p-6 lg:p-8 flex flex-col h-full">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 class="font-display text-xl lg:text-2xl font-semibold text-ink-900">
+                <a href="{{ top.get_absolute_url }}" class="hover:text-primary-700 transition-colors">{{ top.name }}</a>
+              </h2>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-ink-400">{{ top.get_applies_to_display }}</p>
+            </div>
+            <a href="{{ top.get_absolute_url }}" aria-label="{% trans 'View category' %}: {{ top.name }}"
+               class="shrink-0 w-10 h-10 rounded-xl border border-ink-100 text-primary-700 flex items-center justify-center hover:bg-primary-50 hover:border-primary-200 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+          {% if top.description %}
+            <p class="mt-4 text-sm leading-relaxed text-ink-500">{{ top.description }}</p>
+          {% endif %}
+
           {% with children=top.children.all %}
             {% if children %}
-              <ul class="category-top__children">
+              <ul class="mt-6 flex flex-wrap gap-2">
                 {% for child in children %}
                   {% if child.is_active %}
-                    <li><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></li>
+                    <li>
+                      <a href="{{ child.get_absolute_url }}" class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors">
+                        {{ child.name }}
+                      </a>
+                    </li>
                   {% endif %}
                 {% endfor %}
               </ul>
             {% endif %}
           {% endwith %}
-        </li>
+        </article>
       {% endfor %}
-    </ul>
+    </div>
   {% else %}
-    <p><em>{% trans "No categories yet." %}</em></p>
+    {% trans "No categories yet." as empty_title %}
+    {% trans "Seed the taxonomy to get started." as empty_message %}
+    {% include "partials/_empty_state.html" with title=empty_title message=empty_message %}
   {% endif %}
 </section>
 {% endblock %}

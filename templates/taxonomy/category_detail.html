@@ -4,41 +4,55 @@
 {% block title %}{{ category.name }} — Souk{% endblock %}
 
 {% block content %}
-<article class="category-detail">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="{% url 'taxonomy:category_list' %}">{% trans "Categories" %}</a>
-    {% if category.parent %}
-      &rsaquo; <a href="{{ category.parent.get_absolute_url }}">{{ category.parent.name }}</a>
-    {% endif %}
-    &rsaquo; <span aria-current="page">{{ category.name }}</span>
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 lg:pt-14">
+  <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+    <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
+      <li><a href="{% url 'taxonomy:category_list' %}" class="hover:text-primary-700 transition-colors">{% trans "Categories" %}</a></li>
+      <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
+      {% if category.parent %}
+        <li><a href="{{ category.parent.get_absolute_url }}" class="hover:text-primary-700 transition-colors">{{ category.parent.name }}</a></li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
+      {% endif %}
+      <li><span aria-current="page" class="text-ink-700 font-medium">{{ category.name }}</span></li>
+    </ol>
   </nav>
+</section>
 
-  <header>
-    <h1>{{ category.name }}</h1>
-    <p class="applies-to"><small>{{ category.get_applies_to_display }}</small></p>
-    {% if category.description %}
-      <p>{{ category.description }}</p>
-    {% endif %}
-  </header>
-
-  {% if category.is_top_level and children %}
-    <section class="category-children">
-      <h2>{% trans "Sub-categories" %}</h2>
-      <ul>
-        {% for child in children %}
-          <li><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></li>
-        {% endfor %}
-      </ul>
-    </section>
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-6 pb-10">
+  <span class="chip">{{ category.get_applies_to_display }}</span>
+  <h1 class="mt-4 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
+    {{ category.name }}
+  </h1>
+  {% if category.description %}
+    <p class="mt-4 max-w-2xl text-base lg:text-lg text-ink-500 leading-relaxed">{{ category.description }}</p>
   {% endif %}
+</section>
 
-  <section class="listings-grid" aria-label="{% trans 'Listings' %}">
-    <h2>{% trans "Listings" %}</h2>
-    {% if listings %}
-      {# Real listings will populate from M3 onwards. #}
-    {% else %}
-      <p class="empty-state"><em>{% trans "Listings in this category will appear here once providers start publishing." %}</em></p>
-    {% endif %}
+{% if category.is_top_level and children %}
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-14">
+    {% trans "Sub-categories" as sh %}
+    {% include "partials/_section_header.html" with title=sh %}
+    <ul class="mt-8 flex flex-wrap gap-2">
+      {% for child in children %}
+        <li><a href="{{ child.get_absolute_url }}" class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors">{{ child.name }}</a></li>
+      {% endfor %}
+    </ul>
   </section>
-</article>
+{% endif %}
+
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+  <div class="flex items-end justify-between flex-wrap gap-4">
+    <h2 class="font-display text-2xl lg:text-3xl font-semibold text-ink-900">{% trans "Listings" %}</h2>
+    <span class="text-sm text-ink-500">{% trans "Coming soon" %}</span>
+  </div>
+  <div class="mt-6">
+    {% if listings %}
+      {# Real listings will populate from M4 onwards. #}
+    {% else %}
+      {% trans "Listings are on the way." as elt %}
+      {% trans "Providers will publish listings in this category soon. Browse events or related categories in the meantime." as elm %}
+      {% include "partials/_empty_state.html" with title=elt message=elm %}
+    {% endif %}
+  </div>
+</section>
 {% endblock %}

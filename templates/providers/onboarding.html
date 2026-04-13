@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Become a provider" %} — Souk{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
+  <span class="eyebrow">{% trans "For providers" %}</span>
+  <h1 class="mt-3 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
+    {% trans "Become a provider" %}
+  </h1>
+  <p class="mt-4 text-base lg:text-lg text-ink-500 leading-relaxed max-w-2xl">
+    {% trans "Tell us about your business. Our team will review and approve your profile before it's visible publicly." %}
+  </p>
+</section>
+
+<section class="max-w-4xl mx-auto px-6 lg:px-10 pb-24">
+  {# Step indicator #}
+  <ol class="grid gap-3 sm:grid-cols-3 mb-10" aria-label="{% trans 'Onboarding steps' %}">
+    <li class="card p-5">
+      <span class="w-8 h-8 rounded-full bg-primary-700 text-sand-50 text-sm font-semibold flex items-center justify-center">1</span>
+      <p class="mt-3 font-display text-sm font-semibold text-ink-900">{% trans "Business basics" %}</p>
+      <p class="mt-1 text-xs text-ink-500">{% trans "Your name and a short bio" %}</p>
+    </li>
+    <li class="card p-5">
+      <span class="w-8 h-8 rounded-full bg-primary-700 text-sand-50 text-sm font-semibold flex items-center justify-center">2</span>
+      <p class="mt-3 font-display text-sm font-semibold text-ink-900">{% trans "Contact details" %}</p>
+      <p class="mt-1 text-xs text-ink-500">{% trans "How customers reach you" %}</p>
+    </li>
+    <li class="card p-5">
+      <span class="w-8 h-8 rounded-full bg-primary-700 text-sand-50 text-sm font-semibold flex items-center justify-center">3</span>
+      <p class="mt-3 font-display text-sm font-semibold text-ink-900">{% trans "Review & submit" %}</p>
+      <p class="mt-1 text-xs text-ink-500">{% trans "We'll email you when approved" %}</p>
+    </li>
+  </ol>
+
+  <form method="post" novalidate class="card p-6 lg:p-10 form-elegant">
+    {% csrf_token %}
+
+    <fieldset>
+      <legend>{% trans "Business basics" %}</legend>
+      <div class="space-y-5">
+        <div>
+          <label for="{{ form.business_name.id_for_label }}">{{ form.business_name.label }}</label>
+          {{ form.business_name }}
+          {{ form.business_name.errors }}
+        </div>
+        <div>
+          <label for="{{ form.bio.id_for_label }}">{{ form.bio.label }}</label>
+          {{ form.bio }}
+          <small>{% trans "Tell customers who you are, what you specialise in, and how you work." %}</small>
+          {{ form.bio.errors }}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{% trans "Contact details" %}</legend>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="{{ form.public_email.id_for_label }}">{{ form.public_email.label }}</label>
+          {{ form.public_email }}
+          {{ form.public_email.errors }}
+        </div>
+        <div>
+          <label for="{{ form.public_phone.id_for_label }}">{{ form.public_phone.label }}</label>
+          {{ form.public_phone }}
+          {{ form.public_phone.errors }}
+        </div>
+        <div>
+          <label for="{{ form.whatsapp_number.id_for_label }}">{{ form.whatsapp_number.label }} <span class="text-ink-400 font-normal">({% trans "optional" %})</span></label>
+          {{ form.whatsapp_number }}
+          {{ form.whatsapp_number.errors }}
+        </div>
+        <div>
+          <label for="{{ form.instagram_handle.id_for_label }}">{{ form.instagram_handle.label }} <span class="text-ink-400 font-normal">({% trans "optional" %})</span></label>
+          {{ form.instagram_handle }}
+          {{ form.instagram_handle.errors }}
+        </div>
+      </div>
+    </fieldset>
+
+    {% if form.non_field_errors %}
+      <div class="flash flash-error mt-4">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="mt-4 pt-6 border-t border-ink-100 flex items-center justify-between gap-3 flex-wrap">
+      <p class="text-sm text-ink-500">{% trans "By submitting you agree to a manual review process." %}</p>
+      <button type="submit" class="btn btn-primary btn-lg">{% trans "Submit for review" %}</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

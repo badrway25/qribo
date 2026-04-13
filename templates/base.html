@@ -1,40 +1,36 @@
-{% load i18n %}<!doctype html>
+{% load i18n static %}<!doctype html>
 <html lang="{{ LANGUAGE_CODE|default:'en' }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% block title %}Souk{% endblock %}</title>
+  <meta name="theme-color" content="#132D21" />
+  <title>{% block title %}Souk — {% trans "The event-first marketplace for the Muslim & Arab community" %}{% endblock %}</title>
+  <meta name="description" content="{% trans 'Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right providers, nearby.' %}" />
+
+  {# --- Fonts ---------------------------------------------------------- #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+  {# --- Compiled Tailwind (build: `npm run build-css`; source: static/src/tailwind.css) --- #}
+  <link rel="stylesheet" href="{% static 'css/tailwind.css' %}" />
+
+  {# --- Alpine.js (local, served from static) --- #}
+  <script defer src="{% static 'js/alpine.min.js' %}"></script>
+
+  {% block extra_head %}{% endblock %}
 </head>
-<body>
-  <header>
-    <nav>
-      <a href="{% url 'home' %}"><strong>Souk</strong></a>
-      <a href="{% url 'taxonomy:event_list' %}">{% trans "Events" %}</a>
-      <a href="{% url 'taxonomy:category_list' %}">{% trans "Categories" %}</a>
-      {% if user.is_authenticated %}
-        <a href="{% url 'accounts:dashboard' %}">{% trans "My account" %}</a>
-        <a href="{% url 'accounts:profile_edit' %}">{% trans "Edit profile" %}</a>
-        <form method="post" action="{% url 'account_logout' %}" style="display:inline">
-          {% csrf_token %}
-          <button type="submit">{% trans "Log out" %}</button>
-        </form>
-      {% else %}
-        <a href="{% url 'account_login' %}">{% trans "Log in" %}</a>
-        <a href="{% url 'account_signup' %}">{% trans "Sign up" %}</a>
-      {% endif %}
-    </nav>
-  </header>
+<body class="min-h-screen flex flex-col bg-sand-50 text-ink-900 font-sans antialiased">
 
-  {% if messages %}
-    <ul class="messages">
-      {% for message in messages %}
-        <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
+  {% include "partials/_header.html" %}
 
-  <main>
+  {% include "partials/_messages.html" %}
+
+  <main class="flex-1">
     {% block content %}{% endblock %}
   </main>
+
+  {% include "partials/_footer.html" %}
+
 </body>
 </html>

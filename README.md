@@ -102,7 +102,26 @@ You only need to touch `.env` if you want to override the defaults.
 pre-commit install
 ```
 
-### 6. Run migrations and start the dev server
+### 6. (Optional) Frontend build — only needed if you touch CSS tokens
+
+The compiled Tailwind CSS (`static/css/tailwind.css`) is committed to the
+repo, so a fresh clone renders correctly with no Node.js setup required.
+You only need to install the frontend toolchain if you edit `tailwind.config.js`
+or `static/src/tailwind.css`, or want the watcher running during template work.
+
+Prereq: Node.js 20+ and npm (any recent version).
+
+```bash
+npm install          # one-time
+npm run build-css    # one-shot minified build
+npm run watch-css    # watch mode during development
+```
+
+See [`docs/ui_system.md`](./docs/ui_system.md) for the full design-system
+and asset workflow (including how to replace curated SVGs with real Unsplash
+photography).
+
+### 7. Run migrations and start the dev server
 
 ```bash
 python manage.py makemigrations accounts
@@ -141,6 +160,8 @@ exposing **Log in** / **Sign up**.
 | Format                   | `ruff format .`                                      |
 | Run pre-commit over repo | `pre-commit run --all-files`                         |
 | Open Django shell        | `python manage.py shell`                             |
+| Build Tailwind CSS       | `npm run build-css`                                  |
+| Watch Tailwind CSS       | `npm run watch-css`                                  |
 
 ## Settings selection
 

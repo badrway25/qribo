@@ -4,40 +4,78 @@
 {% block title %}{{ event.name }} — Souk{% endblock %}
 
 {% block content %}
-<article class="event-detail">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="{% url 'taxonomy:event_list' %}">{% trans "Events" %}</a>
-    {% if event.group %}
-      &rsaquo; <a href="{{ event.group.get_absolute_url }}">{{ event.group.name }}</a>
-    {% endif %}
-    &rsaquo; <span aria-current="page">{{ event.name }}</span>
-  </nav>
-
-  <header>
-    <h1>{{ event.name }}</h1>
-    {% if event.description %}
-      <p>{{ event.description }}</p>
-    {% endif %}
-  </header>
-
-  {% if event.is_group and children %}
-    <section class="event-children">
-      <h2>{% trans "Specific events" %}</h2>
-      <ul>
-        {% for child in children %}
-          <li><a href="{{ child.get_absolute_url }}">{{ child.name }}</a></li>
-        {% endfor %}
-      </ul>
-    </section>
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 lg:pt-14">
+  {% trans "Events" as bc_events %}
+  {% with items=None %}{% endwith %}
+  {% if event.group %}
+    {% include "partials/_breadcrumb.html" with items=breadcrumb_items|default:None %}
   {% endif %}
+  <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+    <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
+      <li><a href="{% url 'taxonomy:event_list' %}" class="hover:text-primary-700 transition-colors">{% trans "Events" %}</a></li>
+      <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
+      {% if event.group %}
+        <li><a href="{{ event.group.get_absolute_url }}" class="hover:text-primary-700 transition-colors">{{ event.group.name }}</a></li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
+      {% endif %}
+      <li><span aria-current="page" class="text-ink-700 font-medium">{{ event.name }}</span></li>
+    </ol>
+  </nav>
+</section>
 
-  <section class="listings-grid" aria-label="{% trans 'Listings' %}">
-    <h2>{% trans "Listings" %}</h2>
-    {% if listings %}
-      {# Real listings will populate from M3 onwards. #}
-    {% else %}
-      <p class="empty-state"><em>{% trans "Listings for this event will appear here once providers start publishing." %}</em></p>
-    {% endif %}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-6 pb-12 lg:pb-20">
+  <div class="grid gap-8 lg:grid-cols-5 items-start">
+    <div class="lg:col-span-3">
+      {% if event.is_group %}
+        <span class="chip chip-accent">{% trans "Event hub" %}</span>
+      {% else %}
+        <span class="chip">{% trans "Specific event" %}</span>
+      {% endif %}
+      <h1 class="mt-4 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
+        {{ event.name }}
+      </h1>
+      {% if event.description %}
+        <p class="mt-4 text-base lg:text-lg text-ink-500 leading-relaxed max-w-2xl">{{ event.description }}</p>
+      {% endif %}
+    </div>
+    <div class="lg:col-span-2">
+      <div class="card-tinted p-6 lg:p-8">
+        <h2 class="font-display text-base font-semibold text-ink-900">{% trans "How Souk works" %}</h2>
+        <ol class="mt-4 space-y-3 text-sm text-ink-600">
+          <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-primary-700 text-sand-50 text-xs font-semibold flex items-center justify-center">1</span>{% trans "Pick a moment in the event hub." %}</li>
+          <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-primary-700 text-sand-50 text-xs font-semibold flex items-center justify-center">2</span>{% trans "Filter by category and proximity (coming in M4)." %}</li>
+          <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-primary-700 text-sand-50 text-xs font-semibold flex items-center justify-center">3</span>{% trans "Contact providers directly. No middleware fees." %}</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if event.is_group and children %}
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-14">
+    {% trans "Specific events in this hub" as sh_title %}
+    {% include "partials/_section_header.html" with title=sh_title %}
+    <ul class="mt-8 flex flex-wrap gap-2">
+      {% for child in children %}
+        <li><a href="{{ child.get_absolute_url }}" class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors">{{ child.name }}</a></li>
+      {% endfor %}
+    </ul>
   </section>
-</article>
+{% endif %}
+
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+  <div class="flex items-end justify-between flex-wrap gap-4">
+    <h2 class="font-display text-2xl lg:text-3xl font-semibold text-ink-900">{% trans "Listings" %}</h2>
+    <span class="text-sm text-ink-500">{% trans "Coming soon" %}</span>
+  </div>
+  <div class="mt-6">
+    {% if listings %}
+      {# Listings wire in from M4. #}
+    {% else %}
+      {% trans "Listings are on the way." as elt %}
+      {% trans "Providers will start publishing listings for this event soon. In the meantime, explore related events or categories." as elm %}
+      {% include "partials/_empty_state.html" with title=elt message=elm %}
+    {% endif %}
+  </div>
+</section>
 {% endblock %}

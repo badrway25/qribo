@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="fm-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7E0B0"/>
+      <stop offset="45%" stop-color="#D6AD63"/>
+      <stop offset="100%" stop-color="#6A4418"/>
+    </linearGradient>
+    <radialGradient id="fm-sun" cx="70%" cy="28%" r="28%">
+      <stop offset="0%" stop-color="#FDFAF3" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FDFAF3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#fm-sky)"/>
+  <rect width="1600" height="1000" fill="url(#fm-sun)"/>
+
+  {# Horizon line #}
+  <rect x="0" y="700" width="1600" height="300" fill="#2C2620" fill-opacity="0.85"/>
+  <line x1="0" y1="700" x2="1600" y2="700" stroke="#D6AD63" stroke-opacity="0.45"/>
+
+  {# Three abstract figures, varied heights #}
+  <g fill="#0F0A08" opacity="0.82">
+    <path d="M 480 700 c 0 -100 -20 -180 -60 -200 c -30 -15 -35 -70 0 -90 c 35 -20 75 20 60 80 c -20 80 0 120 0 210 z"/>
+    <path d="M 720 700 c 0 -150 -30 -260 -80 -290 c -40 -20 -45 -95 0 -120 c 45 -25 95 25 80 110 c -25 115 0 170 0 300 z"/>
+    <path d="M 980 700 c 0 -100 -22 -200 -62 -220 c -30 -15 -35 -75 0 -95 c 35 -20 75 20 60 85 c -20 90 2 140 2 230 z"/>
+  </g>
+
+  {# Shared table band #}
+  <rect x="380" y="680" width="720" height="14" rx="6" fill="#3B332B"/>
+  <rect x="380" y="680" width="720" height="4"  rx="2" fill="#D6AD63" fill-opacity="0.35"/>
+
+  {# Warm motes #}
+  <g fill="#FDFAF3" fill-opacity="0.55">
+    <circle cx="1200" cy="320" r="2"/>
+    <circle cx="1320" cy="260" r="1.6"/>
+    <circle cx="1420" cy="380" r="1.4"/>
+    <circle cx="1100" cy="240" r="1.2"/>
+  </g>
+</svg>

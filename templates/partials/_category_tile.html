@@ -1,0 +1,33 @@
+{% load i18n static %}
+{% comment %}
+  Renders a category (top-level or sub) as a polished tile.
+  Expects: category (Category instance). Optional: tone in {"emerald","sand"} (default sand).
+{% endcomment %}
+<a href="{{ category.get_absolute_url }}"
+   class="tile card group relative overflow-hidden flex flex-col h-full">
+  <div class="relative aspect-[4/3] overflow-hidden rounded-t-2xl">
+    <img src="{% static 'img/placeholders/' %}{% if tone == 'emerald' %}tile-emerald.svg{% else %}tile-sand.svg{% endif %}"
+         alt="" aria-hidden="true" loading="lazy"
+         class="absolute inset-0 w-full h-full object-cover" />
+    <span class="absolute top-3 left-3 chip">{{ category.get_applies_to_display }}</span>
+  </div>
+  <div class="flex-1 flex flex-col p-5 lg:p-6">
+    <h3 class="font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors">
+      {{ category.name }}
+    </h3>
+    {% if category.description %}
+      <p class="mt-2 text-sm leading-relaxed text-ink-500 line-clamp-2">{{ category.description }}</p>
+    {% endif %}
+    {% with child_count=category.children.count %}
+      {% if category.is_top_level and child_count %}
+        <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-ink-400">
+          {% blocktrans count counter=child_count %}{{ counter }} sub-category{% plural %}{{ counter }} sub-categories{% endblocktrans %}
+        </p>
+      {% endif %}
+    {% endwith %}
+    <span class="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">
+      {% trans "Browse" %}
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </span>
+  </div>
+</a>

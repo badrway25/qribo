@@ -1,6 +1,46 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
-  {% block head_title %}{% endblock %}
-  {% block body %}{% endblock %}
+<section class="max-w-xl mx-auto px-6 lg:px-10 py-14 lg:py-20">
+  <div class="card p-6 lg:p-10 form-elegant">
+    {% if request.resolver_match.view_name == 'account_signup' %}
+      <span class="eyebrow">{% trans "Create account" %}</span>
+    {% elif request.resolver_match.view_name == 'account_login' %}
+      <span class="eyebrow">{% trans "Welcome back" %}</span>
+    {% else %}
+      <span class="eyebrow">{% trans "Account" %}</span>
+    {% endif %}
+
+    <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink-900">
+      {% block head_title %}{% endblock %}
+    </h1>
+
+    <div class="mt-6 text-ink-700 space-y-4 allauth-body">
+      {% block body %}{% endblock %}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Elevate the default allauth markup inside .allauth-body without
+     overriding every per-page template. */
+  .allauth-body form { display: block; }
+  .allauth-body form p { margin-bottom: 1rem; }
+  .allauth-body button[type="submit"],
+  .allauth-body button.primaryAction,
+  .allauth-body input[type="submit"] {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.75rem 1.25rem; border-radius: 0.875rem; font-weight: 600;
+    background-color: #26513a; color: #FDFAF3; border: none; cursor: pointer;
+    transition: background-color .18s ease-out, transform .18s ease-out;
+  }
+  .allauth-body button[type="submit"]:hover,
+  .allauth-body button.primaryAction:hover,
+  .allauth-body input[type="submit"]:hover { background-color: #1C3E2D; transform: translateY(-1px); }
+  .allauth-body button.secondaryAction { background-color: transparent; color: #26513a; text-decoration: underline; }
+  .allauth-body a { color: #26513a; text-decoration: underline; }
+  .allauth-body a:hover { color: #1C3E2D; }
+  .allauth-body ul { list-style: disc; padding-inline-start: 1.25rem; }
+</style>
 {% endblock %}

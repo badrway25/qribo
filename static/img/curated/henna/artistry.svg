@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="hn-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B1E1A"/>
+      <stop offset="55%" stop-color="#5A2B1F"/>
+      <stop offset="100%" stop-color="#200F0D"/>
+    </linearGradient>
+    <radialGradient id="hn-warm" cx="22%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#D6AD63" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#D6AD63" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#hn-bg)"/>
+  <rect width="1600" height="1000" fill="url(#hn-warm)"/>
+
+  <g fill="none" stroke="#E5C48A" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round">
+    <path d="M 860 140
+             C 1020 260, 1140 420, 1080 600
+             C 1020 780, 820 820, 720 700
+             C 620 580, 660 420, 780 360
+             C 900 300, 980 340, 960 440"/>
+    <path d="M 960 440 q 40 -20 70 -10"/>
+    <path d="M 960 440 q 30 -50 80 -60"/>
+    <path d="M 780 360 q -40 -30 -80 -30"/>
+  </g>
+
+  <g fill="#E5C48A" fill-opacity="0.55">
+    <circle cx="860" cy="140" r="4"/>
+    <circle cx="1080" cy="600" r="4"/>
+    <circle cx="720" cy="700" r="4"/>
+  </g>
+
+  <g fill="none" stroke="#D6AD63" stroke-opacity="0.15" stroke-width="1">
+    <circle cx="880" cy="500" r="440"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+{% comment %}
+  Usage:
+    {% include "partials/_state_badge.html" with state=profile.verification_state label=profile.get_verification_state_display %}
+  Renders a pill styled for pending/approved/suspended.
+{% endcomment %}
+<span class="state-badge state-badge-{{ state }}">{{ label }}</span>

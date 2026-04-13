@@ -1,0 +1,21 @@
+{% load i18n %}
+{% comment %}
+  Renders a provider summary block.
+  Expects: profile (ProviderProfile). Optional: compact (bool).
+{% endcomment %}
+<div class="card p-6 lg:p-8">
+  <div class="flex items-start gap-4">
+    <div class="shrink-0 w-12 h-12 rounded-xl bg-primary-700 text-sand-50 flex items-center justify-center font-display text-lg font-semibold">
+      {{ profile.business_name|slice:":1" }}
+    </div>
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="font-display text-xl font-semibold text-ink-900 truncate">{{ profile.business_name }}</h2>
+        {% include "partials/_state_badge.html" with state=profile.verification_state label=profile.get_verification_state_display %}
+      </div>
+      {% if profile.bio and not compact %}
+        <p class="mt-2 text-sm leading-relaxed text-ink-500 line-clamp-3">{{ profile.bio }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
