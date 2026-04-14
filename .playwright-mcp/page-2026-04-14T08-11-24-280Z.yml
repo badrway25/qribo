@@ -1,0 +1,65 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Cerca
+            - searchbox "Cerca" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "it" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: it
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Annulla l'accesso" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: Account
+      - heading "Sign out" [level=1] [ref=e39]
+      - paragraph [ref=e40]: Sei sicuro di volerti disconnettere?
+      - generic [ref=e41]:
+        - link "Annulla" [ref=e42] [cursor=pointer]:
+          - /url: /
+        - button "Sign out" [ref=e43] [cursor=pointer]
+  - contentinfo [ref=e44]:
+    - generic [ref=e45]:
+      - generic [ref=e46]:
+        - generic [ref=e47]:
+          - generic [ref=e48]:
+            - img [ref=e50]
+            - generic [ref=e52]: Souk
+          - paragraph [ref=e53]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e54]:
+          - heading "Browse" [level=3] [ref=e55]
+          - list [ref=e56]:
+            - listitem [ref=e57]:
+              - link "Events" [ref=e58] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e59]:
+              - link "Categories" [ref=e60] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e61]:
+          - heading "For providers" [level=3] [ref=e62]
+          - list [ref=e63]:
+            - listitem [ref=e64]:
+              - link "Provider dashboard" [ref=e65] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e66]:
+        - paragraph [ref=e67]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e68]: Built with care for family, faith, and community.

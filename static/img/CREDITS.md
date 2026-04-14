@@ -62,3 +62,28 @@ page may be reached at `https://unsplash.com/photos/{ID}`.
 
 The existing SVG for each of these families is retained on disk as a coherent
 fallback; `topic_image` prefers the `.jpg` when it exists.
+
+## Curated — real photography (M8.7 additions)
+
+Two photos added during M8.7 to give education / Islamic-books / Quran-tutoring
+families a real-photo backdrop instead of the calligraphy SVG. All photos
+sourced from Unsplash under the [Unsplash Licence](https://unsplash.com/license).
+
+| File path                              | Unsplash photo ID                | Topic family                              | Licence           | Added on    |
+|----------------------------------------|----------------------------------|-------------------------------------------|-------------------|-------------|
+| `curated/education/library.jpg`        | `1481627834876-b7833e8f5570`     | Education — bookshelves with warm lights  | Unsplash Licence  | 2026-04-14  |
+| `curated/education/study.jpg`          | `1519682577862-22b62b24e493`     | Quiet study — open book with tea + flowers| Unsplash Licence  | 2026-04-14  |
+
+The existing `curated/education/quran.svg` is retained on disk as a coherent
+fallback; `topic_image` prefers the new `.jpg` for islamic-books / kids-books /
+quran-tutors / qaida slugs and the existing `quran.svg` continues to serve
+the more abstract education families.
+
+## Demo fixtures (M8) — reuse of the M7.25 photo set
+
+The M8 `seed_demo` management command (`apps/providers/management/commands/seed_demo.py`)
+attaches the M7.25 photos as cover images on its 10 demo listings. No new
+files are shipped — the seeder copies each source JPG into the listing's
+media folder (`MEDIA_ROOT/listings/<slug>/<slug>-cover.jpg`) so the layout
+matches real provider uploads. See the command docstring for the slug→photo
+mapping.

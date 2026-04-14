@@ -1,0 +1,172 @@
+{% extends "providers/onboarding/_base.html" %}
+{% load i18n %}
+
+{% block wizard_body %}
+<form method="post" class="form-elegant">
+  {% csrf_token %}
+
+  <div class="space-y-8">
+    <section>
+      <h3 class="font-display text-base font-semibold text-ink-900 mb-4">{% trans "Contact" %}</h3>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label for="{{ form.public_email.id_for_label }}">{{ form.public_email.label }}
+            <span class="text-accent-500" aria-hidden="true">*</span>
+          </label>
+          {{ form.public_email }}
+          {{ form.public_email.errors }}
+        </div>
+        <div>
+          <label for="{{ form.public_phone.id_for_label }}">{{ form.public_phone.label }}
+            <span class="text-accent-500" aria-hidden="true">*</span>
+          </label>
+          {{ form.public_phone }}
+          {{ form.public_phone.errors }}
+        </div>
+        <div>
+          <label for="{{ form.whatsapp_number.id_for_label }}">{{ form.whatsapp_number.label }}</label>
+          {{ form.whatsapp_number }}
+          {{ form.whatsapp_number.errors }}
+          <small>{% trans "Optional. Include country code, e.g. +32…" %}</small>
+        </div>
+        <div>
+          <label for="{{ form.instagram_handle.id_for_label }}">{{ form.instagram_handle.label }}</label>
+          {{ form.instagram_handle }}
+          {{ form.instagram_handle.errors }}
+          <small>{% trans "Without the @. Strongly recommended — visual proof matters in our categories." %}</small>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="font-display text-base font-semibold text-ink-900 mb-4">{% trans "Business verification" %}</h3>
+      <p class="text-sm text-ink-500 mb-4">
+        {% trans "Providers with a verifiable KBO/BCE and VAT number get a visible trust badge. Optional, but strongly recommended for Belgian businesses." %}
+      </p>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label for="{{ form.company_number.id_for_label }}">{{ form.company_number.label }}</label>
+          {{ form.company_number }}
+          {{ form.company_number.errors }}
+          <small>{{ form.company_number.help_text }}</small>
+        </div>
+        <div>
+          <label for="{{ form.vat_number.id_for_label }}">{{ form.vat_number.label }}</label>
+          {{ form.vat_number }}
+          {{ form.vat_number.errors }}
+          <small>{{ form.vat_number.help_text }}</small>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="inline-flex items-start gap-3 cursor-pointer">
+            {{ form.invoice_available }}
+            <span class="text-sm">
+              <span class="font-semibold text-ink-900">{{ form.invoice_available.label }}</span>
+              <br/>
+              <span class="text-ink-500">{{ form.invoice_available.help_text }}</span>
+            </span>
+          </label>
+          {{ form.invoice_available.errors }}
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="font-display text-base font-semibold text-ink-900 mb-4">{% trans "How you deliver" %}</h3>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <label class="inline-flex items-start gap-3 cursor-pointer">
+          {{ form.offers_on_site }}
+          <span class="text-sm">
+            <span class="font-semibold text-ink-900">{% trans "On-site service" %}</span>
+            <br/>
+            <span class="text-ink-500">{{ form.offers_on_site.help_text }}</span>
+          </span>
+        </label>
+        <label class="inline-flex items-start gap-3 cursor-pointer">
+          {{ form.offers_pickup }}
+          <span class="text-sm">
+            <span class="font-semibold text-ink-900">{% trans "Pickup" %}</span>
+            <br/>
+            <span class="text-ink-500">{{ form.offers_pickup.help_text }}</span>
+          </span>
+        </label>
+        <label class="inline-flex items-start gap-3 cursor-pointer">
+          {{ form.offers_delivery }}
+          <span class="text-sm">
+            <span class="font-semibold text-ink-900">{% trans "Delivery" %}</span>
+            <br/>
+            <span class="text-ink-500">{{ form.offers_delivery.help_text }}</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="font-display text-base font-semibold text-ink-900 mb-4">{% trans "Practical service info" %}</h3>
+      <p class="text-sm text-ink-500 mb-4">
+        {% trans "All optional, but customers love knowing what to expect before they reach out." %}
+      </p>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label for="{{ form.opening_hours.id_for_label }}">{{ form.opening_hours.label }}</label>
+          {{ form.opening_hours }}
+          {{ form.opening_hours.errors }}
+          <small>{{ form.opening_hours.help_text }}</small>
+        </div>
+        <div>
+          <label for="{{ form.lead_time_days.id_for_label }}">{{ form.lead_time_days.label }}</label>
+          {{ form.lead_time_days }}
+          {{ form.lead_time_days.errors }}
+          <small>{{ form.lead_time_days.help_text }}</small>
+        </div>
+        <div>
+          <label for="{{ form.minimum_notice_days.id_for_label }}">{{ form.minimum_notice_days.label }}</label>
+          {{ form.minimum_notice_days }}
+          {{ form.minimum_notice_days.errors }}
+          <small>{{ form.minimum_notice_days.help_text }}</small>
+        </div>
+        <div>
+          <label for="{{ form.typical_response_hours.id_for_label }}">{{ form.typical_response_hours.label }}</label>
+          {{ form.typical_response_hours }}
+          {{ form.typical_response_hours.errors }}
+          <small>{{ form.typical_response_hours.help_text }}</small>
+        </div>
+        <div class="sm:col-span-1 flex items-start gap-3">
+          <label class="inline-flex items-start gap-3 cursor-pointer">
+            {{ form.appointment_only }}
+            <span class="text-sm">
+              <span class="font-semibold text-ink-900">{% trans "Appointment only" %}</span>
+              <br/>
+              <span class="text-ink-500">{{ form.appointment_only.help_text }}</span>
+            </span>
+          </label>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="inline-flex items-start gap-3 cursor-pointer">
+            {{ form.women_only_service }}
+            <span class="text-sm">
+              <span class="font-semibold text-ink-900">{% trans "Women-only service" %}</span>
+              <br/>
+              <span class="text-ink-500">{{ form.women_only_service.help_text }}</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {% if form.non_field_errors %}
+    <div class="mt-4 flash flash-error">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  <div class="mt-8 flex items-center justify-between gap-4">
+    <a href="{% url 'providers:onboarding_focus' %}" class="btn btn-ghost">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      {% trans "Back" %}
+    </a>
+    <button type="submit" class="btn btn-primary btn-lg">
+      {% trans "Continue" %}
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+</form>
+{% endblock %}

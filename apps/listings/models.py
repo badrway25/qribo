@@ -93,8 +93,8 @@ class Listing(TimeStampedModel):
     currency_code = models.CharField(
         _("currency"),
         max_length=3,
-        default="GBP",
-        help_text=_("ISO 4217 code (e.g. GBP, EUR, USD, AED)."),
+        default="EUR",
+        help_text=_("ISO 4217 code (e.g. EUR, GBP, USD, AED)."),
     )
 
     class Meta:

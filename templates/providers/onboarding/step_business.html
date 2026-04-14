@@ -1,0 +1,53 @@
+{% extends "providers/onboarding/_base.html" %}
+{% load i18n %}
+
+{% block wizard_body %}
+<form method="post" class="form-elegant">
+  {% csrf_token %}
+
+  <div class="space-y-6">
+    <div>
+      <label for="{{ form.business_name.id_for_label }}">{{ form.business_name.label }}
+        <span class="text-accent-500" aria-hidden="true">*</span>
+      </label>
+      {{ form.business_name }}
+      {{ form.business_name.errors }}
+      <small>{% trans "This shows on every listing, inquiry, and review. Choose carefully — it's editable later but not instantly." %}</small>
+    </div>
+
+    <div>
+      <label for="{{ form.bio.id_for_label }}">{{ form.bio.label }}</label>
+      {{ form.bio }}
+      {{ form.bio.errors }}
+      <small>{% trans "1-2 short paragraphs. Who you are, what you make, and what makes it yours." %}</small>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div>
+        <label for="{{ form.country.id_for_label }}">{{ form.country.label }}</label>
+        {{ form.country }}
+        {{ form.country.errors }}
+        <small>{{ form.country.help_text }}</small>
+      </div>
+      <div>
+        <label for="{{ form.legal_form.id_for_label }}">{{ form.legal_form.label }}</label>
+        {{ form.legal_form }}
+        {{ form.legal_form.errors }}
+        <small>{{ form.legal_form.help_text }}</small>
+      </div>
+    </div>
+  </div>
+
+  {% if form.non_field_errors %}
+    <div class="mt-4 flash flash-error">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  <div class="mt-8 flex items-center justify-between gap-4">
+    <a href="{% url 'home' %}" class="btn btn-ghost">{% trans "Save & exit" %}</a>
+    <button type="submit" class="btn btn-primary btn-lg">
+      {% trans "Continue" %}
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+</form>
+{% endblock %}

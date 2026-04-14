@@ -43,8 +43,16 @@ def test_explicit_duplicate_slug_raises():
 # Persistence normalisations
 # ---------------------------------------------------------------------------
 def test_currency_code_uppercased_on_save():
-    listing = ListingFactory(currency_code="gbp")
-    assert listing.currency_code == "GBP"
+    """Validates the model's normalisation rather than the default. We pass
+    a non-EUR code to prove the upper-casing applies to *any* code."""
+    listing = ListingFactory(currency_code="usd")
+    assert listing.currency_code == "USD"
+
+
+def test_currency_code_default_is_eur():
+    """Default for a freshly-built listing is now EUR after M8.5."""
+    from apps.listings.models import Listing
+    assert Listing._meta.get_field("currency_code").default == "EUR"
 
 
 def test_str_returns_title_en():

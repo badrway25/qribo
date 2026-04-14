@@ -306,8 +306,120 @@ CATEGORIES: list[dict] = [
             ("accommodation-for-guests", "Accommodation for guests", "إقامة الضيوف",
              "Hébergement des invités", "Alloggio per gli ospiti",
              "Alojamiento para invitados"),
+            # -- M8.7 addition: Hajj / Umrah practical kit
+            ("umrah-essentials", "Umrah essentials", "مستلزمات العمرة",
+             "Essentiels pour la Omra", "Essenziali per la Umrah",
+             "Esenciales para la Umra"),
+            ("hajj-essentials", "Hajj essentials", "مستلزمات الحج",
+             "Essentiels pour le Hajj", "Essenziali per il Hajj",
+             "Esenciales para el Hayy"),
         ],
     },
+    # -- M8.7: Islamic books — a new top-level category, with deep sub-tree --
+    {
+        "parent": ("islamic-books", "Islamic Books", "كتب إسلامية",
+                   "Livres islamiques", "Libri islamici", "Libros islámicos"),
+        "applies_to": Category.AppliesTo.PRODUCT,
+        "children": [
+            ("kids-islamic-books", "Children's Islamic books", "كتب إسلامية للأطفال",
+             "Livres islamiques pour enfants", "Libri islamici per bambini",
+             "Libros islámicos infantiles"),
+            ("quran-stories", "Quran stories", "قصص القرآن",
+             "Histoires du Coran", "Storie del Corano",
+             "Historias del Corán"),
+            ("prophet-stories", "Prophet stories", "قصص الأنبياء",
+             "Histoires des Prophètes", "Storie dei Profeti",
+             "Historias de los Profetas"),
+            ("ramadan-activity-books", "Ramadan & Eid activity books",
+             "كتب أنشطة رمضان والعيد",
+             "Cahiers d'activités Ramadan et Aïd",
+             "Quaderni di attività per Ramadan ed Eid",
+             "Libros de actividades de Ramadán y Eid"),
+            ("qaida-arabic-alphabet", "Qaida & Arabic alphabet",
+             "القاعدة وحروف العربية",
+             "Qaïda et alphabet arabe", "Qaida e alfabeto arabo",
+             "Qaida y alfabeto árabe"),
+            ("dua-salah-learning", "Learning duas & salah",
+             "تعلم الأدعية والصلاة",
+             "Apprentissage des doua et de la salat",
+             "Apprendere du'a e salah",
+             "Aprender duas y salat"),
+        ],
+    },
+    # -- M8.7: Prayer essentials — devotional products for daily life --
+    {
+        "parent": ("prayer-essentials-cat", "Prayer Essentials", "مستلزمات الصلاة",
+                   "Essentiels de la prière", "Essenziali per la preghiera",
+                   "Esenciales para la oración"),
+        "applies_to": Category.AppliesTo.PRODUCT,
+        "children": [
+            ("prayer-rugs", "Prayer rugs", "سجادات الصلاة",
+             "Tapis de prière", "Tappeti da preghiera",
+             "Alfombras de oración"),
+            ("prayer-clothes", "Prayer clothes", "ملابس الصلاة",
+             "Vêtements de prière", "Abiti per la preghiera",
+             "Ropa para la oración"),
+            ("tasbih-dhikr", "Tasbih & dhikr beads",
+             "سبحة وأدوات الذكر",
+             "Tasbih et grains de dhikr",
+             "Tasbih e grani di dhikr",
+             "Tasbih y cuentas de dhikr"),
+            ("quran-holders-rehal", "Qur'an holders / Rehal",
+             "حوامل القرآن / رحل",
+             "Porte-Coran / Rehal", "Portacorano / Rehal",
+             "Atriles para el Corán / Rehal"),
+            ("islamic-gift-sets", "Islamic gift sets",
+             "أطقم هدايا إسلامية",
+             "Coffrets cadeaux islamiques",
+             "Set regalo islamici",
+             "Cajas de regalo islámicas"),
+        ],
+    },
+]
+
+
+# ---------------------------------------------------------------------------
+# M8.7: New children added to *existing* parents. Kept separate from the
+# main CATEGORIES list above so the existing seed remains stable + readable.
+# Each entry: (parent_slug, child_tuple).
+# ---------------------------------------------------------------------------
+ADDITIONAL_CATEGORY_CHILDREN: list[tuple[str, tuple]] = [
+    # Events & Entertainment — imam services + prayer-space setup
+    ("events-and-entertainment", (
+        "imam-officiant-services", "Imam / Officiant services",
+        "خدمات الإمامة والعقد",
+        "Services d'imam et d'officiant",
+        "Servizi di imam e officiante",
+        "Servicios de imán y oficiante",
+    )),
+    ("events-and-entertainment", (
+        "prayer-space-setup", "Prayer-space setup", "تجهيز فضاءات الصلاة",
+        "Aménagement d'espaces de prière",
+        "Allestimento di spazi di preghiera",
+        "Adecuación de espacios de oración",
+    )),
+    ("events-and-entertainment", (
+        "event-signage", "Event signage & calligraphy",
+        "لافتات الفعاليات والخط",
+        "Signalétique et calligraphie événementielles",
+        "Cartellonistica e calligrafia per eventi",
+        "Señalización y caligrafía para eventos",
+    )),
+    # Food & Catering — explicit dessert-table specialists
+    ("food-and-catering", (
+        "dessert-table-specialists", "Dessert table specialists",
+        "متخصصو طاولات الحلويات",
+        "Spécialistes des tables de desserts",
+        "Specialisti di tavole di dolci",
+        "Especialistas en mesas de postres",
+    )),
+    # Clothing & Attire — kids' modest wear + accessories
+    ("clothing-and-attire", (
+        "kids-modest-wear", "Children's modest wear", "ملابس محتشمة للأطفال",
+        "Mode pudique pour enfants",
+        "Moda modesta per bambini",
+        "Moda modesta para niños",
+    )),
 ]
 
 
@@ -395,4 +507,29 @@ class Command(BaseCommand):
                 )
                 created += int(child_created)
                 updated += int(not child_created)
+        # ---- M8.7: extra children attached to existing parents.
+        # We resolve the parent by slug (must already have been seeded above)
+        # and inherit its ``applies_to``. Ordered after the parent's existing
+        # children — order is stable across runs because the additions list
+        # itself is stable.
+        for parent_slug, (slug, en, ar, fr, it, es) in ADDITIONAL_CATEGORY_CHILDREN:
+            try:
+                parent = Category.objects.get(slug=parent_slug)
+            except Category.DoesNotExist:
+                # Skip if the parent isn't seeded — keeps the migration
+                # robust for partial datasets.
+                continue
+            sibling_count = parent.children.count()
+            _, child_created = Category.objects.update_or_create(
+                slug=slug,
+                defaults={
+                    **_fields(en, ar, fr, it, es),
+                    "parent": parent,
+                    "applies_to": parent.applies_to,
+                    "order": sibling_count,
+                    "is_active": True,
+                },
+            )
+            created += int(child_created)
+            updated += int(not child_created)
         return created, updated

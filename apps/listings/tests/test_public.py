@@ -45,13 +45,14 @@ def test_public_detail_visibility_matrix(client, listing_state, provider_state, 
 
 
 def test_public_detail_renders_core_fields(client):
+    # Factory default is EUR (M8.5 standardisation); render with the € symbol.
     listing = _publish(ListingFactory(title_en="Premium Nikah Catering", price_amount=500))
     resp = client.get(listing.get_absolute_url())
     assert resp.status_code == 200
     assert b"Premium Nikah Catering" in resp.content
     assert listing.provider.business_name.encode() in resp.content
-    # display_price renders GBP as a £ symbol with the trailing .00 trimmed.
-    assert "£500".encode() in resp.content
+    # display_price renders EUR as a € symbol with the trailing .00 trimmed.
+    assert "€500".encode() in resp.content
 
 
 def test_public_detail_404_for_unknown_slug(client):

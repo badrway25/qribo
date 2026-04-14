@@ -31,6 +31,6 @@ class QuoteRequestFactory(factory.django.DjangoModelFactory):
     customer_phone = ""
     preferred_contact_method = QuoteRequest.ContactMethod.EMAIL
     flexible_date = True
-    currency_code = "GBP"
+    currency_code = "EUR"
     message = factory.Faker("paragraph")
     status = QuoteRequest.Status.NEW

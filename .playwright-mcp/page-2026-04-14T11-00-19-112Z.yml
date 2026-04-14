@@ -1,0 +1,98 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Tableau de bord" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "Mes annonces" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Rechercher
+            - searchbox "Rechercher" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "fr" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: fr
+            - img [ref=e29]
+          - link "Mon compte" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Déconnexion" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - img [ref=e38]
+      - generic [ref=e41]:
+        - navigation "Breadcrumb" [ref=e42]:
+          - list [ref=e43]:
+            - listitem [ref=e44]:
+              - link "Catégories" [ref=e45] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e46]:
+              - img [ref=e47]
+            - listitem [ref=e49]: Livres islamiques
+        - generic [ref=e50]:
+          - generic [ref=e51]: Produits
+          - heading "Livres islamiques" [level=1] [ref=e52]
+    - generic [ref=e53]:
+      - heading "Sous-catégories" [level=2] [ref=e55]
+      - list [ref=e56]:
+        - listitem [ref=e57]:
+          - link "Livres islamiques pour enfants" [ref=e58] [cursor=pointer]:
+            - /url: /categories/kids-islamic-books/
+        - listitem [ref=e59]:
+          - link "Histoires du Coran" [ref=e60] [cursor=pointer]:
+            - /url: /categories/quran-stories/
+        - listitem [ref=e61]:
+          - link "Histoires des Prophètes" [ref=e62] [cursor=pointer]:
+            - /url: /categories/prophet-stories/
+        - listitem [ref=e63]:
+          - link "Cahiers d'activités Ramadan et Aïd" [ref=e64] [cursor=pointer]:
+            - /url: /categories/ramadan-activity-books/
+        - listitem [ref=e65]:
+          - link "Qaïda et alphabet arabe" [ref=e66] [cursor=pointer]:
+            - /url: /categories/qaida-arabic-alphabet/
+        - listitem [ref=e67]:
+          - link "Apprentissage des doua et de la salat" [ref=e68] [cursor=pointer]:
+            - /url: /categories/dua-salah-learning/
+    - generic [ref=e69]:
+      - heading "Prestataires et annonces" [level=2] [ref=e71]
+      - generic [ref=e73]:
+        - img [ref=e75]
+        - heading "Des annonces arrivent." [level=3] [ref=e77]
+        - paragraph [ref=e78]: Les prestataires publieront bientôt dans cette catégorie. Parcourez les événements ou catégories liées en attendant.
+  - contentinfo [ref=e79]:
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - generic [ref=e82]:
+          - generic [ref=e83]:
+            - img [ref=e85]
+            - generic [ref=e87]: Souk
+          - paragraph [ref=e88]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e89]:
+          - heading "Découvrir" [level=3] [ref=e90]
+          - list [ref=e91]:
+            - listitem [ref=e92]:
+              - link "Événements" [ref=e93] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e94]:
+              - link "Catégories" [ref=e95] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e96]:
+          - heading "Pour les prestataires" [level=3] [ref=e97]
+          - list [ref=e98]:
+            - listitem [ref=e99]:
+              - link "Tableau de bord" [ref=e100] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e101]:
+        - paragraph [ref=e102]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e103]: Construit avec soin pour la famille, la foi et la communauté.

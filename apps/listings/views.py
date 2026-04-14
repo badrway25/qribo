@@ -52,6 +52,20 @@ class DashboardListingListView(ProviderRequiredMixin, ListView):
             .order_by("-updated_at")
         )
 
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        # Attach a lightweight "publish readiness" payload per listing so the
+        # list can show blockers inline without re-running can_publish() in
+        # the template. We only compute for DRAFT rows — published/archived
+        # already cleared the gate.
+        readiness: dict[int, dict] = {}
+        for listing in ctx["listings"]:
+            if listing.state == Listing.State.DRAFT:
+                ok, reasons = listing.can_publish()
+                readiness[listing.pk] = {"ok": ok, "reasons": reasons}
+        ctx["publish_readiness"] = readiness
+        return ctx
+
 
 class _ListingFormMixin:
     """Shared form+formset plumbing for create and update."""

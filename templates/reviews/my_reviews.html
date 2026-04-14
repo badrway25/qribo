@@ -22,7 +22,7 @@
               <p class="text-xs uppercase tracking-widest text-ink-400">{{ review.created_at|date:"j M Y" }}</p>
               <h2 class="mt-1 font-display text-base font-semibold text-ink-900 truncate">
                 {% if review.listing %}
-                  <a href="{{ review.listing.get_absolute_url }}" class="hover:text-primary-700">{{ review.listing.title_en }}</a>
+                  <a href="{{ review.listing.get_absolute_url }}" class="hover:text-primary-700">{{ review.listing.title }}</a>
                 {% else %}
                   <a href="{{ review.provider.get_absolute_url }}" class="hover:text-primary-700">{{ review.provider.business_name }}</a>
                 {% endif %}

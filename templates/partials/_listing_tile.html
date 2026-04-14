@@ -25,7 +25,8 @@
       <p class="mt-1 text-sm text-ink-500 truncate">{{ listing.provider.business_name }}</p>
     {% endif %}
     {% if listing.has_price %}
-      <p class="mt-2 text-sm font-semibold text-ink-900">{{ listing.display_price }}</p>
+      {# bdi isolates the LTR price from surrounding Arabic/RTL provider text. #}
+      <p class="mt-2 text-sm font-semibold text-ink-900"><bdi>{{ listing.display_price }}</bdi></p>
     {% else %}
       <p class="mt-2 text-sm text-ink-400">{% trans "Contact for quote" %}</p>
     {% endif %}

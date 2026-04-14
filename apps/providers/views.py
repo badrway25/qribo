@@ -1,12 +1,18 @@
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.messages.views import SuccessMessageMixin
-from django.http import Http404, HttpResponseRedirect
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect
-from django.urls import reverse_lazy
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
-from django.views.generic import CreateView, DetailView, TemplateView
+from django.views import View
+from django.views.generic import DetailView, TemplateView
 
-from .forms import ProviderOnboardingForm
+from .forms import (
+    StepBusinessForm,
+    StepContactForm,
+    StepFirstListingForm,
+    StepFocusForm,
+)
 from .models import ProviderProfile
 
 
@@ -18,14 +24,21 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
     """Provider dashboard shell.
 
     Logged-in users without a ``ProviderProfile`` are redirected to the
-    onboarding flow — that's the expected entry path for M3.
+    onboarding wizard. Users mid-wizard are also redirected so they don't
+    land on an empty dashboard.
     """
 
     template_name = "providers/dashboard.html"
 
     def dispatch(self, request, *args, **kwargs):
-        if request.user.is_authenticated and _user_profile(request) is None:
-            return redirect("providers:onboarding")
+        if request.user.is_authenticated:
+            profile = _user_profile(request)
+            if profile is None:
+                return redirect("providers:onboarding")
+            if not profile.is_onboarded:
+                # Resume wizard instead of letting them land on a half-built
+                # dashboard.
+                return redirect("providers:onboarding")
         return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
@@ -39,6 +52,8 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
         ctx = super().get_context_data(**kwargs)
         profile = self.request.user.provider_profile
         ctx["profile"] = profile
+        ctx["completeness"] = profile.completeness()
+        ctx["next_action"] = profile.next_action_hint()
 
         state_counts = dict(
             Listing.objects.filter(provider=profile)
@@ -63,9 +78,6 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
             ),
         }
 
-        # Inline previews — latest 2 of each stream. Keeps the dashboard
-        # operational ("what needs my attention?") instead of just
-        # navigational.
         ctx["recent_inquiries"] = list(
             Inquiry.objects.filter(provider=profile)
             .select_related("customer", "listing")
@@ -86,28 +98,284 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
         return ctx
 
 
-class ProviderOnboardingView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
-    model = ProviderProfile
-    form_class = ProviderOnboardingForm
-    template_name = "providers/onboarding.html"
-    success_url = reverse_lazy("providers:dashboard")
-    success_message = _(
-        "Your provider profile was submitted and is pending review."
-    )
+# ---------------------------------------------------------------------------
+# Onboarding wizard.
+#
+# Design: each step owns its URL, but the *entry point* `providers:onboarding`
+# routes to the right step so the wizard is resumable. We persist progress
+# directly on ``ProviderProfile.onboarding_step`` so a browser restart or a
+# bookmark-and-come-back-later just continues where the user left off.
+# ---------------------------------------------------------------------------
+
+STEP_META = [
+    {
+        "number": 1,
+        "url_name": "providers:onboarding_business",
+        "eyebrow": _("Step 1 of 5"),
+        "title": _("Business basics"),
+        "description": _("Tell us the name customers will see and a short story about your craft."),
+    },
+    {
+        "number": 2,
+        "url_name": "providers:onboarding_focus",
+        "eyebrow": _("Step 2 of 5"),
+        "title": _("What you serve"),
+        "description": _("Pick the events and categories where you shine — we'll surface you there."),
+    },
+    {
+        "number": 3,
+        "url_name": "providers:onboarding_contact",
+        "eyebrow": _("Step 3 of 5"),
+        "title": _("Contact details"),
+        "description": _("How customers reach you. Email and phone are required; WhatsApp and Instagram are a nice touch."),
+    },
+    {
+        "number": 4,
+        "url_name": "providers:onboarding_listing",
+        "eyebrow": _("Step 4 of 5"),
+        "title": _("Your first listing"),
+        "description": _("A strong first listing makes approval easier. One photo and a few lines is enough to start — you can polish it later."),
+    },
+    {
+        "number": 5,
+        "url_name": "providers:onboarding_review",
+        "eyebrow": _("Step 5 of 5"),
+        "title": _("Review & submit"),
+        "description": _("A quick scan of everything you've entered. Submit when you're ready."),
+    },
+]
+
+
+def _step_meta(current: int) -> dict:
+    """Return a step-meta dict with ``is_current`` and ``is_done`` flags."""
+    return {
+        "current": current,
+        "total": ProviderProfile.ONBOARDING_TOTAL_STEPS,
+        "steps": [
+            {**s, "is_current": s["number"] == current, "is_done": s["number"] < current}
+            for s in STEP_META
+        ],
+    }
+
+
+class OnboardingEntryView(LoginRequiredMixin, View):
+    """Route users to the right step based on their current progress."""
+
+    def get(self, request, *args, **kwargs):
+        profile = _user_profile(request)
+        if profile is None:
+            return redirect("providers:onboarding_business")
+        if profile.is_onboarded:
+            return redirect("providers:dashboard")
+        # Resume: step numbers are 1-indexed; completed-step field tracks how
+        # many we've finished. Next step is step+1 (bounded by total).
+        next_step = min(
+            profile.onboarding_step + 1, ProviderProfile.ONBOARDING_TOTAL_STEPS
+        )
+        target = STEP_META[next_step - 1]["url_name"]
+        return redirect(target)
+
+
+class _StepViewMixin(LoginRequiredMixin):
+    """Common plumbing for wizard steps.
+
+    Each subclass declares ``step_number`` (1-5), ``form_class`` (for steps 1-4),
+    and ``template_name``. Shared context carries the step-meta for the
+    progress bar partial.
+    """
+
+    step_number: int = 0
+    template_name: str = "providers/onboarding/step.html"
+    form_class = None
+
+    # Steps 2+ need a profile to bind to. Step 1 creates one on success.
+    requires_profile: bool = True
+
+    def get_profile(self, request) -> ProviderProfile | None:
+        return _user_profile(request)
 
     def dispatch(self, request, *args, **kwargs):
-        # If the user already has a provider profile, there's nothing to
-        # onboard — send them to the dashboard.
-        if request.user.is_authenticated and _user_profile(request) is not None:
+        if not request.user.is_authenticated:
+            return super().dispatch(request, *args, **kwargs)
+        profile = self.get_profile(request)
+        if self.requires_profile and profile is None:
+            return redirect("providers:onboarding_business")
+        if profile and profile.is_onboarded:
             return redirect("providers:dashboard")
         return super().dispatch(request, *args, **kwargs)
 
-    def form_valid(self, form) -> HttpResponseRedirect:
-        form.instance.user = self.request.user
-        # New profiles always start at PENDING; the model default enforces it,
-        # but we pin it explicitly for clarity.
-        form.instance.verification_state = ProviderProfile.VerificationState.PENDING
-        return super().form_valid(form)
+    def get_context(self, form=None, extra=None):
+        meta = STEP_META[self.step_number - 1]
+        ctx = {
+            "profile": self.get_profile(self.request),
+            "step": _step_meta(self.step_number),
+            "step_eyebrow": meta["eyebrow"],
+            "step_title": meta["title"],
+            "step_description": meta["description"],
+            "form": form,
+        }
+        if extra:
+            ctx.update(extra)
+        return ctx
+
+    def mark_step_done(self, profile: ProviderProfile) -> None:
+        """Bump ``onboarding_step`` forward if this step is the next unfinished one."""
+        if profile.onboarding_step < self.step_number:
+            profile.onboarding_step = self.step_number
+            profile.save(update_fields=["onboarding_step", "updated_at"])
+
+
+class StepBusinessView(_StepViewMixin, View):
+    step_number = 1
+    template_name = "providers/onboarding/step_business.html"
+    form_class = StepBusinessForm
+    requires_profile = False
+
+    def get(self, request):
+        profile = self.get_profile(request)
+        form = self.form_class(instance=profile)
+        return self._render(form)
+
+    def post(self, request):
+        profile = self.get_profile(request)
+        form = self.form_class(request.POST, instance=profile)
+        if form.is_valid():
+            created = profile is None
+            instance = form.save(commit=False)
+            if created:
+                instance.user = request.user
+                instance.verification_state = ProviderProfile.VerificationState.PENDING
+            instance.save()
+            self.mark_step_done(instance)
+            return redirect("providers:onboarding_focus")
+        return self._render(form)
+
+    def _render(self, form):
+        from django.template.response import TemplateResponse
+
+        return TemplateResponse(self.request, self.template_name, self.get_context(form=form))
+
+
+class StepFocusView(_StepViewMixin, View):
+    step_number = 2
+    template_name = "providers/onboarding/step_focus.html"
+    form_class = StepFocusForm
+
+    def get(self, request):
+        profile = self.get_profile(request)
+        form = self.form_class(instance=profile)
+        return self._render(form)
+
+    def post(self, request):
+        profile = self.get_profile(request)
+        form = self.form_class(request.POST, instance=profile)
+        if form.is_valid():
+            form.save()
+            self.mark_step_done(profile)
+            return redirect("providers:onboarding_contact")
+        return self._render(form)
+
+    def _render(self, form):
+        from django.template.response import TemplateResponse
+
+        return TemplateResponse(self.request, self.template_name, self.get_context(form=form))
+
+
+class StepContactView(_StepViewMixin, View):
+    step_number = 3
+    template_name = "providers/onboarding/step_contact.html"
+    form_class = StepContactForm
+
+    def get(self, request):
+        profile = self.get_profile(request)
+        form = self.form_class(instance=profile)
+        return self._render(form)
+
+    def post(self, request):
+        profile = self.get_profile(request)
+        form = self.form_class(request.POST, instance=profile)
+        if form.is_valid():
+            form.save()
+            self.mark_step_done(profile)
+            return redirect("providers:onboarding_listing")
+        return self._render(form)
+
+    def _render(self, form):
+        from django.template.response import TemplateResponse
+
+        return TemplateResponse(self.request, self.template_name, self.get_context(form=form))
+
+
+class StepListingView(_StepViewMixin, View):
+    step_number = 4
+    template_name = "providers/onboarding/step_listing.html"
+    form_class = StepFirstListingForm
+
+    def get(self, request):
+        profile = self.get_profile(request)
+        initial = {
+            "events": list(profile.events_served.values_list("pk", flat=True)),
+            "categories": list(profile.categories_served.values_list("pk", flat=True)),
+        }
+        form = self.form_class(initial=initial)
+        return self._render(form, profile)
+
+    def post(self, request):
+        profile = self.get_profile(request)
+        # ``request.POST`` without FILES would silently drop the image; bind
+        # both so the form sees the upload.
+        form = self.form_class(request.POST, request.FILES)
+        if form.is_valid():
+            form.save(provider=profile)
+            self.mark_step_done(profile)
+            return redirect("providers:onboarding_review")
+        return self._render(form, profile)
+
+    def _render(self, form, profile):
+        from django.template.response import TemplateResponse
+
+        # Allow "skip for now" in the template — the provider can still
+        # reach step 5 without a listing, though it's less compelling.
+        existing_listings = list(profile.listings.all()[:3])
+        return TemplateResponse(
+            self.request,
+            self.template_name,
+            self.get_context(form=form, extra={"existing_listings": existing_listings}),
+        )
+
+
+class StepReviewView(_StepViewMixin, View):
+    step_number = 5
+    template_name = "providers/onboarding/step_review.html"
+    form_class = None
+
+    def get(self, request):
+        return self._render(request)
+
+    def post(self, request):
+        profile = self.get_profile(request)
+        profile.onboarding_step = ProviderProfile.ONBOARDING_COMPLETE
+        profile.save(update_fields=["onboarding_step", "updated_at"])
+        messages.success(
+            request,
+            _(
+                "Thanks — your provider profile is submitted. We'll notify you as soon as it's approved."
+            ),
+        )
+        return redirect("providers:dashboard")
+
+    def _render(self, request):
+        from django.template.response import TemplateResponse
+
+        profile = self.get_profile(request)
+        extra = {
+            "latest_listing": profile.listings.order_by("-created_at").first(),
+            "events_served": profile.events_served.all(),
+            "categories_served": profile.categories_served.all(),
+        }
+        return TemplateResponse(
+            request, self.template_name, self.get_context(extra=extra)
+        )
 
 
 class ProviderPublicDetailView(DetailView):
@@ -128,7 +396,6 @@ class ProviderPublicDetailView(DetailView):
         return profile
 
     def get_context_data(self, **kwargs):
-        # Local imports to avoid providers ↔ {listings, reviews} cycles.
         from apps.listings.models import Listing
         from apps.reviews.models import Review
         from apps.reviews.views import published_reviews_for_provider, review_summary

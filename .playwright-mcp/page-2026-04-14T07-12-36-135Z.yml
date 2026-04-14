@@ -1,0 +1,125 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Cerca
+            - searchbox "Cerca" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "it" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: it
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Annulla l'accesso" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - img [ref=e38]
+      - generic [ref=e41]:
+        - navigation "Breadcrumb" [ref=e42]:
+          - list [ref=e43]:
+            - listitem [ref=e44]:
+              - link "Events" [ref=e45] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e46]:
+              - img [ref=e47]
+            - listitem [ref=e49]: Matrimonio
+        - generic [ref=e50]:
+          - generic [ref=e51]: Event hub
+          - heading "Matrimonio" [level=1] [ref=e52]
+    - generic [ref=e53]:
+      - heading "Specific events in this hub" [level=2] [ref=e55]
+      - list [ref=e56]:
+        - listitem [ref=e57]:
+          - link "Nikah" [ref=e58] [cursor=pointer]:
+            - /url: /events/nikah/
+        - listitem [ref=e59]:
+          - link "Walima" [ref=e60] [cursor=pointer]:
+            - /url: /events/walima/
+        - listitem [ref=e61]:
+          - link "Serata dell'henné (Matrimonio)" [ref=e62] [cursor=pointer]:
+            - /url: /events/henna-night-wedding/
+        - listitem [ref=e63]:
+          - link "Regali pre-matrimonio" [ref=e64] [cursor=pointer]:
+            - /url: /events/pre-wedding-gifts/
+    - generic [ref=e65]:
+      - heading "Providers and listings" [level=2] [ref=e67]
+      - generic [ref=e69]:
+        - link "Signature Walima Catering Service Traiteur walima signature Dar al-Walima Catering £45 View listing" [ref=e70] [cursor=pointer]:
+          - /url: /listings/demo-walima-signature/
+          - generic [ref=e71]:
+            - img "Signature Walima Catering" [ref=e72]
+            - generic [ref=e73]: Service
+          - generic [ref=e74]:
+            - heading "Traiteur walima signature" [level=3] [ref=e75]
+            - paragraph [ref=e76]: Dar al-Walima Catering
+            - paragraph [ref=e77]: £45
+            - generic [ref=e78]:
+              - text: View listing
+              - img [ref=e79]
+        - link "Bridal Henna Artistry image 1 Service Bridal Henna Artistry Henna Atelier Noor £250 View listing" [ref=e81] [cursor=pointer]:
+          - /url: /listings/qa-bridal-henna/
+          - generic [ref=e82]:
+            - img "Bridal Henna Artistry image 1" [ref=e83]
+            - generic [ref=e84]: Service
+          - generic [ref=e85]:
+            - heading "Bridal Henna Artistry" [level=3] [ref=e86]
+            - paragraph [ref=e87]: Henna Atelier Noor
+            - paragraph [ref=e88]: £250
+            - generic [ref=e89]:
+              - text: View listing
+              - img [ref=e90]
+        - link "Signature Walima Catering image 1 Service Signature Walima Catering Dar al-Walima Catering £1250 View listing" [ref=e92] [cursor=pointer]:
+          - /url: /listings/qa-walima-premium/
+          - generic [ref=e93]:
+            - img "Signature Walima Catering image 1" [ref=e94]
+            - generic [ref=e95]: Service
+          - generic [ref=e96]:
+            - heading "Signature Walima Catering" [level=3] [ref=e97]
+            - paragraph [ref=e98]: Dar al-Walima Catering
+            - paragraph [ref=e99]: £1250
+            - generic [ref=e100]:
+              - text: View listing
+              - img [ref=e101]
+  - contentinfo [ref=e103]:
+    - generic [ref=e104]:
+      - generic [ref=e105]:
+        - generic [ref=e106]:
+          - generic [ref=e107]:
+            - img [ref=e109]
+            - generic [ref=e111]: Souk
+          - paragraph [ref=e112]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e113]:
+          - heading "Browse" [level=3] [ref=e114]
+          - list [ref=e115]:
+            - listitem [ref=e116]:
+              - link "Events" [ref=e117] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e118]:
+              - link "Categories" [ref=e119] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e120]:
+          - heading "For providers" [level=3] [ref=e121]
+          - list [ref=e122]:
+            - listitem [ref=e123]:
+              - link "Provider dashboard" [ref=e124] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e125]:
+        - paragraph [ref=e126]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e127]: Built with care for family, faith, and community.

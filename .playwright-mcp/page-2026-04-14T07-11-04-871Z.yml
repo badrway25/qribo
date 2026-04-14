@@ -1,0 +1,96 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Cerca
+            - searchbox "Cerca" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "it" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: it
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Annulla l'accesso" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]:
+        - generic [ref=e39]: For providers
+        - heading "My listings" [level=1] [ref=e40]
+        - paragraph [ref=e41]: Draft, publish, and manage the services and products you offer.
+      - generic "Available once your provider profile is approved." [ref=e42]:
+        - img [ref=e43]
+        - text: New listing — awaiting approval
+    - generic [ref=e47]:
+      - img [ref=e48]
+      - generic [ref=e51]: Your provider profile is awaiting approval. You can prepare drafts here, but creating and publishing new listings unlocks once you're approved.
+    - article [ref=e54]:
+      - link "Draft Product" [ref=e55] [cursor=pointer]:
+        - /url: /dashboard/listings/walima-signature-collection/edit/
+        - img [ref=e57]
+        - generic [ref=e61]:
+          - generic [ref=e62]: Draft
+          - generic [ref=e63]: Product
+      - generic [ref=e64]:
+        - heading "Walima Signature Collection" [level=2] [ref=e65]
+        - paragraph [ref=e66]: walima-signature-collection
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - term [ref=e69]: Images
+            - definition [ref=e70]: "0"
+          - generic [ref=e71]:
+            - term [ref=e72]: Updated
+            - definition [ref=e73]: 14 Apr
+        - generic [ref=e74]:
+          - paragraph [ref=e75]: Before publish
+          - list [ref=e76]:
+            - listitem [ref=e77]:
+              - img [ref=e78]
+              - generic [ref=e80]: Provider must be approved before publishing.
+            - listitem [ref=e81]:
+              - img [ref=e82]
+              - generic [ref=e84]: Add at least one image.
+        - link "Modifica" [ref=e86] [cursor=pointer]:
+          - /url: /dashboard/listings/walima-signature-collection/edit/
+  - contentinfo [ref=e87]:
+    - generic [ref=e88]:
+      - generic [ref=e89]:
+        - generic [ref=e90]:
+          - generic [ref=e91]:
+            - img [ref=e93]
+            - generic [ref=e95]: Souk
+          - paragraph [ref=e96]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e97]:
+          - heading "Browse" [level=3] [ref=e98]
+          - list [ref=e99]:
+            - listitem [ref=e100]:
+              - link "Events" [ref=e101] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e102]:
+              - link "Categories" [ref=e103] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e104]:
+          - heading "For providers" [level=3] [ref=e105]
+          - list [ref=e106]:
+            - listitem [ref=e107]:
+              - link "Provider dashboard" [ref=e108] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e109]:
+        - paragraph [ref=e110]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e111]: Built with care for family, faith, and community.

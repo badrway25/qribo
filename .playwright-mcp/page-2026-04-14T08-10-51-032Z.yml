@@ -1,0 +1,642 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Cerca
+            - searchbox "Cerca" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "it" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: it
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Annulla l'accesso" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - generic [ref=e37]: Cerca
+      - heading "Browse all listings" [level=1] [ref=e38]
+      - paragraph [ref=e39]: 8 risultati
+      - generic [ref=e40]:
+        - generic [ref=e41]: "Filters:"
+        - link "Antwerp" [ref=e42] [cursor=pointer]:
+          - /url: "?"
+          - generic [ref=e43]: Antwerp
+          - img [ref=e44]
+      - generic [ref=e48]:
+        - searchbox "Search query" [ref=e49]
+        - button "Cerca" [ref=e50] [cursor=pointer]
+    - generic [ref=e52]:
+      - complementary [ref=e53]:
+        - generic [ref=e54]:
+          - generic [ref=e55]:
+            - button "Type" [ref=e56] [cursor=pointer]:
+              - heading "Type" [level=2] [ref=e57]
+              - img [ref=e58]
+            - list [ref=e60]:
+              - listitem [ref=e61]:
+                - link "Product 1" [ref=e62] [cursor=pointer]:
+                  - /url: "?city=antwerp&type=product"
+                  - generic [ref=e63]: Product
+                  - generic [ref=e65]: "1"
+              - listitem [ref=e66]:
+                - link "Service 1" [ref=e67] [cursor=pointer]:
+                  - /url: "?city=antwerp&type=service"
+                  - generic [ref=e68]: Service
+                  - generic [ref=e70]: "1"
+              - listitem [ref=e71]:
+                - link "Hybrid 0" [ref=e72] [cursor=pointer]:
+                  - /url: "?city=antwerp&type=hybrid"
+                  - generic [ref=e73]: Hybrid
+                  - generic [ref=e75]: "0"
+          - generic [ref=e76]:
+            - button "Events" [ref=e77] [cursor=pointer]:
+              - heading "Events" [level=2] [ref=e78]
+              - img [ref=e79]
+            - list [ref=e81]:
+              - listitem [ref=e82]:
+                - link "Nascita e famiglia 0" [ref=e83] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=birth-and-family"
+                  - generic [ref=e86]: Nascita e famiglia
+                  - generic [ref=e87]: "0"
+              - listitem [ref=e88]:
+                - link "Fidanzamento 1" [ref=e89] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=engagement"
+                  - generic [ref=e92]: Fidanzamento
+                  - generic [ref=e93]: "1"
+              - listitem [ref=e94]:
+                - link "Matrimonio 1" [ref=e95] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=wedding"
+                  - generic [ref=e98]: Matrimonio
+                  - generic [ref=e99]: "1"
+              - listitem [ref=e100]:
+                - link "Ramadan 1" [ref=e101] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=ramadan"
+                  - generic [ref=e104]: Ramadan
+                  - generic [ref=e105]: "1"
+              - listitem [ref=e106]:
+                - link "Eid al-Fitr 1" [ref=e107] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=eid-al-fitr"
+                  - generic [ref=e110]: Eid al-Fitr
+                  - generic [ref=e111]: "1"
+              - listitem [ref=e112]:
+                - link "Eid al-Adha 0" [ref=e113] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=eid-al-adha"
+                  - generic [ref=e116]: Eid al-Adha
+                  - generic [ref=e117]: "0"
+              - listitem [ref=e118]:
+                - link "Comunità e ospiti 0" [ref=e119] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=community-and-guests"
+                  - generic [ref=e122]: Comunità e ospiti
+                  - generic [ref=e123]: "0"
+              - listitem [ref=e124]:
+                - link "Hajj e Umrah 0" [ref=e125] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=hajj-and-umrah"
+                  - generic [ref=e128]: Hajj e Umrah
+                  - generic [ref=e129]: "0"
+              - listitem [ref=e130]:
+                - link "Traguardi del Corano 0" [ref=e131] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=quran-milestones"
+                  - generic [ref=e134]: Traguardi del Corano
+                  - generic [ref=e135]: "0"
+              - listitem [ref=e136]:
+                - link "— Benvenuto al neonato 0" [ref=e137] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=newborn-welcome"
+                  - generic [ref=e140]: — Benvenuto al neonato
+                  - generic [ref=e141]: "0"
+              - listitem [ref=e142]:
+                - link "— Aqiqah 0" [ref=e143] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=aqiqah"
+                  - generic [ref=e146]: — Aqiqah
+                  - generic [ref=e147]: "0"
+              - listitem [ref=e148]:
+                - link "— Regali di Tahneek 0" [ref=e149] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=tahneek-gifts"
+                  - generic [ref=e152]: — Regali di Tahneek
+                  - generic [ref=e153]: "0"
+              - listitem [ref=e154]:
+                - link "— Khitbah 0" [ref=e155] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=khitbah"
+                  - generic [ref=e158]: — Khitbah
+                  - generic [ref=e159]: "0"
+              - listitem [ref=e160]:
+                - link "— Serata dell'henné (Fidanzamento) 0" [ref=e161] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=henna-night-engagement"
+                  - generic [ref=e164]: — Serata dell'henné (Fidanzamento)
+                  - generic [ref=e165]: "0"
+              - listitem [ref=e166]:
+                - link "— Nikah 1" [ref=e167] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=nikah"
+                  - generic [ref=e170]: — Nikah
+                  - generic [ref=e171]: "1"
+              - listitem [ref=e172]:
+                - link "— Walima 1" [ref=e173] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=walima"
+                  - generic [ref=e176]: — Walima
+                  - generic [ref=e177]: "1"
+              - listitem [ref=e178]:
+                - link "— Serata dell'henné (Matrimonio) 1" [ref=e179] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=henna-night-wedding"
+                  - generic [ref=e182]: — Serata dell'henné (Matrimonio)
+                  - generic [ref=e183]: "1"
+              - listitem [ref=e184]:
+                - link "— Regali pre-matrimonio 0" [ref=e185] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=pre-wedding-gifts"
+                  - generic [ref=e188]: — Regali pre-matrimonio
+                  - generic [ref=e189]: "0"
+              - listitem [ref=e190]:
+                - link "— Suhoor 1" [ref=e191] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=suhoor"
+                  - generic [ref=e194]: — Suhoor
+                  - generic [ref=e195]: "1"
+              - listitem [ref=e196]:
+                - link "— Iftar 1" [ref=e197] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=iftar"
+                  - generic [ref=e200]: — Iftar
+                  - generic [ref=e201]: "1"
+              - listitem [ref=e202]:
+                - link "— Decorazioni del Ramadan 0" [ref=e203] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=ramadan-decor"
+                  - generic [ref=e206]: — Decorazioni del Ramadan
+                  - generic [ref=e207]: "0"
+              - listitem [ref=e208]:
+                - link "— Regali del Ramadan 0" [ref=e209] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=ramadan-gifting"
+                  - generic [ref=e212]: — Regali del Ramadan
+                  - generic [ref=e213]: "0"
+              - listitem [ref=e214]:
+                - link "— Essenziali del Tarawih 0" [ref=e215] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=taraweeh-essentials"
+                  - generic [ref=e218]: — Essenziali del Tarawih
+                  - generic [ref=e219]: "0"
+              - listitem [ref=e220]:
+                - link "— Regali dell'Eid (Fitr) 0" [ref=e221] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=eid-gifts-fitr"
+                  - generic [ref=e224]: — Regali dell'Eid (Fitr)
+                  - generic [ref=e225]: "0"
+              - listitem [ref=e226]:
+                - link "— Abiti dell'Eid (Fitr) 0" [ref=e227] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=eid-outfits-fitr"
+                  - generic [ref=e230]: — Abiti dell'Eid (Fitr)
+                  - generic [ref=e231]: "0"
+              - listitem [ref=e232]:
+                - link "— Dolci dell'Eid 0" [ref=e233] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=eid-sweets"
+                  - generic [ref=e236]: — Dolci dell'Eid
+                  - generic [ref=e237]: "0"
+              - listitem [ref=e238]:
+                - link "— Decorazioni dell'Eid (Fitr) 0" [ref=e239] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=eid-decor-fitr"
+                  - generic [ref=e242]: — Decorazioni dell'Eid (Fitr)
+                  - generic [ref=e243]: "0"
+              - listitem [ref=e244]:
+                - link "— Qurbani / Udhiya 0" [ref=e245] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=qurbani-udhiya"
+                  - generic [ref=e248]: — Qurbani / Udhiya
+                  - generic [ref=e249]: "0"
+              - listitem [ref=e250]:
+                - link "— Regali dell'Eid (Adha) 0" [ref=e251] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=eid-gifts-adha"
+                  - generic [ref=e254]: — Regali dell'Eid (Adha)
+                  - generic [ref=e255]: "0"
+              - listitem [ref=e256]:
+                - link "— Abiti dell'Eid (Adha) 0" [ref=e257] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=eid-outfits-adha"
+                  - generic [ref=e260]: — Abiti dell'Eid (Adha)
+                  - generic [ref=e261]: "0"
+              - listitem [ref=e262]:
+                - link "— Catering per riunioni di famiglia 0" [ref=e263] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=family-gathering-catering"
+                  - generic [ref=e266]: — Catering per riunioni di famiglia
+                  - generic [ref=e267]: "0"
+              - listitem [ref=e268]:
+                - link "— Majlis / ricevimento 0" [ref=e269] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=majlis-hosting"
+                  - generic [ref=e272]: — Majlis / ricevimento
+                  - generic [ref=e273]: "0"
+              - listitem [ref=e274]:
+                - link "— Cene di gruppo 0" [ref=e275] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=dinner-gatherings"
+                  - generic [ref=e278]: — Cene di gruppo
+                  - generic [ref=e279]: "0"
+              - listitem [ref=e280]:
+                - link "— Accoglienza degli ospiti 0" [ref=e281] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=welcoming-guests"
+                  - generic [ref=e284]: — Accoglienza degli ospiti
+                  - generic [ref=e285]: "0"
+              - listitem [ref=e286]:
+                - link "— Preparazione al Hajj 0" [ref=e287] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=hajj-preparation"
+                  - generic [ref=e290]: — Preparazione al Hajj
+                  - generic [ref=e291]: "0"
+              - listitem [ref=e292]:
+                - link "— Preparazione alla Umrah 0" [ref=e293] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=umrah-preparation"
+                  - generic [ref=e296]: — Preparazione alla Umrah
+                  - generic [ref=e297]: "0"
+              - listitem [ref=e298]:
+                - link "— Celebrazione del ritorno 0" [ref=e299] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=homecoming-celebration"
+                  - generic [ref=e302]: — Celebrazione del ritorno
+                  - generic [ref=e303]: "0"
+              - listitem [ref=e304]:
+                - link "— Celebrazione del Khatm 0" [ref=e305] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=khatm-celebration"
+                  - generic [ref=e308]: — Celebrazione del Khatm
+                  - generic [ref=e309]: "0"
+              - listitem [ref=e310]:
+                - link "— Celebrazione dell'Hifz 0" [ref=e311] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=hifz-celebration"
+                  - generic [ref=e314]: — Celebrazione dell'Hifz
+                  - generic [ref=e315]: "0"
+              - listitem [ref=e316]:
+                - link "— Celebrazione dell'Ijazah 0" [ref=e317] [cursor=pointer]:
+                  - /url: "?city=antwerp&event=ijazah-celebration"
+                  - generic [ref=e320]: — Celebrazione dell'Ijazah
+                  - generic [ref=e321]: "0"
+          - generic [ref=e322]:
+            - button "Categories" [ref=e323] [cursor=pointer]:
+              - heading "Categories" [level=2] [ref=e324]
+              - img [ref=e325]
+            - list [ref=e327]:
+              - listitem [ref=e328]:
+                - link "Cibo e catering 1" [ref=e329] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=food-and-catering"
+                  - generic [ref=e332]: Cibo e catering
+                  - generic [ref=e333]: "1"
+              - listitem [ref=e334]:
+                - link "Bellezza e ornamento 1" [ref=e335] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=beauty-and-adornment"
+                  - generic [ref=e338]: Bellezza e ornamento
+                  - generic [ref=e339]: "1"
+              - listitem [ref=e340]:
+                - link "Abbigliamento e tenute 1" [ref=e341] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=clothing-and-attire"
+                  - generic [ref=e344]: Abbigliamento e tenute
+                  - generic [ref=e345]: "1"
+              - listitem [ref=e346]:
+                - link "Regali e ricordi 1" [ref=e347] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=gifts-and-keepsakes"
+                  - generic [ref=e350]: Regali e ricordi
+                  - generic [ref=e351]: "1"
+              - listitem [ref=e352]:
+                - link "Casa e decorazione 0" [ref=e353] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=home-and-decor"
+                  - generic [ref=e356]: Casa e decorazione
+                  - generic [ref=e357]: "0"
+              - listitem [ref=e358]:
+                - link "Eventi e intrattenimento 1" [ref=e359] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=events-and-entertainment"
+                  - generic [ref=e362]: Eventi e intrattenimento
+                  - generic [ref=e363]: "1"
+              - listitem [ref=e364]:
+                - link "Educazione e fede 0" [ref=e365] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=education-and-faith"
+                  - generic [ref=e368]: Educazione e fede
+                  - generic [ref=e369]: "0"
+              - listitem [ref=e370]:
+                - link "Viaggi e logistica 0" [ref=e371] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=travel-and-logistics"
+                  - generic [ref=e374]: Viaggi e logistica
+                  - generic [ref=e375]: "0"
+              - listitem [ref=e376]:
+                - link "— Dolci e dessert 1" [ref=e377] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=sweets-and-desserts"
+                  - generic [ref=e380]: — Dolci e dessert
+                  - generic [ref=e381]: "1"
+              - listitem [ref=e382]:
+                - link "— Catering completo 1" [ref=e383] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=full-catering"
+                  - generic [ref=e386]: — Catering completo
+                  - generic [ref=e387]: "1"
+              - listitem [ref=e388]:
+                - link "— Macelleria / carne Qurbani 0" [ref=e389] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=butchery-qurbani-meat"
+                  - generic [ref=e392]: — Macelleria / carne Qurbani
+                  - generic [ref=e393]: "0"
+              - listitem [ref=e394]:
+                - link "— Box per Iftar 0" [ref=e395] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=iftar-boxes"
+                  - generic [ref=e398]: — Box per Iftar
+                  - generic [ref=e399]: "0"
+              - listitem [ref=e400]:
+                - link "— Datteri e dispensa per Ramadan 0" [ref=e401] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=dates-and-ramadan-pantry"
+                  - generic [ref=e404]: — Datteri e dispensa per Ramadan
+                  - generic [ref=e405]: "0"
+              - listitem [ref=e406]:
+                - link "— Artisti dell'henné 1" [ref=e407] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=henna-artists"
+                  - generic [ref=e410]: — Artisti dell'henné
+                  - generic [ref=e411]: "1"
+              - listitem [ref=e412]:
+                - link "— Trucco da sposa 0" [ref=e413] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=bridal-makeup"
+                  - generic [ref=e416]: — Trucco da sposa
+                  - generic [ref=e417]: "0"
+              - listitem [ref=e418]:
+                - link "— Acconciature 0" [ref=e419] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=hair-styling"
+                  - generic [ref=e422]: — Acconciature
+                  - generic [ref=e423]: "0"
+              - listitem [ref=e424]:
+                - link "— Cura della pelle e profumi 0" [ref=e425] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=skincare-and-perfumes"
+                  - generic [ref=e428]: — Cura della pelle e profumi
+                  - generic [ref=e429]: "0"
+              - listitem [ref=e430]:
+                - link "— Spa solo per donne 0" [ref=e431] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=women-only-spa"
+                  - generic [ref=e434]: — Spa solo per donne
+                  - generic [ref=e435]: "0"
+              - listitem [ref=e436]:
+                - link "— Moda modesta 0" [ref=e437] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=modest-fashion"
+                  - generic [ref=e440]: — Moda modesta
+                  - generic [ref=e441]: "0"
+              - listitem [ref=e442]:
+                - link "— Abaya e jilbab 0" [ref=e443] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=abayas-and-jilbabs"
+                  - generic [ref=e446]: — Abaya e jilbab
+                  - generic [ref=e447]: "0"
+              - listitem [ref=e448]:
+                - link "— Thobes 0" [ref=e449] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=thobes"
+                  - generic [ref=e452]: — Thobes
+                  - generic [ref=e453]: "0"
+              - listitem [ref=e454]:
+                - link "— Abiti per l'Eid per bambini 0" [ref=e455] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=kids-eid-outfits"
+                  - generic [ref=e458]: — Abiti per l'Eid per bambini
+                  - generic [ref=e459]: "0"
+              - listitem [ref=e460]:
+                - link "— Abiti da sposa 0" [ref=e461] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=bridal-wear"
+                  - generic [ref=e464]: — Abiti da sposa
+                  - generic [ref=e465]: "0"
+              - listitem [ref=e466]:
+                - link "— Accessori e hijab 0" [ref=e467] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=accessories-and-hijabs"
+                  - generic [ref=e470]: — Accessori e hijab
+                  - generic [ref=e471]: "0"
+              - listitem [ref=e472]:
+                - link "— Calligrafia islamica 0" [ref=e473] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=islamic-calligraphy"
+                  - generic [ref=e476]: — Calligrafia islamica
+                  - generic [ref=e477]: "0"
+              - listitem [ref=e478]:
+                - link "— Regali personalizzati 0" [ref=e479] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=personalised-gifts"
+                  - generic [ref=e482]: — Regali personalizzati
+                  - generic [ref=e483]: "0"
+              - listitem [ref=e484]:
+                - link "— Cofanetti regalo 0" [ref=e485] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=gift-boxes"
+                  - generic [ref=e488]: — Cofanetti regalo
+                  - generic [ref=e489]: "0"
+              - listitem [ref=e490]:
+                - link "— Essenziali per la preghiera 0" [ref=e491] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=prayer-essentials"
+                  - generic [ref=e494]: — Essenziali per la preghiera
+                  - generic [ref=e495]: "0"
+              - listitem [ref=e496]:
+                - link "— Bomboniere di matrimonio 0" [ref=e497] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=wedding-favors"
+                  - generic [ref=e500]: — Bomboniere di matrimonio
+                  - generic [ref=e501]: "0"
+              - listitem [ref=e502]:
+                - link "— Confezionamento eventi 0" [ref=e503] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=event-packaging"
+                  - generic [ref=e506]: — Confezionamento eventi
+                  - generic [ref=e507]: "0"
+              - listitem [ref=e508]:
+                - link "— Decorazioni del Ramadan 0" [ref=e509] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=home-ramadan-decor"
+                  - generic [ref=e512]: — Decorazioni del Ramadan
+                  - generic [ref=e513]: "0"
+              - listitem [ref=e514]:
+                - link "— Decorazioni dell'Eid 0" [ref=e515] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=home-eid-decor"
+                  - generic [ref=e518]: — Decorazioni dell'Eid
+                  - generic [ref=e519]: "0"
+              - listitem [ref=e520]:
+                - link "— Decorazioni di matrimonio 0" [ref=e521] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=wedding-decor"
+                  - generic [ref=e524]: — Decorazioni di matrimonio
+                  - generic [ref=e525]: "0"
+              - listitem [ref=e526]:
+                - link "— Allestimento del Majlis 0" [ref=e527] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=majlis-setup"
+                  - generic [ref=e530]: — Allestimento del Majlis
+                  - generic [ref=e531]: "0"
+              - listitem [ref=e532]:
+                - link "— Officianti e recitatori 0" [ref=e533] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=officiants-and-reciters"
+                  - generic [ref=e536]: — Officianti e recitatori
+                  - generic [ref=e537]: "0"
+              - listitem [ref=e538]:
+                - link "— Fotografia e videografia 0" [ref=e539] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=photography-and-videography"
+                  - generic [ref=e542]: — Fotografia e videografia
+                  - generic [ref=e543]: "0"
+              - listitem [ref=e544]:
+                - link "— Organizzazione di eventi 0" [ref=e545] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=event-planning"
+                  - generic [ref=e548]: — Organizzazione di eventi
+                  - generic [ref=e549]: "0"
+              - listitem [ref=e550]:
+                - link "— DJ / interpreti di nasheed 0" [ref=e551] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=djs-nasheed-performers"
+                  - generic [ref=e554]: — DJ / interpreti di nasheed
+                  - generic [ref=e555]: "0"
+              - listitem [ref=e556]:
+                - link "— Animazione per bambini 0" [ref=e557] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=kids-entertainment"
+                  - generic [ref=e560]: — Animazione per bambini
+                  - generic [ref=e561]: "0"
+              - listitem [ref=e562]:
+                - link "— Design degli inviti 0" [ref=e563] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=invitation-design"
+                  - generic [ref=e566]: — Design degli inviti
+                  - generic [ref=e567]: "0"
+              - listitem [ref=e568]:
+                - link "— Coordinatori di eventi 0" [ref=e569] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=event-coordinators"
+                  - generic [ref=e572]: — Coordinatori di eventi
+                  - generic [ref=e573]: "0"
+              - listitem [ref=e574]:
+                - link "— Insegnanti di Corano 0" [ref=e575] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=quran-tutors"
+                  - generic [ref=e578]: — Insegnanti di Corano
+                  - generic [ref=e579]: "0"
+              - listitem [ref=e580]:
+                - link "— Insegnanti di arabo 0" [ref=e581] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=arabic-tutors"
+                  - generic [ref=e584]: — Insegnanti di arabo
+                  - generic [ref=e585]: "0"
+              - listitem [ref=e586]:
+                - link "— Coaching islamico 0" [ref=e587] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=islamic-coaching"
+                  - generic [ref=e590]: — Coaching islamico
+                  - generic [ref=e591]: "0"
+              - listitem [ref=e592]:
+                - link "— Consulenza prematrimoniale 0" [ref=e593] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=nikah-counselling"
+                  - generic [ref=e596]: — Consulenza prematrimoniale
+                  - generic [ref=e597]: "0"
+              - listitem [ref=e598]:
+                - link "— Trasporto per eventi 0" [ref=e599] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=event-transport"
+                  - generic [ref=e602]: — Trasporto per eventi
+                  - generic [ref=e603]: "0"
+              - listitem [ref=e604]:
+                - link "— Alloggio per gli ospiti 0" [ref=e605] [cursor=pointer]:
+                  - /url: "?city=antwerp&category=accommodation-for-guests"
+                  - generic [ref=e608]: — Alloggio per gli ospiti
+                  - generic [ref=e609]: "0"
+          - generic [ref=e610]:
+            - button "City" [ref=e611] [cursor=pointer]:
+              - heading "City" [level=2] [ref=e612]
+              - img [ref=e613]
+            - list
+          - link "Cancella tutti i filtri" [ref=e615] [cursor=pointer]:
+            - /url: "?"
+      - generic [ref=e617]:
+        - link "Ramadan Family Hamper Product Panier familial Ramadan Bayt al-Iftar Gifting €95 View listing" [ref=e618] [cursor=pointer]:
+          - /url: /listings/demo-ramadan-family-hamper/
+          - generic [ref=e619]:
+            - img "Ramadan Family Hamper" [ref=e620]
+            - generic [ref=e621]: Product
+          - generic [ref=e622]:
+            - heading "Panier familial Ramadan" [level=3] [ref=e623]
+            - paragraph [ref=e624]: Bayt al-Iftar Gifting
+            - paragraph [ref=e625]: €95
+            - generic [ref=e626]:
+              - text: View listing
+              - img [ref=e627]
+        - link "Curated Iftar Gift Boxes Product Coffrets cadeaux iftar Bayt al-Iftar Gifting €58 View listing" [ref=e629] [cursor=pointer]:
+          - /url: /listings/demo-iftar-gift-boxes/
+          - generic [ref=e630]:
+            - img "Curated Iftar Gift Boxes" [ref=e631]
+            - generic [ref=e632]: Product
+          - generic [ref=e633]:
+            - heading "Coffrets cadeaux iftar" [level=3] [ref=e634]
+            - paragraph [ref=e635]: Bayt al-Iftar Gifting
+            - paragraph [ref=e636]: €58
+            - generic [ref=e637]:
+              - text: View listing
+              - img [ref=e638]
+        - link "Pre-Wedding Couple Shoot Service Shooting pré-mariage Nour Wedding Photography €450 View listing" [ref=e640] [cursor=pointer]:
+          - /url: /listings/demo-pre-wedding-shoot/
+          - generic [ref=e641]:
+            - img "Pre-Wedding Couple Shoot" [ref=e642]
+            - generic [ref=e643]: Service
+          - generic [ref=e644]:
+            - heading "Shooting pré-mariage" [level=3] [ref=e645]
+            - paragraph [ref=e646]: Nour Wedding Photography
+            - paragraph [ref=e647]: €450
+            - generic [ref=e648]:
+              - text: View listing
+              - img [ref=e649]
+        - link "Nikah Day Photography Service Photographie du jour du nikah Nour Wedding Photography €2400 View listing" [ref=e651] [cursor=pointer]:
+          - /url: /listings/demo-nikah-day-photography/
+          - generic [ref=e652]:
+            - img "Nikah Day Photography" [ref=e653]
+            - generic [ref=e654]: Service
+          - generic [ref=e655]:
+            - heading "Photographie du jour du nikah" [level=3] [ref=e656]
+            - paragraph [ref=e657]: Nour Wedding Photography
+            - paragraph [ref=e658]: €2400
+            - generic [ref=e659]:
+              - text: View listing
+              - img [ref=e660]
+        - link "Eid Party Henna Service Henné de fête de l'Eid Zahra Henna Atelier €350 View listing" [ref=e662] [cursor=pointer]:
+          - /url: /listings/demo-eid-party-henna/
+          - generic [ref=e663]:
+            - img "Eid Party Henna" [ref=e664]
+            - generic [ref=e665]: Service
+          - generic [ref=e666]:
+            - heading "Henné de fête de l'Eid" [level=3] [ref=e667]
+            - paragraph [ref=e668]: Zahra Henna Atelier
+            - paragraph [ref=e669]: €350
+            - generic [ref=e670]:
+              - text: View listing
+              - img [ref=e671]
+        - link "Bridal Henna Session Service Séance de henné de mariée Zahra Henna Atelier €220 View listing" [ref=e673] [cursor=pointer]:
+          - /url: /listings/demo-bridal-henna-session/
+          - generic [ref=e674]:
+            - img "Bridal Henna Session" [ref=e675]
+            - generic [ref=e676]: Service
+          - generic [ref=e677]:
+            - heading "Séance de henné de mariée" [level=3] [ref=e678]
+            - paragraph [ref=e679]: Zahra Henna Atelier
+            - paragraph [ref=e680]: €220
+            - generic [ref=e681]:
+              - text: View listing
+              - img [ref=e682]
+        - link "Eid Dessert Table Product Table de desserts Eid Dar al-Walima Catering €180 View listing" [ref=e684] [cursor=pointer]:
+          - /url: /listings/demo-eid-dessert-table/
+          - generic [ref=e685]:
+            - img "Eid Dessert Table" [ref=e686]
+            - generic [ref=e687]: Product
+          - generic [ref=e688]:
+            - heading "Table de desserts Eid" [level=3] [ref=e689]
+            - paragraph [ref=e690]: Dar al-Walima Catering
+            - paragraph [ref=e691]: €180
+            - generic [ref=e692]:
+              - text: View listing
+              - img [ref=e693]
+        - link "Signature Walima Catering Service Traiteur walima signature Dar al-Walima Catering €45 View listing" [ref=e695] [cursor=pointer]:
+          - /url: /listings/demo-walima-signature/
+          - generic [ref=e696]:
+            - img "Signature Walima Catering" [ref=e697]
+            - generic [ref=e698]: Service
+          - generic [ref=e699]:
+            - heading "Traiteur walima signature" [level=3] [ref=e700]
+            - paragraph [ref=e701]: Dar al-Walima Catering
+            - paragraph [ref=e702]: €45
+            - generic [ref=e703]:
+              - text: View listing
+              - img [ref=e704]
+  - contentinfo [ref=e706]:
+    - generic [ref=e707]:
+      - generic [ref=e708]:
+        - generic [ref=e709]:
+          - generic [ref=e710]:
+            - img [ref=e712]
+            - generic [ref=e714]: Souk
+          - paragraph [ref=e715]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e716]:
+          - heading "Browse" [level=3] [ref=e717]
+          - list [ref=e718]:
+            - listitem [ref=e719]:
+              - link "Events" [ref=e720] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e721]:
+              - link "Categories" [ref=e722] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e723]:
+          - heading "For providers" [level=3] [ref=e724]
+          - list [ref=e725]:
+            - listitem [ref=e726]:
+              - link "Provider dashboard" [ref=e727] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e728]:
+        - paragraph [ref=e729]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e730]: Built with care for family, faith, and community.

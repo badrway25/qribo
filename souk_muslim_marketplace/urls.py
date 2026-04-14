@@ -23,6 +23,7 @@ urlpatterns = [
     path("", include("apps.inquiries.urls", namespace="inquiries")),
     path("", include("apps.reviews.urls", namespace="reviews")),
     path("", include("apps.search.urls", namespace="search")),
+    path("", include("apps.markets.urls", namespace="markets")),
 ]
 
 if settings.DEBUG:

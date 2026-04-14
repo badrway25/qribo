@@ -22,7 +22,7 @@
       <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
       <li><a href="{% url 'listings:dashboard_list' %}" class="hover:text-primary-700">{% trans "My listings" %}</a></li>
       <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
-      <li><span aria-current="page" class="text-ink-700 font-medium">{% if is_create %}{% trans "New" %}{% else %}{{ object.title_en }}{% endif %}</span></li>
+      <li><span aria-current="page" class="text-ink-700 font-medium">{% if is_create %}{% trans "New" %}{% else %}{{ object.title }}{% endif %}</span></li>
     </ol>
   </nav>
 

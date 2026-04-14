@@ -1,0 +1,122 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Cerca
+            - searchbox "Cerca" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "it" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: it
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Annulla l'accesso" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - navigation "Breadcrumb" [ref=e37]:
+      - list [ref=e38]:
+        - listitem [ref=e39]:
+          - link "Events" [ref=e40] [cursor=pointer]:
+            - /url: /events/
+        - listitem [ref=e41]:
+          - img [ref=e42]
+        - listitem [ref=e44]: Photographie du jour du nikah
+    - generic [ref=e46]:
+      - generic [ref=e48]:
+        - img [ref=e49]
+        - img "Nikah Day Photography" [ref=e51]
+      - generic [ref=e52]:
+        - generic [ref=e53]: Service
+        - heading "Photographie du jour du nikah" [level=1] [ref=e54]
+        - paragraph [ref=e55]:
+          - text: by
+          - link "Nour Wedding Photography" [ref=e56] [cursor=pointer]:
+            - /url: /providers/demo-nour-photography/
+        - generic [ref=e57]:
+          - img [ref=e58]
+          - text: Verified provider
+        - generic [ref=e60]:
+          - link "Nikah" [ref=e61] [cursor=pointer]:
+            - /url: /events/nikah/
+          - link "Walima" [ref=e62] [cursor=pointer]:
+            - /url: /events/walima/
+          - link "Eventi e intrattenimento" [ref=e63] [cursor=pointer]:
+            - /url: /categories/events-and-entertainment/
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - generic [ref=e66]:
+              - paragraph [ref=e67]: Starting from
+              - paragraph [ref=e68]: £2400
+            - button "Add to favorites" [ref=e70] [cursor=pointer]:
+              - img [ref=e71]
+          - link "View provider" [ref=e73] [cursor=pointer]:
+            - /url: /providers/demo-nour-photography/
+        - generic [ref=e74]:
+          - generic [ref=e75]:
+            - img [ref=e77]
+            - generic [ref=e80]:
+              - heading "Request a quote" [level=2] [ref=e81]
+              - paragraph [ref=e82]: Send a structured request — date, headcount, budget — and get a tailored estimate.
+          - link "Request a quote" [ref=e83] [cursor=pointer]:
+            - /url: /listings/demo-nikah-day-photography/quote/
+        - generic [ref=e84]:
+          - heading "Or just send a quick question" [level=2] [ref=e85]
+          - paragraph [ref=e86]: Faster — but the provider may need to ask follow-up details.
+          - generic [ref=e87]:
+            - generic [ref=e88]: Message
+            - textbox "Message" [ref=e89]:
+              - /placeholder: Tell the provider what you're planning — date, guest count, location, anything that helps them quote.
+            - button "Send inquiry" [ref=e90] [cursor=pointer]
+    - generic [ref=e91]:
+      - heading "About this listing" [level=2] [ref=e92]
+      - paragraph [ref=e94]: "Dix heures avec deux photographes : cérémonie du nikah, portraits de famille, walima en soirée. Aperçu en ligne la semaine même ; galerie complète en quatre semaines."
+    - generic [ref=e95]:
+      - generic [ref=e96]:
+        - heading "Reviews of this listing" [level=2] [ref=e98]
+        - generic "Reviewing unlocks after the provider has replied to or closed an inquiry from you." [ref=e99]: Write a review
+      - generic [ref=e101]:
+        - img [ref=e103]
+        - heading "No reviews of this listing yet" [level=3] [ref=e105]
+        - paragraph [ref=e106]: Be the first to share your experience after working with this provider.
+  - contentinfo [ref=e107]:
+    - generic [ref=e108]:
+      - generic [ref=e109]:
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - img [ref=e113]
+            - generic [ref=e115]: Souk
+          - paragraph [ref=e116]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e117]:
+          - heading "Browse" [level=3] [ref=e118]
+          - list [ref=e119]:
+            - listitem [ref=e120]:
+              - link "Events" [ref=e121] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e122]:
+              - link "Categories" [ref=e123] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e124]:
+          - heading "For providers" [level=3] [ref=e125]
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "Provider dashboard" [ref=e128] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e129]:
+        - paragraph [ref=e130]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e131]: Built with care for family, faith, and community.

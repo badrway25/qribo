@@ -1,0 +1,115 @@
+{% extends "providers/onboarding/_base.html" %}
+{% load i18n static %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'vendor/tom-select/tom-select.css' %}" />
+{% endblock %}
+
+{% block wizard_body %}
+<form method="post" class="form-elegant" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <div class="space-y-6">
+    <div>
+      <label for="{{ form.title_en.id_for_label }}">{{ form.title_en.label }}
+        <span class="text-accent-500" aria-hidden="true">*</span>
+      </label>
+      {{ form.title_en }}
+      {{ form.title_en.errors }}
+      <small>{% trans "You can translate it into other languages later from the listing editor." %}</small>
+    </div>
+
+    <div>
+      <label for="{{ form.description_en.id_for_label }}">{{ form.description_en.label }}</label>
+      {{ form.description_en }}
+      {{ form.description_en.errors }}
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-3">
+      <div class="sm:col-span-1">
+        <label for="{{ form.listing_type.id_for_label }}">{{ form.listing_type.label }}
+          <span class="text-accent-500" aria-hidden="true">*</span>
+        </label>
+        {{ form.listing_type }}
+        {{ form.listing_type.errors }}
+      </div>
+      <div class="sm:col-span-1">
+        <label for="{{ form.price_amount.id_for_label }}">{{ form.price_amount.label }}</label>
+        {{ form.price_amount }}
+        {{ form.price_amount.errors }}
+      </div>
+      <div class="sm:col-span-1">
+        <label for="{{ form.currency_code.id_for_label }}">{{ form.currency_code.label }}</label>
+        {{ form.currency_code }}
+        {{ form.currency_code.errors }}
+      </div>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div>
+        <label for="{{ form.events.id_for_label }}">{{ form.events.label }}</label>
+        {{ form.events }}
+        {{ form.events.errors }}
+      </div>
+      <div>
+        <label for="{{ form.categories.id_for_label }}">{{ form.categories.label }}</label>
+        {{ form.categories }}
+        {{ form.categories.errors }}
+      </div>
+    </div>
+
+    <div>
+      <label for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+      {{ form.image }}
+      {{ form.image.errors }}
+      <small>{% trans "JPG or PNG, at least 1200px wide for the best look. Skip if you prefer to add photos later." %}</small>
+    </div>
+  </div>
+
+  {% if form.non_field_errors %}
+    <div class="mt-4 flash flash-error">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  <div class="mt-8 flex items-center justify-between gap-4">
+    <a href="{% url 'providers:onboarding_contact' %}" class="btn btn-ghost">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      {% trans "Back" %}
+    </a>
+    <div class="flex items-center gap-3">
+      {% if existing_listings %}
+        {# Already has a listing from a prior visit — let them move on. #}
+        <a href="{% url 'providers:onboarding_review' %}" class="btn btn-ghost">{% trans "Skip — I'll add another later" %}</a>
+      {% endif %}
+      <button type="submit" class="btn btn-primary btn-lg">
+        {% trans "Save listing & continue" %}
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+</form>
+
+{% if existing_listings %}
+  <aside class="mt-8 pt-8 border-t border-ink-100">
+    <h3 class="font-display text-base font-semibold text-ink-900">{% trans "Already added" %}</h3>
+    <ul class="mt-3 space-y-2 text-sm text-ink-700">
+      {% for l in existing_listings %}
+        <li class="inline-flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-primary-700"><polyline points="20 6 9 17 4 12"/></svg>
+          {{ l.title_en }}
+        </li>
+      {% endfor %}
+    </ul>
+  </aside>
+{% endif %}
+
+<script defer src="{% static 'vendor/tom-select/tom-select.complete.min.js' %}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.TomSelect) {
+      document.querySelectorAll('.tom-select').forEach((el) => {
+        new TomSelect(el, { plugins: ['remove_button'], maxOptions: null });
+      });
+    }
+  });
+</script>
+{% endblock %}

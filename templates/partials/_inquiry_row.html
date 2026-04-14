@@ -11,7 +11,7 @@
         {{ inquiry.created_at|date:"j M Y, H:i" }}
       </p>
       <h3 class="mt-1 font-display text-base font-semibold text-ink-900 truncate">
-        <a href="{{ inquiry.listing.get_absolute_url }}" class="hover:text-primary-700">{{ inquiry.listing.title_en }}</a>
+        <a href="{{ inquiry.listing.get_absolute_url }}" class="hover:text-primary-700">{{ inquiry.listing.title }}</a>
       </h3>
       {% if provider_view %}
         <p class="mt-1 text-sm text-ink-500">

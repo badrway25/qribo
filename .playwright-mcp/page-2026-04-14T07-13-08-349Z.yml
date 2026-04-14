@@ -1,0 +1,135 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Cerca
+            - searchbox "Cerca" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "it" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: it
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Annulla l'accesso" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - img [ref=e38]
+      - generic [ref=e40]:
+        - generic [ref=e41]: Provider
+        - heading "Nour Wedding Photography" [level=1] [ref=e42]
+        - paragraph [ref=e43]: Quiet, documentary-style nikah and walima photography. Two photographers, unhurried coverage, same-week preview gallery. Travel across the UK and EU.
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - img [ref=e46]
+            - text: Manually approved
+          - generic [ref=e48]:
+            - img [ref=e49]
+            - text: 2 listings
+          - generic [ref=e54]:
+            - img [ref=e55]
+            - text: On Souk since 2026
+    - generic [ref=e58]:
+      - generic [ref=e59]:
+        - heading "Contact" [level=2] [ref=e60]
+        - list [ref=e61]:
+          - listitem [ref=e62]:
+            - img [ref=e64]
+            - generic [ref=e67]:
+              - paragraph [ref=e68]: Email
+              - link "studio@nour-photo.demo" [ref=e69] [cursor=pointer]:
+                - /url: mailto:studio@nour-photo.demo
+          - listitem [ref=e70]:
+            - img [ref=e72]
+            - generic [ref=e74]:
+              - paragraph [ref=e75]: Telefono
+              - link "+44 20 7946 1301" [ref=e76] [cursor=pointer]:
+                - /url: tel:+44 20 7946 1301
+          - listitem [ref=e77]:
+            - img [ref=e79]
+            - generic [ref=e81]:
+              - paragraph [ref=e82]: WhatsApp
+              - paragraph [ref=e83]: +44 7700 900 301
+          - listitem [ref=e84]:
+            - img [ref=e86]
+            - generic [ref=e89]:
+              - paragraph [ref=e90]: Instagram
+              - link "@nour.photo" [ref=e91] [cursor=pointer]:
+                - /url: https://instagram.com/nour.photo
+      - generic [ref=e92]:
+        - generic [ref=e93]:
+          - heading "Listings" [level=2] [ref=e94]
+          - generic [ref=e95]: Coming soon
+        - generic [ref=e97]:
+          - link "Pre-Wedding Couple Shoot Service Shooting pré-mariage £450 View listing" [ref=e98] [cursor=pointer]:
+            - /url: /listings/demo-pre-wedding-shoot/
+            - generic [ref=e99]:
+              - img "Pre-Wedding Couple Shoot" [ref=e100]
+              - generic [ref=e101]: Service
+            - generic [ref=e102]:
+              - heading "Shooting pré-mariage" [level=3] [ref=e103]
+              - paragraph [ref=e104]: £450
+              - generic [ref=e105]:
+                - text: View listing
+                - img [ref=e106]
+          - link "Nikah Day Photography Service Photographie du jour du nikah £2400 View listing" [ref=e108] [cursor=pointer]:
+            - /url: /listings/demo-nikah-day-photography/
+            - generic [ref=e109]:
+              - img "Nikah Day Photography" [ref=e110]
+              - generic [ref=e111]: Service
+            - generic [ref=e112]:
+              - heading "Photographie du jour du nikah" [level=3] [ref=e113]
+              - paragraph [ref=e114]: £2400
+              - generic [ref=e115]:
+                - text: View listing
+                - img [ref=e116]
+    - generic [ref=e118]:
+      - generic [ref=e119]:
+        - heading "Reviews" [level=2] [ref=e121]
+        - generic "Reviewing unlocks after the provider has replied to or closed an inquiry from you." [ref=e122]: Write a review
+      - generic [ref=e124]:
+        - img [ref=e126]
+        - heading "No reviews yet" [level=3] [ref=e128]
+        - paragraph [ref=e129]: Be the first to share your experience after working with this provider.
+  - contentinfo [ref=e130]:
+    - generic [ref=e131]:
+      - generic [ref=e132]:
+        - generic [ref=e133]:
+          - generic [ref=e134]:
+            - img [ref=e136]
+            - generic [ref=e138]: Souk
+          - paragraph [ref=e139]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e140]:
+          - heading "Browse" [level=3] [ref=e141]
+          - list [ref=e142]:
+            - listitem [ref=e143]:
+              - link "Events" [ref=e144] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e145]:
+              - link "Categories" [ref=e146] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e147]:
+          - heading "For providers" [level=3] [ref=e148]
+          - list [ref=e149]:
+            - listitem [ref=e150]:
+              - link "Provider dashboard" [ref=e151] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e152]:
+        - paragraph [ref=e153]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e154]: Built with care for family, faith, and community.

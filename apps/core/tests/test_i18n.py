@@ -204,8 +204,9 @@ def test_set_language_endpoint_exists(client):
     assert url == "/i18n/setlang/"
 
 
-def test_language_switcher_changes_active_language(client):
-    # Default language is French.
+def test_language_switcher_changes_active_language(client, settings):
+    # Default language is French — override the conftest's default-to-EN.
+    client.cookies[settings.LANGUAGE_COOKIE_NAME] = "fr"
     resp1 = client.get("/")
     assert b'<html lang="fr"' in resp1.content
 

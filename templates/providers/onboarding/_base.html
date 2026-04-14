@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ step_title }} — Souk{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-6 lg:px-10 pt-14 pb-24 lg:pt-20">
+  <span class="eyebrow">{% trans "For providers" %}</span>
+  <h1 class="mt-3 font-display text-3xl lg:text-4xl font-semibold tracking-tight text-ink-900">
+    {% trans "Become a provider" %}
+  </h1>
+  <p class="mt-3 text-base lg:text-lg text-ink-500 max-w-2xl leading-relaxed">
+    {% trans "Five short steps. You can leave and come back — we'll pick up where you left off." %}
+  </p>
+
+  {# Progress bar + step pips #}
+  <div class="mt-10">
+    <div class="flex items-end justify-between text-sm text-ink-500">
+      <span class="font-medium text-ink-700">{% blocktrans with current=step.current total=step.total %}Step {{ current }} of {{ total }}{% endblocktrans %}</span>
+      <span class="tabular-nums">{% widthratio step.current step.total 100 %}%</span>
+    </div>
+    <div class="mt-2 h-2 rounded-full bg-ink-100 overflow-hidden" aria-hidden="true">
+      <div class="h-full bg-primary-700 transition-[width] duration-500" style="width: {% widthratio step.current step.total 100 %}%;"></div>
+    </div>
+    <ol class="mt-5 hidden md:grid md:grid-cols-5 gap-3 text-xs">
+      {% for s in step.steps %}
+        <li class="flex items-start gap-1.5 {% if s.is_current %}text-primary-800{% elif s.is_done %}text-ink-700{% else %}text-ink-400{% endif %}">
+          <span class="mt-0.5 shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold
+                       {% if s.is_current %}bg-primary-700 text-sand-50{% elif s.is_done %}bg-primary-100 text-primary-800{% else %}bg-ink-100 text-ink-400{% endif %}">
+            {% if s.is_done %}<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>{% else %}{{ s.number }}{% endif %}
+          </span>
+          <span class="font-medium leading-tight">{{ s.title }}</span>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+
+  <div class="mt-10 card p-6 lg:p-10">
+    <header class="mb-6">
+      <span class="eyebrow text-primary-700">{{ step_eyebrow }}</span>
+      <h2 class="mt-2 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">{{ step_title }}</h2>
+      {% if step_description %}
+        <p class="mt-2 text-sm lg:text-base text-ink-500 leading-relaxed max-w-2xl">{{ step_description }}</p>
+      {% endif %}
+    </header>
+    {% block wizard_body %}{% endblock %}
+  </div>
+
+  {% block wizard_aside %}{% endblock %}
+</section>
+{% endblock %}

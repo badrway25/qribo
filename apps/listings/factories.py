@@ -15,7 +15,7 @@ class ListingFactory(factory.django.DjangoModelFactory):
     listing_type = Listing.Type.SERVICE
     state = Listing.State.DRAFT
     price_amount = None
-    currency_code = "GBP"
+    currency_code = "EUR"
 
 
 class ListingImageFactory(factory.django.DjangoModelFactory):

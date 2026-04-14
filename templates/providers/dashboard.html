@@ -25,13 +25,59 @@
   </div>
 </section>
 
-<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-10">
-  {% if profile.verification_state == "pending" %}
-    <div class="flash flash-warning">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      <span>{% trans "Your profile is under review. We'll email you as soon as it's approved. Meanwhile, everything on this dashboard is visible to you only." %}</span>
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-10 space-y-4">
+  {# ---- Next-step banner (priority-ranked actionable hint) ---- #}
+  {% if next_action %}
+    <div class="card p-5 lg:p-6 flex items-start gap-4 {% if next_action.kind == 'pending' %}bg-sand-100 border-sand-200{% else %}bg-primary-50 border-primary-100{% endif %}">
+      <span class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center
+                   {% if next_action.kind == 'pending' %}bg-sand-200 text-ink-700{% else %}bg-primary-700 text-sand-50{% endif %}">
+        {% if next_action.kind == 'pending' %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        {% elif next_action.kind == 'first_listing' %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        {% else %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 11.08 22 12 22 12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        {% endif %}
+      </span>
+      <div class="flex-1 min-w-0">
+        <p class="font-display text-base lg:text-lg font-semibold text-ink-900">{{ next_action.label }}</p>
+        {% if next_action.kind == 'pending' %}
+          <p class="mt-1 text-sm text-ink-500">{% trans "Everything on this dashboard is visible to you only until then." %}</p>
+        {% endif %}
+      </div>
+      {% if next_action.cta and next_action.url_name %}
+        <a href="{% url next_action.url_name %}" class="btn btn-primary whitespace-nowrap">{{ next_action.cta }}</a>
+      {% endif %}
     </div>
-  {% elif profile.verification_state == "suspended" %}
+  {% endif %}
+
+  {# ---- Profile completeness ---- #}
+  {% if completeness.percent < 100 %}
+    <div class="card p-5 lg:p-6">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <div class="min-w-0">
+          <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Profile completeness" %}</p>
+          <p class="mt-1 font-display text-xl font-semibold text-ink-900">{% blocktrans with n=completeness.pillars total=completeness.total %}{{ n }} of {{ total }} pillars complete{% endblocktrans %}</p>
+        </div>
+        <span class="font-display text-2xl font-semibold text-primary-700 tabular-nums">{{ completeness.percent }}%</span>
+      </div>
+      <div class="mt-3 h-2 rounded-full bg-ink-100 overflow-hidden" aria-hidden="true">
+        <div class="h-full bg-primary-700 transition-[width] duration-500" style="width: {{ completeness.percent }}%;"></div>
+      </div>
+      {% if completeness.missing %}
+        <ul class="mt-4 grid gap-2 sm:grid-cols-2 text-sm">
+          {% for m in completeness.missing %}
+            <li class="inline-flex items-start gap-2 text-ink-700">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mt-0.5 shrink-0 text-accent-500"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>{{ m }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if profile.verification_state == "suspended" %}
     <div class="flash flash-error">
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
       <span>{% trans "Your provider profile is currently suspended. Please contact support so we can help you restore it." %}</span>
@@ -140,7 +186,7 @@
                 <div class="flex items-start justify-between gap-3 flex-wrap">
                   <div class="min-w-0">
                     <p class="text-xs uppercase tracking-widest text-ink-400">{{ inq.created_at|date:"j M, H:i" }}</p>
-                    <p class="mt-1 font-semibold text-sm text-ink-900 truncate">{{ inq.listing.title_en }}</p>
+                    <p class="mt-1 font-semibold text-sm text-ink-900 truncate">{{ inq.listing.title }}</p>
                     <p class="text-xs text-ink-500">{{ inq.customer.email }}</p>
                   </div>
                   <span class="state-badge state-badge-{% if inq.status == 'new' %}pending{% elif inq.status == 'replied' %}approved{% elif inq.status == 'closed' %}suspended{% else %}pending{% endif %}">{{ inq.get_status_display }}</span>
@@ -167,7 +213,7 @@
                 <div class="flex items-start justify-between gap-3 flex-wrap">
                   <div class="min-w-0">
                     <p class="text-xs uppercase tracking-widest text-ink-400">{{ qr.created_at|date:"j M, H:i" }}</p>
-                    <p class="mt-1 font-semibold text-sm text-ink-900 truncate">{{ qr.listing.title_en }}</p>
+                    <p class="mt-1 font-semibold text-sm text-ink-900 truncate">{{ qr.listing.title }}</p>
                     <p class="text-xs text-ink-500">
                       {{ qr.customer_name|default:qr.customer.email }}{% if qr.event %} · {{ qr.event.name }}{% endif %}
                     </p>

@@ -1,0 +1,95 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Tableau de bord" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "Mes annonces" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Rechercher
+            - searchbox "Rechercher" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "fr" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: fr
+            - img [ref=e29]
+          - link "Mon compte" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Déconnexion" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - img [ref=e38]
+      - generic [ref=e41]:
+        - navigation "Breadcrumb" [ref=e42]:
+          - list [ref=e43]:
+            - listitem [ref=e44]:
+              - link "Catégories" [ref=e45] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e46]:
+              - img [ref=e47]
+            - listitem [ref=e49]: Essentiels de la prière
+        - generic [ref=e50]:
+          - generic [ref=e51]: Produits
+          - heading "Essentiels de la prière" [level=1] [ref=e52]
+    - generic [ref=e53]:
+      - heading "Sous-catégories" [level=2] [ref=e55]
+      - list [ref=e56]:
+        - listitem [ref=e57]:
+          - link "Tapis de prière" [ref=e58] [cursor=pointer]:
+            - /url: /categories/prayer-rugs/
+        - listitem [ref=e59]:
+          - link "Vêtements de prière" [ref=e60] [cursor=pointer]:
+            - /url: /categories/prayer-clothes/
+        - listitem [ref=e61]:
+          - link "Tasbih et grains de dhikr" [ref=e62] [cursor=pointer]:
+            - /url: /categories/tasbih-dhikr/
+        - listitem [ref=e63]:
+          - link "Porte-Coran / Rehal" [ref=e64] [cursor=pointer]:
+            - /url: /categories/quran-holders-rehal/
+        - listitem [ref=e65]:
+          - link "Coffrets cadeaux islamiques" [ref=e66] [cursor=pointer]:
+            - /url: /categories/islamic-gift-sets/
+    - generic [ref=e67]:
+      - heading "Prestataires et annonces" [level=2] [ref=e69]
+      - generic [ref=e71]:
+        - img [ref=e73]
+        - heading "Des annonces arrivent." [level=3] [ref=e75]
+        - paragraph [ref=e76]: Les prestataires publieront bientôt dans cette catégorie. Parcourez les événements ou catégories liées en attendant.
+  - contentinfo [ref=e77]:
+    - generic [ref=e78]:
+      - generic [ref=e79]:
+        - generic [ref=e80]:
+          - generic [ref=e81]:
+            - img [ref=e83]
+            - generic [ref=e85]: Souk
+          - paragraph [ref=e86]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e87]:
+          - heading "Découvrir" [level=3] [ref=e88]
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "Événements" [ref=e91] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e92]:
+              - link "Catégories" [ref=e93] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e94]:
+          - heading "Pour les prestataires" [level=3] [ref=e95]
+          - list [ref=e96]:
+            - listitem [ref=e97]:
+              - link "Tableau de bord" [ref=e98] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e99]:
+        - paragraph [ref=e100]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e101]: Construit avec soin pour la famille, la foi et la communauté.

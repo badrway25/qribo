@@ -1,0 +1,166 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Tableau de bord" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "Mes annonces" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Rechercher
+            - searchbox "Rechercher" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "fr" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: fr
+            - img [ref=e29]
+          - link "Mon compte" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Déconnexion" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - img [ref=e38]
+      - generic [ref=e40]:
+        - generic [ref=e41]: Prestataire
+        - heading "Zahra Henna Atelier" [level=1] [ref=e42]
+        - paragraph [ref=e43]: Fine-line bridal henna in Brussels and Antwerp. Booking for Nikah week fills up 3 months ahead — early dates get priority on intricate Moroccan-Khaleeji patterns.
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - img [ref=e46]
+            - text: Validé manuellement
+          - generic [ref=e48]:
+            - img [ref=e49]
+            - text: Sur Souk depuis 2026
+        - generic [ref=e51]:
+          - generic "KBO/BCE and VAT number verified" [ref=e52]:
+            - img [ref=e53]
+            - text: Entreprise vérifiée
+          - generic [ref=e56]:
+            - img [ref=e57]
+            - text: Facture disponible
+          - generic [ref=e60]:
+            - img [ref=e61]
+            - text: Français · Néerlandais · Arabe
+          - generic [ref=e64]: Sur place
+        - generic [ref=e65]:
+          - generic [ref=e66]: Zone d'intervention
+          - link "Anvers" [ref=e67] [cursor=pointer]:
+            - /url: /be/antwerp/
+          - text: ·
+          - link "Bruxelles" [ref=e68] [cursor=pointer]:
+            - /url: /be/brussels/
+          - text: ·
+          - link "Molenbeek-Saint-Jean" [ref=e69] [cursor=pointer]:
+            - /url: /be/molenbeek-saint-jean/
+          - text: ·
+          - link "Schaerbeek" [ref=e70] [cursor=pointer]:
+            - /url: /be/schaerbeek/
+    - generic [ref=e72]:
+      - generic [ref=e73]:
+        - heading "Contact" [level=2] [ref=e74]
+        - list [ref=e75]:
+          - listitem [ref=e76]:
+            - img [ref=e78]
+            - generic [ref=e81]:
+              - paragraph [ref=e82]: Courriel
+              - link "studio@zahra-henna.demo" [ref=e83] [cursor=pointer]:
+                - /url: mailto:studio@zahra-henna.demo
+          - listitem [ref=e84]:
+            - img [ref=e86]
+            - generic [ref=e88]:
+              - paragraph [ref=e89]: Téléphone
+              - link "+32 2 555 22 07" [ref=e90] [cursor=pointer]:
+                - /url: tel:+32 2 555 22 07
+          - listitem [ref=e91]:
+            - img [ref=e93]
+            - generic [ref=e95]:
+              - paragraph [ref=e96]: WhatsApp
+              - paragraph [ref=e97]: +32 470 80 02 07
+          - listitem [ref=e98]:
+            - img [ref=e100]
+            - generic [ref=e103]:
+              - paragraph [ref=e104]: Instagram
+              - link "@zahra.henna" [ref=e105] [cursor=pointer]:
+                - /url: https://instagram.com/zahra.henna
+        - generic [ref=e106]:
+          - heading "Good to know" [level=3] [ref=e107]
+          - list [ref=e108]:
+            - listitem [ref=e109]:
+              - img [ref=e110]
+              - generic [ref=e113]:
+                - paragraph [ref=e114]: Hours
+                - paragraph [ref=e115]: By appointment — Wed/Fri/Sat, evenings + weekends
+            - listitem [ref=e116]:
+              - img [ref=e117]
+              - paragraph [ref=e120]: Appointment only
+            - listitem [ref=e121]:
+              - img [ref=e122]
+              - generic [ref=e124]:
+                - paragraph [ref=e125]: Lead time
+                - paragraph [ref=e126]: 90 days ahead
+            - listitem [ref=e127]:
+              - img [ref=e128]
+              - generic [ref=e130]:
+                - paragraph [ref=e131]: Minimum notice
+                - paragraph [ref=e132]: 30 days
+            - listitem [ref=e133]:
+              - img [ref=e134]
+              - generic [ref=e137]:
+                - paragraph [ref=e138]: Response time
+                - paragraph [ref=e139]: Next day — typically replies within 24 hours
+            - listitem [ref=e140]:
+              - img [ref=e141]
+              - paragraph [ref=e144]: Women-only service
+      - generic [ref=e145]:
+        - generic [ref=e146]:
+          - heading "Annonces" [level=2] [ref=e147]
+          - generic [ref=e148]: Bientôt disponible
+        - generic [ref=e150]:
+          - img [ref=e152]
+          - heading "Aucune annonce pour l'instant." [level=3] [ref=e154]
+          - paragraph [ref=e155]: Ce prestataire n'a pas encore publié d'annonce. Revenez bientôt — ou contactez-le directement via les coordonnées à gauche.
+    - generic [ref=e156]:
+      - generic [ref=e157]:
+        - heading "Avis" [level=2] [ref=e159]
+        - generic "Laisser un avis est possible après que le prestataire a répondu à ou clôturé une de vos demandes." [ref=e160]: Écrire un avis
+      - generic [ref=e162]:
+        - img [ref=e164]
+        - heading "Aucun avis pour l'instant" [level=3] [ref=e166]
+        - paragraph [ref=e167]: Soyez le premier à partager votre expérience avec ce prestataire.
+  - contentinfo [ref=e168]:
+    - generic [ref=e169]:
+      - generic [ref=e170]:
+        - generic [ref=e171]:
+          - generic [ref=e172]:
+            - img [ref=e174]
+            - generic [ref=e176]: Souk
+          - paragraph [ref=e177]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e178]:
+          - heading "Découvrir" [level=3] [ref=e179]
+          - list [ref=e180]:
+            - listitem [ref=e181]:
+              - link "Événements" [ref=e182] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e183]:
+              - link "Catégories" [ref=e184] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e185]:
+          - heading "Pour les prestataires" [level=3] [ref=e186]
+          - list [ref=e187]:
+            - listitem [ref=e188]:
+              - link "Tableau de bord" [ref=e189] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e190]:
+        - paragraph [ref=e191]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e192]: Construit avec soin pour la famille, la foi et la communauté.

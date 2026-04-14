@@ -18,3 +18,7 @@ class ProviderProfileFactory(factory.django.DjangoModelFactory):
     whatsapp_number = ""
     instagram_handle = ""
     verification_state = ProviderProfile.VerificationState.PENDING
+    # Default to "already onboarded" so factory-built profiles behave like a
+    # real, post-wizard provider. Tests that exercise the wizard itself
+    # should override ``onboarding_step`` explicitly.
+    onboarding_step = ProviderProfile.ONBOARDING_COMPLETE

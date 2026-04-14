@@ -94,7 +94,7 @@ def test_create_happy_path(client):
             "description_fr": "",
             "listing_type": Listing.Type.SERVICE,
             "price_amount": "",
-            "currency_code": "gbp",
+            "currency_code": "eur",
             "events": [],
             "categories": [cat.pk],
             "images-TOTAL_FORMS": "0",
@@ -107,7 +107,7 @@ def test_create_happy_path(client):
     listing = Listing.objects.get(title_en="Eid Catering")
     assert listing.provider == provider
     assert listing.slug == "eid-catering"
-    assert listing.currency_code == "GBP"
+    assert listing.currency_code == "EUR"
     assert listing.state == Listing.State.DRAFT
     assert cat in listing.categories.all()
 

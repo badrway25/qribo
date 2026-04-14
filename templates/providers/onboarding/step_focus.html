@@ -1,0 +1,74 @@
+{% extends "providers/onboarding/_base.html" %}
+{% load i18n static %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'vendor/tom-select/tom-select.css' %}" />
+{% endblock %}
+
+{% block wizard_body %}
+<form method="post" class="form-elegant">
+  {% csrf_token %}
+
+  <div class="space-y-6">
+    <div>
+      <label for="{{ form.events_served.id_for_label }}">{{ form.events_served.label }}</label>
+      {{ form.events_served }}
+      {{ form.events_served.errors }}
+      {% if form.events_served.help_text %}<small>{{ form.events_served.help_text }}</small>{% endif %}
+    </div>
+    <div>
+      <label for="{{ form.categories_served.id_for_label }}">{{ form.categories_served.label }}</label>
+      {{ form.categories_served }}
+      {{ form.categories_served.errors }}
+      {% if form.categories_served.help_text %}<small>{{ form.categories_served.help_text }}</small>{% endif %}
+    </div>
+    <div>
+      <label for="{{ form.service_areas.id_for_label }}">{{ form.service_areas.label }}</label>
+      {{ form.service_areas }}
+      {{ form.service_areas.errors }}
+      {% if form.service_areas.help_text %}<small>{{ form.service_areas.help_text }}</small>{% endif %}
+    </div>
+    <div>
+      <fieldset>
+        <legend class="block text-sm font-semibold text-ink-700 mb-2">{{ form.languages_spoken.label }}</legend>
+        <div class="grid gap-2 sm:grid-cols-3">
+          {% for choice in form.languages_spoken %}
+            <label class="inline-flex items-center gap-2 text-sm text-ink-700">
+              {{ choice.tag }}
+              <span>{{ choice.choice_label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        {{ form.languages_spoken.errors }}
+        {% if form.languages_spoken.help_text %}<small>{{ form.languages_spoken.help_text }}</small>{% endif %}
+      </fieldset>
+    </div>
+  </div>
+
+  {% if form.non_field_errors %}
+    <div class="mt-4 flash flash-error">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  <div class="mt-8 flex items-center justify-between gap-4">
+    <a href="{% url 'providers:onboarding_business' %}" class="btn btn-ghost">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      {% trans "Back" %}
+    </a>
+    <button type="submit" class="btn btn-primary btn-lg">
+      {% trans "Continue" %}
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+</form>
+
+<script defer src="{% static 'vendor/tom-select/tom-select.complete.min.js' %}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.TomSelect) {
+      document.querySelectorAll('.tom-select').forEach((el) => {
+        new TomSelect(el, { plugins: ['remove_button'], maxOptions: null });
+      });
+    }
+  });
+</script>
+{% endblock %}

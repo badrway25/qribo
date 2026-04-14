@@ -16,16 +16,19 @@ register = template.Library()
 def facet_toggle_url(request, key: str, value: str) -> str:
     """Toggle a single facet value in the URL, preserving everything else.
 
-    `key` is one of ``"event" / "category" / "type"``.
+    `key` is one of ``"event" / "category" / "type" / "city"``.
     """
     params: list[tuple[str, str]] = []
 
-    # Preserve the free-text query verbatim.
+    # Preserve the free-text query + country scope verbatim.
     q = request.GET.get("q")
     if q:
         params.append(("q", q))
+    country = request.GET.get("country")
+    if country:
+        params.append(("country", country))
 
-    for facet in ("event", "category", "type"):
+    for facet in ("event", "category", "type", "city"):
         for v in request.GET.getlist(facet):
             if facet == key and v == value:
                 # Drop this exact value — that's the "off" toggle.
@@ -52,7 +55,10 @@ def page_url(request, page_number) -> str:
     q = request.GET.get("q")
     if q:
         params.append(("q", q))
-    for facet in ("event", "category", "type"):
+    country = request.GET.get("country")
+    if country:
+        params.append(("country", country))
+    for facet in ("event", "category", "type", "city"):
         for v in request.GET.getlist(facet):
             params.append((facet, v))
     params.append(("page", str(page_number)))

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -8,6 +10,130 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.core.models import TimeStampedModel
 from apps.core.utils import unique_slugify
+
+
+# ---------------------------------------------------------------------------
+# M8.5 — Country + market foundation.
+#
+# Belgium-first launch. The enum is ordered so ``BE`` is the natural default;
+# France and Italy slot in later without a schema change. Country codes are
+# ISO 3166-1 alpha-2, lowercased to match URL slug conventions we use
+# elsewhere in the app.
+# ---------------------------------------------------------------------------
+class Country(models.TextChoices):
+    BE = "be", _("Belgium")
+    FR = "fr", _("France")
+    IT = "it", _("Italy")
+
+
+class LegalForm(models.TextChoices):
+    """Belgium-first legal forms. We keep the label in French since it's the
+    primary onboarding language, but the code space is deliberately broad
+    enough to cover neighbouring markets (SARL, SRL, etc. carry over)."""
+
+    SOLE_TRADER = "sole_trader", _("Independent / sole trader")
+    SRL_SPRL = "srl_sprl", _("SRL / SPRL")
+    SA = "sa", _("SA")
+    ASBL = "asbl", _("ASBL (non-profit)")
+    OTHER = "other", _("Other")
+
+
+class SpokenLanguage(models.TextChoices):
+    """Languages a provider offers to customers. Matches the taxonomy languages
+    plus Dutch (critical in Belgium)."""
+
+    FR = "fr", _("French")
+    NL = "nl", _("Dutch")
+    EN = "en", _("English")
+    AR = "ar", _("Arabic")
+    IT = "it", _("Italian")
+    ES = "es", _("Spanish")
+
+
+class ServiceArea(TimeStampedModel):
+    """A city, commune, or region a provider serves.
+
+    Deliberately lightweight: no coordinates, no geocoding, no polygons. This
+    is a *listing-level geography* — enough to drive a "find providers in
+    Brussels" filter and a `/belgique/<city>/` landing page without opening
+    a full geo system. Real geo features are deferred to a later milestone.
+    """
+
+    class Kind(models.TextChoices):
+        CITY = "city", _("City")
+        COMMUNE = "commune", _("Commune")
+        REGION = "region", _("Region")
+
+    country = models.CharField(
+        _("country"),
+        max_length=2,
+        choices=Country.choices,
+        default=Country.BE,
+    )
+    kind = models.CharField(
+        _("kind"),
+        max_length=16,
+        choices=Kind.choices,
+        default=Kind.CITY,
+    )
+    # ``name`` remains the canonical storage (back-compat + admin). Per-language
+    # names below are optional; when set they take precedence via the
+    # ``localised_name`` property used by templates.
+    name = models.CharField(_("name"), max_length=120)
+    name_fr = models.CharField(_("name (French)"), max_length=120, blank=True)
+    name_nl = models.CharField(_("name (Dutch)"), max_length=120, blank=True)
+    name_en = models.CharField(_("name (English)"), max_length=120, blank=True)
+    name_it = models.CharField(_("name (Italian)"), max_length=120, blank=True)
+    name_ar = models.CharField(_("name (Arabic)"), max_length=120, blank=True)
+    name_es = models.CharField(_("name (Spanish)"), max_length=120, blank=True)
+    slug = models.SlugField(_("slug"), max_length=140, unique=True, allow_unicode=False)
+    postcode = models.CharField(
+        _("postcode"),
+        max_length=12,
+        blank=True,
+        help_text=_(
+            "Primary postcode for this area. Belgian postcodes are 4 digits; "
+            "leave blank for larger regions."
+        ),
+    )
+    parent = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="children",
+        help_text=_(
+            "When a commune rolls up to a larger city (e.g. Schaerbeek → Brussels), "
+            "link it here so filters cascade cleanly."
+        ),
+    )
+    is_active = models.BooleanField(_("active"), default=True)
+
+    class Meta:
+        verbose_name = _("service area")
+        verbose_name_plural = _("service areas")
+        ordering = ["country", "name"]
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.get_country_display()})"
+
+    @property
+    def localised_name(self) -> str:
+        """Return the per-language name for the active UI language.
+
+        Falls back through FR → EN → any other set translation → ``name``
+        via the shared ``localised()`` helper.
+        """
+        from apps.core.utils import localised
+        langs = ("fr", "nl", "en", "it", "ar", "es")
+        out = localised(self, "name", langs)
+        return out or self.name
+
+    def get_absolute_url(self) -> str:
+        return reverse(
+            "markets:country_city",
+            kwargs={"country": self.country, "slug": self.slug},
+        )
 
 
 class ProviderProfile(TimeStampedModel):
@@ -31,6 +157,12 @@ class ProviderProfile(TimeStampedModel):
         VerificationState.SUSPENDED: {VerificationState.APPROVED},
     }
 
+    # Onboarding wizard step marker. See ``apps.providers.views.onboarding``
+    # for the step definitions. Profiles created pre-M8 are migrated to step
+    # ``ONBOARDING_COMPLETE`` so they're not pushed back through the wizard.
+    ONBOARDING_TOTAL_STEPS = 5
+    ONBOARDING_COMPLETE = ONBOARDING_TOTAL_STEPS
+
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -46,11 +178,155 @@ class ProviderProfile(TimeStampedModel):
     whatsapp_number = models.CharField(_("WhatsApp number"), max_length=32, blank=True)
     instagram_handle = models.CharField(_("Instagram handle"), max_length=60, blank=True)
 
+    events_served = models.ManyToManyField(
+        "taxonomy.Event",
+        related_name="providers",
+        blank=True,
+        limit_choices_to={"is_active": True},
+        verbose_name=_("events served"),
+    )
+    categories_served = models.ManyToManyField(
+        "taxonomy.Category",
+        related_name="providers",
+        blank=True,
+        limit_choices_to={"is_active": True},
+        verbose_name=_("categories served"),
+    )
+
+    onboarding_step = models.PositiveSmallIntegerField(
+        _("onboarding step"),
+        default=0,
+        help_text=_(
+            "Current step in the provider onboarding wizard. 0 means not started; "
+            "reaches %(complete)d when the wizard has been submitted."
+        ) % {"complete": ONBOARDING_COMPLETE},
+    )
+
     verification_state = models.CharField(
         _("verification state"),
         max_length=16,
         choices=VerificationState.choices,
         default=VerificationState.PENDING,
+    )
+
+    # -- M8.5 Belgium-first business + market fields ------------------------
+    country = models.CharField(
+        _("country"),
+        max_length=2,
+        choices=Country.choices,
+        default=Country.BE,
+        help_text=_("Primary country of operation. Belgium-first in launch phase."),
+    )
+    legal_form = models.CharField(
+        _("legal form"),
+        max_length=24,
+        choices=LegalForm.choices,
+        blank=True,
+    )
+    company_number = models.CharField(
+        _("company number"),
+        max_length=32,
+        blank=True,
+        help_text=_(
+            "Belgian BCE/KBO number (10 digits, usually displayed as 0xxx.xxx.xxx). "
+            "Leave blank outside Belgium for now."
+        ),
+    )
+    vat_number = models.CharField(
+        _("VAT number"),
+        max_length=32,
+        blank=True,
+        help_text=_("Optional. Belgian format is BE0xxxxxxxxx."),
+    )
+    invoice_available = models.BooleanField(
+        _("invoice available"),
+        default=False,
+        help_text=_("Whether the provider can issue a VAT-compliant invoice."),
+    )
+    languages_spoken = models.CharField(
+        _("languages spoken"),
+        max_length=64,
+        blank=True,
+        help_text=_(
+            "Comma-separated ISO codes of languages the provider offers "
+            "(fr, nl, en, ar, it, es)."
+        ),
+    )
+    service_areas = models.ManyToManyField(
+        "providers.ServiceArea",
+        related_name="providers",
+        blank=True,
+        limit_choices_to={"is_active": True},
+        verbose_name=_("service areas"),
+    )
+    service_radius_km = models.PositiveIntegerField(
+        _("service radius (km)"),
+        null=True,
+        blank=True,
+        help_text=_("Optional. How far the provider typically travels from their base."),
+    )
+    minimum_order_cents = models.PositiveIntegerField(
+        _("minimum order (cents)"),
+        null=True,
+        blank=True,
+        help_text=_("Optional. Minimum spend to book, stored in cents of the default currency."),
+    )
+    offers_on_site = models.BooleanField(_("offers on-site service"), default=True)
+    offers_pickup = models.BooleanField(_("offers pickup"), default=False)
+    offers_delivery = models.BooleanField(_("offers delivery"), default=False)
+
+    # -- M8.7 Practical service info ---------------------------------------
+    # All optional. Surfaced on the public provider page and dashboard so
+    # customers know what to expect before they reach out — opening hours,
+    # how far ahead they need to book, response speed, women-only flag.
+    opening_hours = models.CharField(
+        _("opening hours"),
+        max_length=200,
+        blank=True,
+        help_text=_(
+            "Free-form text. e.g. \"Mon–Sat 9:00–18:00, closed Sundays\" or "
+            "\"By appointment only — Tue/Thu/Sat afternoons.\""
+        ),
+    )
+    appointment_only = models.BooleanField(
+        _("appointment only"),
+        default=False,
+        help_text=_("Customers must book a slot before visiting or being served."),
+    )
+    lead_time_days = models.PositiveSmallIntegerField(
+        _("lead time (days)"),
+        null=True,
+        blank=True,
+        help_text=_(
+            "Typical days needed between booking and event/delivery. "
+            "Leave blank if it varies wildly."
+        ),
+    )
+    minimum_notice_days = models.PositiveSmallIntegerField(
+        _("minimum notice (days)"),
+        null=True,
+        blank=True,
+        help_text=_(
+            "Minimum days of notice you can accept. Customers will see this "
+            "before they send an inquiry."
+        ),
+    )
+    typical_response_hours = models.PositiveSmallIntegerField(
+        _("typical response time (hours)"),
+        null=True,
+        blank=True,
+        help_text=_(
+            "How fast you usually reply to inquiries. Set to 1–4 for fast, "
+            "24 for next-day, 48+ for relaxed."
+        ),
+    )
+    women_only_service = models.BooleanField(
+        _("women-only service"),
+        default=False,
+        help_text=_(
+            "Switch on if your service is offered exclusively to women "
+            "(common for bridal henna, spa, certain coaching services)."
+        ),
     )
 
     class Meta:
@@ -72,6 +348,32 @@ class ProviderProfile(TimeStampedModel):
         # Normalise Instagram handle: strip leading '@' and surrounding space.
         if self.instagram_handle:
             self.instagram_handle = self.instagram_handle.strip().lstrip("@")
+        # Normalise VAT + company number: strip separators so lookups stay
+        # reliable. We preserve the human-friendly BE prefix on VAT.
+        if self.vat_number:
+            self.vat_number = re.sub(r"[\s\.\-/]", "", self.vat_number).upper()
+        if self.company_number:
+            self.company_number = re.sub(r"[\s\.\-/]", "", self.company_number)
+        # Languages: de-dup, lowercase, validate codes.
+        if self.languages_spoken:
+            valid = {c for c, _lbl in SpokenLanguage.choices}
+            tokens = [
+                t.strip().lower()
+                for t in self.languages_spoken.replace(";", ",").split(",")
+                if t.strip()
+            ]
+            unknown = [t for t in tokens if t not in valid]
+            if unknown:
+                raise ValidationError(
+                    {
+                        "languages_spoken": _(
+                            "Unknown language code(s): %(codes)s. "
+                            "Use fr, nl, en, ar, it, es."
+                        ) % {"codes": ", ".join(unknown)}
+                    }
+                )
+            # Dedupe, preserve order.
+            self.languages_spoken = ",".join(dict.fromkeys(tokens))
 
     # -- public-ness --------------------------------------------------------
     @property
@@ -84,6 +386,172 @@ class ProviderProfile(TimeStampedModel):
 
     def get_absolute_url(self) -> str:
         return reverse("providers:public_detail", kwargs={"slug": self.slug})
+
+    # -- M8.5 derived / display helpers -------------------------------------
+    @property
+    def languages_spoken_list(self) -> list[str]:
+        if not self.languages_spoken:
+            return []
+        return [t for t in self.languages_spoken.split(",") if t]
+
+    def languages_spoken_display(self) -> list[str]:
+        """Human-readable language labels in the current UI language."""
+        labels = dict(SpokenLanguage.choices)
+        return [str(labels[c]) for c in self.languages_spoken_list if c in labels]
+
+    @property
+    def has_business_verification(self) -> bool:
+        """True when we have both a KBO/BCE company number and a VAT number —
+        our proxy for a verifiable Belgian business."""
+        return bool(self.company_number) and bool(self.vat_number)
+
+    @property
+    def service_offers(self) -> list[str]:
+        """Short pill-friendly labels for on-site/pickup/delivery availability."""
+        out: list[str] = []
+        if self.offers_on_site:
+            out.append(str(_("On-site")))
+        if self.offers_pickup:
+            out.append(str(_("Pickup")))
+        if self.offers_delivery:
+            out.append(str(_("Delivery")))
+        return out
+
+    # -- M8.7 practical-info helpers ---------------------------------------
+    @property
+    def response_time_label(self) -> str | None:
+        """Human-friendly response-time bucket. Returns ``None`` when unset."""
+        if not self.typical_response_hours:
+            return None
+        h = self.typical_response_hours
+        if h <= 4:
+            return str(_("Fast — typically replies within a few hours"))
+        if h <= 12:
+            return str(_("Same day — usually replies within 12 hours"))
+        if h <= 24:
+            return str(_("Next day — typically replies within 24 hours"))
+        if h <= 48:
+            return str(_("Within 2 days"))
+        return str(_("Within a few days"))
+
+    @property
+    def has_practical_info(self) -> bool:
+        """True if any of the M8.7 practical-info fields are filled — used by
+        the public page to decide whether to render the section at all."""
+        return bool(
+            self.opening_hours
+            or self.appointment_only
+            or self.lead_time_days
+            or self.minimum_notice_days
+            or self.typical_response_hours
+            or self.women_only_service
+        )
+
+    # -- onboarding completeness --------------------------------------------
+    @property
+    def is_onboarded(self) -> bool:
+        return self.onboarding_step >= self.ONBOARDING_COMPLETE
+
+    def completeness(self) -> dict:
+        """Return completion score + missing-field hints for the dashboard.
+
+        M8.5 adds two Belgium-oriented pillars: a verifiable business
+        identity (KBO + VAT) and a service-area declaration. Total pillars
+        is now 6. Rows that are optional on the business side (e.g.
+        ``invoice_available``) intentionally don't move the bar on their
+        own — they're trust signals, not completion blockers.
+        """
+        missing: list[str] = []
+        pillars = 0
+
+        if self.business_name and self.bio.strip():
+            pillars += 1
+        else:
+            if not self.business_name:
+                missing.append(_("Add your business name"))
+            if not self.bio.strip():
+                missing.append(_("Write a short bio"))
+
+        has_focus = (
+            self.pk is not None
+            and (self.events_served.exists() or self.categories_served.exists())
+        )
+        if has_focus:
+            pillars += 1
+        else:
+            missing.append(_("Pick the events or categories you serve"))
+
+        if self.public_email and self.public_phone:
+            pillars += 1
+        else:
+            if not self.public_email:
+                missing.append(_("Add a public email"))
+            if not self.public_phone:
+                missing.append(_("Add a public phone"))
+
+        if self.has_business_verification:
+            pillars += 1
+        else:
+            missing.append(_("Add your KBO / BCE and VAT number"))
+
+        has_areas = self.pk is not None and self.service_areas.exists()
+        if has_areas:
+            pillars += 1
+        else:
+            missing.append(_("Declare the cities or communes you serve"))
+
+        has_listing = self.pk is not None and self.listings.exists()
+        if has_listing:
+            pillars += 1
+        else:
+            missing.append(_("Create your first listing"))
+
+        return {
+            "pillars": pillars,
+            "total": 6,
+            "percent": int(round(pillars * 100 / 6)),
+            "missing": missing,
+        }
+
+    def next_action_hint(self) -> dict | None:
+        """One punchy call-to-action for the dashboard top banner.
+
+        Returns ``None`` when there's nothing obvious to nudge. Keep this list
+        in priority order: the first matching hint wins.
+        """
+        if not self.is_onboarded:
+            return {
+                "kind": "onboarding",
+                "label": _("Finish setting up your provider profile"),
+                "cta": _("Resume onboarding"),
+                "url_name": "providers:onboarding",
+            }
+        if not self.is_approved:
+            return {
+                "kind": "pending",
+                "label": _("Your profile is under review — we'll email you once it's approved."),
+                "cta": None,
+                "url_name": None,
+            }
+        if self.pk and not self.listings.exists():
+            return {
+                "kind": "first_listing",
+                "label": _("You're approved — add your first listing to go live."),
+                "cta": _("Create listing"),
+                "url_name": "listings:dashboard_create",
+            }
+        # Import locally to avoid provider ↔ listings cycle at module load.
+        from apps.listings.models import Listing
+
+        draft_qs = self.listings.filter(state=Listing.State.DRAFT)
+        if draft_qs.exists():
+            return {
+                "kind": "draft",
+                "label": _("You have listings waiting in draft — publish when ready."),
+                "cta": _("Manage listings"),
+                "url_name": "listings:dashboard_list",
+            }
+        return None
 
     # -- state machine ------------------------------------------------------
     def can_transition_to(self, new_state: str) -> bool:

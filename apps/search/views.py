@@ -7,12 +7,14 @@ from django.db.models import Count
 from django.shortcuts import render
 
 from apps.listings.models import Listing
+from apps.providers.models import Country, ServiceArea
 from apps.taxonomy.models import Category, Event
 
 from .queries import SearchParams, search_listings
 
 PAGE_SIZE = 24
 ALLOWED_TYPES = {choice for choice, _label in Listing.Type.choices}
+ALLOWED_COUNTRIES = {code for code, _label in Country.choices}
 
 
 def _parse_params(request) -> SearchParams:
@@ -22,11 +24,16 @@ def _parse_params(request) -> SearchParams:
     contract, and we'd rather show a friendly result page than 400 on
     arbitrary input.
     """
+    country = (request.GET.get("country") or "").strip().lower()
+    if country not in ALLOWED_COUNTRIES:
+        country = ""
     return SearchParams(
         q=(request.GET.get("q") or "").strip(),
         event_slugs=request.GET.getlist("event"),
         category_slugs=request.GET.getlist("category"),
         types=[t for t in request.GET.getlist("type") if t in ALLOWED_TYPES],
+        city_slugs=request.GET.getlist("city"),
+        country=country,
     )
 
 
@@ -44,6 +51,11 @@ def _facet_options() -> dict:
             )
         ),
         "types": list(Listing.Type.choices),
+        "cities": list(
+            ServiceArea.objects.filter(is_active=True, kind=ServiceArea.Kind.CITY).order_by(
+                "country", "name"
+            )
+        ),
     }
 
 
@@ -71,11 +83,11 @@ def _querystring_for_filter(request, **overrides) -> str:
     preserve `q` and other facets.
     """
     params = []
-    for key in ("q",):
+    for key in ("q", "country"):
         val = request.GET.get(key)
         if val:
             params.append((key, val))
-    for key in ("event", "category", "type"):
+    for key in ("event", "category", "type", "city"):
         for val in request.GET.getlist(key):
             params.append((key, val))
     for key, value in overrides.items():
@@ -98,6 +110,7 @@ def search_view(request):
     # human-readable name in the active language without a second query per chip.
     event_by_slug = {e.slug: e for e in facets["events"]}
     category_by_slug = {c.slug: c for c in facets["categories"]}
+    city_by_slug = {c.slug: c for c in facets["cities"]}
     type_label_by_code = dict(facets["types"])
     active_filters = []
     for slug in params.event_slugs:
@@ -109,6 +122,9 @@ def search_view(request):
     for code in params.types:
         if code in type_label_by_code:
             active_filters.append({"key": "type", "value": code, "label": str(type_label_by_code[code])})
+    for slug in params.city_slugs:
+        if slug in city_by_slug:
+            active_filters.append({"key": "city", "value": slug, "label": city_by_slug[slug].name})
 
     ctx = {
         "params": params,
@@ -120,6 +136,7 @@ def search_view(request):
             "events": set(params.event_slugs),
             "categories": set(params.category_slugs),
             "types": set(params.types),
+            "cities": set(params.city_slugs),
         },
         "active_filters": active_filters,
         "suggestions": _suggestions() if paginator.count == 0 else None,

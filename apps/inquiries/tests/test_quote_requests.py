@@ -41,7 +41,7 @@ def _form_payload(**overrides) -> dict:
         "guest_count": "",
         "budget_min": "",
         "budget_max": "",
-        "currency_code": "GBP",
+        "currency_code": "EUR",
         "preferred_contact_method": QuoteRequest.ContactMethod.EMAIL,
         "customer_name": "Aisha",
         "customer_email": "aisha@example.com",
@@ -67,8 +67,15 @@ def test_str_includes_customer_and_listing():
 
 
 def test_currency_code_uppercased_on_save():
-    qr = QuoteRequestFactory(currency_code="gbp")
-    assert qr.currency_code == "GBP"
+    """Validates the model's normalisation rather than the default."""
+    qr = QuoteRequestFactory(currency_code="usd")
+    assert qr.currency_code == "USD"
+
+
+def test_quote_request_currency_default_is_eur():
+    """M8.5 standardisation: default currency for new quote requests is EUR."""
+    from apps.inquiries.models import QuoteRequest
+    assert QuoteRequest._meta.get_field("currency_code").default == "EUR"
 
 
 def test_clean_rejects_max_budget_below_min():

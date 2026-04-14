@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load i18n static imagery %}
+
+{% block title %}{{ area.localised_name }} — Souk{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden min-h-[18rem] lg:min-h-[22rem] flex items-end">
+  <div class="absolute inset-0 -z-10">
+    <img src="{% topic_image area.slug %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-900/80 via-ink-900/60 to-ink-900/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-ink-900/20 to-transparent"></div>
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10 pt-16 pb-12 lg:pt-24 lg:pb-16 text-sand-50">
+    <nav aria-label="Breadcrumb" class="text-sm text-sand-100/80">
+      <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
+        <li><a href="{% url 'markets:country_home' country=country_slug %}" class="hover:text-accent-400 transition-colors">{{ country_label }}</a></li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-sand-100/60"><polyline points="9 18 15 12 9 6"/></svg></li>
+        <li><span aria-current="page" class="font-medium">{{ area.localised_name }}</span></li>
+      </ol>
+    </nav>
+    <span class="mt-4 inline-block eyebrow text-accent-400">{% trans "Local discovery" %}</span>
+    <h1 class="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight">
+      {% blocktrans with name=area.localised_name %}Providers in {{ name }}{% endblocktrans %}
+    </h1>
+    {% if area.postcode %}
+      <p class="mt-3 text-sand-100/85 text-sm">{% blocktrans with pc=area.postcode %}Postcode {{ pc }}{% endblocktrans %}</p>
+    {% endif %}
+    <p class="mt-5 max-w-2xl text-base lg:text-lg text-sand-100/85 leading-relaxed">
+      {% blocktrans with count=provider_count name=area.localised_name %}{{ count }} approved providers who serve {{ name }} or cover it from a nearby base.{% endblocktrans %}
+    </p>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+  <div class="flex items-end justify-between gap-4 flex-wrap">
+    <div>
+      <span class="eyebrow">{% trans "Listings" %}</span>
+      <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">
+        {% blocktrans with count=listing_count name=area.localised_name %}{{ count }} listings for {{ name }}{% endblocktrans %}
+      </h2>
+    </div>
+    <a href="{% url 'search:search' %}?city={{ area.slug }}" class="btn btn-secondary btn-sm">
+      {% trans "Filter further" %}
+    </a>
+  </div>
+  {% if listings %}
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {% for listing in listings|slice:":12" %}
+        {% include "partials/_listing_tile.html" with listing=listing %}
+      {% endfor %}
+    </div>
+  {% else %}
+    {% trans "No providers here yet" as et %}
+    {% blocktrans with name=area.localised_name asvar em %}We're building our provider roster in {{ name }}. Check back shortly, or widen your search.{% endblocktrans %}
+    {% include "partials/_empty_state.html" with title=et message=em %}
+  {% endif %}
+</section>
+
+{% if sibling_cities %}
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-20">
+    <h3 class="font-display text-lg font-semibold text-ink-900">{% trans "Other cities" %}</h3>
+    <div class="mt-4 flex flex-wrap gap-2">
+      {% for city in sibling_cities %}
+        <a href="{% url 'markets:country_city' country=country_slug slug=city.slug %}"
+           class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors">
+          {{ city.name }}
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

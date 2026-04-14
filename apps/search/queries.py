@@ -38,10 +38,18 @@ class SearchParams:
     event_slugs: list[str] = field(default_factory=list)
     category_slugs: list[str] = field(default_factory=list)
     types: list[str] = field(default_factory=list)
+    city_slugs: list[str] = field(default_factory=list)
+    country: str = ""
 
     @property
     def has_facets(self) -> bool:
-        return bool(self.event_slugs or self.category_slugs or self.types)
+        return bool(
+            self.event_slugs
+            or self.category_slugs
+            or self.types
+            or self.city_slugs
+            or self.country
+        )
 
     @property
     def has_query(self) -> bool:
@@ -118,5 +126,16 @@ def search_listings(params: SearchParams) -> QuerySet[Listing]:
         qs = qs.filter(categories__slug__in=params.category_slugs)
     if params.types:
         qs = qs.filter(listing_type__in=params.types)
+    if params.city_slugs:
+        # City filter matches either the direct slug OR a child commune's
+        # parent — "Brussels" should surface providers who serve any Brussels
+        # commune. We OR the two conditions because ``provider__service_areas``
+        # is an M2M already joined.
+        qs = qs.filter(
+            Q(provider__service_areas__slug__in=params.city_slugs)
+            | Q(provider__service_areas__parent__slug__in=params.city_slugs)
+        )
+    if params.country:
+        qs = qs.filter(provider__country=params.country)
 
     return qs.order_by(*ordering).distinct()

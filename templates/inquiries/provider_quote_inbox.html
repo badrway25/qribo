@@ -28,7 +28,7 @@
             <div class="min-w-0">
               <p class="text-xs uppercase tracking-widest text-ink-400">{{ qr.created_at|date:"j M Y, H:i" }}</p>
               <h2 class="mt-1 font-display text-base font-semibold text-ink-900 truncate">
-                <a href="{{ qr.listing.get_absolute_url }}" class="hover:text-primary-700">{{ qr.listing.title_en }}</a>
+                <a href="{{ qr.listing.get_absolute_url }}" class="hover:text-primary-700">{{ qr.listing.title }}</a>
               </h2>
               <p class="mt-1 text-sm text-ink-500">
                 {% trans "From" %} <span class="text-ink-700 font-medium">{{ qr.customer_name|default:qr.customer.email }}</span>

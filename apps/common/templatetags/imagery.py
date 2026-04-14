@@ -13,6 +13,45 @@ register = template.Library()
 # Ordered rules: the first slug-substring match wins. Order matters — put
 # more-specific terms before broader ones.
 _RULES: list[tuple[str, str]] = [
+    # =====================================================================
+    # M8.7 — Most-specific rules MUST come first so older generic rules
+    # (e.g. ``kids`` → entertainment, ``quran`` → study) don't pre-empt them.
+    # =====================================================================
+    ("kids-islamic-books", "img/curated/education/library.jpg"),
+    ("kids-modest-wear", "img/curated/clothing/rack.jpg"),
+    ("kids-books", "img/curated/education/library.jpg"),
+    ("ramadan-activity-books", "img/curated/education/library.jpg"),
+    ("activity-books", "img/curated/education/library.jpg"),
+    ("prophet-stories", "img/curated/education/library.jpg"),
+    ("quran-stories", "img/curated/education/library.jpg"),
+    ("quran-holders-rehal", "img/curated/decor/lanterns.svg"),
+    ("quran-holders", "img/curated/decor/lanterns.svg"),
+    ("rehal", "img/curated/decor/lanterns.svg"),
+    ("islamic-books", "img/curated/education/library.jpg"),
+    ("books", "img/curated/education/library.jpg"),
+    ("qaida-arabic-alphabet", "img/curated/education/study.jpg"),
+    ("qaida", "img/curated/education/study.jpg"),
+    ("arabic-alphabet", "img/curated/education/study.jpg"),
+    ("salah-learning", "img/curated/education/study.jpg"),
+    ("dua-salah-learning", "img/curated/education/study.jpg"),
+    ("dua-learning", "img/curated/education/study.jpg"),
+    ("dua", "img/curated/education/study.jpg"),
+    ("prayer-rug", "img/curated/decor/lanterns.svg"),
+    ("prayer-clothes", "img/curated/clothing/rack.jpg"),
+    ("tasbih", "img/curated/decor/lanterns.svg"),
+    ("dhikr", "img/curated/decor/lanterns.svg"),
+    ("prayer-essentials", "img/curated/decor/lanterns.svg"),
+    ("prayer-space", "img/curated/decor/lanterns.svg"),
+    ("imam-officiant", "img/curated/calligraphy/script.svg"),
+    ("imam", "img/curated/calligraphy/script.svg"),
+    ("event-signage", "img/curated/calligraphy/script.svg"),
+    ("dessert-table", "img/curated/food/samosa.jpg"),
+    ("umrah-essentials", "img/curated/hajj/journey.svg"),
+    ("hajj-essentials", "img/curated/hajj/journey.svg"),
+    ("islamic-gift-sets", "img/curated/gifts/boxes.svg"),
+    # =====================================================================
+    # Original (M3 / M7.x) rules below — order preserved for back-compat.
+    # =====================================================================
     # Hajj / Umrah
     ("hajj", "img/curated/hajj/journey.svg"),
     ("umrah", "img/curated/hajj/journey.svg"),
@@ -94,17 +133,21 @@ _RULES: list[tuple[str, str]] = [
     ("nasheed", "img/curated/entertainment/stage.svg"),
     ("kids", "img/curated/entertainment/stage.svg"),
     ("event-", "img/curated/entertainment/stage.svg"),
-    # Education & faith (Quran milestones use this image family)
-    ("quran", "img/curated/education/quran.svg"),
-    ("khatm", "img/curated/education/quran.svg"),
-    ("hifz", "img/curated/education/quran.svg"),
-    ("ijazah", "img/curated/education/quran.svg"),
-    ("tutor", "img/curated/education/quran.svg"),
-    ("coaching", "img/curated/education/quran.svg"),
-    ("counselling", "img/curated/education/quran.svg"),
-    ("education", "img/curated/education/quran.svg"),
-    ("faith", "img/curated/education/quran.svg"),
-    ("arabic-tutors", "img/curated/education/quran.svg"),
+    # Education & faith — Quran milestones (Khatm / Hifz / Ijazah) keep the
+    # ceremonial calligraphy/script SVG — those are achievement events, not
+    # study time. Tutoring + general Quran/Arabic falls to the quiet-study
+    # photo via the M8.7 top-block rules above.
+    ("khatm", "img/curated/calligraphy/script.svg"),
+    ("hifz", "img/curated/calligraphy/script.svg"),
+    ("ijazah", "img/curated/calligraphy/script.svg"),
+    ("quran-tutors", "img/curated/education/study.jpg"),
+    ("arabic-tutors", "img/curated/education/study.jpg"),
+    ("tutor", "img/curated/education/study.jpg"),
+    ("coaching", "img/curated/education/study.jpg"),
+    ("counselling", "img/curated/education/study.jpg"),
+    ("quran", "img/curated/education/study.jpg"),
+    ("education", "img/curated/education/library.jpg"),
+    ("faith", "img/curated/education/study.jpg"),
     # Travel & logistics
     ("travel", "img/curated/travel/path.svg"),
     ("logistics", "img/curated/travel/path.svg"),
