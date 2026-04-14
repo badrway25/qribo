@@ -1,0 +1,98 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Cerca
+            - searchbox "Cerca" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "it" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: it
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Annulla l'accesso" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - img [ref=e38]
+      - generic [ref=e41]:
+        - navigation "Breadcrumb" [ref=e42]:
+          - list [ref=e43]:
+            - listitem [ref=e44]:
+              - link "Categories" [ref=e45] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e46]:
+              - img [ref=e47]
+            - listitem [ref=e49]: Abbigliamento e tenute
+        - generic [ref=e50]:
+          - generic [ref=e51]: Products
+          - heading "Abbigliamento e tenute" [level=1] [ref=e52]
+    - generic [ref=e53]:
+      - heading "Sub-categories" [level=2] [ref=e55]
+      - list [ref=e56]:
+        - listitem [ref=e57]:
+          - link "Moda modesta" [ref=e58] [cursor=pointer]:
+            - /url: /categories/modest-fashion/
+        - listitem [ref=e59]:
+          - link "Abaya e jilbab" [ref=e60] [cursor=pointer]:
+            - /url: /categories/abayas-and-jilbabs/
+        - listitem [ref=e61]:
+          - link "Thobes" [ref=e62] [cursor=pointer]:
+            - /url: /categories/thobes/
+        - listitem [ref=e63]:
+          - link "Abiti per l'Eid per bambini" [ref=e64] [cursor=pointer]:
+            - /url: /categories/kids-eid-outfits/
+        - listitem [ref=e65]:
+          - link "Abiti da sposa" [ref=e66] [cursor=pointer]:
+            - /url: /categories/bridal-wear/
+        - listitem [ref=e67]:
+          - link "Accessori e hijab" [ref=e68] [cursor=pointer]:
+            - /url: /categories/accessories-and-hijabs/
+    - generic [ref=e69]:
+      - heading "Providers and listings" [level=2] [ref=e71]
+      - generic [ref=e73]:
+        - img [ref=e75]
+        - heading "Listings are on the way." [level=3] [ref=e77]
+        - paragraph [ref=e78]: Providers will publish listings in this category soon. Browse events or related categories in the meantime.
+  - contentinfo [ref=e79]:
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - generic [ref=e82]:
+          - generic [ref=e83]:
+            - img [ref=e85]
+            - generic [ref=e87]: Souk
+          - paragraph [ref=e88]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e89]:
+          - heading "Browse" [level=3] [ref=e90]
+          - list [ref=e91]:
+            - listitem [ref=e92]:
+              - link "Events" [ref=e93] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e94]:
+              - link "Categories" [ref=e95] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e96]:
+          - heading "For providers" [level=3] [ref=e97]
+          - list [ref=e98]:
+            - listitem [ref=e99]:
+              - link "Provider dashboard" [ref=e100] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e101]:
+        - paragraph [ref=e102]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e103]: Built with care for family, faith, and community.

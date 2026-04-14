@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n static imagery %}
 
 {% block title %}{{ listing.title }} — Souk{% endblock %}
 
@@ -52,15 +52,26 @@
         </script>
         <script defer src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
       {% elif gallery %}
+        {# Single-image frame: blurred copy of the image as backdrop so the hero #}
+        {# never reads as a flat color block, even for square uploads. #}
         <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ink-100">
+          <img src="{{ gallery.0.image.url }}" alt="" aria-hidden="true"
+               class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-70" />
+          <div class="absolute inset-0 bg-ink-900/10"></div>
           <img src="{{ gallery.0.image.url }}" alt="{{ gallery.0.alt_text|default:listing.title }}"
-               class="absolute inset-0 w-full h-full object-cover" />
+               class="relative w-full h-full object-contain" />
         </div>
       {% else %}
-        <div class="relative aspect-[16/10] overflow-hidden rounded-2xl">
-          <img src="{% static 'img/placeholders/tile-sand.svg' %}" alt="" aria-hidden="true"
-               class="absolute inset-0 w-full h-full object-cover" />
-        </div>
+        {# No gallery yet: pick a topic-appropriate backdrop so the placeholder still feels on-brand. #}
+        {# Falls back to the neutral sand gradient if nothing matches. #}
+        {% with primary_cat=listing.categories.first primary_ev=listing.events.first %}
+          <div class="relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <img src="{% if primary_cat %}{% topic_image primary_cat.slug %}{% elif primary_ev %}{% topic_image primary_ev.slug %}{% else %}{% static 'img/placeholders/tile-sand.svg' %}{% endif %}"
+                 alt="" aria-hidden="true"
+                 class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/40 via-transparent to-transparent"></div>
+          </div>
+        {% endwith %}
       {% endif %}
     </div>
 
@@ -74,6 +85,11 @@
         {% trans "by" %}
         <a href="{{ provider.get_absolute_url }}" class="font-semibold text-primary-700 hover:text-primary-800">{{ provider.business_name }}</a>
       </p>
+      {# Verified-provider trust pill — only shown when truly approved (views.py gates the page on it). #}
+      <span class="mt-3 inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-primary-50 text-primary-800 ring-1 ring-inset ring-primary-200 text-xs font-semibold">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        {% trans "Verified provider" %}
+      </span>
 
       <div class="mt-6 flex flex-wrap gap-2">
         {% for ev in listing.events.all %}

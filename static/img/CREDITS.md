@@ -36,12 +36,29 @@ Neutral gradient SVGs authored for Souk. No third-party rights.
 
 These illustrations are composed specifically for Souk's emerald/gold palette and aspect ratios. They are intentionally **swappable** — see `docs/ui_system.md` §"Workflow for replacing a curated SVG with real photography".
 
-## Curated — real photography
+## Curated — real photography (M7.25)
 
-_Empty. Real Unsplash imagery will replace the SVGs above topic-by-topic as it is sourced. Append a row below when you add one._
+Eight real photographs added during M7.25 to replace the most abstract SVGs on
+the highest-impact discovery surfaces (home hero, wedding, ramadan, food,
+clothing, family). The rest of the curated library remains hand-authored SVG
+to keep the palette coherent and the download budget tight.
 
-### Template row (append here when adding real imagery)
+All photos sourced from Unsplash under the [Unsplash Licence](https://unsplash.com/license),
+which permits free commercial use with no attribution required. Attribution is
+provided here anyway as a matter of craft. File IDs below are the stable
+Unsplash CDN IDs (`https://images.unsplash.com/photo-{ID}`) — the public photo
+page may be reached at `https://unsplash.com/photos/{ID}`.
 
-| File path                                   | Source URL                            | Photographer    | Licence           | Added on    |
-|---------------------------------------------|---------------------------------------|-----------------|-------------------|-------------|
-| `curated/weddings/table-setting.jpg`        | https://unsplash.com/photos/XXXXXXX   | Jane Doe        | Unsplash licence  | 2026-MM-DD  |
+| File path                             | Unsplash photo ID                     | Topic family                       | Licence           | Added on    |
+|---------------------------------------|---------------------------------------|------------------------------------|-------------------|-------------|
+| `curated/hero/celebration.jpg`        | `1519225421980-715cb0215aed`          | Home hero — wedding table + florals| Unsplash Licence  | 2026-04-14  |
+| `curated/weddings/bouquet.jpg`        | `1519741497674-611481863552`          | Wedding / Nikah / Walima — bouquet | Unsplash Licence  | 2026-04-14  |
+| `curated/ramadan/sunset.jpg`          | `1586348943529-beaae6c28db9`          | Ramadan / Iftar — warm sunset      | Unsplash Licence  | 2026-04-14  |
+| `curated/food/mezze.jpg`              | `1555939594-58d7cb561ad1`             | Food / catering — grilled mezze    | Unsplash Licence  | 2026-04-14  |
+| `curated/food/samosa.jpg`             | `1601050690597-df0568f70950`          | Food / sweets — samosas            | Unsplash Licence  | 2026-04-14  |
+| `curated/food/curry.jpg`              | `1585937421612-70a008356fbe`          | Food / catering — curry + rice     | Unsplash Licence  | 2026-04-14  |
+| `curated/clothing/rack.jpg`           | `1578932750294-f5075e85f44a`          | Clothing / attire — rack in muted tones | Unsplash Licence  | 2026-04-14  |
+| `curated/family/gathering.jpg`        | `1531983412531-1f49a365ffed`          | Family / aqiqah — mother + child   | Unsplash Licence  | 2026-04-14  |
+
+The existing SVG for each of these families is retained on disk as a coherent
+fallback; `topic_image` prefers the `.jpg` when it exists.

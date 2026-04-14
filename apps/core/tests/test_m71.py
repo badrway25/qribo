@@ -228,7 +228,8 @@ def test_topic_image_resolves_known_families():
     assert "curated/weddings/" in topic_image("wedding")
     assert "curated/weddings/" in topic_image("nikah")
     assert "curated/ramadan/" in topic_image("iftar")
-    assert "curated/eid/" in topic_image("eid-al-fitr")
+    # Eid now shares the real celebration-table photo (M7.25).
+    assert "curated/hero/celebration" in topic_image("eid-al-fitr")
     assert "curated/gifts/" in topic_image("wedding-favors")
     assert "curated/hajj/" in topic_image("hajj-preparation")
     assert "curated/education/" in topic_image("khatm-celebration")

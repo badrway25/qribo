@@ -1,0 +1,297 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Cerca
+            - searchbox "Cerca" [ref=e16]
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "it" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: it
+            - img [ref=e27]
+          - link "Accedi" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Sign up" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - status [ref=e32]:
+    - generic [ref=e33]:
+      - img [ref=e34]
+      - generic [ref=e36]: Ti sei scollegato.
+  - main [ref=e37]:
+    - generic [ref=e38]:
+      - img [ref=e40]
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - generic [ref=e45]: Start from the moment
+          - heading "Every celebration deserves the right people." [level=1] [ref=e46]
+          - paragraph [ref=e47]: From Aqiqah to Nikah, Ramadan tables to Eid mornings — discover thoughtfully curated providers for the moments that matter most.
+          - generic [ref=e48]:
+            - link "Browse events" [ref=e49] [cursor=pointer]:
+              - /url: /events/
+              - text: Browse events
+              - img [ref=e50]
+            - link "Browse categories" [ref=e52] [cursor=pointer]:
+              - /url: /categories/
+        - generic [ref=e53]:
+          - generic [ref=e54]:
+            - paragraph [ref=e55]: "7"
+            - paragraph [ref=e56]: curated event hubs
+          - generic [ref=e57]:
+            - paragraph [ref=e58]: 25+
+            - paragraph [ref=e59]: specific moments
+          - generic [ref=e60]:
+            - paragraph [ref=e61]: "8"
+            - paragraph [ref=e62]: category families
+          - generic [ref=e63]:
+            - paragraph [ref=e64]: 100%
+            - paragraph [ref=e65]: manually vetted
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]: Event-first discovery
+        - heading "Every moment, handled with care." [level=2] [ref=e69]
+        - paragraph [ref=e70]: The Muslim and Arab calendar is full of defining events. Start with the moment, and let the right providers come to you.
+      - generic [ref=e71]:
+        - link "Event hub Nascita e famiglia 3 specific events Browse" [ref=e72] [cursor=pointer]:
+          - /url: /events/birth-and-family/
+          - generic [ref=e73]:
+            - img [ref=e74]
+            - generic [ref=e76]: Event hub
+          - generic [ref=e77]:
+            - heading "Nascita e famiglia" [level=3] [ref=e78]
+            - paragraph [ref=e79]: 3 specific events
+            - generic [ref=e80]:
+              - text: Browse
+              - img [ref=e81]
+        - link "Event hub Fidanzamento 2 specific events Browse" [ref=e83] [cursor=pointer]:
+          - /url: /events/engagement/
+          - generic [ref=e84]:
+            - img [ref=e85]
+            - generic [ref=e87]: Event hub
+          - generic [ref=e88]:
+            - heading "Fidanzamento" [level=3] [ref=e89]
+            - paragraph [ref=e90]: 2 specific events
+            - generic [ref=e91]:
+              - text: Browse
+              - img [ref=e92]
+        - link "Event hub Matrimonio 4 specific events Browse" [ref=e94] [cursor=pointer]:
+          - /url: /events/wedding/
+          - generic [ref=e95]:
+            - img [ref=e96]
+            - generic [ref=e98]: Event hub
+          - generic [ref=e99]:
+            - heading "Matrimonio" [level=3] [ref=e100]
+            - paragraph [ref=e101]: 4 specific events
+            - generic [ref=e102]:
+              - text: Browse
+              - img [ref=e103]
+        - link "Event hub Ramadan 5 specific events Browse" [ref=e105] [cursor=pointer]:
+          - /url: /events/ramadan/
+          - generic [ref=e106]:
+            - img [ref=e107]
+            - generic [ref=e109]: Event hub
+          - generic [ref=e110]:
+            - heading "Ramadan" [level=3] [ref=e111]
+            - paragraph [ref=e112]: 5 specific events
+            - generic [ref=e113]:
+              - text: Browse
+              - img [ref=e114]
+      - link "See all events" [ref=e117] [cursor=pointer]:
+        - /url: /events/
+        - text: See all events
+        - img [ref=e118]
+    - generic [ref=e121]:
+      - generic [ref=e122]:
+        - generic [ref=e123]: Explore by need
+        - heading "From a single dish to a full celebration." [level=2] [ref=e124]
+        - paragraph [ref=e125]: Browse by category when you already know what you're after — food, beauty, attire, decor, gifts, or the people who make events happen.
+      - generic [ref=e126]:
+        - link "Products & services Cibo e catering 5 sub-categories Browse" [ref=e127] [cursor=pointer]:
+          - /url: /categories/food-and-catering/
+          - generic [ref=e128]:
+            - img [ref=e129]
+            - generic [ref=e130]: Products & services
+          - generic [ref=e131]:
+            - heading "Cibo e catering" [level=3] [ref=e132]
+            - paragraph [ref=e133]: 5 sub-categories
+            - generic [ref=e134]:
+              - text: Browse
+              - img [ref=e135]
+        - link "Products & services Bellezza e ornamento 5 sub-categories Browse" [ref=e137] [cursor=pointer]:
+          - /url: /categories/beauty-and-adornment/
+          - generic [ref=e138]:
+            - img [ref=e139]
+            - generic [ref=e140]: Products & services
+          - generic [ref=e141]:
+            - heading "Bellezza e ornamento" [level=3] [ref=e142]
+            - paragraph [ref=e143]: 5 sub-categories
+            - generic [ref=e144]:
+              - text: Browse
+              - img [ref=e145]
+        - link "Products Abbigliamento e tenute 6 sub-categories Browse" [ref=e147] [cursor=pointer]:
+          - /url: /categories/clothing-and-attire/
+          - generic [ref=e148]:
+            - img [ref=e149]
+            - generic [ref=e150]: Products
+          - generic [ref=e151]:
+            - heading "Abbigliamento e tenute" [level=3] [ref=e152]
+            - paragraph [ref=e153]: 6 sub-categories
+            - generic [ref=e154]:
+              - text: Browse
+              - img [ref=e155]
+        - link "Products Regali e ricordi 6 sub-categories Browse" [ref=e157] [cursor=pointer]:
+          - /url: /categories/gifts-and-keepsakes/
+          - generic [ref=e158]:
+            - img [ref=e159]
+            - generic [ref=e160]: Products
+          - generic [ref=e161]:
+            - heading "Regali e ricordi" [level=3] [ref=e162]
+            - paragraph [ref=e163]: 6 sub-categories
+            - generic [ref=e164]:
+              - text: Browse
+              - img [ref=e165]
+        - link "Products & services Casa e decorazione 4 sub-categories Browse" [ref=e167] [cursor=pointer]:
+          - /url: /categories/home-and-decor/
+          - generic [ref=e168]:
+            - img [ref=e169]
+            - generic [ref=e170]: Products & services
+          - generic [ref=e171]:
+            - heading "Casa e decorazione" [level=3] [ref=e172]
+            - paragraph [ref=e173]: 4 sub-categories
+            - generic [ref=e174]:
+              - text: Browse
+              - img [ref=e175]
+        - link "Services Eventi e intrattenimento 7 sub-categories Browse" [ref=e177] [cursor=pointer]:
+          - /url: /categories/events-and-entertainment/
+          - generic [ref=e178]:
+            - img [ref=e179]
+            - generic [ref=e180]: Services
+          - generic [ref=e181]:
+            - heading "Eventi e intrattenimento" [level=3] [ref=e182]
+            - paragraph [ref=e183]: 7 sub-categories
+            - generic [ref=e184]:
+              - text: Browse
+              - img [ref=e185]
+      - link "See all categories" [ref=e188] [cursor=pointer]:
+        - /url: /categories/
+        - text: See all categories
+        - img [ref=e189]
+    - generic [ref=e191]:
+      - generic [ref=e192]:
+        - generic [ref=e193]: Moments that matter
+        - heading "Curated for the celebrations you know by heart." [level=2] [ref=e194]
+        - paragraph [ref=e195]: A growing library of trusted providers across every defining moment in the Muslim and Arab calendar.
+      - generic [ref=e196]:
+        - link "Wedding Nikah & Walima Officiants, catering, photography, and decor." [ref=e197] [cursor=pointer]:
+          - /url: /events/wedding/
+          - img [ref=e198]
+          - generic [ref=e200]:
+            - generic [ref=e201]: Wedding
+            - heading "Nikah & Walima" [level=3] [ref=e202]
+            - paragraph [ref=e203]: Officiants, catering, photography, and decor.
+        - link "Ramadan Iftar tables & gifting Dates, catering boxes, lanterns, and gifts." [ref=e204] [cursor=pointer]:
+          - /url: /events/ramadan/
+          - img [ref=e205]
+          - generic [ref=e207]:
+            - generic [ref=e208]: Ramadan
+            - heading "Iftar tables & gifting" [level=3] [ref=e209]
+            - paragraph [ref=e210]: Dates, catering boxes, lanterns, and gifts.
+        - link "Food Sweets & full catering From single-dish desserts to end-to-end catering." [ref=e211] [cursor=pointer]:
+          - /url: /categories/food-and-catering/
+          - img [ref=e212]
+          - generic [ref=e214]:
+            - generic [ref=e215]: Food
+            - heading "Sweets & full catering" [level=3] [ref=e216]
+            - paragraph [ref=e217]: From single-dish desserts to end-to-end catering.
+        - link "Adornment Henna artists & modest fashion Bridal henna, makeup, abayas, and attire." [ref=e218] [cursor=pointer]:
+          - /url: /categories/beauty-and-adornment/
+          - img [ref=e219]
+          - generic [ref=e221]:
+            - generic [ref=e222]: Adornment
+            - heading "Henna artists & modest fashion" [level=3] [ref=e223]
+            - paragraph [ref=e224]: Bridal henna, makeup, abayas, and attire.
+        - link "Family Gatherings & hosting Majlis setup, hosting, and welcoming guests." [ref=e225] [cursor=pointer]:
+          - /url: /events/community-and-guests/
+          - img [ref=e226]
+          - generic [ref=e228]:
+            - generic [ref=e229]: Family
+            - heading "Gatherings & hosting" [level=3] [ref=e230]
+            - paragraph [ref=e231]: Majlis setup, hosting, and welcoming guests.
+        - link "Eid Eid outfits & gifts Outfits, sweets, decor, and thoughtful gifts." [ref=e232] [cursor=pointer]:
+          - /url: /events/eid-al-fitr/
+          - img [ref=e233]
+          - generic [ref=e235]:
+            - generic [ref=e236]: Eid
+            - heading "Eid outfits & gifts" [level=3] [ref=e237]
+            - paragraph [ref=e238]: Outfits, sweets, decor, and thoughtful gifts.
+    - generic [ref=e240]:
+      - generic [ref=e242]:
+        - generic [ref=e243]: Why Souk
+        - heading "Quality, community, and cultural fluency." [level=2] [ref=e244]
+        - paragraph [ref=e245]: We manually review every provider. No generic marketplace noise — just people who understand the moments we're all building toward.
+      - generic [ref=e246]:
+        - generic [ref=e247]:
+          - img [ref=e249]
+          - heading "Vetted providers" [level=3] [ref=e251]
+          - paragraph [ref=e252]: Every provider is manually approved before they appear. We prioritise craft, responsiveness, and community fit.
+        - generic [ref=e253]:
+          - img [ref=e255]
+          - heading "Built around your moments" [level=3] [ref=e257]
+          - paragraph [ref=e258]: Discovery starts with the event — Nikah, Eid, Ramadan — so you see providers ready for what you actually need.
+        - generic [ref=e259]:
+          - img [ref=e261]
+          - heading "Arabic, English, French" [level=3] [ref=e264]
+          - paragraph [ref=e265]: Providers and browsers meet in their own language. The site is right-to-left ready from day one.
+        - generic [ref=e266]:
+          - img [ref=e268]
+          - heading "Local and trusted" [level=3] [ref=e270]
+          - paragraph [ref=e271]: Proximity matters. Providers who serve your area surface first, with clear contact and a reputation that travels.
+    - generic [ref=e273]:
+      - img [ref=e275]
+      - generic [ref=e276]:
+        - generic [ref=e277]:
+          - generic [ref=e278]: For providers
+          - heading "Reach families who are ready to book — at the right moment." [level=2] [ref=e279]
+          - paragraph [ref=e280]: "Souk is built for providers who serve the community: caterers, henna artists, photographers, tailors, calligraphers, and more. List once, get found for every event that fits."
+        - generic [ref=e281]:
+          - link "Become a provider" [ref=e282] [cursor=pointer]:
+            - /url: /dashboard/onboarding/
+          - link "Create account" [ref=e283] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - contentinfo [ref=e284]:
+    - generic [ref=e285]:
+      - generic [ref=e286]:
+        - generic [ref=e287]:
+          - generic [ref=e288]:
+            - img [ref=e290]
+            - generic [ref=e292]: Souk
+          - paragraph [ref=e293]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e294]:
+          - heading "Browse" [level=3] [ref=e295]
+          - list [ref=e296]:
+            - listitem [ref=e297]:
+              - link "Events" [ref=e298] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e299]:
+              - link "Categories" [ref=e300] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e301]:
+          - heading "For providers" [level=3] [ref=e302]
+          - list [ref=e303]:
+            - listitem [ref=e304]:
+              - link "Become a provider" [ref=e305] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e306]:
+        - paragraph [ref=e307]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e308]: Built with care for family, faith, and community.

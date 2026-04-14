@@ -4,13 +4,14 @@
 {% block title %}{{ category.name }} — Souk{% endblock %}
 
 {% block content %}
-<section class="relative overflow-hidden">
+<section class="relative overflow-hidden min-h-[22rem] lg:min-h-[28rem] flex items-end">
   <div class="absolute inset-0 -z-10">
-    <img src="{% topic_image category.slug %}" alt="" aria-hidden="true" class="w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/85 via-ink-900/55 to-ink-900/25"></div>
+    <img src="{% topic_image category.slug %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-900/80 via-ink-900/60 to-ink-900/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-ink-900/20 to-transparent"></div>
   </div>
 
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-16 lg:pt-16 lg:pb-24 text-sand-50">
+  <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10 pt-20 pb-14 lg:pt-28 lg:pb-20 text-sand-50">
     <nav aria-label="Breadcrumb" class="text-sm text-sand-100/80">
       <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
         <li><a href="{% url 'taxonomy:category_list' %}" class="hover:text-accent-400 transition-colors">{% trans "Categories" %}</a></li>

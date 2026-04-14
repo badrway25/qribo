@@ -1,0 +1,116 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Cerca
+            - searchbox "Cerca" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "it" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: it
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Annulla l'accesso" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - img [ref=e38]
+      - generic [ref=e41]:
+        - navigation "Breadcrumb" [ref=e42]:
+          - list [ref=e43]:
+            - listitem [ref=e44]:
+              - link "Categories" [ref=e45] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e46]:
+              - img [ref=e47]
+            - listitem [ref=e49]: Cibo e catering
+        - generic [ref=e50]:
+          - generic [ref=e51]: Products & services
+          - heading "Cibo e catering" [level=1] [ref=e52]
+    - generic [ref=e53]:
+      - heading "Sub-categories" [level=2] [ref=e55]
+      - list [ref=e56]:
+        - listitem [ref=e57]:
+          - link "Dolci e dessert" [ref=e58] [cursor=pointer]:
+            - /url: /categories/sweets-and-desserts/
+        - listitem [ref=e59]:
+          - link "Catering completo" [ref=e60] [cursor=pointer]:
+            - /url: /categories/full-catering/
+        - listitem [ref=e61]:
+          - link "Macelleria / carne Qurbani" [ref=e62] [cursor=pointer]:
+            - /url: /categories/butchery-qurbani-meat/
+        - listitem [ref=e63]:
+          - link "Box per Iftar" [ref=e64] [cursor=pointer]:
+            - /url: /categories/iftar-boxes/
+        - listitem [ref=e65]:
+          - link "Datteri e dispensa per Ramadan" [ref=e66] [cursor=pointer]:
+            - /url: /categories/dates-and-ramadan-pantry/
+    - generic [ref=e67]:
+      - heading "Providers and listings" [level=2] [ref=e69]
+      - generic [ref=e71]:
+        - link "Ramadan Iftar Boxes image 1 Service Ramadan Iftar Boxes Dar al-Walima Catering £18 View listing" [ref=e72] [cursor=pointer]:
+          - /url: /listings/qa-iftar-boxes/
+          - generic [ref=e73]:
+            - img "Ramadan Iftar Boxes image 1" [ref=e74]
+            - generic [ref=e75]: Service
+          - generic [ref=e76]:
+            - heading "Ramadan Iftar Boxes" [level=3] [ref=e77]
+            - paragraph [ref=e78]: Dar al-Walima Catering
+            - paragraph [ref=e79]: £18
+            - generic [ref=e80]:
+              - text: View listing
+              - img [ref=e81]
+        - link "Signature Walima Catering image 1 Service Signature Walima Catering Dar al-Walima Catering £1250 View listing" [ref=e83] [cursor=pointer]:
+          - /url: /listings/qa-walima-premium/
+          - generic [ref=e84]:
+            - img "Signature Walima Catering image 1" [ref=e85]
+            - generic [ref=e86]: Service
+          - generic [ref=e87]:
+            - heading "Signature Walima Catering" [level=3] [ref=e88]
+            - paragraph [ref=e89]: Dar al-Walima Catering
+            - paragraph [ref=e90]: £1250
+            - generic [ref=e91]:
+              - text: View listing
+              - img [ref=e92]
+  - contentinfo [ref=e94]:
+    - generic [ref=e95]:
+      - generic [ref=e96]:
+        - generic [ref=e97]:
+          - generic [ref=e98]:
+            - img [ref=e100]
+            - generic [ref=e102]: Souk
+          - paragraph [ref=e103]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e104]:
+          - heading "Browse" [level=3] [ref=e105]
+          - list [ref=e106]:
+            - listitem [ref=e107]:
+              - link "Events" [ref=e108] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e109]:
+              - link "Categories" [ref=e110] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e111]:
+          - heading "For providers" [level=3] [ref=e112]
+          - list [ref=e113]:
+            - listitem [ref=e114]:
+              - link "Provider dashboard" [ref=e115] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e116]:
+        - paragraph [ref=e117]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e118]: Built with care for family, faith, and community.
