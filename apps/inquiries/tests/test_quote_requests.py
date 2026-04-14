@@ -85,15 +85,17 @@ def test_clean_accepts_equal_min_max_budget():
 
 
 def test_budget_summary_formats_range_and_open_ended_cases():
+    """Known currencies render with symbols (€, £, $…); unknown fallbacks
+    keep the ISO prefix. M7.2 polish fix."""
     qr = QuoteRequestFactory.build(
         budget_min=Decimal("500"), budget_max=Decimal("1000"), currency_code="EUR"
     )
-    assert qr.budget_summary == "EUR 500–1000"
+    assert qr.budget_summary == "€500–€1000"
     qr.budget_max = None
-    assert qr.budget_summary == "EUR 500+"
+    assert qr.budget_summary == "€500+"
     qr.budget_min = None
     qr.budget_max = Decimal("1000")
-    assert qr.budget_summary == "≤ EUR 1000"
+    assert qr.budget_summary == "≤ €1000"
     qr.budget_min = qr.budget_max = None
     assert qr.budget_summary == ""
 
@@ -282,7 +284,7 @@ def test_email_sent_to_provider_on_create(client):
     assert "Catering Premium" in msg.subject
     assert "Aisha" in msg.body
     assert "60" in msg.body  # guest count
-    assert "GBP 1500" in msg.body  # budget summary
+    assert "£1500" in msg.body  # budget summary with symbol (M7.2 polish)
 
 
 def test_email_only_on_create_not_on_update():

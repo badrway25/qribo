@@ -1,0 +1,266 @@
+- generic [active] [ref=e1]:
+  - text: "{# --- Optional vendor styles — only surface pages that use Swiper/TomSelect pull in the CSS via `extra_head`. Base stays lean. --- #}"
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Rechercher
+            - searchbox "Rechercher" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "fr" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: fr
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Déconnexion" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - navigation "Breadcrumb" [ref=e37]:
+        - list [ref=e38]:
+          - listitem [ref=e39]:
+            - link "Provider dashboard" [ref=e40] [cursor=pointer]:
+              - /url: /dashboard/
+          - listitem [ref=e41]:
+            - img [ref=e42]
+          - listitem [ref=e44]:
+            - link "My listings" [ref=e45] [cursor=pointer]:
+              - /url: /dashboard/listings/
+          - listitem [ref=e46]:
+            - img [ref=e47]
+          - listitem [ref=e49]: New
+      - heading "New listing" [level=1] [ref=e51]
+    - generic [ref=e53]:
+      - group "Title" [ref=e54]:
+        - generic [ref=e55]: Title
+        - paragraph [ref=e56]: English is required and is the canonical fallback. Other languages are optional and will fall back to English when empty.
+        - generic [ref=e57]:
+          - generic [ref=e58]:
+            - generic [ref=e59]: Title (FR)
+            - textbox "Title (FR)" [ref=e60]
+          - generic [ref=e61]:
+            - generic [ref=e62]: Title (IT)
+            - textbox "Title (IT)" [ref=e63]
+          - generic [ref=e64]:
+            - generic [ref=e65]: Title (AR)
+            - textbox "Title (AR)" [ref=e66]
+          - generic [ref=e67]:
+            - generic [ref=e68]: Title (EN)
+            - textbox "Title (EN)" [ref=e69]
+          - generic [ref=e70]:
+            - generic [ref=e71]: Title (ES)
+            - textbox "Title (ES)" [ref=e72]
+      - group "Description" [ref=e73]:
+        - generic [ref=e74]: Description
+        - generic [ref=e75]:
+          - generic [ref=e76]:
+            - generic [ref=e77]: Description (FR)
+            - textbox "Description (FR)" [ref=e78]
+          - generic [ref=e79]:
+            - generic [ref=e80]: Description (IT)
+            - textbox "Description (IT)" [ref=e81]
+          - generic [ref=e82]:
+            - generic [ref=e83]: Description (AR)
+            - textbox "Description (AR)" [ref=e84]
+          - generic [ref=e85]:
+            - generic [ref=e86]: Description (EN)
+            - textbox "Description (EN)" [ref=e87]
+          - generic [ref=e88]:
+            - generic [ref=e89]: Description (ES)
+            - textbox "Description (ES)" [ref=e90]
+      - group "Type & pricing" [ref=e91]:
+        - generic [ref=e92]: Type & pricing
+        - generic [ref=e93]:
+          - generic [ref=e94]:
+            - generic [ref=e95]: Type
+            - combobox "Type" [ref=e96]:
+              - option "Product"
+              - option "Service" [selected]
+              - option "Hybrid"
+          - generic [ref=e97]:
+            - generic [ref=e98]: Price amount
+            - spinbutton "Price amount" [ref=e99]
+            - text: Leave blank for 'contact for quote'.
+          - generic [ref=e100]:
+            - generic [ref=e101]: Currency
+            - textbox "Currency" [ref=e102]: GBP
+            - text: ISO 4217 code (e.g. GBP, EUR, USD, AED).
+      - group "Taxonomy" [ref=e103]:
+        - generic [ref=e104]: Taxonomy
+        - generic [ref=e105]:
+          - generic [ref=e106]:
+            - paragraph [ref=e107]: Events
+            - paragraph [ref=e108]: Select every event this listing is relevant for.
+            - listbox [ref=e109]:
+              - option "Birth & Family" [ref=e110]
+              - option "Engagement" [ref=e111]
+              - option "Wedding" [ref=e112]
+              - option "Ramadan" [ref=e113]
+              - option "Eid al-Fitr" [ref=e114]
+              - option "Eid al-Adha / Qurbani" [ref=e115]
+              - option "Community & Guests" [ref=e116]
+              - option "Hajj & Umrah" [ref=e117]
+              - option "Quran milestones" [ref=e118]
+              - option "Newborn welcome" [ref=e119]
+              - option "Aqiqah" [ref=e120]
+              - option "Tahneek gifts" [ref=e121]
+              - option "Khitbah" [ref=e122]
+              - option "Henna night (Engagement)" [ref=e123]
+              - option "Nikah" [ref=e124]
+              - option "Walima" [ref=e125]
+              - option "Henna night (Wedding)" [ref=e126]
+              - option "Pre-wedding gifts" [ref=e127]
+              - option "Suhoor" [ref=e128]
+              - option "Iftar" [ref=e129]
+              - option "Ramadan decor" [ref=e130]
+              - option "Ramadan gifting" [ref=e131]
+              - option "Taraweeh essentials" [ref=e132]
+              - option "Eid gifts (Fitr)" [ref=e133]
+              - option "Eid outfits (Fitr)" [ref=e134]
+              - option "Eid sweets" [ref=e135]
+              - option "Eid decor (Fitr)" [ref=e136]
+              - option "Qurbani / Udhiya" [ref=e137]
+              - option "Eid gifts (Adha)" [ref=e138]
+              - option "Eid outfits (Adha)" [ref=e139]
+              - option "Family gathering catering" [ref=e140]
+              - option "Majlis / hosting" [ref=e141]
+              - option "Dinner gatherings" [ref=e142]
+              - option "Welcoming guests" [ref=e143]
+              - option "Hajj preparation" [ref=e144]
+              - option "Umrah preparation" [ref=e145]
+              - option "Homecoming celebration" [ref=e146]
+              - option "Khatm celebration" [ref=e147]
+              - option "Hifz celebration" [ref=e148]
+              - option "Ijazah celebration" [ref=e149]
+            - combobox "Choose events…" [ref=e152]
+          - generic [ref=e153]:
+            - paragraph [ref=e154]: Categories
+            - paragraph [ref=e155]: At least one category is required to publish.
+            - listbox [ref=e156]:
+              - option "Food & Catering" [ref=e157]
+              - option "Beauty & Adornment" [ref=e158]
+              - option "Clothing & Attire" [ref=e159]
+              - option "Gifts & Keepsakes" [ref=e160]
+              - option "Home & Decor" [ref=e161]
+              - option "Events & Entertainment" [ref=e162]
+              - option "Education & Faith" [ref=e163]
+              - option "Travel & Logistics" [ref=e164]
+              - option "Sweets & desserts" [ref=e165]
+              - option "Full catering" [ref=e166]
+              - option "Butchery / Qurbani meat" [ref=e167]
+              - option "Iftar boxes" [ref=e168]
+              - option "Dates & Ramadan pantry" [ref=e169]
+              - option "Henna artists" [ref=e170]
+              - option "Bridal makeup" [ref=e171]
+              - option "Hair styling" [ref=e172]
+              - option "Skincare & perfumes" [ref=e173]
+              - option "Women-only spa & bridal prep" [ref=e174]
+              - option "Modest fashion" [ref=e175]
+              - option "Abayas & jilbabs" [ref=e176]
+              - option "Thobes" [ref=e177]
+              - option "Kids' Eid outfits" [ref=e178]
+              - option "Bridal wear" [ref=e179]
+              - option "Accessories & hijabs" [ref=e180]
+              - option "Islamic calligraphy" [ref=e181]
+              - option "Personalised gifts" [ref=e182]
+              - option "Gift boxes" [ref=e183]
+              - option "Prayer essentials" [ref=e184]
+              - option "Wedding favors" [ref=e185]
+              - option "Event packaging & wraps" [ref=e186]
+              - option "Ramadan decor" [ref=e187]
+              - option "Eid decor" [ref=e188]
+              - option "Wedding decor" [ref=e189]
+              - option "Majlis setup" [ref=e190]
+              - option "Officiants & reciters" [ref=e191]
+              - option "Photography & videography" [ref=e192]
+              - option "Event planning" [ref=e193]
+              - option "DJs / Nasheed performers" [ref=e194]
+              - option "Kids' entertainment" [ref=e195]
+              - option "Invitation design" [ref=e196]
+              - option "Event coordinators" [ref=e197]
+              - option "Quran tutors" [ref=e198]
+              - option "Arabic tutors" [ref=e199]
+              - option "Islamic coaching" [ref=e200]
+              - option "Nikah counselling" [ref=e201]
+              - option "Event transport" [ref=e202]
+              - option "Accommodation for guests" [ref=e203]
+            - combobox "Choose categories…" [ref=e206]
+      - group "Images" [ref=e207]:
+        - generic [ref=e208]: Images
+        - paragraph [ref=e209]: At least one image is required to publish. Drag on order number to reorder.
+        - generic [ref=e210]:
+          - generic [ref=e212]:
+            - generic [ref=e213]:
+              - generic [ref=e214]: Image
+              - button "Image" [ref=e215]
+            - generic [ref=e216]:
+              - generic [ref=e217]: Alt text
+              - textbox "Alt text" [ref=e218]
+            - generic [ref=e219]:
+              - generic [ref=e220]: Ordre
+              - spinbutton "Ordre" [ref=e221]: "0"
+          - generic [ref=e223]:
+            - generic [ref=e224]:
+              - generic [ref=e225]: Image
+              - button "Image" [ref=e226]
+            - generic [ref=e227]:
+              - generic [ref=e228]: Alt text
+              - textbox "Alt text" [ref=e229]
+            - generic [ref=e230]:
+              - generic [ref=e231]: Ordre
+              - spinbutton "Ordre" [ref=e232]: "0"
+          - generic [ref=e234]:
+            - generic [ref=e235]:
+              - generic [ref=e236]: Image
+              - button "Image" [ref=e237]
+            - generic [ref=e238]:
+              - generic [ref=e239]: Alt text
+              - textbox "Alt text" [ref=e240]
+            - generic [ref=e241]:
+              - generic [ref=e242]: Ordre
+              - spinbutton "Ordre" [ref=e243]: "0"
+      - generic [ref=e244]:
+        - link "Back to listings" [ref=e245] [cursor=pointer]:
+          - /url: /dashboard/listings/
+        - button "Create listing" [ref=e246] [cursor=pointer]
+  - contentinfo [ref=e247]:
+    - generic [ref=e248]:
+      - generic [ref=e249]:
+        - generic [ref=e250]:
+          - generic [ref=e251]:
+            - img [ref=e253]
+            - generic [ref=e255]: Souk
+          - paragraph [ref=e256]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e257]:
+          - heading "Browse" [level=3] [ref=e258]
+          - list [ref=e259]:
+            - listitem [ref=e260]:
+              - link "Events" [ref=e261] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e262]:
+              - link "Categories" [ref=e263] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e264]:
+          - heading "For providers" [level=3] [ref=e265]
+          - list [ref=e266]:
+            - listitem [ref=e267]:
+              - link "Provider dashboard" [ref=e268] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e269]:
+        - paragraph [ref=e270]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e271]: Built with care for family, faith, and community.

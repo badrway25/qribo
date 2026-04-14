@@ -231,7 +231,7 @@ def test_topic_image_resolves_known_families():
     assert "curated/eid/" in topic_image("eid-al-fitr")
     assert "curated/gifts/" in topic_image("wedding-favors")
     assert "curated/hajj/" in topic_image("hajj-preparation")
-    assert "curated/calligraphy/" in topic_image("khatm-celebration")
+    assert "curated/education/" in topic_image("khatm-celebration")
 
 
 def test_topic_image_falls_back_to_placeholder_for_unknown_slug():

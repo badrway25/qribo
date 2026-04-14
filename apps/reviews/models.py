@@ -137,16 +137,16 @@ class Review(TimeStampedModel):
     def reviewer_handle(self) -> str:
         """Marketplace-safe display name for the reviewer.
 
-        Prefers `UserProfile.display_name` when set; otherwise uses the
-        local-part of the email (the bit before `@`). Never reveals the
-        full email address on public surfaces.
+        Prefers `UserProfile.display_name` when set; otherwise derives a
+        human-friendly handle from the email local-part (title-cased,
+        separators replaced with spaces). Never reveals the full email.
         """
         profile = getattr(self.customer, "profile", None)
         name = (profile.display_name if profile else "") or ""
         if name.strip():
             return name.strip()
         local = self.customer.email.split("@", 1)[0]
-        return local
+        return local.replace(".", " ").replace("_", " ").replace("-", " ").title()
 
     # -- Eligibility -------------------------------------------------------
     @classmethod

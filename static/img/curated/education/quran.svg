@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="edu-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1C3E2D"/>
+      <stop offset="100%" stop-color="#0A1E14"/>
+    </linearGradient>
+    <radialGradient id="edu-glow" cx="30%" cy="32%" r="50%">
+      <stop offset="0%" stop-color="#D6AD63" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D6AD63" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#edu-bg)"/>
+  <rect width="1600" height="1000" fill="url(#edu-glow)"/>
+  {# Abstract open-book silhouette centred low. #}
+  <g fill="#0C1F15" opacity="0.72">
+    <path d="M 600 680 Q 800 640 1000 680 L 1000 780 Q 800 740 600 780 z"/>
+  </g>
+  <g fill="none" stroke="#D6AD63" stroke-opacity="0.45" stroke-width="1">
+    <path d="M 600 680 L 800 700 L 1000 680"/>
+    <path d="M 800 700 L 800 780"/>
+  </g>
+  <g fill="#E5C48A" fill-opacity="0.55">
+    <circle cx="280" cy="220" r="1.4"/>
+    <circle cx="1300" cy="180" r="1.6"/>
+    <circle cx="980" cy="240" r="1.2"/>
+  </g>
+</svg>

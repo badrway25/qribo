@@ -1,0 +1,550 @@
+- generic [active] [ref=e1]:
+  - text: "{# --- Optional vendor styles — only surface pages that use Swiper/TomSelect pull in the CSS via `extra_head`. Base stays lean. --- #}"
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher" [ref=e16]: walima
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "fr" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: fr
+            - img [ref=e27]
+          - link "Connexion" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Sign up" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - generic [ref=e34]: Rechercher
+      - heading "Results for \"walima\"" [level=1] [ref=e35]
+      - paragraph [ref=e36]: 1 résultat
+      - generic [ref=e37]:
+        - generic [ref=e38]: "Filters:"
+        - link "Mariage" [ref=e39] [cursor=pointer]:
+          - /url: "?q=walima"
+          - generic [ref=e40]: Mariage
+          - img [ref=e41]
+      - generic [ref=e45]:
+        - searchbox "Search query" [ref=e46]: walima
+        - button "Rechercher" [ref=e47] [cursor=pointer]
+    - generic [ref=e49]:
+      - complementary [ref=e50]:
+        - generic [ref=e51]:
+          - generic [ref=e52]:
+            - button "Type" [ref=e53] [cursor=pointer]:
+              - heading "Type" [level=2] [ref=e54]
+              - img [ref=e55]
+            - list [ref=e57]:
+              - listitem [ref=e58]:
+                - link "Product 0" [ref=e59] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&type=product"
+                  - generic [ref=e60]: Product
+                  - generic [ref=e62]: "0"
+              - listitem [ref=e63]:
+                - link "Service 1" [ref=e64] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&type=service"
+                  - generic [ref=e65]: Service
+                  - generic [ref=e67]: "1"
+              - listitem [ref=e68]:
+                - link "Hybrid 0" [ref=e69] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&type=hybrid"
+                  - generic [ref=e70]: Hybrid
+                  - generic [ref=e72]: "0"
+          - generic [ref=e73]:
+            - button "Events" [ref=e74] [cursor=pointer]:
+              - heading "Events" [level=2] [ref=e75]
+              - img [ref=e76]
+            - list [ref=e78]:
+              - listitem [ref=e79]:
+                - link "Naissance et famille 0" [ref=e80] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=birth-and-family"
+                  - generic [ref=e83]: Naissance et famille
+                  - generic [ref=e84]: "0"
+              - listitem [ref=e85]:
+                - link "Fiançailles 0" [ref=e86] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=engagement"
+                  - generic [ref=e89]: Fiançailles
+                  - generic [ref=e90]: "0"
+              - listitem [ref=e91]:
+                - link "Mariage 1" [ref=e92] [cursor=pointer]:
+                  - /url: "?q=walima"
+                  - generic [ref=e95]: Mariage
+                  - generic [ref=e96]: "1"
+              - listitem [ref=e97]:
+                - link "Ramadan 0" [ref=e98] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=ramadan"
+                  - generic [ref=e101]: Ramadan
+                  - generic [ref=e102]: "0"
+              - listitem [ref=e103]:
+                - link "Aïd el-Fitr 0" [ref=e104] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=eid-al-fitr"
+                  - generic [ref=e107]: Aïd el-Fitr
+                  - generic [ref=e108]: "0"
+              - listitem [ref=e109]:
+                - link "Aïd el-Adha 0" [ref=e110] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=eid-al-adha"
+                  - generic [ref=e113]: Aïd el-Adha
+                  - generic [ref=e114]: "0"
+              - listitem [ref=e115]:
+                - link "Communauté et invités 0" [ref=e116] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=community-and-guests"
+                  - generic [ref=e119]: Communauté et invités
+                  - generic [ref=e120]: "0"
+              - listitem [ref=e121]:
+                - link "Hajj et Omra 0" [ref=e122] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=hajj-and-umrah"
+                  - generic [ref=e125]: Hajj et Omra
+                  - generic [ref=e126]: "0"
+              - listitem [ref=e127]:
+                - link "Étapes du Coran 0" [ref=e128] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=quran-milestones"
+                  - generic [ref=e131]: Étapes du Coran
+                  - generic [ref=e132]: "0"
+              - listitem [ref=e133]:
+                - link "— Accueil du nouveau-né 0" [ref=e134] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=newborn-welcome"
+                  - generic [ref=e137]: — Accueil du nouveau-né
+                  - generic [ref=e138]: "0"
+              - listitem [ref=e139]:
+                - link "— Aqiqah 0" [ref=e140] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=aqiqah"
+                  - generic [ref=e143]: — Aqiqah
+                  - generic [ref=e144]: "0"
+              - listitem [ref=e145]:
+                - link "— Cadeaux de Tahneek 0" [ref=e146] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=tahneek-gifts"
+                  - generic [ref=e149]: — Cadeaux de Tahneek
+                  - generic [ref=e150]: "0"
+              - listitem [ref=e151]:
+                - link "— Khitbah 0" [ref=e152] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=khitbah"
+                  - generic [ref=e155]: — Khitbah
+                  - generic [ref=e156]: "0"
+              - listitem [ref=e157]:
+                - link "— Soirée du henné (Fiançailles) 0" [ref=e158] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=henna-night-engagement"
+                  - generic [ref=e161]: — Soirée du henné (Fiançailles)
+                  - generic [ref=e162]: "0"
+              - listitem [ref=e163]:
+                - link "— Nikah 1" [ref=e164] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=nikah"
+                  - generic [ref=e167]: — Nikah
+                  - generic [ref=e168]: "1"
+              - listitem [ref=e169]:
+                - link "— Walima 0" [ref=e170] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=walima"
+                  - generic [ref=e173]: — Walima
+                  - generic [ref=e174]: "0"
+              - listitem [ref=e175]:
+                - link "— Soirée du henné (Mariage) 0" [ref=e176] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=henna-night-wedding"
+                  - generic [ref=e179]: — Soirée du henné (Mariage)
+                  - generic [ref=e180]: "0"
+              - listitem [ref=e181]:
+                - link "— Cadeaux de pré-mariage 0" [ref=e182] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=pre-wedding-gifts"
+                  - generic [ref=e185]: — Cadeaux de pré-mariage
+                  - generic [ref=e186]: "0"
+              - listitem [ref=e187]:
+                - link "— Suhoor 0" [ref=e188] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=suhoor"
+                  - generic [ref=e191]: — Suhoor
+                  - generic [ref=e192]: "0"
+              - listitem [ref=e193]:
+                - link "— Iftar 1" [ref=e194] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=iftar"
+                  - generic [ref=e197]: — Iftar
+                  - generic [ref=e198]: "1"
+              - listitem [ref=e199]:
+                - link "— Décoration du Ramadan 0" [ref=e200] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=ramadan-decor"
+                  - generic [ref=e203]: — Décoration du Ramadan
+                  - generic [ref=e204]: "0"
+              - listitem [ref=e205]:
+                - link "— Cadeaux du Ramadan 0" [ref=e206] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=ramadan-gifting"
+                  - generic [ref=e209]: — Cadeaux du Ramadan
+                  - generic [ref=e210]: "0"
+              - listitem [ref=e211]:
+                - link "— Essentiels du Tarawih 0" [ref=e212] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=taraweeh-essentials"
+                  - generic [ref=e215]: — Essentiels du Tarawih
+                  - generic [ref=e216]: "0"
+              - listitem [ref=e217]:
+                - link "— Cadeaux de l'Aïd (Fitr) 0" [ref=e218] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=eid-gifts-fitr"
+                  - generic [ref=e221]: — Cadeaux de l'Aïd (Fitr)
+                  - generic [ref=e222]: "0"
+              - listitem [ref=e223]:
+                - link "— Tenues de l'Aïd (Fitr) 0" [ref=e224] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=eid-outfits-fitr"
+                  - generic [ref=e227]: — Tenues de l'Aïd (Fitr)
+                  - generic [ref=e228]: "0"
+              - listitem [ref=e229]:
+                - link "— Pâtisseries de l'Aïd 0" [ref=e230] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=eid-sweets"
+                  - generic [ref=e233]: — Pâtisseries de l'Aïd
+                  - generic [ref=e234]: "0"
+              - listitem [ref=e235]:
+                - link "— Décoration de l'Aïd (Fitr) 0" [ref=e236] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=eid-decor-fitr"
+                  - generic [ref=e239]: — Décoration de l'Aïd (Fitr)
+                  - generic [ref=e240]: "0"
+              - listitem [ref=e241]:
+                - link "— Qurbani / Udhiya 0" [ref=e242] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=qurbani-udhiya"
+                  - generic [ref=e245]: — Qurbani / Udhiya
+                  - generic [ref=e246]: "0"
+              - listitem [ref=e247]:
+                - link "— Cadeaux de l'Aïd (Adha) 0" [ref=e248] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=eid-gifts-adha"
+                  - generic [ref=e251]: — Cadeaux de l'Aïd (Adha)
+                  - generic [ref=e252]: "0"
+              - listitem [ref=e253]:
+                - link "— Tenues de l'Aïd (Adha) 0" [ref=e254] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=eid-outfits-adha"
+                  - generic [ref=e257]: — Tenues de l'Aïd (Adha)
+                  - generic [ref=e258]: "0"
+              - listitem [ref=e259]:
+                - link "— Traiteur pour réunions familiales 0" [ref=e260] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=family-gathering-catering"
+                  - generic [ref=e263]: — Traiteur pour réunions familiales
+                  - generic [ref=e264]: "0"
+              - listitem [ref=e265]:
+                - link "— Majlis / réception 0" [ref=e266] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=majlis-hosting"
+                  - generic [ref=e269]: — Majlis / réception
+                  - generic [ref=e270]: "0"
+              - listitem [ref=e271]:
+                - link "— Dîners en groupe 0" [ref=e272] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=dinner-gatherings"
+                  - generic [ref=e275]: — Dîners en groupe
+                  - generic [ref=e276]: "0"
+              - listitem [ref=e277]:
+                - link "— Accueil des invités 0" [ref=e278] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=welcoming-guests"
+                  - generic [ref=e281]: — Accueil des invités
+                  - generic [ref=e282]: "0"
+              - listitem [ref=e283]:
+                - link "— Préparation du Hajj 0" [ref=e284] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=hajj-preparation"
+                  - generic [ref=e287]: — Préparation du Hajj
+                  - generic [ref=e288]: "0"
+              - listitem [ref=e289]:
+                - link "— Préparation de la Omra 0" [ref=e290] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=umrah-preparation"
+                  - generic [ref=e293]: — Préparation de la Omra
+                  - generic [ref=e294]: "0"
+              - listitem [ref=e295]:
+                - link "— Célébration du retour 0" [ref=e296] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=homecoming-celebration"
+                  - generic [ref=e299]: — Célébration du retour
+                  - generic [ref=e300]: "0"
+              - listitem [ref=e301]:
+                - link "— Célébration du Khatm 0" [ref=e302] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=khatm-celebration"
+                  - generic [ref=e305]: — Célébration du Khatm
+                  - generic [ref=e306]: "0"
+              - listitem [ref=e307]:
+                - link "— Célébration du Hifz 0" [ref=e308] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=hifz-celebration"
+                  - generic [ref=e311]: — Célébration du Hifz
+                  - generic [ref=e312]: "0"
+              - listitem [ref=e313]:
+                - link "— Célébration de l'Ijaza 0" [ref=e314] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&event=ijazah-celebration"
+                  - generic [ref=e317]: — Célébration de l'Ijaza
+                  - generic [ref=e318]: "0"
+          - generic [ref=e319]:
+            - button "Categories" [ref=e320] [cursor=pointer]:
+              - heading "Categories" [level=2] [ref=e321]
+              - img [ref=e322]
+            - list [ref=e324]:
+              - listitem [ref=e325]:
+                - link "Alimentation et traiteur 1" [ref=e326] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=food-and-catering"
+                  - generic [ref=e329]: Alimentation et traiteur
+                  - generic [ref=e330]: "1"
+              - listitem [ref=e331]:
+                - link "Beauté et parure 0" [ref=e332] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=beauty-and-adornment"
+                  - generic [ref=e335]: Beauté et parure
+                  - generic [ref=e336]: "0"
+              - listitem [ref=e337]:
+                - link "Vêtements et tenues 0" [ref=e338] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=clothing-and-attire"
+                  - generic [ref=e341]: Vêtements et tenues
+                  - generic [ref=e342]: "0"
+              - listitem [ref=e343]:
+                - link "Cadeaux et souvenirs 0" [ref=e344] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=gifts-and-keepsakes"
+                  - generic [ref=e347]: Cadeaux et souvenirs
+                  - generic [ref=e348]: "0"
+              - listitem [ref=e349]:
+                - link "Maison et décoration 0" [ref=e350] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=home-and-decor"
+                  - generic [ref=e353]: Maison et décoration
+                  - generic [ref=e354]: "0"
+              - listitem [ref=e355]:
+                - link "Événements et animation 0" [ref=e356] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=events-and-entertainment"
+                  - generic [ref=e359]: Événements et animation
+                  - generic [ref=e360]: "0"
+              - listitem [ref=e361]:
+                - link "Éducation et foi 0" [ref=e362] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=education-and-faith"
+                  - generic [ref=e365]: Éducation et foi
+                  - generic [ref=e366]: "0"
+              - listitem [ref=e367]:
+                - link "Voyage et logistique 0" [ref=e368] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=travel-and-logistics"
+                  - generic [ref=e371]: Voyage et logistique
+                  - generic [ref=e372]: "0"
+              - listitem [ref=e373]:
+                - link "— Sucreries et desserts 1" [ref=e374] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=sweets-and-desserts"
+                  - generic [ref=e377]: — Sucreries et desserts
+                  - generic [ref=e378]: "1"
+              - listitem [ref=e379]:
+                - link "— Traiteur complet 0" [ref=e380] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=full-catering"
+                  - generic [ref=e383]: — Traiteur complet
+                  - generic [ref=e384]: "0"
+              - listitem [ref=e385]:
+                - link "— Boucherie / viande Qurbani 0" [ref=e386] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=butchery-qurbani-meat"
+                  - generic [ref=e389]: — Boucherie / viande Qurbani
+                  - generic [ref=e390]: "0"
+              - listitem [ref=e391]:
+                - link "— Box d'Iftar 0" [ref=e392] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=iftar-boxes"
+                  - generic [ref=e395]: — Box d'Iftar
+                  - generic [ref=e396]: "0"
+              - listitem [ref=e397]:
+                - link "— Dattes et garde-manger Ramadan 0" [ref=e398] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=dates-and-ramadan-pantry"
+                  - generic [ref=e401]: — Dattes et garde-manger Ramadan
+                  - generic [ref=e402]: "0"
+              - listitem [ref=e403]:
+                - link "— Artistes du henné 0" [ref=e404] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=henna-artists"
+                  - generic [ref=e407]: — Artistes du henné
+                  - generic [ref=e408]: "0"
+              - listitem [ref=e409]:
+                - link "— Maquillage de mariée 0" [ref=e410] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=bridal-makeup"
+                  - generic [ref=e413]: — Maquillage de mariée
+                  - generic [ref=e414]: "0"
+              - listitem [ref=e415]:
+                - link "— Coiffure 0" [ref=e416] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=hair-styling"
+                  - generic [ref=e419]: — Coiffure
+                  - generic [ref=e420]: "0"
+              - listitem [ref=e421]:
+                - link "— Soins de la peau et parfums 0" [ref=e422] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=skincare-and-perfumes"
+                  - generic [ref=e425]: — Soins de la peau et parfums
+                  - generic [ref=e426]: "0"
+              - listitem [ref=e427]:
+                - link "— Spa réservé aux femmes 0" [ref=e428] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=women-only-spa"
+                  - generic [ref=e431]: — Spa réservé aux femmes
+                  - generic [ref=e432]: "0"
+              - listitem [ref=e433]:
+                - link "— Mode pudique 0" [ref=e434] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=modest-fashion"
+                  - generic [ref=e437]: — Mode pudique
+                  - generic [ref=e438]: "0"
+              - listitem [ref=e439]:
+                - link "— Abayas et djilbabs 0" [ref=e440] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=abayas-and-jilbabs"
+                  - generic [ref=e443]: — Abayas et djilbabs
+                  - generic [ref=e444]: "0"
+              - listitem [ref=e445]:
+                - link "— Thobes 0" [ref=e446] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=thobes"
+                  - generic [ref=e449]: — Thobes
+                  - generic [ref=e450]: "0"
+              - listitem [ref=e451]:
+                - link "— Tenues d'Aïd pour enfants 0" [ref=e452] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=kids-eid-outfits"
+                  - generic [ref=e455]: — Tenues d'Aïd pour enfants
+                  - generic [ref=e456]: "0"
+              - listitem [ref=e457]:
+                - link "— Tenues de mariée 0" [ref=e458] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=bridal-wear"
+                  - generic [ref=e461]: — Tenues de mariée
+                  - generic [ref=e462]: "0"
+              - listitem [ref=e463]:
+                - link "— Accessoires et hijabs 0" [ref=e464] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=accessories-and-hijabs"
+                  - generic [ref=e467]: — Accessoires et hijabs
+                  - generic [ref=e468]: "0"
+              - listitem [ref=e469]:
+                - link "— Calligraphie islamique 0" [ref=e470] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=islamic-calligraphy"
+                  - generic [ref=e473]: — Calligraphie islamique
+                  - generic [ref=e474]: "0"
+              - listitem [ref=e475]:
+                - link "— Cadeaux personnalisés 0" [ref=e476] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=personalised-gifts"
+                  - generic [ref=e479]: — Cadeaux personnalisés
+                  - generic [ref=e480]: "0"
+              - listitem [ref=e481]:
+                - link "— Coffrets cadeaux 0" [ref=e482] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=gift-boxes"
+                  - generic [ref=e485]: — Coffrets cadeaux
+                  - generic [ref=e486]: "0"
+              - listitem [ref=e487]:
+                - link "— Essentiels de la prière 0" [ref=e488] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=prayer-essentials"
+                  - generic [ref=e491]: — Essentiels de la prière
+                  - generic [ref=e492]: "0"
+              - listitem [ref=e493]:
+                - link "— Cadeaux d'invités (mariage) 0" [ref=e494] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=wedding-favors"
+                  - generic [ref=e497]: — Cadeaux d'invités (mariage)
+                  - generic [ref=e498]: "0"
+              - listitem [ref=e499]:
+                - link "— Emballage événementiel 0" [ref=e500] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=event-packaging"
+                  - generic [ref=e503]: — Emballage événementiel
+                  - generic [ref=e504]: "0"
+              - listitem [ref=e505]:
+                - link "— Décoration du Ramadan 0" [ref=e506] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=home-ramadan-decor"
+                  - generic [ref=e509]: — Décoration du Ramadan
+                  - generic [ref=e510]: "0"
+              - listitem [ref=e511]:
+                - link "— Décoration de l'Aïd 0" [ref=e512] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=home-eid-decor"
+                  - generic [ref=e515]: — Décoration de l'Aïd
+                  - generic [ref=e516]: "0"
+              - listitem [ref=e517]:
+                - link "— Décoration de mariage 0" [ref=e518] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=wedding-decor"
+                  - generic [ref=e521]: — Décoration de mariage
+                  - generic [ref=e522]: "0"
+              - listitem [ref=e523]:
+                - link "— Aménagement du Majlis 0" [ref=e524] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=majlis-setup"
+                  - generic [ref=e527]: — Aménagement du Majlis
+                  - generic [ref=e528]: "0"
+              - listitem [ref=e529]:
+                - link "— Officiants et récitateurs 0" [ref=e530] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=officiants-and-reciters"
+                  - generic [ref=e533]: — Officiants et récitateurs
+                  - generic [ref=e534]: "0"
+              - listitem [ref=e535]:
+                - link "— Photographie et vidéographie 0" [ref=e536] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=photography-and-videography"
+                  - generic [ref=e539]: — Photographie et vidéographie
+                  - generic [ref=e540]: "0"
+              - listitem [ref=e541]:
+                - link "— Organisation d'événements 0" [ref=e542] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=event-planning"
+                  - generic [ref=e545]: — Organisation d'événements
+                  - generic [ref=e546]: "0"
+              - listitem [ref=e547]:
+                - link "— DJ / interprètes de nasheed 0" [ref=e548] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=djs-nasheed-performers"
+                  - generic [ref=e551]: — DJ / interprètes de nasheed
+                  - generic [ref=e552]: "0"
+              - listitem [ref=e553]:
+                - link "— Animation pour enfants 0" [ref=e554] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=kids-entertainment"
+                  - generic [ref=e557]: — Animation pour enfants
+                  - generic [ref=e558]: "0"
+              - listitem [ref=e559]:
+                - link "— Création de faire-part 0" [ref=e560] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=invitation-design"
+                  - generic [ref=e563]: — Création de faire-part
+                  - generic [ref=e564]: "0"
+              - listitem [ref=e565]:
+                - link "— Coordinateurs d'événements 0" [ref=e566] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=event-coordinators"
+                  - generic [ref=e569]: — Coordinateurs d'événements
+                  - generic [ref=e570]: "0"
+              - listitem [ref=e571]:
+                - link "— Professeurs de Coran 0" [ref=e572] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=quran-tutors"
+                  - generic [ref=e575]: — Professeurs de Coran
+                  - generic [ref=e576]: "0"
+              - listitem [ref=e577]:
+                - link "— Professeurs d'arabe 0" [ref=e578] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=arabic-tutors"
+                  - generic [ref=e581]: — Professeurs d'arabe
+                  - generic [ref=e582]: "0"
+              - listitem [ref=e583]:
+                - link "— Coaching islamique 0" [ref=e584] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=islamic-coaching"
+                  - generic [ref=e587]: — Coaching islamique
+                  - generic [ref=e588]: "0"
+              - listitem [ref=e589]:
+                - link "— Conseil prénuptial 0" [ref=e590] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=nikah-counselling"
+                  - generic [ref=e593]: — Conseil prénuptial
+                  - generic [ref=e594]: "0"
+              - listitem [ref=e595]:
+                - link "— Transport pour événements 0" [ref=e596] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=event-transport"
+                  - generic [ref=e599]: — Transport pour événements
+                  - generic [ref=e600]: "0"
+              - listitem [ref=e601]:
+                - link "— Hébergement des invités 0" [ref=e602] [cursor=pointer]:
+                  - /url: "?q=walima&event=wedding&category=accommodation-for-guests"
+                  - generic [ref=e605]: — Hébergement des invités
+                  - generic [ref=e606]: "0"
+          - link "Effacer tous les filtres" [ref=e607] [cursor=pointer]:
+            - /url: "?q=walima"
+      - link "Signature Walima Catering image 1 Service Signature Walima Catering Dar al-Walima Catering £1250 View listing" [ref=e610] [cursor=pointer]:
+        - /url: /listings/qa-walima-premium/
+        - generic [ref=e611]:
+          - img "Signature Walima Catering image 1" [ref=e612]
+          - generic [ref=e613]: Service
+        - generic [ref=e614]:
+          - heading "Signature Walima Catering" [level=3] [ref=e615]
+          - paragraph [ref=e616]: Dar al-Walima Catering
+          - paragraph [ref=e617]: £1250
+          - generic [ref=e618]:
+            - text: View listing
+            - img [ref=e619]
+  - contentinfo [ref=e621]:
+    - generic [ref=e622]:
+      - generic [ref=e623]:
+        - generic [ref=e624]:
+          - generic [ref=e625]:
+            - img [ref=e627]
+            - generic [ref=e629]: Souk
+          - paragraph [ref=e630]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e631]:
+          - heading "Browse" [level=3] [ref=e632]
+          - list [ref=e633]:
+            - listitem [ref=e634]:
+              - link "Events" [ref=e635] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e636]:
+              - link "Categories" [ref=e637] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e638]:
+          - heading "For providers" [level=3] [ref=e639]
+          - list [ref=e640]:
+            - listitem [ref=e641]:
+              - link "Become a provider" [ref=e642] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e643]:
+        - paragraph [ref=e644]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e645]: Built with care for family, faith, and community.

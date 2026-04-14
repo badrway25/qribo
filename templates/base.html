@@ -12,13 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
-  {# --- Compiled Tailwind (build: `npm run build-css`; source: static/src/tailwind.css) --- #}
+  {# Compiled Tailwind (build: `npm run build-css`; source: static/src/tailwind.css) #}
   <link rel="stylesheet" href="{% static 'css/tailwind.css' %}" />
 
-  {# --- Optional vendor styles — only surface pages that use Swiper/TomSelect
-         pull in the CSS via `extra_head`. Base stays lean. --- #}
-
-  {# --- Alpine.js (local) --- #}
+  {# Alpine.js (local) #}
   <script defer src="{% static 'js/alpine.min.js' %}"></script>
 
   {% block extra_head %}{% endblock %}

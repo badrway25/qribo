@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Sign out" %} — Souk{% endblock %}
+
+{% block content %}
+<section class="max-w-md mx-auto px-6 lg:px-10 py-14 lg:py-20">
+  <div class="card p-6 lg:p-10 form-elegant text-center">
+    <span class="eyebrow justify-center">{% trans "Account" %}</span>
+    <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-ink-900">
+      {% trans "Sign out" %}
+    </h1>
+    <p class="mt-3 text-ink-500">{% trans "Are you sure you want to sign out?" %}</p>
+
+    <form method="post" action="{% url 'account_logout' %}" class="mt-6 flex gap-3 justify-center flex-wrap">
+      {% csrf_token %}
+      {{ redirect_field }}
+      <a href="{% url 'home' %}" class="btn btn-ghost">{% trans "Cancel" %}</a>
+      <button type="submit" class="btn btn-primary">{% trans "Sign out" %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

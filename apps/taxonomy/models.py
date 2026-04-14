@@ -97,9 +97,9 @@ class Category(TaxonomyNode):
     """
 
     class AppliesTo(models.TextChoices):
-        PRODUCT = "product", _("Product")
-        SERVICE = "service", _("Service")
-        BOTH = "both", _("Both")
+        PRODUCT = "product", _("Products")
+        SERVICE = "service", _("Services")
+        BOTH = "both", _("Products & services")
 
     parent = models.ForeignKey(
         "self",

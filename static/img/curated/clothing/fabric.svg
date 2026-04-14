@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="clo-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2F4A57"/>
+      <stop offset="60%" stop-color="#1F3640"/>
+      <stop offset="100%" stop-color="#0F1E26"/>
+    </linearGradient>
+    <radialGradient id="clo-halo" cx="22%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#D6AD63" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#D6AD63" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#clo-bg)"/>
+  <rect width="1600" height="1000" fill="url(#clo-halo)"/>
+  {# Flowing fabric drape — implied by layered wave paths. #}
+  <g fill="none" stroke="#D6AD63" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round">
+    <path d="M -50 540 Q 200 420 450 540 T 950 540 T 1650 540"/>
+    <path d="M -50 600 Q 200 480 450 600 T 950 600 T 1650 600" stroke-opacity="0.22"/>
+    <path d="M -50 660 Q 200 540 450 660 T 950 660 T 1650 660" stroke-opacity="0.14"/>
+    <path d="M -50 720 Q 200 600 450 720 T 950 720 T 1650 720" stroke-opacity="0.09"/>
+  </g>
+  <g fill="#E5C48A" fill-opacity="0.45">
+    <circle cx="420" cy="540" r="3"/>
+    <circle cx="820" cy="540" r="3"/>
+    <circle cx="1220" cy="540" r="3"/>
+  </g>
+</svg>

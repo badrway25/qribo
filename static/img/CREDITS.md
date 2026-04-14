@@ -27,6 +27,12 @@ Neutral gradient SVGs authored for Souk. No third-party rights.
 | `curated/gifts/boxes.svg`                  | Hand-authored   | Gifts & packaging / favors                     | Project-owned, no third-party content.       |
 | `curated/calligraphy/script.svg`           | Hand-authored   | Calligraphy / invitations / Quran milestones   | Project-owned, no third-party content.       |
 | `curated/hajj/journey.svg`                 | Hand-authored   | Hajj / Umrah preparation                       | Project-owned, no third-party content.       |
+| `curated/beauty/adornment.svg`             | Hand-authored   | Beauty & adornment — bridal, makeup, hair      | Project-owned, no third-party content.       |
+| `curated/clothing/fabric.svg`              | Hand-authored   | Clothing & attire — abayas, modest fashion     | Project-owned, no third-party content.       |
+| `curated/decor/lanterns.svg`               | Hand-authored   | Home & decor — suspended lanterns motif        | Project-owned, no third-party content.       |
+| `curated/entertainment/stage.svg`          | Hand-authored   | Events & entertainment — spotlight/stage       | Project-owned, no third-party content.       |
+| `curated/education/quran.svg`              | Hand-authored   | Education & faith / Quran milestones            | Project-owned, no third-party content.       |
+| `curated/travel/path.svg`                  | Hand-authored   | Travel & logistics — sand dunes at sunset      | Project-owned, no third-party content.       |
 
 These illustrations are composed specifically for Souk's emerald/gold palette and aspect ratios. They are intentionally **swappable** — see `docs/ui_system.md` §"Workflow for replacing a curated SVG with real photography".
 

@@ -222,18 +222,37 @@ class QuoteRequest(TimeStampedModel):
             )
 
     # -- Display helpers --------------------------------------------------
+    # Mirror the small known-currency symbol map from Listing so the quote
+    # inbox renders "£500–£800" instead of "GBP 500–800".
+    _CURRENCY_SYMBOLS = {
+        "GBP": "£",
+        "USD": "$",
+        "EUR": "€",
+        "CAD": "$",
+        "AUD": "$",
+        "AED": "د.إ ",
+        "SAR": "ر.س ",
+        "QAR": "ر.ق ",
+        "MAD": "د.م. ",
+    }
+
     @property
     def has_budget(self) -> bool:
         return self.budget_min is not None or self.budget_max is not None
 
+    def _format_amount(self, amount) -> str:
+        symbol = self._CURRENCY_SYMBOLS.get(self.currency_code)
+        amount_str = f"{int(amount)}" if amount == amount.to_integral_value() else f"{amount.normalize():f}"
+        return f"{symbol}{amount_str}" if symbol else f"{self.currency_code} {amount_str}"
+
     @property
     def budget_summary(self) -> str:
         if self.budget_min is not None and self.budget_max is not None:
-            return f"{self.currency_code} {self.budget_min:g}–{self.budget_max:g}"
+            return f"{self._format_amount(self.budget_min)}–{self._format_amount(self.budget_max)}"
         if self.budget_min is not None:
-            return f"{self.currency_code} {self.budget_min:g}+"
+            return f"{self._format_amount(self.budget_min)}+"
         if self.budget_max is not None:
-            return f"≤ {self.currency_code} {self.budget_max:g}"
+            return f"≤ {self._format_amount(self.budget_max)}"
         return ""
 
     # -- State machine ----------------------------------------------------

@@ -1,0 +1,74 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher" [ref=e16]
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "fr" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: fr
+            - img [ref=e27]
+          - link "Connexion" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Sign up" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e32]:
+    - generic [ref=e34]:
+      - generic [ref=e35]: Welcome back
+      - heading "Connexion" [level=1] [ref=e36]
+      - paragraph [ref=e37]:
+        - text: New here?
+        - link "Create an account" [ref=e38] [cursor=pointer]:
+          - /url: /accounts/signup/
+        - text: first.
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - generic [ref=e41]: Courriel
+          - textbox "Courriel" [ref=e42]:
+            - /placeholder: Adresse e-mail
+        - generic [ref=e43]:
+          - generic [ref=e44]: Mot de passe
+          - textbox "Mot de passe" [ref=e45]
+          - paragraph [ref=e46]:
+            - link "Mot de passe oublié ?" [ref=e47] [cursor=pointer]:
+              - /url: /accounts/password/reset/
+        - button "Connexion" [ref=e48] [cursor=pointer]
+  - contentinfo [ref=e49]:
+    - generic [ref=e50]:
+      - generic [ref=e51]:
+        - generic [ref=e52]:
+          - generic [ref=e53]:
+            - img [ref=e55]
+            - generic [ref=e57]: Souk
+          - paragraph [ref=e58]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e59]:
+          - heading "Browse" [level=3] [ref=e60]
+          - list [ref=e61]:
+            - listitem [ref=e62]:
+              - link "Events" [ref=e63] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e64]:
+              - link "Categories" [ref=e65] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e66]:
+          - heading "For providers" [level=3] [ref=e67]
+          - list [ref=e68]:
+            - listitem [ref=e69]:
+              - link "Become a provider" [ref=e70] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e71]:
+        - paragraph [ref=e72]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e73]: Built with care for family, faith, and community.

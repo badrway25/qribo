@@ -60,3 +60,17 @@ class UserProfile(TimeStampedModel):
 
     def __str__(self) -> str:
         return self.display_name or self.user.email
+
+    @property
+    def greeting_name(self) -> str:
+        """Short, human-friendly name for headings and greetings.
+
+        Prefers `display_name` when set; otherwise returns the local-part of
+        the email (the bit before `@`), title-cased. Never exposes the full
+        email address in user-visible headings.
+        """
+        if (self.display_name or "").strip():
+            return self.display_name.strip()
+        local = self.user.email.split("@", 1)[0]
+        # "aisha.hassan" → "Aisha.Hassan"; "customer" → "Customer".
+        return local.replace(".", " ").replace("_", " ").title()

@@ -1,0 +1,106 @@
+- generic [active] [ref=e1]:
+  - text: "{# --- Optional vendor styles — only surface pages that use Swiper/TomSelect pull in the CSS via `extra_head`. Base stays lean. --- #}"
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Rechercher
+            - searchbox "Rechercher" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "fr" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: fr
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Déconnexion" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - navigation "Breadcrumb" [ref=e37]:
+        - list [ref=e38]:
+          - listitem [ref=e39]:
+            - link "Provider dashboard" [ref=e40] [cursor=pointer]:
+              - /url: /dashboard/
+          - listitem [ref=e41]:
+            - img [ref=e42]
+          - listitem [ref=e44]: Quote requests
+      - generic [ref=e45]: For providers
+      - heading "Quote requests" [level=1] [ref=e46]
+      - paragraph [ref=e47]: Structured leads with date, headcount, and budget intent.
+    - article [ref=e50]:
+      - generic [ref=e51]:
+        - generic [ref=e52]:
+          - paragraph [ref=e53]: 13 Avr 2026, 19:54
+          - heading "Signature Walima Catering" [level=2] [ref=e54]:
+            - link "Signature Walima Catering" [ref=e55] [cursor=pointer]:
+              - /url: /listings/qa-walima-premium/
+          - paragraph [ref=e56]:
+            - text: From Aisha ·
+            - link "customer@qa.souk.local" [ref=e57] [cursor=pointer]:
+              - /url: mailto:customer@qa.souk.local
+        - generic [ref=e58]: New
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - term [ref=e61]: Event
+          - definition [ref=e62]: Mariage
+        - generic [ref=e63]:
+          - term [ref=e64]: Category
+          - definition [ref=e65]: Alimentation et traiteur
+        - generic [ref=e66]:
+          - term [ref=e67]: Date
+          - definition [ref=e68]: 15 Jui 2026
+        - generic [ref=e69]:
+          - term [ref=e70]: Guests
+          - definition [ref=e71]: "80"
+        - generic [ref=e72]:
+          - term [ref=e73]: Budget
+          - definition [ref=e74]: GBP 2000.00–3500.00
+        - generic [ref=e75]:
+          - term [ref=e76]: Preferred contact
+          - definition [ref=e77]: Téléphone · +447000000000
+      - paragraph [ref=e78]: Wedding Walima for ~80 guests in central London, June 15 2026. Prefer phone.
+      - generic [ref=e79]:
+        - button "Fermer" [ref=e81] [cursor=pointer]
+        - button "Mark responded" [ref=e83] [cursor=pointer]
+        - button "Mark viewed" [ref=e85] [cursor=pointer]
+  - contentinfo [ref=e86]:
+    - generic [ref=e87]:
+      - generic [ref=e88]:
+        - generic [ref=e89]:
+          - generic [ref=e90]:
+            - img [ref=e92]
+            - generic [ref=e94]: Souk
+          - paragraph [ref=e95]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e96]:
+          - heading "Browse" [level=3] [ref=e97]
+          - list [ref=e98]:
+            - listitem [ref=e99]:
+              - link "Events" [ref=e100] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e101]:
+              - link "Categories" [ref=e102] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e103]:
+          - heading "For providers" [level=3] [ref=e104]
+          - list [ref=e105]:
+            - listitem [ref=e106]:
+              - link "Provider dashboard" [ref=e107] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e108]:
+        - paragraph [ref=e109]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e110]: Built with care for family, faith, and community.

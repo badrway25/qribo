@@ -1,0 +1,182 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Provider dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /dashboard/
+          - link "My listings" [ref=e14] [cursor=pointer]:
+            - /url: /dashboard/listings/
+        - search [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: Rechercher
+            - searchbox "Rechercher" [ref=e18]
+            - img [ref=e19]
+        - generic [ref=e22]:
+          - button "fr" [ref=e24] [cursor=pointer]:
+            - img [ref=e25]
+            - generic [ref=e28]: fr
+            - img [ref=e29]
+          - link "My account" [ref=e32] [cursor=pointer]:
+            - /url: /me/
+          - button "Déconnexion" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]:
+        - generic [ref=e39]: For providers
+        - heading "Provider dashboard" [level=1] [ref=e40]
+        - paragraph [ref=e41]: Dar al-Walima Catering
+      - generic [ref=e42]:
+        - generic [ref=e43]: Approved
+        - link "View public page" [ref=e44] [cursor=pointer]:
+          - /url: /providers/qa-approved/
+          - text: View public page
+          - img [ref=e45]
+    - generic [ref=e51]:
+      - link "Published listings 2 1 draft · 0 archived" [ref=e52] [cursor=pointer]:
+        - /url: /dashboard/listings/
+        - paragraph [ref=e53]: Published listings
+        - paragraph [ref=e54]: "2"
+        - paragraph [ref=e55]: 1 draft · 0 archived
+      - link "Open inquiries 1 New and unread" [ref=e56] [cursor=pointer]:
+        - /url: /dashboard/inquiries/
+        - paragraph [ref=e57]: Open inquiries
+        - paragraph [ref=e58]: "1"
+        - paragraph [ref=e59]: New and unread
+      - link "Quote requests 1 Awaiting your response" [ref=e60] [cursor=pointer]:
+        - /url: /dashboard/quote-requests/
+        - paragraph [ref=e61]: Quote requests
+        - paragraph [ref=e62]: "1"
+        - paragraph [ref=e63]: Awaiting your response
+      - link "Average rating 5,0 2 published reviews" [ref=e64] [cursor=pointer]:
+        - /url: /dashboard/reviews/
+        - paragraph [ref=e65]: Average rating
+        - paragraph [ref=e66]: 5,0
+        - paragraph [ref=e67]: 2 published reviews
+      - link "Status Approved View your public page →" [ref=e68] [cursor=pointer]:
+        - /url: /providers/qa-approved/
+        - paragraph [ref=e69]: Status
+        - paragraph [ref=e70]: Approved
+        - paragraph [ref=e71]: View your public page →
+    - generic [ref=e73]:
+      - generic [ref=e74]:
+        - heading "Profile summary" [level=2] [ref=e75]
+        - generic [ref=e76]:
+          - generic [ref=e77]:
+            - term [ref=e78]: Business
+            - definition [ref=e79]: Dar al-Walima Catering
+          - generic [ref=e80]:
+            - term [ref=e81]: Public email
+            - definition [ref=e82]: hello-qa-approved@qa.souk.local
+          - generic [ref=e83]:
+            - term [ref=e84]: Public phone
+            - definition [ref=e85]: "+441234567890"
+          - generic [ref=e86]:
+            - term [ref=e87]: WhatsApp
+            - definition [ref=e88]: "+441234567890"
+          - generic [ref=e89]:
+            - term [ref=e90]: Instagram
+            - definition [ref=e91]: "@approved"
+      - generic [ref=e92]:
+        - generic [ref=e93]:
+          - generic [ref=e94]:
+            - heading "Listings" [level=2] [ref=e95]
+            - link "Manage listings" [ref=e96] [cursor=pointer]:
+              - /url: /dashboard/listings/
+          - paragraph [ref=e97]: Create, edit, and publish the services or products you offer. Publishing requires approval, at least one category, and at least one image.
+        - generic [ref=e98]:
+          - generic [ref=e99]:
+            - heading "Latest inquiries" [level=2] [ref=e100]
+            - link "Open inbox" [ref=e101] [cursor=pointer]:
+              - /url: /dashboard/inquiries/
+          - generic [ref=e102]:
+            - generic [ref=e103]:
+              - generic [ref=e104]:
+                - generic [ref=e105]:
+                  - paragraph [ref=e106]: 13 Avr, 19:54
+                  - paragraph [ref=e107]: Signature Walima Catering
+                  - paragraph [ref=e108]: customer@qa.souk.local
+                - generic [ref=e109]: Replied
+              - paragraph [ref=e110]: Thanks for the quick reply.
+            - generic [ref=e111]:
+              - generic [ref=e112]:
+                - generic [ref=e113]:
+                  - paragraph [ref=e114]: 13 Avr, 19:54
+                  - paragraph [ref=e115]: Signature Walima Catering
+                  - paragraph [ref=e116]: customer@qa.souk.local
+                - generic [ref=e117]: New
+              - paragraph [ref=e118]: Available 15 June for 80 guests?
+        - generic [ref=e119]:
+          - generic [ref=e120]:
+            - heading "Latest quote requests" [level=2] [ref=e121]
+            - link "Open quote inbox" [ref=e122] [cursor=pointer]:
+              - /url: /dashboard/quote-requests/
+          - generic [ref=e124]:
+            - generic [ref=e125]:
+              - generic [ref=e126]:
+                - paragraph [ref=e127]: 13 Avr, 19:54
+                - paragraph [ref=e128]: Signature Walima Catering
+                - paragraph [ref=e129]: Aisha · Mariage
+              - generic [ref=e130]: New
+            - generic [ref=e131]:
+              - generic [ref=e132]: 📅 15 Jui 2026
+              - generic [ref=e133]: 👥 80
+              - generic [ref=e134]: £2000–£3500
+        - generic [ref=e135]:
+          - generic [ref=e136]:
+            - heading "Latest reviews" [level=2] [ref=e137]
+            - link "View reviews" [ref=e138] [cursor=pointer]:
+              - /url: /dashboard/reviews/
+          - generic [ref=e139]:
+            - generic [ref=e140]:
+              - generic [ref=e141]:
+                - img [ref=e142]
+                - img [ref=e144]
+                - img [ref=e146]
+                - img [ref=e148]
+                - img [ref=e150]
+                - generic [ref=e152]: Customer · 13 Avr
+              - paragraph [ref=e153]: The signature Walima package was perfect â€” highly recommend.
+            - generic [ref=e154]:
+              - generic [ref=e155]:
+                - img [ref=e156]
+                - img [ref=e158]
+                - img [ref=e160]
+                - img [ref=e162]
+                - img [ref=e164]
+                - generic [ref=e166]: Customer · 13 Avr
+              - paragraph [ref=e167]: Outstanding service, food was exceptional, family loved the Walima setup.
+  - contentinfo [ref=e168]:
+    - generic [ref=e169]:
+      - generic [ref=e170]:
+        - generic [ref=e171]:
+          - generic [ref=e172]:
+            - img [ref=e174]
+            - generic [ref=e176]: Souk
+          - paragraph [ref=e177]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e178]:
+          - heading "Browse" [level=3] [ref=e179]
+          - list [ref=e180]:
+            - listitem [ref=e181]:
+              - link "Events" [ref=e182] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e183]:
+              - link "Categories" [ref=e184] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e185]:
+          - heading "For providers" [level=3] [ref=e186]
+          - list [ref=e187]:
+            - listitem [ref=e188]:
+              - link "Provider dashboard" [ref=e189] [cursor=pointer]:
+                - /url: /dashboard/
+      - generic [ref=e190]:
+        - paragraph [ref=e191]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e192]: Built with care for family, faith, and community.

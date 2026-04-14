@@ -10,47 +10,42 @@
     {% trans "Categories" %}
   </h1>
   <p class="mt-4 max-w-2xl text-base lg:text-lg text-ink-500 leading-relaxed">
-    {% trans "Browse providers and products by the kind of need. From full catering to henna artistry, each category surfaces providers who specialise." %}
+    {% trans "Browse providers and products by the kind of need — from full catering to bridal henna, each family surfaces the specialists." %}
   </p>
 </section>
 
 <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
   {% if top_levels %}
-    <div class="grid gap-5 lg:grid-cols-2">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {% for top in top_levels %}
-        <article class="card p-6 lg:p-8 flex flex-col h-full">
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <h2 class="font-display text-xl lg:text-2xl font-semibold text-ink-900">
-                <a href="{{ top.get_absolute_url }}" class="hover:text-primary-700 transition-colors">{{ top.name }}</a>
-              </h2>
-              <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-ink-400">{{ top.get_applies_to_display }}</p>
-            </div>
-            <a href="{{ top.get_absolute_url }}" aria-label="{% trans 'View category' %}: {{ top.name }}"
-               class="shrink-0 w-10 h-10 rounded-xl border border-ink-100 text-primary-700 flex items-center justify-center hover:bg-primary-50 hover:border-primary-200 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </div>
-          {% if top.description %}
-            <p class="mt-4 text-sm leading-relaxed text-ink-500">{{ top.description }}</p>
-          {% endif %}
+        {% include "partials/_category_tile.html" with category=top %}
+      {% endfor %}
+    </div>
 
-          {% with children=top.children.all %}
-            {% if children %}
-              <ul class="mt-6 flex flex-wrap gap-2">
+    <div class="mt-16 space-y-10">
+      {% for top in top_levels %}
+        {% with children=top.children.all %}
+          {% if children %}
+            <div>
+              <div class="flex items-end justify-between gap-4 flex-wrap">
+                <h2 class="font-display text-xl font-semibold text-ink-900">
+                  <a href="{{ top.get_absolute_url }}" class="hover:text-primary-700 transition-colors">{{ top.name }}</a>
+                </h2>
+                <a href="{{ top.get_absolute_url }}" class="text-sm font-semibold text-primary-700 inline-flex items-center gap-1.5 hover:gap-2 transition-all">
+                  {% trans "View category" %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+              <ul class="mt-4 flex flex-wrap gap-2">
                 {% for child in children %}
                   {% if child.is_active %}
-                    <li>
-                      <a href="{{ child.get_absolute_url }}" class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors">
-                        {{ child.name }}
-                      </a>
-                    </li>
+                    <li><a href="{{ child.get_absolute_url }}" class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors">{{ child.name }}</a></li>
                   {% endif %}
                 {% endfor %}
               </ul>
-            {% endif %}
-          {% endwith %}
-        </article>
+            </div>
+          {% endif %}
+        {% endwith %}
       {% endfor %}
     </div>
   {% else %}

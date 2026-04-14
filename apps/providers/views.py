@@ -62,6 +62,27 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
                 Review.objects.filter(provider=profile, status=Review.Status.PUBLISHED)
             ),
         }
+
+        # Inline previews — latest 2 of each stream. Keeps the dashboard
+        # operational ("what needs my attention?") instead of just
+        # navigational.
+        ctx["recent_inquiries"] = list(
+            Inquiry.objects.filter(provider=profile)
+            .select_related("customer", "listing")
+            .order_by("-created_at")[:2]
+        )
+        ctx["recent_quote_requests"] = list(
+            QuoteRequest.objects.filter(provider=profile)
+            .select_related("customer", "listing", "event")
+            .order_by("-created_at")[:2]
+        )
+        ctx["recent_reviews"] = list(
+            Review.objects.filter(
+                provider=profile, status=Review.Status.PUBLISHED
+            )
+            .select_related("customer", "customer__profile", "listing")
+            .order_by("-created_at")[:2]
+        )
         return ctx
 
 

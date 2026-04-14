@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.contrib.sites.models import Site
 from django.core.mail import send_mail
 from django.db.models.signals import post_save
 from django.dispatch import receiver
@@ -6,6 +7,22 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 
 from .models import Inquiry, QuoteRequest
+
+
+def _absolute_url(path: str) -> str:
+    """Turn a URL path into an absolute URL using the Sites framework.
+
+    In dev, `Site.objects.get_current().domain` is `example.com` by
+    default — still better than a bare path because email clients won't
+    render it as a clickable link otherwise. In prod, the Site row should
+    be updated to the real domain.
+    """
+    try:
+        domain = Site.objects.get_current().domain
+    except Exception:
+        domain = "example.com"
+    scheme = "https" if getattr(settings, "ACCOUNT_DEFAULT_HTTP_PROTOCOL", "http") == "https" else "http"
+    return f"{scheme}://{domain}{path}"
 
 
 @receiver(post_save, sender=Inquiry)
@@ -34,7 +51,7 @@ def email_provider_on_new_inquiry(sender, instance: Inquiry, created: bool, **kw
         instance.message,
         "",
         _("Manage all inquiries: %(url)s") % {
-            "url": reverse("inquiries:provider_inbox")
+            "url": _absolute_url(reverse("inquiries:provider_inbox"))
         },
         "",
         _("— Souk"),
@@ -99,7 +116,7 @@ def email_provider_on_new_quote_request(sender, instance: QuoteRequest, created:
         instance.message,
         "",
         _("Open in your inbox: %(url)s") % {
-            "url": reverse("inquiries:provider_quote_inbox")
+            "url": _absolute_url(reverse("inquiries:provider_quote_inbox"))
         },
         "",
         _("— Souk"),

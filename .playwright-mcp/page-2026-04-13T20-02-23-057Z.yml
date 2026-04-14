@@ -1,0 +1,102 @@
+- generic [active] [ref=e1]:
+  - text: "{# --- Optional vendor styles — only surface pages that use Swiper/TomSelect pull in the CSS via `extra_head`. Base stays lean. --- #}"
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher" [ref=e16]
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "fr" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: fr
+            - img [ref=e27]
+          - link "My account" [ref=e30] [cursor=pointer]:
+            - /url: /me/
+          - link "Become a provider" [ref=e31] [cursor=pointer]:
+            - /url: /dashboard/onboarding/
+          - button "Déconnexion" [ref=e33] [cursor=pointer]
+  - main [ref=e34]:
+    - generic [ref=e35]:
+      - generic [ref=e36]: My account
+      - heading "Welcome, customer@qa.souk.local." [level=1] [ref=e37]
+      - paragraph [ref=e38]: Manage your profile, and if you're a provider, jump into your dashboard.
+    - generic [ref=e39]:
+      - generic [ref=e40]:
+        - link "Edit profile Update your display name, avatar, and language preference." [ref=e41] [cursor=pointer]:
+          - /url: /me/profile/
+          - img [ref=e43]
+          - generic [ref=e46]:
+            - heading "Edit profile" [level=2] [ref=e47]
+            - paragraph [ref=e48]: Update your display name, avatar, and language preference.
+        - link "My favorites Listings you've saved for later." [ref=e49] [cursor=pointer]:
+          - /url: /me/favorites/
+          - img [ref=e51]
+          - generic [ref=e53]:
+            - heading "My favorites" [level=2] [ref=e54]
+            - paragraph [ref=e55]: Listings you've saved for later.
+        - link "My inquiries Messages you've sent to providers." [ref=e56] [cursor=pointer]:
+          - /url: /me/inquiries/
+          - img [ref=e58]
+          - generic [ref=e60]:
+            - heading "My inquiries" [level=2] [ref=e61]
+            - paragraph [ref=e62]: Messages you've sent to providers.
+        - link "My quote requests Structured estimate requests." [ref=e63] [cursor=pointer]:
+          - /url: /me/quote-requests/
+          - img [ref=e65]
+          - generic [ref=e68]:
+            - heading "My quote requests" [level=2] [ref=e69]
+            - paragraph [ref=e70]: Structured estimate requests.
+        - link "My reviews Reviews you've written." [ref=e71] [cursor=pointer]:
+          - /url: /me/reviews/
+          - img [ref=e73]
+          - generic [ref=e75]:
+            - heading "My reviews" [level=2] [ref=e76]
+            - paragraph [ref=e77]: Reviews you've written.
+        - link "Become a provider Offer your services or products to the community. Takes 2 minutes." [ref=e78] [cursor=pointer]:
+          - /url: /dashboard/onboarding/
+          - img [ref=e80]
+          - generic [ref=e82]:
+            - heading "Become a provider" [level=2] [ref=e83]
+            - paragraph [ref=e84]: Offer your services or products to the community. Takes 2 minutes.
+      - generic [ref=e86]:
+        - img [ref=e88]
+        - heading "More is coming" [level=3] [ref=e90]
+        - paragraph [ref=e91]: Quote requests and reviews will appear here as the marketplace grows.
+  - contentinfo [ref=e92]:
+    - generic [ref=e93]:
+      - generic [ref=e94]:
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - img [ref=e98]
+            - generic [ref=e100]: Souk
+          - paragraph [ref=e101]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e102]:
+          - heading "Browse" [level=3] [ref=e103]
+          - list [ref=e104]:
+            - listitem [ref=e105]:
+              - link "Events" [ref=e106] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e107]:
+              - link "Categories" [ref=e108] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e109]:
+          - heading "For providers" [level=3] [ref=e110]
+          - list [ref=e111]:
+            - listitem [ref=e112]:
+              - link "Become a provider" [ref=e113] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e114]:
+        - paragraph [ref=e115]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e116]: Built with care for family, faith, and community.

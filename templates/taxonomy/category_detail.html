@@ -1,38 +1,43 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static imagery %}
 
 {% block title %}{{ category.name }} — Souk{% endblock %}
 
 {% block content %}
-<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-10 lg:pt-14">
-  <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
-    <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
-      <li><a href="{% url 'taxonomy:category_list' %}" class="hover:text-primary-700 transition-colors">{% trans "Categories" %}</a></li>
-      <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
-      {% if category.parent %}
-        <li><a href="{{ category.parent.get_absolute_url }}" class="hover:text-primary-700 transition-colors">{{ category.parent.name }}</a></li>
-        <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
-      {% endif %}
-      <li><span aria-current="page" class="text-ink-700 font-medium">{{ category.name }}</span></li>
-    </ol>
-  </nav>
-</section>
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 -z-10">
+    <img src="{% topic_image category.slug %}" alt="" aria-hidden="true" class="w-full h-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/85 via-ink-900/55 to-ink-900/25"></div>
+  </div>
 
-<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-6 pb-10">
-  <span class="chip">{{ category.get_applies_to_display }}</span>
-  <h1 class="mt-4 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
-    {{ category.name }}
-  </h1>
-  {% if category.description %}
-    <p class="mt-4 max-w-2xl text-base lg:text-lg text-ink-500 leading-relaxed">{{ category.description }}</p>
-  {% endif %}
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-16 lg:pt-16 lg:pb-24 text-sand-50">
+    <nav aria-label="Breadcrumb" class="text-sm text-sand-100/80">
+      <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
+        <li><a href="{% url 'taxonomy:category_list' %}" class="hover:text-accent-400 transition-colors">{% trans "Categories" %}</a></li>
+        <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-sand-100/60"><polyline points="9 18 15 12 9 6"/></svg></li>
+        {% if category.parent %}
+          <li><a href="{{ category.parent.get_absolute_url }}" class="hover:text-accent-400 transition-colors">{{ category.parent.name }}</a></li>
+          <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-sand-100/60"><polyline points="9 18 15 12 9 6"/></svg></li>
+        {% endif %}
+        <li><span aria-current="page" class="font-medium">{{ category.name }}</span></li>
+      </ol>
+    </nav>
+
+    <div class="mt-6">
+      <span class="chip chip-accent">{{ category.get_applies_to_display }}</span>
+      <h1 class="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight">{{ category.name }}</h1>
+      {% if category.description %}
+        <p class="mt-5 max-w-2xl text-base lg:text-lg text-sand-100/85 leading-relaxed">{{ category.description }}</p>
+      {% endif %}
+    </div>
+  </div>
 </section>
 
 {% if category.is_top_level and children %}
-  <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-14">
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-6">
     {% trans "Sub-categories" as sh %}
     {% include "partials/_section_header.html" with title=sh %}
-    <ul class="mt-8 flex flex-wrap gap-2">
+    <ul class="mt-6 flex flex-wrap gap-2">
       {% for child in children %}
         <li><a href="{{ child.get_absolute_url }}" class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors">{{ child.name }}</a></li>
       {% endfor %}
@@ -40,10 +45,9 @@
   </section>
 {% endif %}
 
-<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-24">
   <div class="flex items-end justify-between flex-wrap gap-4">
-    <h2 class="font-display text-2xl lg:text-3xl font-semibold text-ink-900">{% trans "Listings" %}</h2>
-    <span class="text-sm text-ink-500">{% trans "Coming soon" %}</span>
+    <h2 class="font-display text-2xl lg:text-3xl font-semibold text-ink-900">{% trans "Providers and listings" %}</h2>
   </div>
   <div class="mt-6">
     {% if listings %}

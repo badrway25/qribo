@@ -41,7 +41,7 @@
 
 {# ---- At a glance — operational strip ---- #}
 <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-6">
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
     <a href="{% url 'listings:dashboard_list' %}" class="card p-5 tile">
       <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Published listings" %}</p>
       <p class="mt-2 font-display text-3xl font-semibold text-ink-900">{{ glance.listings_published }}</p>
@@ -127,28 +127,91 @@
         <p class="text-sm text-ink-500">{% trans "Create, edit, and publish the services or products you offer. Publishing requires approval, at least one category, and at least one image." %}</p>
       </div>
 
+      {# Inquiries — latest 2 inline #}
       <div>
         <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
-          <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Inquiries" %}</h2>
+          <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Latest inquiries" %}</h2>
           <a href="{% url 'inquiries:provider_inbox' %}" class="btn btn-secondary btn-sm">{% trans "Open inbox" %}</a>
         </div>
-        <p class="text-sm text-ink-500">{% trans "Quick customer questions. Email notification on every new message." %}</p>
+        {% if recent_inquiries %}
+          <div class="space-y-3">
+            {% for inq in recent_inquiries %}
+              <div class="card-tinted p-4">
+                <div class="flex items-start justify-between gap-3 flex-wrap">
+                  <div class="min-w-0">
+                    <p class="text-xs uppercase tracking-widest text-ink-400">{{ inq.created_at|date:"j M, H:i" }}</p>
+                    <p class="mt-1 font-semibold text-sm text-ink-900 truncate">{{ inq.listing.title_en }}</p>
+                    <p class="text-xs text-ink-500">{{ inq.customer.email }}</p>
+                  </div>
+                  <span class="state-badge state-badge-{% if inq.status == 'new' %}pending{% elif inq.status == 'replied' %}approved{% elif inq.status == 'closed' %}suspended{% else %}pending{% endif %}">{{ inq.get_status_display }}</span>
+                </div>
+                <p class="mt-2 text-sm text-ink-700 line-clamp-2">{{ inq.message }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-sm text-ink-500">{% trans "No inquiries yet. Publish a listing to start receiving them." %}</p>
+        {% endif %}
       </div>
 
+      {# Quote requests — latest 2 inline with key facts #}
       <div>
         <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
-          <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Quote requests" %}</h2>
+          <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Latest quote requests" %}</h2>
           <a href="{% url 'inquiries:provider_quote_inbox' %}" class="btn btn-secondary btn-sm">{% trans "Open quote inbox" %}</a>
         </div>
-        <p class="text-sm text-ink-500">{% trans "Structured leads — date, headcount, budget, contact preference. The high-intent path to bookings." %}</p>
+        {% if recent_quote_requests %}
+          <div class="space-y-3">
+            {% for qr in recent_quote_requests %}
+              <div class="card-tinted p-4">
+                <div class="flex items-start justify-between gap-3 flex-wrap">
+                  <div class="min-w-0">
+                    <p class="text-xs uppercase tracking-widest text-ink-400">{{ qr.created_at|date:"j M, H:i" }}</p>
+                    <p class="mt-1 font-semibold text-sm text-ink-900 truncate">{{ qr.listing.title_en }}</p>
+                    <p class="text-xs text-ink-500">
+                      {{ qr.customer_name|default:qr.customer.email }}{% if qr.event %} · {{ qr.event.name }}{% endif %}
+                    </p>
+                  </div>
+                  <span class="state-badge state-badge-{% if qr.status == 'new' %}pending{% elif qr.status == 'responded' %}approved{% elif qr.status == 'closed' %}suspended{% else %}pending{% endif %}">{{ qr.get_status_display }}</span>
+                </div>
+                <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-500">
+                  {% if qr.event_date %}<span>📅 {{ qr.event_date|date:"j M Y" }}{% if qr.flexible_date %} ({% trans "flex" %}){% endif %}</span>{% endif %}
+                  {% if qr.guest_count %}<span>👥 {{ qr.guest_count }}</span>{% endif %}
+                  {% if qr.has_budget %}<span class="font-semibold text-ink-700">{{ qr.budget_summary }}</span>{% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-sm text-ink-500">{% trans "No structured quote requests yet. Customers can send them from any published listing page." %}</p>
+        {% endif %}
       </div>
 
+      {# Reviews — latest 2 inline #}
       <div>
         <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
-          <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Reviews" %}</h2>
+          <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Latest reviews" %}</h2>
           <a href="{% url 'reviews:provider_inbox' %}" class="btn btn-secondary btn-sm">{% trans "View reviews" %}</a>
         </div>
-        <p class="text-sm text-ink-500">{% trans "Customer reviews about your business. Read-only — Souk staff handle moderation." %}</p>
+        {% if recent_reviews %}
+          <div class="space-y-3">
+            {% for r in recent_reviews %}
+              <div class="card-tinted p-4">
+                <div class="flex items-center gap-1 text-accent-500">
+                  {% for i in "12345" %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                         fill="{% if forloop.counter <= r.rating %}currentColor{% else %}none{% endif %}"
+                         stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  {% endfor %}
+                  <span class="ms-2 text-xs text-ink-500">{{ r.reviewer_handle }} · {{ r.created_at|date:"j M" }}</span>
+                </div>
+                <p class="mt-2 text-sm text-ink-700 line-clamp-2">{{ r.body }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-sm text-ink-500">{% trans "No reviews yet. They'll appear here once customers share their experience." %}</p>
+        {% endif %}
       </div>
     </div>
   </div>

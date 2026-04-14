@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="dec-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A1A3E"/>
+      <stop offset="55%" stop-color="#5A3A1E"/>
+      <stop offset="100%" stop-color="#2A1810"/>
+    </linearGradient>
+    <radialGradient id="dec-lamp1" cx="24%" cy="38%" r="18%">
+      <stop offset="0%" stop-color="#F7E0B0" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F7E0B0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dec-lamp2" cx="50%" cy="30%" r="20%">
+      <stop offset="0%" stop-color="#F7E0B0" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F7E0B0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dec-lamp3" cx="76%" cy="42%" r="16%">
+      <stop offset="0%" stop-color="#F7E0B0" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#F7E0B0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#dec-bg)"/>
+  <rect width="1600" height="1000" fill="url(#dec-lamp1)"/>
+  <rect width="1600" height="1000" fill="url(#dec-lamp2)"/>
+  <rect width="1600" height="1000" fill="url(#dec-lamp3)"/>
+  {# Three suspended lantern silhouettes hanging from implied cords. #}
+  <g stroke="#E5C48A" stroke-opacity="0.5" fill="none" stroke-width="1.2">
+    <line x1="384" y1="0" x2="384" y2="340"/>
+    <line x1="800" y1="0" x2="800" y2="260"/>
+    <line x1="1216" y1="0" x2="1216" y2="380"/>
+  </g>
+  <g fill="#D6AD63" fill-opacity="0.78">
+    <path d="M 344 340 h 80 v 20 l -16 70 a 24 24 0 0 1 -48 0 l -16 -70 z"/>
+    <path d="M 760 260 h 80 v 20 l -16 70 a 24 24 0 0 1 -48 0 l -16 -70 z"/>
+    <path d="M 1176 380 h 80 v 20 l -16 70 a 24 24 0 0 1 -48 0 l -16 -70 z"/>
+  </g>
+</svg>

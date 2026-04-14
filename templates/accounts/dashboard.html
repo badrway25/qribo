@@ -7,9 +7,9 @@
 <section class="max-w-5xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
   <span class="eyebrow">{% trans "My account" %}</span>
   <h1 class="mt-3 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
-    {% blocktrans with email=user.email %}Welcome, {{ email }}.{% endblocktrans %}
+    {% blocktrans with name=user.profile.greeting_name %}Welcome, {{ name }}.{% endblocktrans %}
   </h1>
-  <p class="mt-4 text-ink-500">{% trans "Manage your profile, and if you're a provider, jump into your dashboard." %}</p>
+  <p class="mt-4 text-ink-500">{% trans "Manage your profile, inquiries, quote requests, reviews and more — all in one place." %}</p>
 </section>
 
 <section class="max-w-5xl mx-auto px-6 lg:px-10 pb-24">

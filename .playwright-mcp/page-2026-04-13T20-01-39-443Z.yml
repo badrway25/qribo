@@ -1,0 +1,113 @@
+- generic [active] [ref=e1]:
+  - text: "{# --- Optional vendor styles — only surface pages that use Swiper/TomSelect pull in the CSS via `extra_head`. Base stays lean. --- #}"
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Events" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Categories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher" [ref=e16]
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "fr" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: fr
+            - img [ref=e27]
+          - link "My account" [ref=e30] [cursor=pointer]:
+            - /url: /me/
+          - link "Become a provider" [ref=e31] [cursor=pointer]:
+            - /url: /dashboard/onboarding/
+          - button "Déconnexion" [ref=e33] [cursor=pointer]
+  - main [ref=e34]:
+    - generic [ref=e35]:
+      - generic [ref=e36]: My account
+      - heading "My quote requests" [level=1] [ref=e37]
+      - paragraph [ref=e38]: Structured estimate requests you've sent to providers.
+    - generic [ref=e40]:
+      - article [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]:
+            - paragraph [ref=e44]: 13 Avr 2026, 19:54
+            - heading "Bridal Henna Artistry" [level=2] [ref=e45]:
+              - link "Bridal Henna Artistry" [ref=e46] [cursor=pointer]:
+                - /url: /listings/qa-bridal-henna/
+            - paragraph [ref=e47]:
+              - text: To
+              - link "Henna Atelier Noor" [ref=e48] [cursor=pointer]:
+                - /url: /providers/qa-approved-2/
+          - generic [ref=e49]: Viewed
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - term [ref=e52]: Event
+            - definition [ref=e53]: Mariage
+          - generic [ref=e54]:
+            - term [ref=e55]: Date
+            - definition [ref=e56]: 1 Sep 2026 (flexible)
+          - generic [ref=e57]:
+            - term [ref=e58]: Budget
+            - definition [ref=e59]: GBP 200.00–400.00
+        - paragraph [ref=e60]: Looking for bridal henna for my wedding in early September.
+      - article [ref=e61]:
+        - generic [ref=e62]:
+          - generic [ref=e63]:
+            - paragraph [ref=e64]: 13 Avr 2026, 19:54
+            - heading "Signature Walima Catering" [level=2] [ref=e65]:
+              - link "Signature Walima Catering" [ref=e66] [cursor=pointer]:
+                - /url: /listings/qa-walima-premium/
+            - paragraph [ref=e67]:
+              - text: To
+              - link "Dar al-Walima Catering" [ref=e68] [cursor=pointer]:
+                - /url: /providers/qa-approved/
+          - generic [ref=e69]: New
+        - generic [ref=e70]:
+          - generic [ref=e71]:
+            - term [ref=e72]: Event
+            - definition [ref=e73]: Mariage
+          - generic [ref=e74]:
+            - term [ref=e75]: Category
+            - definition [ref=e76]: Alimentation et traiteur
+          - generic [ref=e77]:
+            - term [ref=e78]: Date
+            - definition [ref=e79]: 15 Jui 2026
+          - generic [ref=e80]:
+            - term [ref=e81]: Guests
+            - definition [ref=e82]: "80"
+          - generic [ref=e83]:
+            - term [ref=e84]: Budget
+            - definition [ref=e85]: GBP 2000.00–3500.00
+        - paragraph [ref=e86]: Wedding Walima for ~80 guests in central London, June 15 2026. Prefer phone.
+  - contentinfo [ref=e87]:
+    - generic [ref=e88]:
+      - generic [ref=e89]:
+        - generic [ref=e90]:
+          - generic [ref=e91]:
+            - img [ref=e93]
+            - generic [ref=e95]: Souk
+          - paragraph [ref=e96]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e97]:
+          - heading "Browse" [level=3] [ref=e98]
+          - list [ref=e99]:
+            - listitem [ref=e100]:
+              - link "Events" [ref=e101] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e102]:
+              - link "Categories" [ref=e103] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e104]:
+          - heading "For providers" [level=3] [ref=e105]
+          - list [ref=e106]:
+            - listitem [ref=e107]:
+              - link "Become a provider" [ref=e108] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e109]:
+        - paragraph [ref=e110]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e111]: Built with care for family, faith, and community.
