@@ -106,6 +106,21 @@
           {{ form.categories.errors }}
         </div>
       </div>
+
+      {# M11.5 — listing-level cultural universes. #}
+      <div class="mt-6">
+        <p class="font-semibold text-sm text-ink-700 mb-2">{{ form.universes.label }}</p>
+        <p class="text-xs text-ink-500 mb-3">{{ form.universes.help_text }}</p>
+        <div class="grid gap-2 sm:grid-cols-2">
+          {% for choice in form.universes %}
+            <label class="inline-flex items-center gap-2 text-sm text-ink-700 px-3 py-2 rounded-lg bg-sand-50 ring-1 ring-ink-100 hover:ring-primary-300 transition-colors cursor-pointer">
+              {{ choice.tag }}
+              <span class="font-medium">{{ choice.choice_label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        {{ form.universes.errors }}
+      </div>
     </fieldset>
 
     <fieldset>

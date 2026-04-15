@@ -19,26 +19,50 @@ ALLOWED_COUNTRIES = {code for code, _label in Country.choices}
 ALLOWED_UNIVERSES = set(UNIVERSES.keys())
 
 
-def _parse_params(request) -> SearchParams:
+def _parse_params(request) -> tuple[SearchParams, "ServiceArea | None"]:
     """Pull and normalise query params from the request.
 
-    Unknown ``type=`` values are silently dropped — the URL is the public
-    contract, and we'd rather show a friendly result page than 400 on
-    arbitrary input.
+    Returns ``(params, implicit_city)``. ``implicit_city`` is the
+    ``ServiceArea`` resolved from the ``souk_city`` cookie when no ``city=``
+    param is in the URL — the view applies it as a soft filter and renders
+    a "remembered" chip the user can dismiss.
+
+    Sentinel: an explicit ``?city=`` (empty value) in the URL means the
+    user removed the remembered chip on this query — in that case we
+    suppress the cookie-driven filter without touching the cookie itself
+    (so other surfaces still know the user's preferred city).
     """
+    from apps.common.city_memory import get_remembered_city
+
     country = (request.GET.get("country") or "").strip().lower()
     if country not in ALLOWED_COUNTRIES:
         country = ""
-    return SearchParams(
-        q=(request.GET.get("q") or "").strip(),
-        event_slugs=request.GET.getlist("event"),
-        category_slugs=request.GET.getlist("category"),
-        types=[t for t in request.GET.getlist("type") if t in ALLOWED_TYPES],
-        city_slugs=request.GET.getlist("city"),
-        country=country,
-        universe_slugs=[
-            u for u in request.GET.getlist("universe") if u in ALLOWED_UNIVERSES
-        ],
+    explicit_city_values = request.GET.getlist("city")
+    # Filter out empty sentinels — they exist to opt out of the implicit
+    # remembered city, not as real filter values.
+    explicit_city_slugs = [c for c in explicit_city_values if c]
+
+    implicit_city = None
+    if not explicit_city_values:  # nothing about city in the URL
+        implicit_city = get_remembered_city(request)
+
+    city_slugs = list(explicit_city_slugs)
+    if implicit_city is not None and implicit_city.slug not in city_slugs:
+        city_slugs.append(implicit_city.slug)
+
+    return (
+        SearchParams(
+            q=(request.GET.get("q") or "").strip(),
+            event_slugs=request.GET.getlist("event"),
+            category_slugs=request.GET.getlist("category"),
+            types=[t for t in request.GET.getlist("type") if t in ALLOWED_TYPES],
+            city_slugs=city_slugs,
+            country=country,
+            universe_slugs=[
+                u for u in request.GET.getlist("universe") if u in ALLOWED_UNIVERSES
+            ],
+        ),
+        implicit_city,
     )
 
 
@@ -101,7 +125,7 @@ def _querystring_for_filter(request, **overrides) -> str:
 
 
 def search_view(request):
-    params = _parse_params(request)
+    params, implicit_city = _parse_params(request)
     qs = search_listings(params)
 
     paginator = Paginator(qs, PAGE_SIZE)
@@ -129,7 +153,13 @@ def search_view(request):
             active_filters.append({"key": "type", "value": code, "label": str(type_label_by_code[code])})
     for slug in params.city_slugs:
         if slug in city_by_slug:
-            active_filters.append({"key": "city", "value": slug, "label": city_by_slug[slug].name})
+            from_memory = implicit_city is not None and implicit_city.slug == slug
+            active_filters.append({
+                "key": "city",
+                "value": slug,
+                "label": city_by_slug[slug].name,
+                "from_memory": from_memory,
+            })
     for slug in params.universe_slugs:
         u = UNIVERSES.get(slug)
         if u is not None:
@@ -155,6 +185,7 @@ def search_view(request):
         "belgium_city_chips": _belgium_city_chips(),
         "suggestions": _suggestions() if paginator.count == 0 else None,
         "query_for_form": params.q,
+        "implicit_city": implicit_city,
     }
     return render(request, "search/results.html", ctx)
 

@@ -2,9 +2,16 @@ from django import forms
 from django.forms import inlineformset_factory
 from django.utils.translation import gettext_lazy as _
 
+from apps.markets.universes import all_universes
 from apps.taxonomy.models import Category, Event
 
 from .models import Listing, ListingImage
+
+
+def _universe_choices() -> list[tuple[str, str]]:
+    """Registry slugs as ``(slug, "🇲🇦 Univers marocain")`` choice tuples
+    matched to the provider-side onboarding form for visual consistency."""
+    return [(u.slug, f"{u.country_chip} {u.label}") for u in all_universes()]
 
 
 class ListingForm(forms.ModelForm):
@@ -27,6 +34,20 @@ class ListingForm(forms.ModelForm):
         widget=forms.SelectMultiple(attrs={"class": "tom-select", "data-placeholder": "Choose categories…"}),
         label=_("Categories"),
         help_text=_("At least one category is required to publish."),
+    )
+    # M11.5 — listing-level universes. Empty by default — we want providers
+    # to opt in deliberately. Falls back to the provider-level tagging when
+    # blank, which is what the discovery query already prefers.
+    universes = forms.MultipleChoiceField(
+        label=_("Cultural universes"),
+        choices=_universe_choices,
+        required=False,
+        help_text=_(
+            "Tag this listing with one or two cultural universes. Buyers "
+            "browsing the Moroccan, Algerian, Tunisian or Oriental hubs "
+            "will see it surface there. Leave blank to use your business-level setting."
+        ),
+        widget=forms.CheckboxSelectMultiple,
     )
 
     class Meta:
@@ -55,6 +76,23 @@ class ListingForm(forms.ModelForm):
             "description_en": forms.Textarea(attrs={"rows": 5}),
             "description_es": forms.Textarea(attrs={"rows": 5}),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        instance: Listing | None = kwargs.get("instance") or getattr(self, "instance", None)
+        # M11.5 — pre-tick universe checkboxes when editing.
+        if instance and instance.pk and instance.universes:
+            self.fields["universes"].initial = instance.universe_slugs
+
+    def save(self, commit: bool = True):
+        instance: Listing = super().save(commit=False)
+        # M11.5 — flatten checkbox list into the CSV column.
+        universes = self.cleaned_data.get("universes") or []
+        instance.universes = ",".join(universes)
+        if commit:
+            instance.save()
+            self.save_m2m()
+        return instance
 
     # Iteration helpers used by the dashboard template so the per-language
     # field grid stays in sync with whatever languages the model exposes —

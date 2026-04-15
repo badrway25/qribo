@@ -49,6 +49,35 @@ def facet_is_selected(request, key: str, value: str) -> bool:
 
 
 @register.simple_tag
+def dismiss_implicit_city_url(request) -> str:
+    """URL that suppresses the cookie-driven implicit city for this query.
+
+    Returns a querystring including ``city=`` (empty value). The view's
+    parser treats an explicit empty ``city`` value as an opt-out, so the
+    remembered city stops applying without the cookie being deleted —
+    other surfaces (home, listing detail) still know the user's preferred
+    city.
+    """
+    params: list[tuple[str, str]] = []
+    q = request.GET.get("q")
+    if q:
+        params.append(("q", q))
+    country = request.GET.get("country")
+    if country:
+        params.append(("country", country))
+    for facet in ("event", "category", "type", "universe"):
+        for v in request.GET.getlist(facet):
+            params.append((facet, v))
+    # Preserve any explicitly-listed cities (excluding the implicit one).
+    for v in request.GET.getlist("city"):
+        if v:
+            params.append(("city", v))
+    # The empty sentinel.
+    params.append(("city", ""))
+    return f"?{urlencode(params, doseq=True)}"
+
+
+@register.simple_tag
 def page_url(request, page_number) -> str:
     """Querystring with the same `q` + facets but a different `page=`."""
     params: list[tuple[str, str]] = []

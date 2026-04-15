@@ -4,10 +4,21 @@
 {% block title %}{{ profile.business_name }} — Souk{% endblock %}
 
 {% block content %}
-<section class="relative overflow-hidden">
+{# M11.5 — provider-controlled hero. When ``storefront_cover`` is set, the
+   page reads as a real merchant page; otherwise we fall back to the
+   curated emerald SVG so the layout never collapses. The two-layer scrim
+   guarantees text legibility over any photograph the provider uploads. #}
+{% with cover_url=profile.storefront_cover_url %}
+<section class="relative overflow-hidden {% if cover_url %}min-h-[22rem] lg:min-h-[26rem] flex items-end{% endif %}">
   <div class="absolute inset-0 -z-10">
-    <img src="{% static 'img/placeholders/hero-emerald.svg' %}" alt="" aria-hidden="true" class="w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-gradient-to-r from-ink-900/25 via-transparent to-transparent"></div>
+    {% if cover_url %}
+      <img src="{{ cover_url }}" alt="{{ profile.business_name }}" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-ink-900/85 via-ink-900/65 to-ink-900/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-ink-900/75 via-ink-900/15 to-transparent"></div>
+    {% else %}
+      <img src="{% static 'img/placeholders/hero-emerald.svg' %}" alt="" aria-hidden="true" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-ink-900/25 via-transparent to-transparent"></div>
+    {% endif %}
   </div>
   <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-20 text-sand-50">
     <span class="eyebrow text-accent-400">{% trans "Storefront" %}</span>
@@ -113,6 +124,7 @@
     {% endwith %}
   </div>
 </section>
+{% endwith %}
 
 {# ===================================================================== #}
 {# M11 — STOREFRONT-FIRST PROVIDER PAGE.                                   #}

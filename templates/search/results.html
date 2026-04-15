@@ -24,12 +24,29 @@
     <div class="mt-5 flex flex-wrap items-center gap-2">
       <span class="text-xs uppercase tracking-widest text-ink-400">{% trans "Filters:" %}</span>
       {% for f in active_filters %}
-        <a href="{% facet_toggle_url request f.key f.value %}"
-           class="inline-flex items-center gap-1.5 chip hover:bg-primary-700 hover:text-sand-50 transition-colors"
-           title="{% trans 'Remove filter' %}">
-          <span>{{ f.label }}</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </a>
+        {% comment %}
+          M11.5 — when the chip came from the souk_city cookie rather than
+          an explicit URL choice, render it differently and route the
+          dismiss link through the empty-sentinel helper so the user can
+          clear it for *this query* without forgetting their preferred city.
+        {% endcomment %}
+        {% if f.from_memory %}
+          <a href="{% dismiss_implicit_city_url request %}"
+             class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-primary-50 text-primary-800 ring-1 ring-inset ring-primary-200 hover:bg-primary-100 transition-colors text-sm font-medium"
+             title="{% trans 'Remove this remembered filter just for this search' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>{{ f.label }}</span>
+            <span class="text-[10px] uppercase tracking-widest text-primary-600 font-semibold">{% trans "remembered" %}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </a>
+        {% else %}
+          <a href="{% facet_toggle_url request f.key f.value %}"
+             class="inline-flex items-center gap-1.5 chip hover:bg-primary-700 hover:text-sand-50 transition-colors"
+             title="{% trans 'Remove filter' %}">
+            <span>{{ f.label }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </a>
+        {% endif %}
       {% endfor %}
     </div>
   {% endif %}
@@ -40,7 +57,13 @@
     {% for slug in params.event_slugs %}<input type="hidden" name="event" value="{{ slug }}" />{% endfor %}
     {% for slug in params.category_slugs %}<input type="hidden" name="category" value="{{ slug }}" />{% endfor %}
     {% for t in params.types %}<input type="hidden" name="type" value="{{ t }}" />{% endfor %}
-    {% for slug in params.city_slugs %}<input type="hidden" name="city" value="{{ slug }}" />{% endfor %}
+    {% comment %}
+      M11.5: skip the cookie-driven implicit city in the form re-submit —
+      the cookie will re-attach it on the next request anyway, and echoing
+      it as a hidden field would convert it from "remembered" to
+      "explicit" silently.
+    {% endcomment %}
+    {% for slug in params.city_slugs %}{% if not implicit_city or implicit_city.slug != slug %}<input type="hidden" name="city" value="{{ slug }}" />{% endif %}{% endfor %}
     {% for slug in params.universe_slugs %}<input type="hidden" name="universe" value="{{ slug }}" />{% endfor %}
     <div class="flex gap-2">
       <input type="search" name="q" value="{{ query_for_form }}" class="input flex-1"

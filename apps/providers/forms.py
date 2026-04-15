@@ -2,9 +2,17 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from apps.listings.models import Listing, ListingImage
+from apps.markets.universes import all_universes
 from apps.taxonomy.models import Category, Event
 
 from .models import Country, LegalForm, ProviderProfile, ServiceArea, SpokenLanguage
+
+
+def _universe_choices() -> list[tuple[str, str]]:
+    """Registry slugs as ``(slug, "🇲🇦 Univers marocain")`` choice tuples
+    for the multi-checkbox widget. The chip prefix is intentional — it
+    gives the provider a visual cue that matches the public chip on cards."""
+    return [(u.slug, f"{u.country_chip} {u.label}") for u in all_universes()]
 
 
 class ProviderOnboardingForm(forms.ModelForm):
@@ -114,18 +122,53 @@ class StepFocusForm(forms.ModelForm):
         help_text=_("At least one. French and Dutch are common in Belgium."),
         widget=forms.CheckboxSelectMultiple,
     )
+    # M11.5 — provider-controlled cultural universe tagging. CSV under the
+    # hood (``ProviderProfile.universes``); marshalled to/from a checkbox
+    # set in ``__init__`` + ``save``. We lean on multi-select here rather
+    # than a single dropdown because providers can authentically straddle
+    # cultures (e.g. Moroccan + Oriental).
+    universes = forms.MultipleChoiceField(
+        label=_("Cultural universes you fit into"),
+        choices=_universe_choices,
+        required=False,
+        help_text=_(
+            "Pick one or two. This is how buyers find you when browsing "
+            "the Moroccan, Algerian, Tunisian or Oriental hubs. Leave blank "
+            "if your business is universe-agnostic."
+        ),
+        widget=forms.CheckboxSelectMultiple,
+    )
 
     class Meta:
         model = ProviderProfile
         # Language storage is a CharField under the hood — we marshal to/from
         # the CheckboxSelectMultiple in the __init__ + clean hooks below.
-        fields = ("events_served", "categories_served", "service_areas")
+        # Universes is the same shape; storefront_cover is a real ImageField.
+        fields = (
+            "events_served",
+            "categories_served",
+            "service_areas",
+            "storefront_cover",
+        )
+        widgets = {
+            "storefront_cover": forms.ClearableFileInput(
+                attrs={"accept": "image/*", "class": "input"}
+            ),
+        }
+        help_texts = {
+            "storefront_cover": _(
+                "Optional. Wide hero image shown on your public storefront — "
+                "1600×800 or larger looks best. You can change this anytime."
+            ),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         instance: ProviderProfile | None = kwargs.get("instance") or getattr(self, "instance", None)
         if instance and instance.languages_spoken:
             self.fields["languages_spoken"].initial = instance.languages_spoken_list
+        if instance and instance.universes:
+            self.fields["universes"].initial = instance.universe_slugs
 
     def clean(self):
         cleaned = super().clean()
@@ -138,10 +181,12 @@ class StepFocusForm(forms.ModelForm):
         return cleaned
 
     def save(self, commit: bool = True):
-        """Persist the CharField-backed language list alongside the M2Ms."""
+        """Persist the CharField-backed language + universe lists alongside the M2Ms."""
         instance: ProviderProfile = super().save(commit=False)
         langs = self.cleaned_data.get("languages_spoken") or []
         instance.languages_spoken = ",".join(langs)
+        universes = self.cleaned_data.get("universes") or []
+        instance.universes = ",".join(universes)
         if commit:
             instance.save()
             self.save_m2m()

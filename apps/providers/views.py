@@ -281,7 +281,9 @@ class StepFocusView(_StepViewMixin, View):
 
     def post(self, request):
         profile = self.get_profile(request)
-        form = self.form_class(request.POST, instance=profile)
+        # M11.5 — pass request.FILES so the storefront_cover ImageField
+        # can ingest the optional upload alongside the text fields.
+        form = self.form_class(request.POST, request.FILES, instance=profile)
         if form.is_valid():
             form.save()
             self.mark_step_done(profile)

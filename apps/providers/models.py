@@ -311,6 +311,19 @@ class ProviderProfile(TimeStampedModel):
         ),
     )
 
+    # M11.5 — provider-controlled storefront hero. Optional; when missing,
+    # the public page falls back to the existing curated SVG placeholder.
+    storefront_cover = models.ImageField(
+        _("storefront cover"),
+        upload_to="providers/storefronts/",
+        blank=True,
+        null=True,
+        help_text=_(
+            "Wide hero image shown on your public page. Landscape works best — "
+            "1600×800 or larger. Leave blank to use the default emerald hero."
+        ),
+    )
+
     # -- M8.7 Practical service info ---------------------------------------
     # All optional. Surfaced on the public provider page and dashboard so
     # customers know what to expect before they reach out — opening hours,
@@ -478,6 +491,21 @@ class ProviderProfile(TimeStampedModel):
     def primary_service_area(self):
         """First active service area — a reasonable "where are they?" signal."""
         return self.service_areas.filter(is_active=True).order_by("kind", "name").first()
+
+    @property
+    def storefront_cover_url(self) -> str | None:
+        """Public URL of the uploaded storefront cover, or ``None``.
+
+        The template uses this to decide between the photo hero and the
+        SVG placeholder fallback — never raises if the field is empty or
+        if storage hasn't materialised the file yet.
+        """
+        if not self.storefront_cover:
+            return None
+        try:
+            return self.storefront_cover.url
+        except (ValueError, AttributeError):
+            return None
 
     # -- M8.7 practical-info helpers ---------------------------------------
     @property
