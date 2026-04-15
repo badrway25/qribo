@@ -11,6 +11,7 @@
     {# Two-layer scrim for reliable text contrast on any photo (left-weighted + bottom-weighted). #}
     <div class="absolute inset-0 bg-gradient-to-r from-ink-900/80 via-ink-900/60 to-ink-900/30"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-ink-900/20 to-transparent"></div>
+    {% include "partials/_hero_identity.html" %}
   </div>
 
   <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10 pt-20 pb-14 lg:pt-28 lg:pb-20 text-sand-50">
@@ -27,6 +28,7 @@
     </nav>
 
     <div class="mt-6">
+      <div class="mb-4">{% include "partials/_universe_flag_row.html" with variant="dark" %}</div>
       {% if event.is_group %}
         <span class="chip chip-accent">{% trans "Event hub" %}</span>
       {% else %}

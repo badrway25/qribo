@@ -1,0 +1,110 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+        - generic [ref=e8]:
+          - link "Parcourir les événements" [ref=e9] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégorie" [ref=e10] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e11]:
+          - generic [ref=e12]:
+            - generic [ref=e13]: Rechercher
+            - searchbox "Rechercher" [ref=e14]
+            - img [ref=e15]
+          - button "Bruxelles" [ref=e19] [cursor=pointer]:
+            - generic [ref=e20]:
+              - img [ref=e21]
+              - generic [ref=e24]: Bruxelles
+            - img [ref=e25]
+        - generic [ref=e28]:
+          - link "Connexion" [ref=e29] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - generic [ref=e32]:
+    - paragraph [ref=e33]:
+      - img [ref=e34]
+      - text: Showing results around
+      - strong [ref=e37]: Bruxelles
+    - button "Changer de ville" [ref=e39] [cursor=pointer]
+  - main [ref=e40]:
+    - generic [ref=e41]:
+      - img [ref=e43]
+      - generic [ref=e46]:
+        - navigation "Breadcrumb" [ref=e47]:
+          - list [ref=e48]:
+            - listitem [ref=e49]:
+              - link "Catégories" [ref=e50] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e51]:
+              - img [ref=e52]
+            - listitem [ref=e54]:
+              - link "Alimentation et traiteur" [ref=e55] [cursor=pointer]:
+                - /url: /categories/food-and-catering/
+            - listitem [ref=e56]:
+              - img [ref=e57]
+            - listitem [ref=e59]: Sucreries et desserts
+        - generic [ref=e60]:
+          - generic [ref=e61]: Produits et services
+          - heading "Sucreries et desserts" [level=1] [ref=e62]
+    - generic [ref=e63]:
+      - generic [ref=e64]:
+        - heading "Prestataires et annonces" [level=2] [ref=e65]
+        - link "Uniquement à Bruxelles" [ref=e66] [cursor=pointer]:
+          - /url: /search/?category=sweets-and-desserts&city=brussels
+          - img [ref=e67]
+          - text: Uniquement à Bruxelles
+      - generic [ref=e71]:
+        - link "Eid Dessert Table Table de desserts Eid €180 Anvers · Univers oriental · produit Dar al-Walima Catering" [ref=e72] [cursor=pointer]:
+          - /url: /listings/demo-eid-dessert-table/
+          - img "Eid Dessert Table" [ref=e74]
+          - generic [ref=e75]:
+            - generic [ref=e76]:
+              - heading "Table de desserts Eid" [level=3] [ref=e77]
+              - paragraph [ref=e78]: €180
+            - paragraph [ref=e79]: Anvers · ✧ Univers oriental · produit
+            - paragraph [ref=e80]: Dar al-Walima Catering
+        - link "Signature Walima Catering image 1 Signature Walima Catering £1250 service Dar al-Walima Catering" [ref=e81] [cursor=pointer]:
+          - /url: /listings/qa-walima-premium/
+          - img "Signature Walima Catering image 1" [ref=e83]
+          - generic [ref=e84]:
+            - generic [ref=e85]:
+              - heading "Signature Walima Catering" [level=3] [ref=e86]
+              - paragraph [ref=e87]: £1250
+            - paragraph [ref=e88]: service
+            - paragraph [ref=e89]: Dar al-Walima Catering
+  - contentinfo [ref=e90]:
+    - generic [ref=e91]:
+      - generic [ref=e92]:
+        - generic [ref=e93]:
+          - generic [ref=e94]:
+            - img [ref=e96]
+            - generic [ref=e98]: Souk
+          - paragraph [ref=e99]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e100]:
+          - heading "Découvrir" [level=3] [ref=e101]
+          - list [ref=e102]:
+            - listitem [ref=e103]:
+              - link "Événements" [ref=e104] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e105]:
+              - link "Catégories" [ref=e106] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e107]:
+          - heading "Pour les prestataires" [level=3] [ref=e108]
+          - list [ref=e109]:
+            - listitem [ref=e110]:
+              - link "Devenir prestataire" [ref=e111] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e112]:
+        - generic [ref=e113]:
+          - paragraph [ref=e114]: © 2026 Souk. Tous droits réservés.
+          - button "fr" [ref=e117] [cursor=pointer]:
+            - img [ref=e118]
+            - generic [ref=e121]: fr
+            - img [ref=e122]
+        - paragraph [ref=e124]: Construit avec soin pour la famille, la foi et la communauté.

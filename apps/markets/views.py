@@ -223,11 +223,25 @@ def universe_hub(request, slug: str):
     )
     listings = list(listings_qs[:12])
 
-    # Belgium slice — stays silent when empty so the page doesn't carry
-    # weight for markets we haven't opened yet.
-    be_listings = list(
-        listings_qs.filter(provider__country="be")[:6]
-    )
+    # M11.9 — "Near you" slice follows the remembered_city cookie when
+    # set, falling back to the whole Belgium roster otherwise. Label
+    # context flows through so the template can render an honest heading.
+    from apps.common.city_memory import get_remembered_city
+
+    remembered_area = get_remembered_city(request)
+    near_label = None
+    if remembered_area is not None:
+        target_slugs = [remembered_area.slug] + list(
+            remembered_area.children.values_list("slug", flat=True)
+        )
+        near_listings = list(
+            listings_qs.filter(
+                provider__service_areas__slug__in=target_slugs
+            ).distinct()[:6]
+        )
+        near_label = remembered_area.localised_name
+    else:
+        near_listings = list(listings_qs.filter(provider__country="be")[:6])
 
     siblings = [u for u in all_universes() if u.slug != universe.slug]
 
@@ -257,7 +271,13 @@ def universe_hub(request, slug: str):
         "products": products,
         "services": services,
         "listing_count": listings_qs.count(),
-        "be_listings": be_listings,
+        # M11.9: renamed from ``be_listings`` — the slice now follows the
+        # remembered city when present, so ``be_listings`` no longer
+        # described the behaviour. Kept the old key pointing at the same
+        # list for template back-compat.
+        "near_listings": near_listings,
+        "near_label": near_label,
+        "be_listings": near_listings,
         "siblings": siblings,
         "belgium_cities": belgium_cities,
     }

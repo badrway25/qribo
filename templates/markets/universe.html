@@ -10,6 +10,7 @@
     <img src="{% static universe.hero_image %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-r from-ink-900/85 via-ink-900/65 to-ink-900/35"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/75 via-ink-900/20 to-transparent"></div>
+    {% include "partials/_hero_identity.html" %}
   </div>
   <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10 pt-20 pb-16 lg:pt-28 lg:pb-24 text-sand-50">
     <nav aria-label="Breadcrumb" class="text-sm text-sand-100/80">
@@ -165,15 +166,19 @@
 </section>
 {% endif %}
 
-{# ---- Popular in Belgium ---- #}
-{% if be_listings %}
+{# ---- M11.9: Near you — follows remembered city when present ---- #}
+{% if near_listings %}
 <section class="bg-sand-100/60 border-y border-ink-100">
   <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
     <div class="flex items-end justify-between gap-4 flex-wrap">
       <div>
         <span class="eyebrow">{% trans "Close to home" %}</span>
         <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">
-          {% trans "Popular in Belgium" %}
+          {% if near_label %}
+            {% blocktrans with city=near_label %}Popular near {{ city }}{% endblocktrans %}
+          {% else %}
+            {% trans "Popular in Belgium" %}
+          {% endif %}
         </h2>
       </div>
       <a href="{% url 'markets:country_home' country='belgique' %}" class="btn btn-ghost btn-sm">
@@ -181,7 +186,7 @@
       </a>
     </div>
     <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {% for listing in be_listings %}
+      {% for listing in near_listings %}
         {% include "partials/_listing_tile.html" with listing=listing %}
       {% endfor %}
     </div>

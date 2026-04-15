@@ -1,0 +1,163 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+        - generic [ref=e8]:
+          - link "Parcourir les événements" [ref=e9] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégorie" [ref=e10] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e11]:
+          - generic [ref=e12]:
+            - generic [ref=e13]: Rechercher
+            - searchbox "Rechercher" [ref=e14]
+            - img [ref=e15]
+          - button "Bruxelles" [ref=e19] [cursor=pointer]:
+            - generic [ref=e20]:
+              - img [ref=e21]
+              - generic [ref=e24]: Bruxelles
+            - img [ref=e25]
+        - generic [ref=e28]:
+          - link "Connexion" [ref=e29] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - generic [ref=e32]:
+    - paragraph [ref=e33]:
+      - img [ref=e34]
+      - text: Showing results around
+      - strong [ref=e37]: Bruxelles
+    - button "Changer de ville" [ref=e39] [cursor=pointer]
+  - main [ref=e40]:
+    - generic [ref=e41]:
+      - img [ref=e43]
+      - generic [ref=e46]:
+        - navigation "Breadcrumb" [ref=e47]:
+          - list [ref=e48]:
+            - listitem [ref=e49]:
+              - link "Belgique" [ref=e50] [cursor=pointer]:
+                - /url: /belgique/
+            - listitem [ref=e51]:
+              - img [ref=e52]
+            - listitem [ref=e54]: Liège
+        - generic [ref=e55]: Découverte locale
+        - heading "Prestataires à Liège" [level=1] [ref=e56]
+        - paragraph [ref=e57]: Code postal 4000
+        - paragraph [ref=e58]: 3 prestataires validés qui couvrent Liège, ou qui s'y déplacent depuis une base proche.
+    - generic [ref=e59]:
+      - generic [ref=e60]:
+        - generic [ref=e61]:
+          - generic [ref=e62]: Annonces
+          - heading "6 annonces pour Liège" [level=2] [ref=e63]
+        - link "Affiner la recherche" [ref=e64] [cursor=pointer]:
+          - /url: /search/?city=liege
+      - generic [ref=e65]:
+        - link "Ramadan Family Hamper Panier familial Ramadan €95 Anvers · Univers marocain · produit Bayt al-Iftar Gifting" [ref=e66] [cursor=pointer]:
+          - /url: /listings/demo-ramadan-family-hamper/
+          - img "Ramadan Family Hamper" [ref=e68]
+          - generic [ref=e69]:
+            - generic [ref=e70]:
+              - heading "Panier familial Ramadan" [level=3] [ref=e71]
+              - paragraph [ref=e72]: €95
+            - paragraph [ref=e73]: Anvers · 🇲🇦 Univers marocain · produit
+            - paragraph [ref=e74]: Bayt al-Iftar Gifting
+        - link "Curated Iftar Gift Boxes Coffrets cadeaux iftar €58 Anvers · Univers oriental · produit Bayt al-Iftar Gifting" [ref=e75] [cursor=pointer]:
+          - /url: /listings/demo-iftar-gift-boxes/
+          - img "Curated Iftar Gift Boxes" [ref=e77]
+          - generic [ref=e78]:
+            - generic [ref=e79]:
+              - heading "Coffrets cadeaux iftar" [level=3] [ref=e80]
+              - paragraph [ref=e81]: €58
+            - paragraph [ref=e82]: Anvers · ✧ Univers oriental · produit
+            - paragraph [ref=e83]: Bayt al-Iftar Gifting
+        - link "Pre-Wedding Couple Shoot Shooting pré-mariage €450 Anvers · service Nour Wedding Photography" [ref=e84] [cursor=pointer]:
+          - /url: /listings/demo-pre-wedding-shoot/
+          - img "Pre-Wedding Couple Shoot" [ref=e86]
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - heading "Shooting pré-mariage" [level=3] [ref=e89]
+              - paragraph [ref=e90]: €450
+            - paragraph [ref=e91]: Anvers · service
+            - paragraph [ref=e92]: Nour Wedding Photography
+        - link "Nikah Day Photography Photographie du jour du nikah €2400 Anvers · service Nour Wedding Photography" [ref=e93] [cursor=pointer]:
+          - /url: /listings/demo-nikah-day-photography/
+          - img "Nikah Day Photography" [ref=e95]
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - heading "Photographie du jour du nikah" [level=3] [ref=e98]
+              - paragraph [ref=e99]: €2400
+            - paragraph [ref=e100]: Anvers · service
+            - paragraph [ref=e101]: Nour Wedding Photography
+        - link "Hand-Printed Silk Scarves Foulards en soie imprimés à la main €120 Bruxelles · Univers oriental · produit Layla Couture Modest" [ref=e102] [cursor=pointer]:
+          - /url: /listings/demo-modest-silk-scarves/
+          - img "Hand-Printed Silk Scarves" [ref=e104]
+          - generic [ref=e105]:
+            - generic [ref=e106]:
+              - heading "Foulards en soie imprimés à la main" [level=3] [ref=e107]
+              - paragraph [ref=e108]: €120
+            - paragraph [ref=e109]: Bruxelles · ✧ Univers oriental · produit
+            - paragraph [ref=e110]: Layla Couture Modest
+        - link "Walima Abaya Collection Collection d'abayas walima €900 Bruxelles · Univers oriental · produit Layla Couture Modest" [ref=e111] [cursor=pointer]:
+          - /url: /listings/demo-walima-abaya-collection/
+          - img "Walima Abaya Collection" [ref=e113]
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - heading "Collection d'abayas walima" [level=3] [ref=e116]
+              - paragraph [ref=e117]: €900
+            - paragraph [ref=e118]: Bruxelles · ✧ Univers oriental · produit
+            - paragraph [ref=e119]: Layla Couture Modest
+    - generic [ref=e120]:
+      - heading "Autres villes" [level=3] [ref=e121]
+      - generic [ref=e122]:
+        - link "Antwerp" [ref=e123] [cursor=pointer]:
+          - /url: /belgique/antwerp/
+        - link "Bruges" [ref=e124] [cursor=pointer]:
+          - /url: /belgique/bruges/
+        - link "Brussels" [ref=e125] [cursor=pointer]:
+          - /url: /belgique/brussels/
+        - link "Charleroi" [ref=e126] [cursor=pointer]:
+          - /url: /belgique/charleroi/
+        - link "Ghent" [ref=e127] [cursor=pointer]:
+          - /url: /belgique/ghent/
+        - link "Leuven" [ref=e128] [cursor=pointer]:
+          - /url: /belgique/leuven/
+        - link "Mons" [ref=e129] [cursor=pointer]:
+          - /url: /belgique/mons/
+        - link "Namur" [ref=e130] [cursor=pointer]:
+          - /url: /belgique/namur/
+        - link "Tournai" [ref=e131] [cursor=pointer]:
+          - /url: /belgique/tournai/
+  - contentinfo [ref=e132]:
+    - generic [ref=e133]:
+      - generic [ref=e134]:
+        - generic [ref=e135]:
+          - generic [ref=e136]:
+            - img [ref=e138]
+            - generic [ref=e140]: Souk
+          - paragraph [ref=e141]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e142]:
+          - heading "Découvrir" [level=3] [ref=e143]
+          - list [ref=e144]:
+            - listitem [ref=e145]:
+              - link "Événements" [ref=e146] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e147]:
+              - link "Catégories" [ref=e148] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e149]:
+          - heading "Pour les prestataires" [level=3] [ref=e150]
+          - list [ref=e151]:
+            - listitem [ref=e152]:
+              - link "Devenir prestataire" [ref=e153] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e154]:
+        - generic [ref=e155]:
+          - paragraph [ref=e156]: © 2026 Souk. Tous droits réservés.
+          - button "fr" [ref=e159] [cursor=pointer]:
+            - img [ref=e160]
+            - generic [ref=e163]: fr
+            - img [ref=e164]
+        - paragraph [ref=e166]: Construit avec soin pour la famille, la foi et la communauté.

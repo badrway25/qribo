@@ -20,16 +20,21 @@
     {% with cover=listing.cover_image %}
       {% if cover %}
         <img src="{{ cover.image.url }}" alt="{{ cover.alt_text|default:listing.title }}" loading="lazy"
-             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
       {% else %}
         {% load imagery %}
         {% with primary_cat=listing.categories.first primary_ev=listing.events.first %}
           <img src="{% if primary_cat %}{% topic_image primary_cat.slug %}{% elif primary_ev %}{% topic_image primary_ev.slug %}{% else %}{% static 'img/placeholders/tile-sand.svg' %}{% endif %}"
                alt="" aria-hidden="true" loading="lazy"
-               class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+               class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
         {% endwith %}
       {% endif %}
     {% endwith %}
+    {% comment %}
+      M11.9 — subtle dark wash that blooms on hover adds tactile depth
+      without introducing another chip on the image.
+    {% endcomment %}
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/0 via-transparent to-transparent transition-colors duration-300 group-hover:from-ink-900/10"></div>
   </div>
   <div class="flex-1 flex flex-col p-4 lg:p-5">
     <div class="flex items-baseline justify-between gap-3">

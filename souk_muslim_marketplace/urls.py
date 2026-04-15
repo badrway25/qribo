@@ -8,7 +8,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from apps.common.views import HomeView, forget_city_view, snap_city_view
+from apps.common.views import HomeView, forget_city_view, request_city_view, snap_city_view
 
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
@@ -18,6 +18,8 @@ urlpatterns = [
     # M11.6 — browser geolocation: POST {lat, lng} → snap to nearest
     # seeded BE city and stamp souk_city.
     path("near-you/snap/", snap_city_view, name="snap_city"),
+    # M11.9 — lightweight "seed my city" signal.
+    path("near-you/request-city/", request_city_view, name="request_city"),
     path("admin/approvals/", include("apps.approvals.urls", namespace="approvals")),
     path("admin/", admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),  # exposes set_language POST

@@ -1,0 +1,25 @@
+{% load static %}
+{% comment %}
+  M11.9 — shared Arab/Islamic identity overlay for every hero.
+
+  Drops on top of a photo-backed hero container. The arabesque pattern
+  sits *between* the photo and the text layer at low opacity + soft-light
+  blend, so the cultural cue registers without fighting the headline.
+
+  Usage (place INSIDE the hero's `-z-10` backdrop div, AFTER any scrims):
+
+    <div class="absolute inset-0 -z-10">
+      <img … class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r …"></div>
+      {% include "partials/_hero_identity.html" %}
+    </div>
+
+  Params:
+    * ``opacity`` — tailwind opacity class name to override the default 20.
+    * ``tone``    — "accent" (default, gold) or "sand" (light over dark).
+{% endcomment %}
+{% with tone=tone|default:"accent" opacity=opacity|default:"20" %}
+<div class="absolute inset-0 {% if tone == 'sand' %}text-sand-100{% else %}text-accent-400{% endif %} opacity-{{ opacity }} pointer-events-none"
+     aria-hidden="true"
+     style="background-image: url('{% static 'img/patterns/arabesque.svg' %}'); background-size: 220px; mix-blend-mode: soft-light;"></div>
+{% endwith %}

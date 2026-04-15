@@ -104,7 +104,7 @@ class HomeView(TemplateView):
         # M11 — slide the "near you" feed to the remembered city when present.
         remembered = get_remembered_city(self.request)
         ctx["belgium_cities"] = _belgium_city_shortcuts()
-        ctx["popular_near_you"] = _popular_near_brussels(remembered=remembered)
+        ctx["popular_near_you"] = _popular_near_city(remembered=remembered)
         ctx["eyebrow_cities"] = _("Browse by city")
         ctx["cities_title"] = _("Wherever you're based in Belgium.")
         ctx["cities_description"] = _(
@@ -155,13 +155,15 @@ def _belgium_city_shortcuts() -> list[dict]:
     return out
 
 
-def _popular_near_brussels(remembered=None) -> list[Listing]:
+def _popular_near_city(remembered=None) -> list[Listing]:
     """Six most-recent published listings whose provider serves the
-    remembered city (or Brussels by default).
+    remembered city — or, when nothing is remembered, Brussels-area as a
+    sensible first-visit seed.
 
-    M11: when the user has a remembered city cookie, the slice slides to
-    that city automatically. Brussels-area + its inner communes stays as
-    the fallback so a fresh visitor still sees a populated feed.
+    M11: first honoured a remembered_city cookie.
+    M11.9: renamed from ``_popular_near_brussels`` so the function name
+    matches the behaviour. The Brussels-triad is now explicitly labeled
+    as the *anonymous-visitor fallback*, not a silent default.
     """
     if remembered is not None:
         target_slugs = [remembered.slug]
@@ -193,6 +195,55 @@ def forget_city_view(request):
     forget_city(response)
     # M11.8 — also drop the detected-note cookie so the ribbon clears fully.
     response.delete_cookie(CITY_NOTE_COOKIE, path="/")
+    return response
+
+
+# ---------------------------------------------------------------------------
+# M11.9 — "Request this city" — a lightweight signal when the geocoder
+# detected a real city we don't seed yet. Writes a ``CityRequest`` row
+# that staff can browse from the Django admin. Clears the detected-note
+# cookie on success so the ribbon doesn't keep pestering the user.
+# ---------------------------------------------------------------------------
+@require_POST
+def request_city_view(request):
+    from django.contrib import messages
+    from apps.markets.models import CityRequest
+
+    next_url = request.POST.get("next") or request.META.get("HTTP_REFERER") or "/"
+    slug = (request.POST.get("slug") or "").strip().lower()
+    display_name = (request.POST.get("display_name") or "").strip()[:120]
+    email = (request.POST.get("email") or "").strip()[:254]
+    note = (request.POST.get("note") or "").strip()[:500]
+
+    # Be strict on slug to keep the table clean. Missing slug → silent
+    # no-op redirect: a bot pinging the endpoint without state shouldn't
+    # write rows.
+    if not slug or len(slug) > 120 or not all(c.isalnum() or c == "-" for c in slug):
+        return HttpResponseRedirect(next_url)
+
+    # Display name falls back to the slug when the ribbon didn't send one.
+    if not display_name:
+        display_name = slug.replace("-", " ").title()
+
+    CityRequest.objects.create(
+        slug=slug,
+        display_name=display_name,
+        country=(request.POST.get("country") or "be")[:2].lower(),
+        user=request.user if request.user.is_authenticated else None,
+        email=email,
+        note=note,
+    )
+
+    response = HttpResponseRedirect(next_url)
+    # Drop the detected-note cookie so the ribbon stops nudging. The
+    # remembered city cookie stays — the user still browses the snapped
+    # market until we actually seed theirs.
+    response.delete_cookie(CITY_NOTE_COOKIE, path="/")
+    messages.success(
+        request,
+        _("Thanks — we've flagged %(city)s for an upcoming launch.")
+        % {"city": display_name},
+    )
     return response
 
 

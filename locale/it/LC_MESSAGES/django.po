@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 19:35+0200\n"
+"POT-Creation-Date: 2026-04-15 21:11+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -255,6 +255,10 @@ msgid "A fast peek at what buyers nearby are browsing this week."
 msgstr ""
 "Uno sguardo veloce a ciò che gli acquirenti a Bruxelles stanno sfogliando "
 "questa settimana."
+
+#, python-format
+msgid "Thanks — we've flagged %(city)s for an upcoming launch."
+msgstr "Grazie — abbiamo segnato %(city)s per un lancio futuro."
 
 msgid "Moroccan world"
 msgstr "Universo marocchino"
@@ -814,6 +818,42 @@ msgstr "L'annuncio è ora %(state)s."
 msgid "Listing is already %(state)s."
 msgstr ""
 
+msgid "Slugified city/commune name (e.g. 'tournai', 'saint-gilles')."
+msgstr ""
+
+msgid "Human-readable name as shown to the user (e.g. 'Tournai')."
+msgstr ""
+
+msgid "country"
+msgstr ""
+
+msgid "ISO 3166-1 alpha-2 country code."
+msgstr ""
+
+msgid "Optional — lets us notify the requester when the city opens."
+msgstr ""
+
+msgid "note"
+msgstr ""
+
+msgid "Optional free-text context from the requester."
+msgstr ""
+
+msgid "created at"
+msgstr "Elaborato"
+
+msgid "acknowledged at"
+msgstr ""
+
+msgid "Set by staff when the row has been reviewed."
+msgstr ""
+
+msgid "city request"
+msgstr "Richieste preventivo"
+
+msgid "city requests"
+msgstr "Richieste preventivo"
+
 msgid "Moroccan universe"
 msgstr "Universo marocchino"
 
@@ -1146,9 +1186,6 @@ msgid "Commune"
 msgstr ""
 
 msgid "Region"
-msgstr ""
-
-msgid "country"
 msgstr ""
 
 msgid "kind"
@@ -2535,6 +2572,10 @@ msgstr ""
 "I nostri primi fornitori di questo universo stanno preparando gli annunci. "
 "Iscriviti come fornitore per essere tra i primi qui."
 
+#, python-format
+msgid "Popular near %(city)s"
+msgstr "Popolare vicino a te"
+
 msgid "Popular in Belgium"
 msgstr "Popolare in Belgio"
 
@@ -2640,6 +2681,16 @@ msgstr ""
 #, python-format
 msgid "Showing results around <strong class=\"font-semibold\">%(city)s</strong>"
 msgstr ""
+
+#, python-format
+msgid "Request %(city)s on Souk"
+msgstr "Richiedi %(city)s su Souk"
+
+msgid "email (optional)"
+msgstr "email (facoltativo)"
+
+msgid "Notify me"
+msgstr "Avvisami"
 
 msgid "Change city"
 msgstr "Cambia città"

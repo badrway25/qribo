@@ -9,6 +9,7 @@
     <img src="{% topic_image category.slug %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-r from-ink-900/80 via-ink-900/60 to-ink-900/30"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-ink-900/20 to-transparent"></div>
+    {% include "partials/_hero_identity.html" %}
   </div>
 
   <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10 pt-20 pb-14 lg:pt-28 lg:pb-20 text-sand-50">
@@ -25,6 +26,7 @@
     </nav>
 
     <div class="mt-6">
+      <div class="mb-4">{% include "partials/_universe_flag_row.html" with variant="dark" %}</div>
       <span class="chip chip-accent">{{ category.get_applies_to_display }}</span>
       <h1 class="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight">{{ category.name }}</h1>
       {% if category.description %}

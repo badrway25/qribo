@@ -1277,6 +1277,35 @@ T: dict[str, dict[str, str]] = {
     "Algerian": {"fr": "Algérien", "it": "Algerino", "ar": "جزائري", "es": "Argelino"},
     "Tunisian": {"fr": "Tunisien", "it": "Tunisino", "ar": "تونسي", "es": "Tunecino"},
     "Oriental": {"fr": "Oriental", "it": "Orientale", "ar": "مشرقي", "es": "Oriental"},
+
+    # ---------------------------------------------------------------------
+    # M11.9 — identity + near-you + request-city.
+    # ---------------------------------------------------------------------
+    "Popular near %(city)s": {
+        "fr": "Populaire près de %(city)s",
+        "it": "Popolare vicino a %(city)s",
+        "ar": "الأكثر رواجًا بالقرب من %(city)s",
+        "es": "Popular cerca de %(city)s",
+    },
+    "Request %(city)s on Souk": {
+        "fr": "Demander %(city)s sur Souk",
+        "it": "Richiedi %(city)s su Souk",
+        "ar": "طلب %(city)s على سوق",
+        "es": "Solicitar %(city)s en Souk",
+    },
+    "email (optional)": {
+        "fr": "email (facultatif)",
+        "it": "email (facoltativo)",
+        "ar": "البريد الإلكتروني (اختياري)",
+        "es": "correo (opcional)",
+    },
+    "Notify me": {"fr": "Me notifier", "it": "Avvisami", "ar": "أشعرني", "es": "Avísame"},
+    "Thanks — we've flagged %(city)s for an upcoming launch.": {
+        "fr": "Merci — nous avons noté %(city)s pour un lancement à venir.",
+        "it": "Grazie — abbiamo segnato %(city)s per un lancio futuro.",
+        "ar": "شكرًا — أضفنا %(city)s لإطلاق قادم.",
+        "es": "Gracias — hemos anotado %(city)s para un lanzamiento futuro.",
+    },
 }
 
 

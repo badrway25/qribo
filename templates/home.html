@@ -11,12 +11,7 @@
     {# Scrim: left-heavy so the headline reads confidently over the photo without muddying the right side. #}
     <div class="absolute inset-0 bg-gradient-to-r from-ink-900/88 via-ink-900/70 to-ink-900/30"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/55 via-transparent to-transparent"></div>
-    {% comment %}
-      M11.8 — tasteful arabesque overlay. Tints in accent-400 so it reads
-      as a cultural cue without fighting the photograph.
-    {% endcomment %}
-    <div class="absolute inset-0 text-accent-400 opacity-20" aria-hidden="true"
-         style="background-image: url('{% static 'img/patterns/arabesque.svg' %}'); background-size: 220px; mix-blend-mode: soft-light;"></div>
+    {% include "partials/_hero_identity.html" %}
   </div>
 
   <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-16 lg:pt-24 lg:pb-24 text-sand-50">
