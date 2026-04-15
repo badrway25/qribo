@@ -91,6 +91,12 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
         }
         ctx["response_summary"] = profile.effective_response_summary()
 
+        # M12 — explicit "your status" block for the dashboard. Renders
+        # three clear signals: verification_state (approved / pending /
+        # suspended), the turnaround promise, and a checklist of the
+        # remaining gaps before listings can go live.
+        ctx["approval_status"] = self._build_approval_status(profile)
+
         ctx["recent_inquiries"] = list(
             Inquiry.objects.filter(provider=profile)
             .select_related("customer", "listing")
@@ -109,6 +115,49 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
             .order_by("-created_at")[:2]
         )
         return ctx
+
+    # M12 — build a structured "approval status" payload the dashboard
+    # template turns into the clear status card. Includes who reviews,
+    # turnaround, and an honest checklist of what still blocks publication.
+    def _build_approval_status(self, profile):
+        from apps.listings.models import Listing
+
+        state = profile.verification_state
+        # Checklist: each item is (label, done: bool). Order matches the
+        # onboarding wizard so the provider reads it as "what I still need
+        # to add, in the same order I already saw".
+        checklist = [
+            (_("Business name and bio"), bool(profile.business_name and profile.bio)),
+            (_("At least one event or category"),
+             profile.events_served.exists() or profile.categories_served.exists()),
+            (_("At least one service area"), profile.service_areas.exists()),
+            (_("Public email and phone"),
+             bool(profile.public_email and profile.public_phone)),
+            (_("At least one published listing"),
+             Listing.objects.filter(
+                 provider=profile, state=Listing.State.PUBLISHED
+             ).exists()),
+        ]
+        # Status labels + short narrative — picked up in the template.
+        if state == profile.VerificationState.APPROVED:
+            headline = _("You're approved — your storefront is live.")
+            helper = _("Listings you publish go public immediately. Drafts stay private until you publish them.")
+        elif state == profile.VerificationState.SUSPENDED:
+            headline = _("Your storefront is paused.")
+            helper = _("A Souk team member will be in touch. New listings will not appear publicly until you're restored.")
+        else:
+            headline = _("Your storefront is under review.")
+            helper = _(
+                "Our team manually reviews every new provider within 1–2 business days. "
+                "You'll receive an email as soon as you're approved, and your published "
+                "listings will go live automatically."
+            )
+        return {
+            "state": state,
+            "headline": headline,
+            "helper": helper,
+            "checklist": checklist,
+        }
 
 
 # ---------------------------------------------------------------------------

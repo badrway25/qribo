@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 21:11+0200\n"
+"POT-Creation-Date: 2026-04-15 23:28+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -995,14 +995,14 @@ msgid "Cities or communes you serve"
 msgstr "Ciudades o comunas atendidas"
 
 msgid ""
-"Pick every city or Brussels commune you can travel to. Customers filter by "
-"this."
+"Start typing a city name. Belgium, France and Italy are supported — "
+"customers filter listings by these areas."
 msgstr ""
-"Elige cada ciudad o comuna de Bruselas a la que puedes desplazarte. Los "
-"clientes filtran por esto."
+"Empieza a escribir el nombre de una ciudad. Bélgica, Francia e Italia están "
+"soportados — los clientes filtran anuncios por zona."
 
-msgid "Choose cities or communes…"
-msgstr ""
+msgid "Type a city name…"
+msgstr "Escribe el nombre de una ciudad…"
 
 msgid "Languages you speak with customers"
 msgstr "Idiomas con los clientes"
@@ -1448,6 +1448,53 @@ msgstr "Tienes anuncios en borrador — publícalos cuando estés listo."
 msgid "Manage listings"
 msgstr "Gestionar anuncios"
 
+msgid "Business name and bio"
+msgstr "Verificación del negocio"
+
+msgid "At least one event or category"
+msgstr "Se requiere al menos un evento o categoría."
+
+msgid "At least one service area"
+msgstr "Añade al menos una imagen."
+
+msgid "Public email and phone"
+msgstr "Correo público"
+
+msgid "At least one published listing"
+msgstr "Anuncios publicados"
+
+msgid "You're approved — your storefront is live."
+msgstr "Estás aprobado — añade tu primer anuncio."
+
+msgid ""
+"Listings you publish go public immediately. Drafts stay private until you "
+"publish them."
+msgstr ""
+"Los anuncios que publicas se hacen públicos de inmediato. Los borradores "
+"permanecen privados hasta que los publiques."
+
+msgid "Your storefront is paused."
+msgstr "Tu tienda está en pausa."
+
+msgid ""
+"A Souk team member will be in touch. New listings will not appear publicly "
+"until you're restored."
+msgstr ""
+"Un miembro del equipo Souk se pondrá en contacto. Los nuevos anuncios no "
+"aparecerán públicamente hasta que tu cuenta sea restaurada."
+
+msgid "Your storefront is under review."
+msgstr "Tu tienda está en revisión."
+
+msgid ""
+"Our team manually reviews every new provider within 1–2 business days. "
+"You'll receive an email as soon as you're approved, and your published "
+"listings will go live automatically."
+msgstr ""
+"Nuestro equipo revisa manualmente a cada nuevo proveedor en 1–2 días "
+"laborables. Recibirás un correo cuando seas aprobado y tus anuncios "
+"publicados se publicarán automáticamente."
+
 msgid "Step 1 of 5"
 msgstr ""
 
@@ -1626,6 +1673,43 @@ msgstr ""
 
 msgid "Back to home"
 msgstr "Volver al inicio"
+
+msgid "Confirm your email address"
+msgstr "Confirma tu dirección de correo"
+
+msgid "Email confirmation"
+msgstr "Confirmación de correo"
+
+#, python-format
+msgid "Welcome to Souk, %(user_display)s."
+msgstr "Bienvenido a Souk, %(user_display)s."
+
+msgid ""
+"Please confirm this email address is yours — we use it to notify you about "
+"approvals, inquiries, and quote responses."
+msgstr ""
+"Confirma que esta dirección es tuya — la usamos para avisarte de "
+"aprobaciones, consultas y respuestas de presupuesto."
+
+msgid "Your verification code is:"
+msgstr "Tu código de verificación:"
+
+msgid "Confirm my email"
+msgstr "Confirmar mi correo"
+
+msgid ""
+"If the button doesn't work, copy and paste this link into your browser:"
+msgstr "Si el botón no funciona, copia y pega este enlace en tu navegador:"
+
+msgid ""
+"You received this because someone gave your email when creating an account "
+"on Souk. If that wasn't you, ignore this email — nothing will happen."
+msgstr ""
+"Recibes este correo porque alguien usó tu dirección al crear una cuenta en "
+"Souk. Si no fuiste tú, ignóralo — no pasará nada."
+
+msgid "Confirm your email — Souk"
+msgstr "Confirma tu correo — Souk"
 
 msgid "Verify your email"
 msgstr ""
@@ -1944,6 +2028,18 @@ msgid ""
 "Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right "
 "providers, nearby."
 msgstr ""
+
+msgid "A note from Souk"
+msgstr "Un mensaje de Souk"
+
+msgid ""
+"Souk — the event-first local marketplace for the Muslim & Arab community."
+msgstr ""
+"Souk — el mercado local enfocado en los eventos de la comunidad musulmana y "
+"árabe."
+
+msgid "You received this email because you have an account on Souk."
+msgstr "Recibes este correo porque tienes una cuenta en Souk."
 
 msgid "Search listings"
 msgstr ""
@@ -2709,6 +2805,21 @@ msgstr "Tunecino"
 msgid "Oriental"
 msgstr "Oriental"
 
+msgid "Review by"
+msgstr "Reseñas"
+
+msgid "Souk team"
+msgstr "El equipo de Souk"
+
+msgid "Turnaround"
+msgstr "Tiempo de respuesta"
+
+msgid "1–2 business days"
+msgstr "1 a 2 días laborables"
+
+msgid "Before your listings go public"
+msgstr "Antes de que tus anuncios sean públicos"
+
 msgid "Items waiting for you"
 msgstr ""
 
@@ -3215,6 +3326,13 @@ msgstr ""
 
 msgid "No events yet."
 msgstr "Aún no hay eventos."
+
+#~ msgid ""
+#~ "Pick every city or Brussels commune you can travel to. Customers filter by "
+#~ "this."
+#~ msgstr ""
+#~ "Elige cada ciudad o comuna de Bruselas a la que puedes desplazarte. Los "
+#~ "clientes filtran por esto."
 
 #~ msgid "View listing"
 #~ msgstr "Ver anuncio"

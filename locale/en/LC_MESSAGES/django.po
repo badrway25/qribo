@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 21:11+0200\n"
+"POT-Creation-Date: 2026-04-15 23:28+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -938,11 +938,11 @@ msgid "Cities or communes you serve"
 msgstr ""
 
 msgid ""
-"Pick every city or Brussels commune you can travel to. Customers filter by "
-"this."
+"Start typing a city name. Belgium, France and Italy are supported — "
+"customers filter listings by these areas."
 msgstr ""
 
-msgid "Choose cities or communes…"
+msgid "Type a city name…"
 msgstr ""
 
 msgid "Languages you speak with customers"
@@ -1382,6 +1382,46 @@ msgstr ""
 msgid "Manage listings"
 msgstr ""
 
+msgid "Business name and bio"
+msgstr ""
+
+msgid "At least one event or category"
+msgstr ""
+
+msgid "At least one service area"
+msgstr ""
+
+msgid "Public email and phone"
+msgstr ""
+
+msgid "At least one published listing"
+msgstr ""
+
+msgid "You're approved — your storefront is live."
+msgstr ""
+
+msgid ""
+"Listings you publish go public immediately. Drafts stay private until you "
+"publish them."
+msgstr ""
+
+msgid "Your storefront is paused."
+msgstr ""
+
+msgid ""
+"A Souk team member will be in touch. New listings will not appear publicly "
+"until you're restored."
+msgstr ""
+
+msgid "Your storefront is under review."
+msgstr ""
+
+msgid ""
+"Our team manually reviews every new provider within 1–2 business days. "
+"You'll receive an email as soon as you're approved, and your published "
+"listings will go live automatically."
+msgstr ""
+
 msgid "Step 1 of 5"
 msgstr ""
 
@@ -1551,6 +1591,39 @@ msgid ""
 msgstr ""
 
 msgid "Back to home"
+msgstr ""
+
+msgid "Confirm your email address"
+msgstr ""
+
+msgid "Email confirmation"
+msgstr ""
+
+#, python-format
+msgid "Welcome to Souk, %(user_display)s."
+msgstr ""
+
+msgid ""
+"Please confirm this email address is yours — we use it to notify you about "
+"approvals, inquiries, and quote responses."
+msgstr ""
+
+msgid "Your verification code is:"
+msgstr ""
+
+msgid "Confirm my email"
+msgstr ""
+
+msgid ""
+"If the button doesn't work, copy and paste this link into your browser:"
+msgstr ""
+
+msgid ""
+"You received this because someone gave your email when creating an account "
+"on Souk. If that wasn't you, ignore this email — nothing will happen."
+msgstr ""
+
+msgid "Confirm your email — Souk"
 msgstr ""
 
 msgid "Verify your email"
@@ -1869,6 +1942,16 @@ msgstr ""
 msgid ""
 "Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right "
 "providers, nearby."
+msgstr ""
+
+msgid "A note from Souk"
+msgstr ""
+
+msgid ""
+"Souk — the event-first local marketplace for the Muslim & Arab community."
+msgstr ""
+
+msgid "You received this email because you have an account on Souk."
 msgstr ""
 
 msgid "Search listings"
@@ -2603,6 +2686,21 @@ msgid "Tunisian"
 msgstr ""
 
 msgid "Oriental"
+msgstr ""
+
+msgid "Review by"
+msgstr ""
+
+msgid "Souk team"
+msgstr ""
+
+msgid "Turnaround"
+msgstr ""
+
+msgid "1–2 business days"
+msgstr ""
+
+msgid "Before your listings go public"
 msgstr ""
 
 msgid "Items waiting for you"

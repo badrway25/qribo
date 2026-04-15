@@ -204,6 +204,61 @@ def forget_city_view(request):
 # that staff can browse from the Django admin. Clears the detected-note
 # cookie on success so the ribbon doesn't keep pestering the user.
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# M12 — city autocomplete JSON API.
+#
+# Used by the onboarding + listing forms' Tom Select pickers so providers
+# can type any Belgian commune / French town / Italian comune and find
+# their city in a couple of keystrokes.
+# ---------------------------------------------------------------------------
+def cities_api(request):
+    """Return up to 20 cities matching ``?q=…&country=…``.
+
+    Public, cache-friendly (no auth-bound state, no CSRF). Response is
+    JSON: ``{"cities": [{"slug":…, "name":…, "country":…, "postcode":…}, …]}``.
+    """
+    from django.http import JsonResponse
+    from apps.providers.models import ServiceArea
+
+    q = (request.GET.get("q") or "").strip()
+    country = (request.GET.get("country") or "").strip().lower()
+
+    qs = ServiceArea.objects.filter(is_active=True, kind=ServiceArea.Kind.CITY)
+    if country and len(country) == 2:
+        qs = qs.filter(country=country)
+    if q:
+        # Typeahead: prefix-match on both the localised name and the
+        # accent-free slug so a user typing "liege" still finds "Liège".
+        # Fall back to ``icontains`` once the prefix tier runs out.
+        from django.db.models import Q
+
+        prefix_q = Q(name__istartswith=q) | Q(slug__istartswith=q.lower())
+        prefix = list(qs.filter(prefix_q)[:20])
+        cities = prefix
+        if len(cities) < 20:
+            extra_needed = 20 - len(cities)
+            seen = {c.pk for c in cities}
+            contains_q = Q(name__icontains=q) | Q(slug__icontains=q.lower())
+            for row in qs.filter(contains_q).exclude(pk__in=seen)[:extra_needed]:
+                cities.append(row)
+    else:
+        # No query → return a small sample so the dropdown isn't empty
+        # on focus. Cheap and predictable.
+        cities = list(qs.order_by("name")[:20])
+
+    payload = [
+        {
+            "pk": c.pk,
+            "slug": c.slug,
+            "name": c.name,
+            "country": c.country,
+            "postcode": c.postcode or "",
+        }
+        for c in cities
+    ]
+    return JsonResponse({"cities": payload})
+
+
 @require_POST
 def request_city_view(request):
     from django.contrib import messages
@@ -339,14 +394,24 @@ def snap_city_view(request):
         if exists_active:
             resolved_slug = detected_slug
         else:
-            # Not a seeded market. Snap to the nearest seeded centroid and
-            # carry the detected slug forward as a transparency note.
-            nearest = _nearest_seeded_city(lat, lng)
-            if nearest and ServiceArea.objects.filter(
-                slug=nearest, is_active=True, kind=ServiceArea.Kind.CITY
+            # M12 — try a known-name alias before we fall back. Handles
+            # Italian FR spellings (milano→milan) and FR-Dutch swaps in BE.
+            from apps.common.geocoding import alias_for
+
+            alias_slug = alias_for(detected_slug)
+            if alias_slug and ServiceArea.objects.filter(
+                slug=alias_slug, is_active=True, kind=ServiceArea.Kind.CITY
             ).exists():
-                resolved_slug = nearest
-                note_slug = detected_slug
+                resolved_slug = alias_slug
+            else:
+                # Not a seeded market. Snap to the nearest seeded centroid
+                # and carry the detected slug forward as a transparency note.
+                nearest = _nearest_seeded_city(lat, lng)
+                if nearest and ServiceArea.objects.filter(
+                    slug=nearest, is_active=True, kind=ServiceArea.Kind.CITY
+                ).exists():
+                    resolved_slug = nearest
+                    note_slug = detected_slug
 
     if not resolved_slug:
         # ---- Step 2: fallback — pure centroid haversine ---------------

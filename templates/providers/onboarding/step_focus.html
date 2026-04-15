@@ -91,11 +91,59 @@
 <script defer src="{% static 'vendor/tom-select/tom-select.complete.min.js' %}"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    if (window.TomSelect) {
-      document.querySelectorAll('.tom-select').forEach((el) => {
-        new TomSelect(el, { plugins: ['remove_button'], maxOptions: null });
+    if (!window.TomSelect) return;
+
+    // Standard multi-selects (events, categories) — local data only.
+    document.querySelectorAll('.tom-select:not(.tom-select-cities)').forEach((el) => {
+      new TomSelect(el, { plugins: ['remove_button'], maxOptions: null });
+    });
+
+    // M12 — city picker: remote autocomplete against /api/cities/.
+    // Falls back to the already-rendered selected options when offline.
+    document.querySelectorAll('.tom-select-cities').forEach((el) => {
+      new TomSelect(el, {
+        plugins: ['remove_button'],
+        valueField: 'pk',
+        labelField: 'label',
+        searchField: 'label',
+        maxOptions: 40,
+        placeholder: el.dataset.placeholder || 'Type a city…',
+        render: {
+          option: (item, esc) =>
+            `<div class="py-1.5 px-2.5">
+              <div class="font-medium text-ink-900">${esc(item.name)}</div>
+              <div class="text-xs text-ink-400 uppercase tracking-widest">
+                ${esc((item.country || '').toUpperCase())}${item.postcode ? ' · ' + esc(item.postcode) : ''}
+              </div>
+            </div>`,
+          item: (item, esc) => `<div>${esc(item.label || item.name)}</div>`,
+        },
+        load: async function (query, callback) {
+          try {
+            // Default country to Belgium on the first keystrokes; users can
+            // still match FR/IT cities because the API returns all three.
+            const url = '/api/cities/?q=' + encodeURIComponent(query || '');
+            const r = await fetch(url, { headers: { 'Accept': 'application/json' } });
+            if (!r.ok) return callback();
+            const data = await r.json();
+            // Map to Tom Select's shape — use the DB pk as the value because
+            // the form submits a ModelMultipleChoiceField. We need to look
+            // the pk up: the API returns slug; we need pk. So swap the API
+            // to include pk below.
+            const items = (data.cities || []).map((c) => ({
+              pk: c.pk,
+              name: c.name,
+              country: c.country,
+              postcode: c.postcode,
+              label: c.postcode ? `${c.name} · ${c.postcode}` : c.name,
+            }));
+            callback(items);
+          } catch (e) {
+            callback();
+          }
+        },
       });
-    }
+    });
   });
 </script>
 {% endblock %}

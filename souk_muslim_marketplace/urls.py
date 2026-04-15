@@ -8,10 +8,12 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from apps.common.views import HomeView, forget_city_view, request_city_view, snap_city_view
+from apps.common.views import HomeView, cities_api, forget_city_view, request_city_view, snap_city_view
 
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
+    # M12 — city autocomplete JSON API for the onboarding picker.
+    path("api/cities/", cities_api, name="cities_api"),
     # M11 — clears the city-memory cookie. POST-only (CSRF-protected),
     # redirects to ?next or the referer so it works from any page.
     path("near-you/forget/", forget_city_view, name="forget_city"),

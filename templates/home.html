@@ -7,7 +7,12 @@
 {# ============================================================ HERO #}
 <section class="relative overflow-hidden">
   <div class="absolute inset-0 -z-10">
-    <img src="{% static 'img/curated/hero/celebration.jpg' %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
+    {% comment %}
+      M12 — hero swapped to an authentic Moroccan tea setting (Pexels,
+      Moussa Idrissi). Reads immediately as Arab/Maghrebi hospitality,
+      which the previous generic celebration-table photo didn't convey.
+    {% endcomment %}
+    <img src="{% static 'img/curated/hero/moroccan-tea.jpg' %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
     {# Scrim: left-heavy so the headline reads confidently over the photo without muddying the right side. #}
     <div class="absolute inset-0 bg-gradient-to-r from-ink-900/88 via-ink-900/70 to-ink-900/30"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/55 via-transparent to-transparent"></div>

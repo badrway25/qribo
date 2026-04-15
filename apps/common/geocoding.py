@@ -55,6 +55,30 @@ def _slugify(name: str) -> str:
     return cleaned.strip("-")
 
 
+# M12 — small alias table for city names that differ between Nominatim's
+# preferred spelling (follows our ``Accept-Language: fr,en``) and the
+# GeoNames-seeded ``ServiceArea.slug``. Applied as a fall-through when
+# the primary slug doesn't match anything in the DB.
+_CITY_ALIASES: dict[str, str] = {
+    "milano": "milan",
+    "torino": "turin",
+    "napoli": "naples",
+    "firenze": "florence",
+    "venezia": "venice",
+    "roma": "rome",
+    "bruxelles": "brussels",
+    "anvers": "antwerp",
+    "gand": "ghent",
+    "brugge": "bruges",
+}
+
+
+def alias_for(slug: str) -> str | None:
+    """Return the stored ServiceArea slug for a locale-specific city name
+    (e.g. ``milano`` → ``milan``). None when the slug has no known alias."""
+    return _CITY_ALIASES.get(slug)
+
+
 def reverse_city(lat: float, lng: float, *, timeout: float = 5.0) -> str | None:
     """Return the slugified city/municipality for ``(lat, lng)``.
 

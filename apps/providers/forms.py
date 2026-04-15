@@ -106,14 +106,23 @@ class StepFocusForm(forms.ModelForm):
         ),
         widget=forms.SelectMultiple(attrs={"class": "tom-select", "data-placeholder": _("Choose categories…")}),
     )
+    # M12 — city picker now uses a remote autocomplete (``/api/cities/``)
+    # backed by a 1500+ city GeoNames seed. The queryset below only
+    # validates the submitted PKs server-side; the browser loads options
+    # on demand so the provider can type "brus", "nam", "tou"… and find
+    # the exact city for BE/FR/IT.
     service_areas = forms.ModelMultipleChoiceField(
         label=_("Cities or communes you serve"),
-        queryset=ServiceArea.objects.filter(is_active=True).order_by("country", "kind", "name"),
+        queryset=ServiceArea.objects.filter(is_active=True),
         required=False,
         help_text=_(
-            "Pick every city or Brussels commune you can travel to. Customers filter by this."
+            "Start typing a city name. Belgium, France and Italy are supported — "
+            "customers filter listings by these areas."
         ),
-        widget=forms.SelectMultiple(attrs={"class": "tom-select", "data-placeholder": _("Choose cities or communes…")}),
+        widget=forms.SelectMultiple(attrs={
+            "class": "tom-select tom-select-cities",
+            "data-placeholder": _("Type a city name…"),
+        }),
     )
     languages_spoken = forms.MultipleChoiceField(
         label=_("Languages you speak with customers"),
@@ -169,6 +178,19 @@ class StepFocusForm(forms.ModelForm):
             self.fields["languages_spoken"].initial = instance.languages_spoken_list
         if instance and instance.universes:
             self.fields["universes"].initial = instance.universe_slugs
+
+        # M12 — the city picker's <select> would otherwise render 1500+
+        # <option> rows every time the wizard loads. Narrow the queryset
+        # to just the user's current selection; the browser Tom Select
+        # fetches more via /api/cities/ on demand. On POST we restore the
+        # full queryset so submitted PKs validate.
+        if instance and instance.pk:
+            self.fields["service_areas"].queryset = instance.service_areas.filter(is_active=True)
+        elif not self.is_bound:
+            self.fields["service_areas"].queryset = ServiceArea.objects.none()
+        else:
+            # Bound POST — validate against the full active set.
+            self.fields["service_areas"].queryset = ServiceArea.objects.filter(is_active=True)
 
     def clean(self):
         cleaned = super().clean()

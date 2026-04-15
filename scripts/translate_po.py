@@ -1306,6 +1306,141 @@ T: dict[str, dict[str, str]] = {
         "ar": "شكرًا — أضفنا %(city)s لإطلاق قادم.",
         "es": "Gracias — hemos anotado %(city)s para un lanzamiento futuro.",
     },
+
+    # ---------------------------------------------------------------------
+    # M12 — launch-correction: forms, approval panel, email templates.
+    # ---------------------------------------------------------------------
+    "Start typing a city name. Belgium, France and Italy are supported — customers filter listings by these areas.": {
+        "fr": "Commencez à taper le nom d'une ville. La Belgique, la France et l'Italie sont prises en charge — les clients filtrent les annonces par zone.",
+        "it": "Inizia a digitare il nome di una città. Belgio, Francia e Italia sono supportati — i clienti filtrano gli annunci per zona.",
+        "ar": "ابدأ بكتابة اسم مدينة. بلجيكا وفرنسا وإيطاليا مدعومة — يصفّي العملاء الإعلانات حسب المنطقة.",
+        "es": "Empieza a escribir el nombre de una ciudad. Bélgica, Francia e Italia están soportados — los clientes filtran anuncios por zona.",
+    },
+    "Type a city name…": {"fr": "Tapez le nom d'une ville…", "it": "Digita il nome di una città…", "ar": "اكتب اسم مدينة…", "es": "Escribe el nombre de una ciudad…"},
+    "Review by": {"fr": "Examen par", "it": "Esame a cura di", "ar": "المراجعة من قِبل", "es": "Revisión por"},
+    "Souk team": {"fr": "L'équipe Souk", "it": "Il team di Souk", "ar": "فريق سوق", "es": "El equipo de Souk"},
+    "Turnaround": {"fr": "Délai", "it": "Tempo di risposta", "ar": "المدة", "es": "Tiempo de respuesta"},
+    "1–2 business days": {"fr": "1 à 2 jours ouvrables", "it": "1-2 giorni lavorativi", "ar": "يوم إلى يومين عمل", "es": "1 a 2 días laborables"},
+    "Before your listings go public": {
+        "fr": "Avant que vos annonces soient publiques",
+        "it": "Prima che i tuoi annunci siano pubblici",
+        "ar": "قبل أن تصبح إعلاناتك عامة",
+        "es": "Antes de que tus anuncios sean públicos",
+    },
+    "You're approved — your storefront is live.": {
+        "fr": "Vous êtes approuvé — votre boutique est en ligne.",
+        "it": "Sei approvato — la tua vetrina è online.",
+        "ar": "تمت الموافقة عليك — متجرك نشط.",
+        "es": "Estás aprobado — tu tienda está en línea.",
+    },
+    "Listings you publish go public immediately. Drafts stay private until you publish them.": {
+        "fr": "Les annonces que vous publiez deviennent immédiatement visibles. Les brouillons restent privés jusqu'à leur publication.",
+        "it": "Gli annunci che pubblichi diventano subito pubblici. Le bozze restano private finché non le pubblichi.",
+        "ar": "الإعلانات التي تنشرها تصبح عامة فورًا. تبقى المسودات خاصة حتى تنشرها.",
+        "es": "Los anuncios que publicas se hacen públicos de inmediato. Los borradores permanecen privados hasta que los publiques.",
+    },
+    "Your storefront is paused.": {
+        "fr": "Votre boutique est en pause.",
+        "it": "La tua vetrina è in pausa.",
+        "ar": "متجرك متوقف مؤقتًا.",
+        "es": "Tu tienda está en pausa.",
+    },
+    "A Souk team member will be in touch. New listings will not appear publicly until you're restored.": {
+        "fr": "Un membre de l'équipe Souk vous contactera. Les nouvelles annonces ne seront pas visibles tant que votre compte n'est pas rétabli.",
+        "it": "Un membro del team Souk ti contatterà. I nuovi annunci non saranno visibili finché il tuo account non viene ripristinato.",
+        "ar": "سيتواصل معك أحد أعضاء فريق سوق. لن تظهر الإعلانات الجديدة علنًا حتى يُعاد تنشيطك.",
+        "es": "Un miembro del equipo Souk se pondrá en contacto. Los nuevos anuncios no aparecerán públicamente hasta que tu cuenta sea restaurada.",
+    },
+    "Your storefront is under review.": {
+        "fr": "Votre boutique est en cours de validation.",
+        "it": "La tua vetrina è in fase di revisione.",
+        "ar": "متجرك قيد المراجعة.",
+        "es": "Tu tienda está en revisión.",
+    },
+    "Our team manually reviews every new provider within 1–2 business days. You'll receive an email as soon as you're approved, and your published listings will go live automatically.": {
+        "fr": "Notre équipe examine manuellement chaque nouveau prestataire sous 1 à 2 jours ouvrables. Vous recevrez un email dès validation, et vos annonces publiées passeront automatiquement en ligne.",
+        "it": "Il nostro team rivede manualmente ogni nuovo fornitore entro 1–2 giorni lavorativi. Riceverai un'email non appena approvato, e i tuoi annunci pubblicati andranno online automaticamente.",
+        "ar": "يراجع فريقنا يدويًا كل مزود جديد خلال يوم إلى يومين عمل. ستتلقى رسالة بريد إلكتروني فور الموافقة، وستُنشر إعلاناتك تلقائيًا.",
+        "es": "Nuestro equipo revisa manualmente a cada nuevo proveedor en 1–2 días laborables. Recibirás un correo cuando seas aprobado y tus anuncios publicados se publicarán automáticamente.",
+    },
+    "Business name and bio": {
+        "fr": "Nom de l'entreprise et bio",
+        "it": "Nome azienda e biografia",
+        "ar": "اسم العمل والسيرة",
+        "es": "Nombre del negocio y biografía",
+    },
+    "At least one event or category": {
+        "fr": "Au moins un événement ou une catégorie",
+        "it": "Almeno un evento o una categoria",
+        "ar": "مناسبة أو فئة واحدة على الأقل",
+        "es": "Al menos un evento o categoría",
+    },
+    "At least one service area": {
+        "fr": "Au moins une zone de service",
+        "it": "Almeno una zona di servizio",
+        "ar": "منطقة خدمة واحدة على الأقل",
+        "es": "Al menos una zona de servicio",
+    },
+    "Public email and phone": {
+        "fr": "Email et téléphone publics",
+        "it": "Email e telefono pubblici",
+        "ar": "البريد الإلكتروني والهاتف العامّان",
+        "es": "Correo y teléfono públicos",
+    },
+    "At least one published listing": {
+        "fr": "Au moins une annonce publiée",
+        "it": "Almeno un annuncio pubblicato",
+        "ar": "إعلان منشور واحد على الأقل",
+        "es": "Al menos un anuncio publicado",
+    },
+    # Email templates
+    "A note from Souk": {"fr": "Un mot de Souk", "it": "Un messaggio da Souk", "ar": "رسالة من سوق", "es": "Un mensaje de Souk"},
+    "Email confirmation": {"fr": "Confirmation de l'email", "it": "Conferma email", "ar": "تأكيد البريد الإلكتروني", "es": "Confirmación de correo"},
+    "Confirm your email address": {"fr": "Confirmez votre adresse email", "it": "Conferma il tuo indirizzo email", "ar": "أكّد عنوان بريدك الإلكتروني", "es": "Confirma tu dirección de correo"},
+    "Confirm your email — Souk": {"fr": "Confirmez votre email — Souk", "it": "Conferma la tua email — Souk", "ar": "أكّد بريدك الإلكتروني — سوق", "es": "Confirma tu correo — Souk"},
+    "Welcome to Souk, %(user_display)s.": {
+        "fr": "Bienvenue sur Souk, %(user_display)s.",
+        "it": "Benvenuto su Souk, %(user_display)s.",
+        "ar": "مرحبًا بك في سوق، %(user_display)s.",
+        "es": "Bienvenido a Souk, %(user_display)s.",
+    },
+    "Please confirm this email address is yours — we use it to notify you about approvals, inquiries, and quote responses.": {
+        "fr": "Merci de confirmer que cette adresse vous appartient — nous l'utilisons pour vos notifications d'approbation, de contact et de devis.",
+        "it": "Conferma che questa è la tua email — la usiamo per notificarti approvazioni, richieste e risposte ai preventivi.",
+        "ar": "يرجى تأكيد أن هذا البريد الإلكتروني ملكك — نستخدمه لإشعارات الموافقة والاستفسارات والعروض.",
+        "es": "Confirma que esta dirección es tuya — la usamos para avisarte de aprobaciones, consultas y respuestas de presupuesto.",
+    },
+    "Your verification code is:": {
+        "fr": "Votre code de vérification :",
+        "it": "Il tuo codice di verifica:",
+        "ar": "رمز التحقق الخاص بك:",
+        "es": "Tu código de verificación:",
+    },
+    "Confirm my email": {"fr": "Confirmer mon email", "it": "Conferma la mia email", "ar": "تأكيد بريدي الإلكتروني", "es": "Confirmar mi correo"},
+    "If the button doesn't work, copy and paste this link into your browser:": {
+        "fr": "Si le bouton ne fonctionne pas, copiez-collez ce lien dans votre navigateur :",
+        "it": "Se il pulsante non funziona, copia e incolla questo link nel tuo browser:",
+        "ar": "إذا لم يعمل الزر، انسخ هذا الرابط والصقه في المتصفح:",
+        "es": "Si el botón no funciona, copia y pega este enlace en tu navegador:",
+    },
+    "You received this because someone gave your email when creating an account on Souk. If that wasn't you, ignore this email — nothing will happen.": {
+        "fr": "Vous recevez ce message parce que quelqu'un a saisi cette adresse pour créer un compte Souk. Si ce n'était pas vous, ignorez simplement cet email — rien ne se passera.",
+        "it": "Ricevi questa email perché qualcuno ha inserito il tuo indirizzo creando un account Souk. Se non eri tu, ignora questa email — non accadrà nulla.",
+        "ar": "تلقّيت هذه الرسالة لأن أحدهم استخدم بريدك لإنشاء حساب على سوق. إذا لم تكن أنت، تجاهل الرسالة — لن يحدث شيء.",
+        "es": "Recibes este correo porque alguien usó tu dirección al crear una cuenta en Souk. Si no fuiste tú, ignóralo — no pasará nada.",
+    },
+    "Souk — the event-first local marketplace for the Muslim & Arab community.": {
+        "fr": "Souk — la place de marché locale pour les événements de la communauté musulmane et arabe.",
+        "it": "Souk — il mercato locale per eventi della comunità musulmana e araba.",
+        "ar": "سوق — المتجر المحلي الذي يركّز على المناسبات في المجتمع المسلم والعربي.",
+        "es": "Souk — el mercado local enfocado en los eventos de la comunidad musulmana y árabe.",
+    },
+    "You received this email because you have an account on Souk.": {
+        "fr": "Vous recevez cet email parce que vous avez un compte sur Souk.",
+        "it": "Ricevi questa email perché hai un account su Souk.",
+        "ar": "تلقّيت هذه الرسالة لأن لديك حسابًا على سوق.",
+        "es": "Recibes este correo porque tienes una cuenta en Souk.",
+    },
 }
 
 

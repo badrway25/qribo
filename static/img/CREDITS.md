@@ -178,6 +178,18 @@ into a two-tier lookup (`EXACT_MAP` → `FAMILY_RULES` → placeholder) that
 guarantees every top-level category and event hub resolves to a distinct
 photograph.
 
+## Curated — real photography (M12 — launch-correction)
+
+One photo added during M12 to give the homepage hero a genuinely
+Arab/Maghrebi-coded feel (the previous generic celebration table didn't
+communicate the product's identity strongly enough).
+
+| File path                              | Pexels photo ID  | Photographer        | Surface                            |
+|----------------------------------------|------------------|---------------------|------------------------------------|
+| `curated/hero/moroccan-tea.jpg`        | 30726848         | Moussa Idrissi      | Homepage hero (replaces celebration) |
+
+Sourced via `scripts/pexels_fetch.py`; Pexels licence.
+
 ## Demo fixtures (M8) — reuse of the M7.25 photo set
 
 The M8 `seed_demo` management command (`apps/providers/management/commands/seed_demo.py`)
