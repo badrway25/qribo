@@ -164,11 +164,14 @@ def test_listing_tile_renders_without_universe_tags(client, seeded):
 # ---------------------------------------------------------------------------
 # D — Pexels imagery sweep — weak SVG fallbacks now route to JPGs
 # ---------------------------------------------------------------------------
-def test_imagery_routes_photography_to_jpg():
+def test_imagery_routes_photography_to_dedicated_photo():
+    """M11.8 moved photography away from the shared bouquet shot to the
+    dedicated wedding-photographer Pexels photo, so the service is no
+    longer indistinguishable from the listings it serves."""
     from apps.common.templatetags.imagery import _resolve_path
 
-    assert _resolve_path("event-photography").endswith(".jpg")
-    assert "weddings/bouquet" in _resolve_path("event-videography")
+    assert "entertainment/wedding-photographer" in _resolve_path("event-photography")
+    assert "entertainment/wedding-photographer" in _resolve_path("event-videography")
 
 
 def test_imagery_routes_decor_to_pexels():
@@ -178,7 +181,9 @@ def test_imagery_routes_decor_to_pexels():
     assert _resolve_path("home-and-decor").endswith(".jpg")
 
 
-def test_imagery_routes_hifz_to_real_library_photo():
+def test_imagery_routes_hifz_to_dedicated_milestone_photo():
+    """M11.8 upgraded milestone events from the library shelves to the
+    literal child+Quran photo — a true achievement shot."""
     from apps.common.templatetags.imagery import _resolve_path
 
-    assert "education/library" in _resolve_path("hifz-celebration")
+    assert "education/child-quran" in _resolve_path("hifz-celebration")

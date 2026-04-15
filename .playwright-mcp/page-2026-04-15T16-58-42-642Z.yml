@@ -1,0 +1,355 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+        - generic [ref=e8]:
+          - link "Parcourir les événements" [ref=e9] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégorie" [ref=e10] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e11]:
+          - generic [ref=e12]:
+            - generic [ref=e13]: Rechercher
+            - searchbox "Rechercher" [ref=e14]
+            - img [ref=e15]
+          - button "Bruxelles" [ref=e19] [cursor=pointer]:
+            - generic [ref=e20]:
+              - img [ref=e21]
+              - generic [ref=e24]: Bruxelles
+            - img [ref=e25]
+        - generic [ref=e28]:
+          - link "Connexion" [ref=e29] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - generic [ref=e32]:
+    - paragraph [ref=e33]:
+      - img [ref=e34]
+      - text: Showing results around
+      - strong [ref=e37]: Bruxelles
+    - button "Changer de ville" [ref=e39] [cursor=pointer]
+  - main [ref=e40]:
+    - generic [ref=e41]:
+      - generic [ref=e42]: Découverte par événement
+      - heading "Événements" [level=1] [ref=e43]
+      - paragraph [ref=e44]: Start from a life or faith event — each hub opens into specific moments you can filter by.
+    - generic [ref=e45]:
+      - generic [ref=e46]:
+        - link "Famille d'événements Naissance et famille 3 specific events Découvrir" [ref=e47] [cursor=pointer]:
+          - /url: /events/birth-and-family/
+          - generic [ref=e48]:
+            - img [ref=e49]
+            - generic [ref=e51]: Famille d'événements
+          - generic [ref=e52]:
+            - heading "Naissance et famille" [level=3] [ref=e53]
+            - paragraph [ref=e54]: 3 specific events
+            - generic [ref=e55]:
+              - text: Découvrir
+              - img [ref=e56]
+        - link "Famille d'événements Fiançailles 2 specific events Découvrir" [ref=e58] [cursor=pointer]:
+          - /url: /events/engagement/
+          - generic [ref=e59]:
+            - img [ref=e60]
+            - generic [ref=e62]: Famille d'événements
+          - generic [ref=e63]:
+            - heading "Fiançailles" [level=3] [ref=e64]
+            - paragraph [ref=e65]: 2 specific events
+            - generic [ref=e66]:
+              - text: Découvrir
+              - img [ref=e67]
+        - link "Famille d'événements Mariage 4 specific events Découvrir" [ref=e69] [cursor=pointer]:
+          - /url: /events/wedding/
+          - generic [ref=e70]:
+            - img [ref=e71]
+            - generic [ref=e73]: Famille d'événements
+          - generic [ref=e74]:
+            - heading "Mariage" [level=3] [ref=e75]
+            - paragraph [ref=e76]: 4 specific events
+            - generic [ref=e77]:
+              - text: Découvrir
+              - img [ref=e78]
+        - link "Famille d'événements Ramadan 5 specific events Découvrir" [ref=e80] [cursor=pointer]:
+          - /url: /events/ramadan/
+          - generic [ref=e81]:
+            - img [ref=e82]
+            - generic [ref=e84]: Famille d'événements
+          - generic [ref=e85]:
+            - heading "Ramadan" [level=3] [ref=e86]
+            - paragraph [ref=e87]: 5 specific events
+            - generic [ref=e88]:
+              - text: Découvrir
+              - img [ref=e89]
+        - link "Famille d'événements Aïd el-Fitr 4 specific events Découvrir" [ref=e91] [cursor=pointer]:
+          - /url: /events/eid-al-fitr/
+          - generic [ref=e92]:
+            - img [ref=e93]
+            - generic [ref=e95]: Famille d'événements
+          - generic [ref=e96]:
+            - heading "Aïd el-Fitr" [level=3] [ref=e97]
+            - paragraph [ref=e98]: 4 specific events
+            - generic [ref=e99]:
+              - text: Découvrir
+              - img [ref=e100]
+        - link "Famille d'événements Aïd el-Adha 4 specific events Découvrir" [ref=e102] [cursor=pointer]:
+          - /url: /events/eid-al-adha/
+          - generic [ref=e103]:
+            - img [ref=e104]
+            - generic [ref=e106]: Famille d'événements
+          - generic [ref=e107]:
+            - heading "Aïd el-Adha" [level=3] [ref=e108]
+            - paragraph [ref=e109]: 4 specific events
+            - generic [ref=e110]:
+              - text: Découvrir
+              - img [ref=e111]
+        - link "Famille d'événements Communauté et invités 3 specific events Découvrir" [ref=e113] [cursor=pointer]:
+          - /url: /events/community-and-guests/
+          - generic [ref=e114]:
+            - img [ref=e115]
+            - generic [ref=e117]: Famille d'événements
+          - generic [ref=e118]:
+            - heading "Communauté et invités" [level=3] [ref=e119]
+            - paragraph [ref=e120]: 3 specific events
+            - generic [ref=e121]:
+              - text: Découvrir
+              - img [ref=e122]
+        - link "Famille d'événements Hajj et Omra 3 specific events Découvrir" [ref=e124] [cursor=pointer]:
+          - /url: /events/hajj-and-umrah/
+          - generic [ref=e125]:
+            - img [ref=e126]
+            - generic [ref=e128]: Famille d'événements
+          - generic [ref=e129]:
+            - heading "Hajj et Omra" [level=3] [ref=e130]
+            - paragraph [ref=e131]: 3 specific events
+            - generic [ref=e132]:
+              - text: Découvrir
+              - img [ref=e133]
+        - link "Famille d'événements Étapes du Coran 3 specific events Découvrir" [ref=e135] [cursor=pointer]:
+          - /url: /events/quran-milestones/
+          - generic [ref=e136]:
+            - img [ref=e137]
+            - generic [ref=e139]: Famille d'événements
+          - generic [ref=e140]:
+            - heading "Étapes du Coran" [level=3] [ref=e141]
+            - paragraph [ref=e142]: 3 specific events
+            - generic [ref=e143]:
+              - text: Découvrir
+              - img [ref=e144]
+      - generic [ref=e146]:
+        - generic [ref=e147]:
+          - generic [ref=e148]:
+            - heading "Naissance et famille" [level=2] [ref=e149]:
+              - link "Naissance et famille" [ref=e150] [cursor=pointer]:
+                - /url: /events/birth-and-family/
+            - link "View event hub" [ref=e151] [cursor=pointer]:
+              - /url: /events/birth-and-family/
+              - text: View event hub
+              - img [ref=e152]
+          - list [ref=e154]:
+            - listitem [ref=e155]:
+              - link "Accueil du nouveau-né" [ref=e156] [cursor=pointer]:
+                - /url: /events/newborn-welcome/
+            - listitem [ref=e157]:
+              - link "Aqiqah" [ref=e158] [cursor=pointer]:
+                - /url: /events/aqiqah/
+            - listitem [ref=e159]:
+              - link "Cadeaux de Tahneek" [ref=e160] [cursor=pointer]:
+                - /url: /events/tahneek-gifts/
+        - generic [ref=e161]:
+          - generic [ref=e162]:
+            - heading "Fiançailles" [level=2] [ref=e163]:
+              - link "Fiançailles" [ref=e164] [cursor=pointer]:
+                - /url: /events/engagement/
+            - link "View event hub" [ref=e165] [cursor=pointer]:
+              - /url: /events/engagement/
+              - text: View event hub
+              - img [ref=e166]
+          - list [ref=e168]:
+            - listitem [ref=e169]:
+              - link "Khitbah" [ref=e170] [cursor=pointer]:
+                - /url: /events/khitbah/
+            - listitem [ref=e171]:
+              - link "Soirée du henné (Fiançailles)" [ref=e172] [cursor=pointer]:
+                - /url: /events/henna-night-engagement/
+        - generic [ref=e173]:
+          - generic [ref=e174]:
+            - heading "Mariage" [level=2] [ref=e175]:
+              - link "Mariage" [ref=e176] [cursor=pointer]:
+                - /url: /events/wedding/
+            - link "View event hub" [ref=e177] [cursor=pointer]:
+              - /url: /events/wedding/
+              - text: View event hub
+              - img [ref=e178]
+          - list [ref=e180]:
+            - listitem [ref=e181]:
+              - link "Nikah" [ref=e182] [cursor=pointer]:
+                - /url: /events/nikah/
+            - listitem [ref=e183]:
+              - link "Walima" [ref=e184] [cursor=pointer]:
+                - /url: /events/walima/
+            - listitem [ref=e185]:
+              - link "Soirée du henné (Mariage)" [ref=e186] [cursor=pointer]:
+                - /url: /events/henna-night-wedding/
+            - listitem [ref=e187]:
+              - link "Cadeaux de pré-mariage" [ref=e188] [cursor=pointer]:
+                - /url: /events/pre-wedding-gifts/
+        - generic [ref=e189]:
+          - generic [ref=e190]:
+            - heading "Ramadan" [level=2] [ref=e191]:
+              - link "Ramadan" [ref=e192] [cursor=pointer]:
+                - /url: /events/ramadan/
+            - link "View event hub" [ref=e193] [cursor=pointer]:
+              - /url: /events/ramadan/
+              - text: View event hub
+              - img [ref=e194]
+          - list [ref=e196]:
+            - listitem [ref=e197]:
+              - link "Suhoor" [ref=e198] [cursor=pointer]:
+                - /url: /events/suhoor/
+            - listitem [ref=e199]:
+              - link "Iftar" [ref=e200] [cursor=pointer]:
+                - /url: /events/iftar/
+            - listitem [ref=e201]:
+              - link "Décoration du Ramadan" [ref=e202] [cursor=pointer]:
+                - /url: /events/ramadan-decor/
+            - listitem [ref=e203]:
+              - link "Cadeaux du Ramadan" [ref=e204] [cursor=pointer]:
+                - /url: /events/ramadan-gifting/
+            - listitem [ref=e205]:
+              - link "Essentiels du Tarawih" [ref=e206] [cursor=pointer]:
+                - /url: /events/taraweeh-essentials/
+        - generic [ref=e207]:
+          - generic [ref=e208]:
+            - heading "Aïd el-Fitr" [level=2] [ref=e209]:
+              - link "Aïd el-Fitr" [ref=e210] [cursor=pointer]:
+                - /url: /events/eid-al-fitr/
+            - link "View event hub" [ref=e211] [cursor=pointer]:
+              - /url: /events/eid-al-fitr/
+              - text: View event hub
+              - img [ref=e212]
+          - list [ref=e214]:
+            - listitem [ref=e215]:
+              - link "Cadeaux de l'Aïd (Fitr)" [ref=e216] [cursor=pointer]:
+                - /url: /events/eid-gifts-fitr/
+            - listitem [ref=e217]:
+              - link "Tenues de l'Aïd (Fitr)" [ref=e218] [cursor=pointer]:
+                - /url: /events/eid-outfits-fitr/
+            - listitem [ref=e219]:
+              - link "Pâtisseries de l'Aïd" [ref=e220] [cursor=pointer]:
+                - /url: /events/eid-sweets/
+            - listitem [ref=e221]:
+              - link "Décoration de l'Aïd (Fitr)" [ref=e222] [cursor=pointer]:
+                - /url: /events/eid-decor-fitr/
+        - generic [ref=e223]:
+          - generic [ref=e224]:
+            - heading "Aïd el-Adha" [level=2] [ref=e225]:
+              - link "Aïd el-Adha" [ref=e226] [cursor=pointer]:
+                - /url: /events/eid-al-adha/
+            - link "View event hub" [ref=e227] [cursor=pointer]:
+              - /url: /events/eid-al-adha/
+              - text: View event hub
+              - img [ref=e228]
+          - list [ref=e230]:
+            - listitem [ref=e231]:
+              - link "Qurbani / Udhiya" [ref=e232] [cursor=pointer]:
+                - /url: /events/qurbani-udhiya/
+            - listitem [ref=e233]:
+              - link "Cadeaux de l'Aïd (Adha)" [ref=e234] [cursor=pointer]:
+                - /url: /events/eid-gifts-adha/
+            - listitem [ref=e235]:
+              - link "Tenues de l'Aïd (Adha)" [ref=e236] [cursor=pointer]:
+                - /url: /events/eid-outfits-adha/
+            - listitem [ref=e237]:
+              - link "Traiteur pour réunions familiales" [ref=e238] [cursor=pointer]:
+                - /url: /events/family-gathering-catering/
+        - generic [ref=e239]:
+          - generic [ref=e240]:
+            - heading "Communauté et invités" [level=2] [ref=e241]:
+              - link "Communauté et invités" [ref=e242] [cursor=pointer]:
+                - /url: /events/community-and-guests/
+            - link "View event hub" [ref=e243] [cursor=pointer]:
+              - /url: /events/community-and-guests/
+              - text: View event hub
+              - img [ref=e244]
+          - list [ref=e246]:
+            - listitem [ref=e247]:
+              - link "Majlis / réception" [ref=e248] [cursor=pointer]:
+                - /url: /events/majlis-hosting/
+            - listitem [ref=e249]:
+              - link "Dîners en groupe" [ref=e250] [cursor=pointer]:
+                - /url: /events/dinner-gatherings/
+            - listitem [ref=e251]:
+              - link "Accueil des invités" [ref=e252] [cursor=pointer]:
+                - /url: /events/welcoming-guests/
+        - generic [ref=e253]:
+          - generic [ref=e254]:
+            - heading "Hajj et Omra" [level=2] [ref=e255]:
+              - link "Hajj et Omra" [ref=e256] [cursor=pointer]:
+                - /url: /events/hajj-and-umrah/
+            - link "View event hub" [ref=e257] [cursor=pointer]:
+              - /url: /events/hajj-and-umrah/
+              - text: View event hub
+              - img [ref=e258]
+          - list [ref=e260]:
+            - listitem [ref=e261]:
+              - link "Préparation du Hajj" [ref=e262] [cursor=pointer]:
+                - /url: /events/hajj-preparation/
+            - listitem [ref=e263]:
+              - link "Préparation de la Omra" [ref=e264] [cursor=pointer]:
+                - /url: /events/umrah-preparation/
+            - listitem [ref=e265]:
+              - link "Célébration du retour" [ref=e266] [cursor=pointer]:
+                - /url: /events/homecoming-celebration/
+        - generic [ref=e267]:
+          - generic [ref=e268]:
+            - heading "Étapes du Coran" [level=2] [ref=e269]:
+              - link "Étapes du Coran" [ref=e270] [cursor=pointer]:
+                - /url: /events/quran-milestones/
+            - link "View event hub" [ref=e271] [cursor=pointer]:
+              - /url: /events/quran-milestones/
+              - text: View event hub
+              - img [ref=e272]
+          - list [ref=e274]:
+            - listitem [ref=e275]:
+              - link "Célébration du Khatm" [ref=e276] [cursor=pointer]:
+                - /url: /events/khatm-celebration/
+            - listitem [ref=e277]:
+              - link "Célébration du Hifz" [ref=e278] [cursor=pointer]:
+                - /url: /events/hifz-celebration/
+            - listitem [ref=e279]:
+              - link "Célébration de l'Ijaza" [ref=e280] [cursor=pointer]:
+                - /url: /events/ijazah-celebration/
+  - contentinfo [ref=e281]:
+    - generic [ref=e282]:
+      - generic [ref=e283]:
+        - generic [ref=e284]:
+          - generic [ref=e285]:
+            - img [ref=e287]
+            - generic [ref=e289]: Souk
+          - paragraph [ref=e290]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e291]:
+          - heading "Découvrir" [level=3] [ref=e292]
+          - list [ref=e293]:
+            - listitem [ref=e294]:
+              - link "Événements" [ref=e295] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e296]:
+              - link "Catégories" [ref=e297] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e298]:
+          - heading "Pour les prestataires" [level=3] [ref=e299]
+          - list [ref=e300]:
+            - listitem [ref=e301]:
+              - link "Devenir prestataire" [ref=e302] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e303]:
+        - generic [ref=e304]:
+          - paragraph [ref=e305]: © 2026 Souk. Tous droits réservés.
+          - text: "{# M11.6 — language switcher lives in the footer for anonymous visitors. Authenticated users also get it inside the account menu in the navbar. #}"
+          - button "fr" [ref=e308] [cursor=pointer]:
+            - img [ref=e309]
+            - generic [ref=e312]: fr
+            - img [ref=e313]
+        - paragraph [ref=e315]: Construit avec soin pour la famille, la foi et la communauté.

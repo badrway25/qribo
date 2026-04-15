@@ -1,0 +1,28 @@
+{% load i18n %}
+{% comment %}
+  M11.8 — tasteful cultural marker. Renders as a single elegant line of
+  four small flag chips linking to the four universe hubs. Used on the
+  homepage, the category list, and the event list to reinforce that Souk
+  is specifically Arab/Maghrebi/Islamic — without turning the page into
+  a wall of flags.
+
+  Optional ``variant=light`` renders on a light background (default),
+  ``variant=dark`` inverts for hero overlays.
+{% endcomment %}
+{% with variant=variant|default:"light" %}
+<div class="flex flex-wrap items-center gap-2 {% if variant == 'dark' %}text-sand-100/90{% else %}text-ink-600{% endif %}">
+  <span class="text-[0.72rem] uppercase tracking-[0.18em] {% if variant == 'dark' %}text-sand-100/60{% else %}text-ink-400{% endif %}">{% trans "Universes" %}</span>
+  <a href="/univers/marocain/" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.82rem] {% if variant == 'dark' %}bg-sand-50/10 hover:bg-sand-50/20 ring-1 ring-inset ring-sand-50/20{% else %}bg-sand-100 hover:bg-sand-200 ring-1 ring-inset ring-ink-100{% endif %} transition-colors">
+    <span aria-hidden="true">🇲🇦</span>{% trans "Moroccan" %}
+  </a>
+  <a href="/univers/algerien/" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.82rem] {% if variant == 'dark' %}bg-sand-50/10 hover:bg-sand-50/20 ring-1 ring-inset ring-sand-50/20{% else %}bg-sand-100 hover:bg-sand-200 ring-1 ring-inset ring-ink-100{% endif %} transition-colors">
+    <span aria-hidden="true">🇩🇿</span>{% trans "Algerian" %}
+  </a>
+  <a href="/univers/tunisien/" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.82rem] {% if variant == 'dark' %}bg-sand-50/10 hover:bg-sand-50/20 ring-1 ring-inset ring-sand-50/20{% else %}bg-sand-100 hover:bg-sand-200 ring-1 ring-inset ring-ink-100{% endif %} transition-colors">
+    <span aria-hidden="true">🇹🇳</span>{% trans "Tunisian" %}
+  </a>
+  <a href="/univers/oriental/" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.82rem] {% if variant == 'dark' %}bg-sand-50/10 hover:bg-sand-50/20 ring-1 ring-inset ring-sand-50/20{% else %}bg-sand-100 hover:bg-sand-200 ring-1 ring-inset ring-ink-100{% endif %} transition-colors">
+    <span aria-hidden="true">✧</span>{% trans "Oriental" %}
+  </a>
+</div>
+{% endwith %}

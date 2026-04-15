@@ -191,16 +191,31 @@ def forget_city_view(request):
     next_url = request.POST.get("next") or request.META.get("HTTP_REFERER") or "/"
     response = HttpResponseRedirect(next_url)
     forget_city(response)
+    # M11.8 — also drop the detected-note cookie so the ribbon clears fully.
+    response.delete_cookie(CITY_NOTE_COOKIE, path="/")
     return response
 
 
 # ---------------------------------------------------------------------------
-# M11.6 — browser geolocation: snap a (lat, lng) to the nearest seeded
-# Belgian city centroid and stamp the souk_city cookie.
+# Browser geolocation: snap a (lat, lng) to a city slug and stamp souk_city.
 #
-# Hand-curated centroids: cheap, exact for the six markets we surface, and
-# avoids pulling in a GIS engine for a feature that just needs "which of
-# these six cities is closest". Coordinates are city-hall centres.
+# M11.8 upgrades the M11.6 six-city haversine snap to a two-stage flow:
+#
+#   1. Reverse-geocode via Nominatim (free, no API key, ~1s) to get the
+#      *exact* city/commune name for the user's coordinates. This is what
+#      turns "Namur" into "namur" instead of the old "nearest of six → brussels".
+#
+#   2. Confirm the slug exists as an active ServiceArea. If yes, we stamp
+#      the cookie with the real slug + a note explaining this is their
+#      detected city.
+#
+#   3. If the detected city isn't a seeded market (e.g. "Tournai"), we
+#      fall back to the nearest seeded centroid and stamp the cookie with
+#      BOTH the resolved slug AND a separate ``souk_city_note`` cookie
+#      explaining "detected Tournai, showing Charleroi" — never silent.
+#
+#   4. If Nominatim is unreachable, we fall back to the pure centroid
+#      haversine so the flow never dies on network blips.
 # ---------------------------------------------------------------------------
 _BE_CITY_CENTROIDS: dict[str, tuple[float, float]] = {
     "brussels":  (50.8467, 4.3525),
@@ -210,6 +225,12 @@ _BE_CITY_CENTROIDS: dict[str, tuple[float, float]] = {
     "charleroi": (50.4108, 4.4446),
     "bruges":    (51.2093, 3.2247),
 }
+
+# The separate note cookie: stores "detected_slug" when the user's real
+# city was resolved but is not a seeded market, so the template can render
+# "Detected Namur, showing Charleroi" etc.
+CITY_NOTE_COOKIE = "souk_city_note"
+CITY_NOTE_MAX_AGE = 60 * 60 * 24 * 90
 
 
 def _haversine_km(a_lat: float, a_lng: float, b_lat: float, b_lng: float) -> float:
@@ -239,11 +260,12 @@ def _nearest_seeded_city(lat: float, lng: float) -> str | None:
 
 @require_POST
 def snap_city_view(request):
-    """Pick the seeded city closest to the browser-supplied coordinates and
-    drop the souk_city cookie. Always redirects — never returns JSON — so
-    the navbar form-submit flow stays no-JS-friendly after the geolocation
-    callback fires."""
+    """Resolve the browser-supplied ``(lat, lng)`` to a seeded city and
+    stamp the souk_city cookie. Always redirects — never returns JSON — so
+    the navbar form flow stays no-JS-friendly after the browser
+    geolocation callback fires."""
     from apps.common.city_memory import remember as remember_city
+    from apps.common.geocoding import reverse_city
     from apps.providers.models import ServiceArea
 
     next_url = request.POST.get("next") or request.META.get("HTTP_REFERER") or "/"
@@ -253,17 +275,53 @@ def snap_city_view(request):
     except (TypeError, ValueError):
         return HttpResponseRedirect(next_url)
 
-    slug = _nearest_seeded_city(lat, lng)
-    if not slug:
-        return HttpResponseRedirect(next_url)
-    # Verify the seeded row exists + is active so we never write a slug
-    # the rest of the system will resolve as None.
-    if not ServiceArea.objects.filter(
-        slug=slug, country="be", is_active=True, kind=ServiceArea.Kind.CITY
-    ).exists():
-        return HttpResponseRedirect(next_url)
+    # ---- Step 1: Nominatim reverse geocode -----------------------------
+    detected_slug = reverse_city(lat, lng)
+    resolved_slug: str | None = None
+    note_slug: str | None = None
+
+    if detected_slug:
+        # Happy path — Nominatim gave us an exact slug.
+        exists_active = ServiceArea.objects.filter(
+            slug=detected_slug, is_active=True, kind=ServiceArea.Kind.CITY
+        ).exists()
+        if exists_active:
+            resolved_slug = detected_slug
+        else:
+            # Not a seeded market. Snap to the nearest seeded centroid and
+            # carry the detected slug forward as a transparency note.
+            nearest = _nearest_seeded_city(lat, lng)
+            if nearest and ServiceArea.objects.filter(
+                slug=nearest, is_active=True, kind=ServiceArea.Kind.CITY
+            ).exists():
+                resolved_slug = nearest
+                note_slug = detected_slug
+
+    if not resolved_slug:
+        # ---- Step 2: fallback — pure centroid haversine ---------------
+        # Fires when Nominatim is unreachable OR returned a slug we can't
+        # even nearest-snap from (shouldn't normally happen).
+        nearest = _nearest_seeded_city(lat, lng)
+        if nearest and ServiceArea.objects.filter(
+            slug=nearest, is_active=True, kind=ServiceArea.Kind.CITY
+        ).exists():
+            resolved_slug = nearest
+
     response = HttpResponseRedirect(next_url)
-    remember_city(response, slug)
+    if resolved_slug:
+        remember_city(response, resolved_slug)
+        if note_slug and note_slug != resolved_slug:
+            response.set_cookie(
+                CITY_NOTE_COOKIE,
+                note_slug,
+                max_age=CITY_NOTE_MAX_AGE,
+                samesite="Lax",
+                path="/",
+            )
+        else:
+            # Clear any stale note if the user re-snaps and this time hits
+            # a seeded market exactly.
+            response.delete_cookie(CITY_NOTE_COOKIE, path="/")
     return response
 
 

@@ -233,16 +233,16 @@ def test_topic_image_resolves_known_families():
     assert "curated/weddings/" in topic_image("wedding")
     assert "curated/weddings/" in topic_image("nikah")
     assert "curated/ramadan/" in topic_image("iftar")
-    # Eid now shares the real celebration-table photo (M7.25).
-    assert "curated/hero/celebration" in topic_image("eid-al-fitr")
+    # M11.8: Eid al-Fitr gets its own Arabian tea still-life so the two Eids
+    # visually differ from each other and from the generic celebration shot.
+    assert "curated/eid/arabian-tea" in topic_image("eid-al-fitr")
     assert "curated/gifts/" in topic_image("wedding-favors")
-    # M9.2: Hajj/Umrah preparation now lands on the Kaaba Pexels photo —
-    # stronger than the original sand-dunes SVG.
-    assert "curated/devotion/kaaba" in topic_image("hajj-preparation")
-    # M11.6: Quran milestones (Khatm/Hifz/Ijazah) now route to the real
-    # library photo. The ceremonial calligraphy SVG was too abstract for
-    # an achievement event — a photograph reads truer.
-    assert "curated/education/library" in topic_image("khatm-celebration")
+    # M11.8: Hajj preparation now lands on the pilgrims-in-Ihram Pexels
+    # photo — more journey-coded than the standalone Kaaba silhouette.
+    assert "curated/travel/pilgrims-ihram" in topic_image("hajj-preparation")
+    # M11.8: Quran milestones route to the real child+Quran photo (a
+    # literal achievement shot) instead of the generic library shelves.
+    assert "curated/education/child-quran" in topic_image("khatm-celebration")
 
 
 def test_topic_image_falls_back_to_placeholder_for_unknown_slug():

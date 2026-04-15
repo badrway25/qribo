@@ -18,12 +18,23 @@ _NAV_CITY_SLUGS = ("brussels", "antwerp", "ghent", "liege", "charleroi", "bruges
 def city_memory(request) -> dict:
     """Expose the remembered city to every template as ``remembered_city``.
 
-    Templates can branch on its truthiness; chips can render the city's
-    localised name and link off to the relevant city market or filtered
-    feed. Always returns a key (``None`` when nothing is remembered) so
-    template authors don't have to guard with ``{% if remembered_city is defined %}``.
+    Also exposes ``detected_city_note`` — a pretty-printed free-text
+    city name (NOT a slug) when the user's geolocation snap detected a
+    city we don't yet seed. The ribbon uses it to say "Detected Namur,
+    showing Charleroi" so the UX never silently misleads.
     """
-    return {"remembered_city": get_remembered_city(request)}
+    from .views import CITY_NOTE_COOKIE
+
+    detected = request.COOKIES.get(CITY_NOTE_COOKIE)
+    # The slug is already readable (e.g. "namur") — capitalise for display.
+    # If we ever localise these, swap this for a ServiceArea lookup.
+    pretty_note = None
+    if detected:
+        pretty_note = detected.replace("-", " ").title()
+    return {
+        "remembered_city": get_remembered_city(request),
+        "detected_city_note": pretty_note,
+    }
 
 
 def nav_chrome(request) -> dict:

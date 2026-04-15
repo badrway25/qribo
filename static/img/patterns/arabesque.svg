@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <pattern id="arabesque" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.45">
+        <!-- Eight-pointed star -->
+        <path d="M40 10 L47 33 L70 40 L47 47 L40 70 L33 47 L10 40 L33 33 Z" />
+        <!-- Inner rotated square -->
+        <path d="M40 22 L58 40 L40 58 L22 40 Z" />
+        <!-- Central ring -->
+        <circle cx="40" cy="40" r="6" />
+        <!-- Connector dots on the pattern grid -->
+        <circle cx="0" cy="0" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="80" cy="0" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="0" cy="80" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="80" cy="80" r="1.2" fill="currentColor" stroke="none" />
+      </g>
+    </pattern>
+  </defs>
+  <rect width="240" height="240" fill="url(#arabesque)" />
+</svg>

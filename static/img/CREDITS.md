@@ -155,6 +155,29 @@ above. Wired into `apps/common/views.py::_universes()` and — from M10 —
 also used as the hero backdrop on each `/univers/<slug>/` hub page
 (`templates/markets/universe.html`).
 
+## Curated — real photography (M11.8 — image coherence reset)
+
+Nine photos added during M11.8 to give categories and events that previously
+shared or mismatched imagery their own literal photograph. Sourced via
+`scripts/pexels_fetch.py`; Pexels licence.
+
+| File path                                         | Pexels photo ID  | Photographer                         | Surface / why                                  |
+|---------------------------------------------------|------------------|--------------------------------------|------------------------------------------------|
+| `curated/gifts/eid-boxes.jpg`                     | 7249190          | RDNE Stock project                   | Gifts category (replaces SVG)                  |
+| `curated/decor/moroccan-interior.jpg`             | 9143738          | Moussa Idrissi                       | Home & decor (replaces mosque misuse)          |
+| `curated/decor/arab-lanterns.jpg`                 | 19934783         | EL HOUCEIN OUAKOUZ                   | Event signage + Eid decor                      |
+| `curated/travel/pilgrims-ihram.jpg`               | 30637793         | Şevval Pirinççi                      | Travel & logistics + Hajj/Umrah preparation    |
+| `curated/eid/arabian-tea.jpg`                     | 28161238         | Halid Elosman                        | Eid al-Fitr (replaces generic celebration)     |
+| `curated/eid/qurbani-lamb.jpg`                    | 29908554         | Snappr                               | Eid al-Adha (replaces duplicate mezze)         |
+| `curated/education/child-quran.jpg`               | 8164736          | Alena Darmel                         | Kids-books + Quran milestones (dedup library)  |
+| `curated/entertainment/wedding-photographer.jpg`  | 33072063         | Nguyễn Tiến Thịnh                    | Photography service (replaces bouquet dup)     |
+| `curated/clothing/prayer-attire.jpg`              | 36211965         | Rizky Sabriansyah                    | Prayer clothes (distinct from generic rack)    |
+
+The imagery matrix in `apps/common/templatetags/imagery.py` was restructured
+into a two-tier lookup (`EXACT_MAP` → `FAMILY_RULES` → placeholder) that
+guarantees every top-level category and event hub resolves to a distinct
+photograph.
+
 ## Demo fixtures (M8) — reuse of the M7.25 photo set
 
 The M8 `seed_demo` management command (`apps/providers/management/commands/seed_demo.py`)

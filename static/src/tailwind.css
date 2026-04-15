@@ -299,11 +299,21 @@
     border-radius: 1rem;
   }
 
-  /* ---- Tile hover motion ---- */
+  /* ---- Tile hover motion (M11.8 — more premium lift + border accent) ---- */
   .tile {
-    @apply transition-[transform,box-shadow,border-color] duration-200 ease-out;
+    @apply transition-[transform,box-shadow,border-color] duration-300 ease-out;
   }
   .tile:hover {
+    transform: translateY(-3px);
+    @apply shadow-raised border-ink-200;
+  }
+
+  /* Listing/category cards: soft lift even without explicit .tile class,
+     applied via group-hover in the tile template itself. */
+  .card-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-300 ease-out;
+  }
+  .card-hover:hover {
     transform: translateY(-2px);
     @apply shadow-raised;
   }

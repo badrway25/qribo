@@ -62,10 +62,13 @@ def test_imam_routes_to_pexels_imam_reciter():
     assert "devotion/imam-reciter" in topic_image("officiants-and-reciters")
 
 
-def test_hajj_umrah_routes_to_pexels_kaaba():
-    assert "devotion/kaaba" in topic_image("hajj-and-umrah")
-    assert "devotion/kaaba" in topic_image("hajj-preparation")
-    assert "devotion/kaaba" in topic_image("umrah-preparation")
+def test_hajj_umrah_essentials_keep_pexels_kaaba():
+    """M11.8: the specific ``*-essentials`` slugs keep the Kaaba (pilgrim
+    kit signalling) but the top-level + preparation surfaces move to the
+    dedicated pilgrims-in-Ihram photo that communicates the journey."""
+    assert "travel/pilgrims-ihram" in topic_image("hajj-and-umrah")
+    assert "travel/pilgrims-ihram" in topic_image("hajj-preparation")
+    assert "travel/pilgrims-ihram" in topic_image("umrah-preparation")
     assert "devotion/kaaba" in topic_image("hajj-essentials")
     assert "devotion/kaaba" in topic_image("umrah-essentials")
 

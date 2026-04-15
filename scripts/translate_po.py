@@ -1268,6 +1268,15 @@ T: dict[str, dict[str, str]] = {
     "Available as": {"fr": "Disponible en", "it": "Disponibile come", "ar": "متاح بصيغة", "es": "Disponible como"},
     "Languages": {"fr": "Langues", "it": "Lingue", "ar": "اللغات", "es": "Idiomas"},
     "Typical reply time": {"fr": "Temps de réponse habituel", "it": "Tempo di risposta tipico", "ar": "وقت الرد المعتاد", "es": "Tiempo de respuesta habitual"},
+
+    # ---------------------------------------------------------------------
+    # M11.8 — flag row + detected-city ribbon note.
+    # ---------------------------------------------------------------------
+    "Universes": {"fr": "Univers", "it": "Universi", "ar": "العوالم", "es": "Universos"},
+    "Moroccan": {"fr": "Marocain", "it": "Marocchino", "ar": "مغربي", "es": "Marroquí"},
+    "Algerian": {"fr": "Algérien", "it": "Algerino", "ar": "جزائري", "es": "Argelino"},
+    "Tunisian": {"fr": "Tunisien", "it": "Tunisino", "ar": "تونسي", "es": "Tunecino"},
+    "Oriental": {"fr": "Oriental", "it": "Orientale", "ar": "مشرقي", "es": "Oriental"},
 }
 
 

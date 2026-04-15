@@ -30,19 +30,24 @@ def test_mosque_photo_shipped():
 # ---------------------------------------------------------------------------
 def test_prayer_essentials_routes_to_devotion_imagery():
     """M9.2 replaces the M9.15 mosque/architecture hero with a real
-    prayer-rug Pexels photo — more directly representative of the category."""
+    prayer-rug Pexels photo — kept in M11.8 for the exact category.
+    ``prayer-space-setup`` now resolves via the family rule to prayer-rug
+    via substring match on ``prayer-space``."""
     assert "devotion/prayer-rug" in topic_image("prayer-essentials-cat")
     assert "devotion/prayer-rug" in topic_image("prayer-space-setup")
 
 
 def test_umrah_hajj_essentials_route_to_kaaba():
-    """M9.2 routes pilgrimage families to the Kaaba photo — the strongest
-    trust signal for a pilgrim-kit shopper."""
+    """M11.8 moves ``hajj-preparation`` / ``umrah-preparation`` to the
+    real Pexels pilgrims-in-Ihram photo (more about the journey than the
+    Kaaba silhouette). ``hajj-and-umrah`` top-level stays pointing at
+    the pilgrims photo. ``hajj-essentials`` + ``umrah-essentials`` keep
+    the Kaaba trust signal for the pilgrim-kit shopper."""
     assert "devotion/kaaba" in topic_image("umrah-essentials")
     assert "devotion/kaaba" in topic_image("hajj-essentials")
-    assert "devotion/kaaba" in topic_image("hajj-and-umrah")
-    assert "devotion/kaaba" in topic_image("hajj-preparation")
-    assert "devotion/kaaba" in topic_image("umrah-preparation")
+    assert "travel/pilgrims-ihram" in topic_image("hajj-and-umrah")
+    assert "travel/pilgrims-ihram" in topic_image("hajj-preparation")
+    assert "travel/pilgrims-ihram" in topic_image("umrah-preparation")
 
 
 def test_imam_officiant_routes_to_imam_reciter_photo():
@@ -54,20 +59,23 @@ def test_imam_officiant_routes_to_imam_reciter_photo():
 # ---------------------------------------------------------------------------
 # C — Eid Fitr vs Eid Adha are now differentiated
 # ---------------------------------------------------------------------------
-def test_eid_al_fitr_still_uses_celebration():
-    assert "hero/celebration" in topic_image("eid-al-fitr")
+def test_eid_al_fitr_uses_arabian_tea():
+    """M11.8 gives Eid al-Fitr its own explicit shot — the Arabian tea
+    still-life — instead of sharing the generic celebration photo with
+    every other event hub."""
+    assert "eid/arabian-tea" in topic_image("eid-al-fitr")
 
 
-def test_eid_al_adha_now_routes_to_mezze():
-    """M9.15: Eid al-Adha centres on qurbani/meat sharing, so the event
-    page should feel like food/community, not sweets. Route switched to
-    the grilled-meats mezze photo to reflect that."""
-    assert "food/mezze" in topic_image("eid-al-adha")
+def test_eid_al_adha_now_routes_to_qurbani_lamb():
+    """M11.8 upgrades Eid al-Adha from the shared mezze photo to a
+    dedicated qurbani-lamb still-life so the two Eids read distinctly."""
+    assert "eid/qurbani-lamb" in topic_image("eid-al-adha")
 
 
 def test_eid_subtype_slugs_diversify():
-    assert "hero/celebration" in topic_image("eid-gifts-fitr") or "gifts/boxes" in topic_image("eid-gifts-fitr")
-    # eid-sweets explicit route
+    # eid-gifts gets the real Pexels Eid gift boxes; eid-sweets keeps the
+    # samosa photo for the dessert-coded subfamily.
+    assert "gifts/eid-boxes" in topic_image("eid-gifts")
     assert "food/samosa" in topic_image("eid-sweets")
 
 

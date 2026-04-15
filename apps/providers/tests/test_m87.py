@@ -17,11 +17,15 @@ pytestmark = pytest.mark.django_db
 # ---------------------------------------------------------------------------
 # A — Imagery resolution for new families
 # ---------------------------------------------------------------------------
-def test_islamic_books_resolves_to_library_photo():
+def test_islamic_books_families_resolve_to_education_photos():
+    """M11.8 splits the education family into two literal shots:
+    adult ``islamic-books`` keeps the library shelves; kids-oriented
+    sub-families (kids-books, quran-stories, prophet-stories) get the
+    child-reading-Quran photo — both Pexels, both dedicated."""
     assert "curated/education/library" in topic_image("islamic-books")
-    assert "curated/education/library" in topic_image("kids-islamic-books")
-    assert "curated/education/library" in topic_image("quran-stories")
-    assert "curated/education/library" in topic_image("prophet-stories")
+    assert "curated/education/child-quran" in topic_image("kids-islamic-books")
+    assert "curated/education/child-quran" in topic_image("quran-stories")
+    assert "curated/education/child-quran" in topic_image("prophet-stories")
 
 
 def test_qaida_and_dua_resolve_to_study_photo():
@@ -30,24 +34,22 @@ def test_qaida_and_dua_resolve_to_study_photo():
     assert "curated/education/study" in topic_image("salah-learning")
 
 
-def test_quran_milestones_route_to_library_photo():
-    """M11.6 reset: Khatm/Hifz/Ijazah are still distinct from generic
-    tutoring (they're achievements, not study time), but the calligraphy
-    SVG read as too abstract — the warm library photo from M8.7's set
-    works better. The study photo is reserved for tutoring slugs."""
-    assert "curated/education/library" in topic_image("khatm-celebration")
-    assert "curated/education/library" in topic_image("hifz-celebration")
-    assert "curated/education/library" in topic_image("ijazah-celebration")
+def test_quran_milestones_route_to_child_quran_photo():
+    """M11.8 moves milestone celebrations to the dedicated child+Quran
+    Pexels photo. It reads literally as an achievement — more specific
+    than the library shelves and impossible to mistake for study time."""
+    assert "curated/education/child-quran" in topic_image("khatm-celebration")
+    assert "curated/education/child-quran" in topic_image("hifz-celebration")
+    assert "curated/education/child-quran" in topic_image("ijazah-celebration")
 
 
 def test_prayer_essentials_resolves_to_devotion_photos():
-    """M9.2: prayer-essentials sub-families now route to Pexels devotional
-    photography. Prayer rugs use the real prayer-rug shot; tasbih/dhikr use
-    the tasbih close-up; the rehal/quran-holder slug keeps the lantern SVG
-    (no dedicated photo yet)."""
+    """M11.8: prayer-rugs keep the real rug shot; tasbih keeps the close-up;
+    the rehal/quran-holder slug moves to the child-on-rehal photo — more
+    literal than the lantern SVG."""
     assert "curated/devotion/prayer-rug" in topic_image("prayer-rugs")
     assert "curated/devotion/tasbih" in topic_image("tasbih-dhikr")
-    assert "curated/decor/lanterns" in topic_image("quran-holders-rehal")
+    assert "curated/education/child-quran" in topic_image("quran-holders-rehal")
 
 
 def test_quran_tutors_resolves_to_study_photo():

@@ -37,9 +37,11 @@
     <div class="mt-12 pt-6 border-t border-primary-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-sand-100/70">
       <div class="flex items-center gap-4">
         <p>&copy; {% now "Y" %} Souk. {% trans "All rights reserved." %}</p>
-        {# M11.6 — language switcher lives in the footer for anonymous
-           visitors. Authenticated users also get it inside the account
-           menu in the navbar. #}
+        {% comment %}
+          M11.6 — language switcher lives in the footer for anonymous
+          visitors. Authenticated users also get it inside the account
+          menu in the navbar.
+        {% endcomment %}
         <div class="text-sand-100">{% include "partials/_language_switcher.html" %}</div>
       </div>
       <p class="italic">{% trans "Built with care for family, faith, and community." %}</p>
