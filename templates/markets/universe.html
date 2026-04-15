@@ -93,31 +93,77 @@
 </section>
 {% endif %}
 
-{# ---- Featured listings ---- #}
+{# ---- M10.5: Belgium city chips — tap into a pre-scoped search ---- #}
+{% if belgium_cities %}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-6">
+  <div>
+    <span class="eyebrow">{% trans "Close to home" %}</span>
+    <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">
+      {% trans "Where do you need it?" %}
+    </h2>
+  </div>
+  <div class="mt-6 flex flex-wrap gap-2">
+    {% for city in belgium_cities %}
+      <a href="{% url 'search:search' %}?universe={{ universe.slug }}&amp;city={{ city.slug }}"
+         class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors inline-flex items-center gap-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        {{ city.localised_name }}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{# ---- Featured listings — products first, services second (M10.5) ---- #}
+{% if products %}
 <section class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
   <div class="flex items-end justify-between gap-4 flex-wrap">
     <div>
-      <span class="eyebrow">{% trans "Fresh from the community" %}</span>
+      <span class="eyebrow">{% trans "Shop now" %}</span>
       <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">
-        {% blocktrans with label=universe.label %}Featured in the {{ label }}{% endblocktrans %}
+        {% trans "Products to buy" %}
       </h2>
     </div>
-    <a href="{% url 'search:search' %}?q={{ universe.slug }}" class="btn btn-secondary btn-sm">
-      {% trans "See all" %}
+    <a href="{% url 'search:search' %}?universe={{ universe.slug }}&amp;type=product" class="btn btn-secondary btn-sm">
+      {% trans "All products" %}
     </a>
   </div>
-  {% if listings %}
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {% for listing in listings %}
-        {% include "partials/_listing_tile.html" with listing=listing %}
-      {% endfor %}
-    </div>
-  {% else %}
-    {% trans "Universe coming to life" as et %}
-    {% trans "Our first providers for this universe are preparing their listings. Join as a provider to be among the first to appear here." as em %}
-    {% include "partials/_empty_state.html" with title=et message=em %}
-  {% endif %}
+  <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {% for listing in products %}
+      {% include "partials/_listing_tile.html" with listing=listing %}
+    {% endfor %}
+  </div>
 </section>
+{% endif %}
+
+{% if services %}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 {% if products %}pt-2 pb-14{% else %}py-14{% endif %}">
+  <div class="flex items-end justify-between gap-4 flex-wrap">
+    <div>
+      <span class="eyebrow">{% trans "Book a professional" %}</span>
+      <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">
+        {% trans "Services to book" %}
+      </h2>
+    </div>
+    <a href="{% url 'search:search' %}?universe={{ universe.slug }}&amp;type=service" class="btn btn-secondary btn-sm">
+      {% trans "All services" %}
+    </a>
+  </div>
+  <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {% for listing in services %}
+      {% include "partials/_listing_tile.html" with listing=listing %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if not products and not services %}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+  {% trans "Universe coming to life" as et %}
+  {% trans "Our first providers for this universe are preparing their listings. Join as a provider to be among the first to appear here." as em %}
+  {% include "partials/_empty_state.html" with title=et message=em %}
+</section>
+{% endif %}
 
 {# ---- Popular in Belgium ---- #}
 {% if be_listings %}

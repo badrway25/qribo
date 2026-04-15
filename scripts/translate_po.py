@@ -1132,6 +1132,46 @@ T: dict[str, dict[str, str]] = {
         "ar": "يُعدّ مزودونا الأوائل لهذا العالم إعلاناتهم. انضم بصفتك مزودًا لتكون من الأوائل هنا.",
         "es": "Nuestros primeros proveedores de este universo están preparando sus anuncios. Únete como proveedor para estar entre los primeros aquí.",
     },
+
+    # -------------------------------------------------------------------------
+    # M10.5 — marketplace feed UX, universe tagging, city-first discovery.
+    # Covers home "browse by city" + "popular near you", universe-hub
+    # product/service split + city strip, search quick-filter strip.
+    # -------------------------------------------------------------------------
+    "Browse by city": {"fr": "Parcourir par ville", "it": "Sfoglia per città", "ar": "تصفح حسب المدينة", "es": "Buscar por ciudad"},
+    "Wherever you're based in Belgium.": {
+        "fr": "Où que vous soyez en Belgique.",
+        "it": "Ovunque tu sia in Belgio.",
+        "ar": "أينما كنت في بلجيكا.",
+        "es": "Estés donde estés en Bélgica.",
+    },
+    "Tap a city to see providers who cover it — from Brussels and Antwerp to Liège, Ghent and Charleroi.": {
+        "fr": "Cliquez sur une ville pour voir les prestataires qui la couvrent — de Bruxelles à Anvers, Liège, Gand et Charleroi.",
+        "it": "Tocca una città per vedere i fornitori che la coprono — da Bruxelles ad Anversa, Liegi, Gand e Charleroi.",
+        "ar": "اضغط على مدينة لرؤية المزودين الذين يخدمونها — من بروكسل وأنتويرب إلى لييج وغنت وشارلوروا.",
+        "es": "Toca una ciudad para ver proveedores que la cubren — de Bruselas a Amberes, Lieja, Gante y Charleroi.",
+    },
+    "Popular near you": {"fr": "Populaire près de chez vous", "it": "Popolare vicino a te", "ar": "الأكثر رواجًا بالقرب منك", "es": "Popular cerca de ti"},
+    "Fresh picks around Brussels.": {
+        "fr": "Sélection du moment autour de Bruxelles.",
+        "it": "Selezione del momento intorno a Bruxelles.",
+        "ar": "اختيارات جديدة حول بروكسل.",
+        "es": "Selección del momento en Bruselas.",
+    },
+    "A fast peek at what buyers in Brussels are browsing this week.": {
+        "fr": "Un aperçu rapide de ce que les acheteurs de Bruxelles consultent cette semaine.",
+        "it": "Uno sguardo veloce a ciò che gli acquirenti a Bruxelles stanno sfogliando questa settimana.",
+        "ar": "نظرة سريعة على ما يتصفحه المشترون في بروكسل هذا الأسبوع.",
+        "es": "Un vistazo rápido a lo que los compradores en Bruselas están explorando esta semana.",
+    },
+    "See all in Belgium": {"fr": "Tout voir en Belgique", "it": "Vedi tutto in Belgio", "ar": "عرض كل شيء في بلجيكا", "es": "Ver todo en Bélgica"},
+    "Where do you need it?": {"fr": "Où en avez-vous besoin ?", "it": "Dove ti serve?", "ar": "أين تحتاجه؟", "es": "¿Dónde lo necesitas?"},
+    "Shop now": {"fr": "Achetez maintenant", "it": "Acquista ora", "ar": "تسوق الآن", "es": "Compra ahora"},
+    "Products to buy": {"fr": "Produits à acheter", "it": "Prodotti da comprare", "ar": "منتجات للشراء", "es": "Productos para comprar"},
+    "All products": {"fr": "Tous les produits", "it": "Tutti i prodotti", "ar": "كل المنتجات", "es": "Todos los productos"},
+    "Book a professional": {"fr": "Réservez un professionnel", "it": "Prenota un professionista", "ar": "احجز محترفًا", "es": "Reserva un profesional"},
+    "Services to book": {"fr": "Services à réserver", "it": "Servizi da prenotare", "ar": "خدمات للحجز", "es": "Servicios para reservar"},
+    "All services": {"fr": "Tous les services", "it": "Tutti i servizi", "ar": "كل الخدمات", "es": "Todos los servicios"},
 }
 
 

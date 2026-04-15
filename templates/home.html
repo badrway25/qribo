@@ -155,6 +155,48 @@
   </div>
 </section>
 
+{# ============================================================ BROWSE BY CITY (M10.5) #}
+{% if belgium_cities %}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
+  {% include "partials/_section_header.html" with eyebrow=eyebrow_cities title=cities_title description=cities_description align="left" %}
+  <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {% for city in belgium_cities %}
+      <a href="{{ city.url }}" class="card p-5 flex items-center justify-between gap-3 hover:shadow-raised transition-shadow duration-200 group">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-ink-400">{% trans "Belgium" %}</p>
+          <p class="mt-1 font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors">{{ city.label }}</p>
+          {% if city.postcode %}<p class="text-xs text-ink-500 mt-0.5">{{ city.postcode }}</p>{% endif %}
+        </div>
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-50 text-primary-700 group-hover:bg-primary-700 group-hover:text-sand-50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{# ============================================================ POPULAR NEAR YOU (M10.5) #}
+{% if popular_near_you %}
+<section class="bg-sand-100/60 border-y border-ink-100">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
+    <div class="flex items-end justify-between gap-4 flex-wrap">
+      <div>
+        {% include "partials/_section_header.html" with eyebrow=eyebrow_near_you title=near_you_title description=near_you_description align="left" %}
+      </div>
+      <a href="{% url 'markets:country_home' country='belgique' %}" class="btn btn-ghost btn-sm">
+        {% trans "See all in Belgium" %}
+      </a>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {% for listing in popular_near_you %}
+        {% include "partials/_listing_tile.html" with listing=listing %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 {# ============================================================ TRUST / QUALITY #}
 <section class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28 bg-sand-50">
   <div class="grid gap-10 lg:grid-cols-5 items-center">

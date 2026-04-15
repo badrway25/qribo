@@ -1,0 +1,618 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Parcourir les événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégorie" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Près de chez vous" [ref=e13] [cursor=pointer]:
+            - /url: /belgique/
+            - img [ref=e14]
+            - text: Près de chez vous
+        - search [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]: Rechercher
+            - searchbox "Rechercher" [ref=e20]
+            - img [ref=e21]
+        - generic [ref=e24]:
+          - button "fr" [ref=e26] [cursor=pointer]:
+            - img [ref=e27]
+            - generic [ref=e30]: fr
+            - img [ref=e31]
+          - link "Service sur place" [ref=e34] [cursor=pointer]:
+            - /url: /dashboard/onboarding/
+          - link "Connexion" [ref=e35] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e36] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e37]:
+    - generic [ref=e38]:
+      - img [ref=e40]
+      - generic [ref=e43]:
+        - navigation "Breadcrumb" [ref=e44]:
+          - list [ref=e45]:
+            - listitem [ref=e46]:
+              - link "Accueil" [ref=e47] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e48]:
+              - img [ref=e49]
+            - listitem [ref=e51]: Univers marocain
+        - generic [ref=e52]:
+          - generic [ref=e53]: 🇲🇦
+          - text: Univers marocain
+        - heading "L'univers marocain — du thé à la menthe à la walima." [level=1] [ref=e54]
+        - paragraph [ref=e55]: Pâtisseries marocaines, traiteurs, caftans, henné et décor inspirés du Maroc — choisis chez des prestataires qui vivent la tradition.
+        - generic [ref=e56]:
+          - generic [ref=e57]:
+            - img [ref=e58]
+            - text: 11 curated listings
+          - generic [ref=e63]:
+            - img [ref=e64]
+            - text: Prestataires vérifiés manuellement
+    - paragraph [ref=e67]: La table marocaine parle par le thé à la menthe, les épices chaleureuses et de fins fils d'or. Notre univers marocain réunit pâtissiers, traiteurs, stylistes de caftans, artistes du henné et décorateurs qui perpétuent cet héritage — choisis pour que votre prochaine célébration soit authentique, pas générique.
+    - generic [ref=e68]:
+      - generic [ref=e70]:
+        - generic [ref=e71]: À explorer
+        - heading "Catégories sélectionnées" [level=2] [ref=e72]
+      - generic [ref=e73]:
+        - link "Sucreries et desserts" [ref=e74] [cursor=pointer]:
+          - /url: /categories/sweets-and-desserts/
+        - link "Traiteur complet" [ref=e75] [cursor=pointer]:
+          - /url: /categories/full-catering/
+        - link "Vêtements et tenues" [ref=e76] [cursor=pointer]:
+          - /url: /categories/clothing-and-attire/
+        - link "Beauté et parure" [ref=e77] [cursor=pointer]:
+          - /url: /categories/beauty-and-adornment/
+        - link "Maison et décoration" [ref=e78] [cursor=pointer]:
+          - /url: /categories/home-and-decor/
+        - link "Cadeaux et souvenirs" [ref=e79] [cursor=pointer]:
+          - /url: /categories/gifts-and-keepsakes/
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - generic [ref=e82]: Des moments qui comptent
+        - heading "Événements phares de cet univers" [level=2] [ref=e83]
+      - generic [ref=e84]:
+        - link "Mariage" [ref=e85] [cursor=pointer]:
+          - /url: /events/wedding/
+        - link "Walima" [ref=e86] [cursor=pointer]:
+          - /url: /events/walima/
+        - link "Nikah" [ref=e87] [cursor=pointer]:
+          - /url: /events/nikah/
+        - link "Aïd el-Fitr" [ref=e88] [cursor=pointer]:
+          - /url: /events/eid-al-fitr/
+        - link "Ramadan" [ref=e89] [cursor=pointer]:
+          - /url: /events/ramadan/
+    - generic [ref=e90]:
+      - generic [ref=e91]:
+        - generic [ref=e92]: Près de chez vous
+        - heading "Where do you need it?" [level=2] [ref=e93]
+      - generic [ref=e94]:
+        - link "Anvers" [ref=e95] [cursor=pointer]:
+          - /url: /search/?universe=marocain&city=antwerp
+          - img [ref=e96]
+          - text: Anvers
+        - link "Bruges" [ref=e99] [cursor=pointer]:
+          - /url: /search/?universe=marocain&city=bruges
+          - img [ref=e100]
+          - text: Bruges
+        - link "Bruxelles" [ref=e103] [cursor=pointer]:
+          - /url: /search/?universe=marocain&city=brussels
+          - img [ref=e104]
+          - text: Bruxelles
+        - link "Charleroi" [ref=e107] [cursor=pointer]:
+          - /url: /search/?universe=marocain&city=charleroi
+          - img [ref=e108]
+          - text: Charleroi
+        - link "Gand" [ref=e111] [cursor=pointer]:
+          - /url: /search/?universe=marocain&city=ghent
+          - img [ref=e112]
+          - text: Gand
+        - link "Liège" [ref=e115] [cursor=pointer]:
+          - /url: /search/?universe=marocain&city=liege
+          - img [ref=e116]
+          - text: Liège
+    - generic [ref=e119]:
+      - generic [ref=e120]:
+        - generic [ref=e121]:
+          - generic [ref=e122]: Shop now
+          - heading "Products to buy" [level=2] [ref=e123]
+        - link "All products" [ref=e124] [cursor=pointer]:
+          - /url: /search/?universe=marocain&type=product
+      - generic [ref=e125]:
+        - 'link "Ramadan Family Hamper Produit {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers marocain Univers oriental Anvers Panier familial Ramadan Bayt al-Iftar Gifting €95 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Retrait Voir l''annonce" [ref=e126] [cursor=pointer]':
+          - /url: /listings/demo-ramadan-family-hamper/
+          - generic [ref=e127]:
+            - img "Ramadan Family Hamper" [ref=e128]
+            - generic [ref=e129]: Produit
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e130]:
+              - generic [ref=e131]:
+                - generic [ref=e132]: 🇲🇦
+                - text: Univers marocain
+              - generic [ref=e133]:
+                - generic [ref=e134]: ✧
+                - text: Univers oriental
+          - generic [ref=e135]:
+            - paragraph [ref=e136]:
+              - img [ref=e137]
+              - text: Anvers
+            - heading "Panier familial Ramadan" [level=3] [ref=e140]
+            - paragraph [ref=e141]: Bayt al-Iftar Gifting
+            - generic [ref=e142]:
+              - paragraph [ref=e143]: €95
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e144]:
+                - img [ref=e145]
+                - text: Retrait
+            - generic [ref=e147]:
+              - text: Voir l'annonce
+              - img [ref=e148]
+        - 'link "Curated Iftar Gift Boxes Produit {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers oriental Univers marocain Anvers Coffrets cadeaux iftar Bayt al-Iftar Gifting €58 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Retrait Voir l''annonce" [ref=e150] [cursor=pointer]':
+          - /url: /listings/demo-iftar-gift-boxes/
+          - generic [ref=e151]:
+            - img "Curated Iftar Gift Boxes" [ref=e152]
+            - generic [ref=e153]: Produit
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e154]:
+              - generic [ref=e155]:
+                - generic [ref=e156]: ✧
+                - text: Univers oriental
+              - generic [ref=e157]:
+                - generic [ref=e158]: 🇲🇦
+                - text: Univers marocain
+          - generic [ref=e159]:
+            - paragraph [ref=e160]:
+              - img [ref=e161]
+              - text: Anvers
+            - heading "Coffrets cadeaux iftar" [level=3] [ref=e164]
+            - paragraph [ref=e165]: Bayt al-Iftar Gifting
+            - generic [ref=e166]:
+              - paragraph [ref=e167]: €58
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e168]:
+                - img [ref=e169]
+                - text: Retrait
+            - generic [ref=e171]:
+              - text: Voir l'annonce
+              - img [ref=e172]
+        - 'link "Hand-Printed Silk Scarves Produit {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers oriental Bruxelles Foulards en soie imprimés à la main Layla Couture Modest €120 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Retrait Voir l''annonce" [ref=e174] [cursor=pointer]':
+          - /url: /listings/demo-modest-silk-scarves/
+          - generic [ref=e175]:
+            - img "Hand-Printed Silk Scarves" [ref=e176]
+            - generic [ref=e177]: Produit
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e179]:
+              - generic [ref=e180]: ✧
+              - text: Univers oriental
+          - generic [ref=e181]:
+            - paragraph [ref=e182]:
+              - img [ref=e183]
+              - text: Bruxelles
+            - heading "Foulards en soie imprimés à la main" [level=3] [ref=e186]
+            - paragraph [ref=e187]: Layla Couture Modest
+            - generic [ref=e188]:
+              - paragraph [ref=e189]: €120
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e190]:
+                - img [ref=e191]
+                - text: Retrait
+            - generic [ref=e193]:
+              - text: Voir l'annonce
+              - img [ref=e194]
+        - 'link "Walima Abaya Collection Produit {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers oriental Univers marocain Bruxelles Collection d''abayas walima Layla Couture Modest €900 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Retrait Voir l''annonce" [ref=e196] [cursor=pointer]':
+          - /url: /listings/demo-walima-abaya-collection/
+          - generic [ref=e197]:
+            - img "Walima Abaya Collection" [ref=e198]
+            - generic [ref=e199]: Produit
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e200]:
+              - generic [ref=e201]:
+                - generic [ref=e202]: ✧
+                - text: Univers oriental
+              - generic [ref=e203]:
+                - generic [ref=e204]: 🇲🇦
+                - text: Univers marocain
+          - generic [ref=e205]:
+            - paragraph [ref=e206]:
+              - img [ref=e207]
+              - text: Bruxelles
+            - heading "Collection d'abayas walima" [level=3] [ref=e210]
+            - paragraph [ref=e211]: Layla Couture Modest
+            - generic [ref=e212]:
+              - paragraph [ref=e213]: €900
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e214]:
+                - img [ref=e215]
+                - text: Retrait
+            - generic [ref=e217]:
+              - text: Voir l'annonce
+              - img [ref=e218]
+        - 'link "Eid Dessert Table Produit {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers oriental Univers tunisien Anvers Table de desserts Eid Dar al-Walima Catering €180 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e220] [cursor=pointer]':
+          - /url: /listings/demo-eid-dessert-table/
+          - generic [ref=e221]:
+            - img "Eid Dessert Table" [ref=e222]
+            - generic [ref=e223]: Produit
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e224]:
+              - generic [ref=e225]:
+                - generic [ref=e226]: ✧
+                - text: Univers oriental
+              - generic [ref=e227]:
+                - generic [ref=e228]: 🇹🇳
+                - text: Univers tunisien
+          - generic [ref=e229]:
+            - paragraph [ref=e230]:
+              - img [ref=e231]
+              - text: Anvers
+            - heading "Table de desserts Eid" [level=3] [ref=e234]
+            - paragraph [ref=e235]: Dar al-Walima Catering
+            - generic [ref=e236]:
+              - paragraph [ref=e237]: €180
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e238]:
+                - img [ref=e239]
+                - text: Sur place
+            - generic [ref=e241]:
+              - text: Voir l'annonce
+              - img [ref=e242]
+    - generic [ref=e244]:
+      - generic [ref=e245]:
+        - generic [ref=e246]:
+          - generic [ref=e247]: Book a professional
+          - heading "Services to book" [level=2] [ref=e248]
+        - link "All services" [ref=e249] [cursor=pointer]:
+          - /url: /search/?universe=marocain&type=service
+      - generic [ref=e250]:
+        - 'link "Nikah Day Photography Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Anvers Photographie du jour du nikah Nour Wedding Photography €2400 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e251] [cursor=pointer]':
+          - /url: /listings/demo-nikah-day-photography/
+          - generic [ref=e252]:
+            - img "Nikah Day Photography" [ref=e253]
+            - generic [ref=e254]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+          - generic [ref=e255]:
+            - paragraph [ref=e256]:
+              - img [ref=e257]
+              - text: Anvers
+            - heading "Photographie du jour du nikah" [level=3] [ref=e260]
+            - paragraph [ref=e261]: Nour Wedding Photography
+            - generic [ref=e262]:
+              - paragraph [ref=e263]: €2400
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e264]:
+                - img [ref=e265]
+                - text: Sur place
+            - generic [ref=e267]:
+              - text: Voir l'annonce
+              - img [ref=e268]
+        - 'link "Eid Party Henna Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers oriental Anvers Henné de fête de l''Eid Zahra Henna Atelier €350 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e270] [cursor=pointer]':
+          - /url: /listings/demo-eid-party-henna/
+          - generic [ref=e271]:
+            - img "Eid Party Henna" [ref=e272]
+            - generic [ref=e273]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e275]:
+              - generic [ref=e276]: ✧
+              - text: Univers oriental
+          - generic [ref=e277]:
+            - paragraph [ref=e278]:
+              - img [ref=e279]
+              - text: Anvers
+            - heading "Henné de fête de l'Eid" [level=3] [ref=e282]
+            - paragraph [ref=e283]: Zahra Henna Atelier
+            - generic [ref=e284]:
+              - paragraph [ref=e285]: €350
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e286]:
+                - img [ref=e287]
+                - text: Sur place
+            - generic [ref=e289]:
+              - text: Voir l'annonce
+              - img [ref=e290]
+        - 'link "Bridal Henna Session Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers marocain Univers oriental Anvers Séance de henné de mariée Zahra Henna Atelier €220 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e292] [cursor=pointer]':
+          - /url: /listings/demo-bridal-henna-session/
+          - generic [ref=e293]:
+            - img "Bridal Henna Session" [ref=e294]
+            - generic [ref=e295]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e296]:
+              - generic [ref=e297]:
+                - generic [ref=e298]: 🇲🇦
+                - text: Univers marocain
+              - generic [ref=e299]:
+                - generic [ref=e300]: ✧
+                - text: Univers oriental
+          - generic [ref=e301]:
+            - paragraph [ref=e302]:
+              - img [ref=e303]
+              - text: Anvers
+            - heading "Séance de henné de mariée" [level=3] [ref=e306]
+            - paragraph [ref=e307]: Zahra Henna Atelier
+            - generic [ref=e308]:
+              - paragraph [ref=e309]: €220
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e310]:
+                - img [ref=e311]
+                - text: Sur place
+            - generic [ref=e313]:
+              - text: Voir l'annonce
+              - img [ref=e314]
+        - 'link "Signature Walima Catering Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers marocain Univers oriental Anvers Traiteur walima signature Dar al-Walima Catering €45 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e316] [cursor=pointer]':
+          - /url: /listings/demo-walima-signature/
+          - generic [ref=e317]:
+            - img "Signature Walima Catering" [ref=e318]
+            - generic [ref=e319]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e320]:
+              - generic [ref=e321]:
+                - generic [ref=e322]: 🇲🇦
+                - text: Univers marocain
+              - generic [ref=e323]:
+                - generic [ref=e324]: ✧
+                - text: Univers oriental
+          - generic [ref=e325]:
+            - paragraph [ref=e326]:
+              - img [ref=e327]
+              - text: Anvers
+            - heading "Traiteur walima signature" [level=3] [ref=e330]
+            - paragraph [ref=e331]: Dar al-Walima Catering
+            - generic [ref=e332]:
+              - paragraph [ref=e333]: €45
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e334]:
+                - img [ref=e335]
+                - text: Sur place
+            - generic [ref=e337]:
+              - text: Voir l'annonce
+              - img [ref=e338]
+        - 'link "Bridal Henna Artistry image 1 Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Bridal Henna Artistry Henna Atelier Noor £250 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e340] [cursor=pointer]':
+          - /url: /listings/qa-bridal-henna/
+          - generic [ref=e341]:
+            - img "Bridal Henna Artistry image 1" [ref=e342]
+            - generic [ref=e343]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+          - generic [ref=e344]:
+            - heading "Bridal Henna Artistry" [level=3] [ref=e345]
+            - paragraph [ref=e346]: Henna Atelier Noor
+            - generic [ref=e347]:
+              - paragraph [ref=e348]: £250
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e349]:
+                - img [ref=e350]
+                - text: Sur place
+            - generic [ref=e352]:
+              - text: Voir l'annonce
+              - img [ref=e353]
+        - 'link "Signature Walima Catering image 1 Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Signature Walima Catering Dar al-Walima Catering £1250 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e355] [cursor=pointer]':
+          - /url: /listings/qa-walima-premium/
+          - generic [ref=e356]:
+            - img "Signature Walima Catering image 1" [ref=e357]
+            - generic [ref=e358]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+          - generic [ref=e359]:
+            - heading "Signature Walima Catering" [level=3] [ref=e360]
+            - paragraph [ref=e361]: Dar al-Walima Catering
+            - generic [ref=e362]:
+              - paragraph [ref=e363]: £1250
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e364]:
+                - img [ref=e365]
+                - text: Sur place
+            - generic [ref=e367]:
+              - text: Voir l'annonce
+              - img [ref=e368]
+    - generic [ref=e371]:
+      - generic [ref=e372]:
+        - generic [ref=e373]:
+          - generic [ref=e374]: Près de chez vous
+          - heading "Populaire en Belgique" [level=2] [ref=e375]
+        - link "Explorer le marché belge" [ref=e376] [cursor=pointer]:
+          - /url: /belgique/
+      - generic [ref=e377]:
+        - 'link "Ramadan Family Hamper Produit {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers marocain Univers oriental Anvers Panier familial Ramadan Bayt al-Iftar Gifting €95 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Retrait Voir l''annonce" [ref=e378] [cursor=pointer]':
+          - /url: /listings/demo-ramadan-family-hamper/
+          - generic [ref=e379]:
+            - img "Ramadan Family Hamper" [ref=e380]
+            - generic [ref=e381]: Produit
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e382]:
+              - generic [ref=e383]:
+                - generic [ref=e384]: 🇲🇦
+                - text: Univers marocain
+              - generic [ref=e385]:
+                - generic [ref=e386]: ✧
+                - text: Univers oriental
+          - generic [ref=e387]:
+            - paragraph [ref=e388]:
+              - img [ref=e389]
+              - text: Anvers
+            - heading "Panier familial Ramadan" [level=3] [ref=e392]
+            - paragraph [ref=e393]: Bayt al-Iftar Gifting
+            - generic [ref=e394]:
+              - paragraph [ref=e395]: €95
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e396]:
+                - img [ref=e397]
+                - text: Retrait
+            - generic [ref=e399]:
+              - text: Voir l'annonce
+              - img [ref=e400]
+        - 'link "Curated Iftar Gift Boxes Produit {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers oriental Univers marocain Anvers Coffrets cadeaux iftar Bayt al-Iftar Gifting €58 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Retrait Voir l''annonce" [ref=e402] [cursor=pointer]':
+          - /url: /listings/demo-iftar-gift-boxes/
+          - generic [ref=e403]:
+            - img "Curated Iftar Gift Boxes" [ref=e404]
+            - generic [ref=e405]: Produit
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e406]:
+              - generic [ref=e407]:
+                - generic [ref=e408]: ✧
+                - text: Univers oriental
+              - generic [ref=e409]:
+                - generic [ref=e410]: 🇲🇦
+                - text: Univers marocain
+          - generic [ref=e411]:
+            - paragraph [ref=e412]:
+              - img [ref=e413]
+              - text: Anvers
+            - heading "Coffrets cadeaux iftar" [level=3] [ref=e416]
+            - paragraph [ref=e417]: Bayt al-Iftar Gifting
+            - generic [ref=e418]:
+              - paragraph [ref=e419]: €58
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e420]:
+                - img [ref=e421]
+                - text: Retrait
+            - generic [ref=e423]:
+              - text: Voir l'annonce
+              - img [ref=e424]
+        - 'link "Nikah Day Photography Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Anvers Photographie du jour du nikah Nour Wedding Photography €2400 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e426] [cursor=pointer]':
+          - /url: /listings/demo-nikah-day-photography/
+          - generic [ref=e427]:
+            - img "Nikah Day Photography" [ref=e428]
+            - generic [ref=e429]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+          - generic [ref=e430]:
+            - paragraph [ref=e431]:
+              - img [ref=e432]
+              - text: Anvers
+            - heading "Photographie du jour du nikah" [level=3] [ref=e435]
+            - paragraph [ref=e436]: Nour Wedding Photography
+            - generic [ref=e437]:
+              - paragraph [ref=e438]: €2400
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e439]:
+                - img [ref=e440]
+                - text: Sur place
+            - generic [ref=e442]:
+              - text: Voir l'annonce
+              - img [ref=e443]
+        - 'link "Hand-Printed Silk Scarves Produit {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers oriental Bruxelles Foulards en soie imprimés à la main Layla Couture Modest €120 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Retrait Voir l''annonce" [ref=e445] [cursor=pointer]':
+          - /url: /listings/demo-modest-silk-scarves/
+          - generic [ref=e446]:
+            - img "Hand-Printed Silk Scarves" [ref=e447]
+            - generic [ref=e448]: Produit
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e450]:
+              - generic [ref=e451]: ✧
+              - text: Univers oriental
+          - generic [ref=e452]:
+            - paragraph [ref=e453]:
+              - img [ref=e454]
+              - text: Bruxelles
+            - heading "Foulards en soie imprimés à la main" [level=3] [ref=e457]
+            - paragraph [ref=e458]: Layla Couture Modest
+            - generic [ref=e459]:
+              - paragraph [ref=e460]: €120
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e461]:
+                - img [ref=e462]
+                - text: Retrait
+            - generic [ref=e464]:
+              - text: Voir l'annonce
+              - img [ref=e465]
+        - 'link "Walima Abaya Collection Produit {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers oriental Univers marocain Bruxelles Collection d''abayas walima Layla Couture Modest €900 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Retrait Voir l''annonce" [ref=e467] [cursor=pointer]':
+          - /url: /listings/demo-walima-abaya-collection/
+          - generic [ref=e468]:
+            - img "Walima Abaya Collection" [ref=e469]
+            - generic [ref=e470]: Produit
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e471]:
+              - generic [ref=e472]:
+                - generic [ref=e473]: ✧
+                - text: Univers oriental
+              - generic [ref=e474]:
+                - generic [ref=e475]: 🇲🇦
+                - text: Univers marocain
+          - generic [ref=e476]:
+            - paragraph [ref=e477]:
+              - img [ref=e478]
+              - text: Bruxelles
+            - heading "Collection d'abayas walima" [level=3] [ref=e481]
+            - paragraph [ref=e482]: Layla Couture Modest
+            - generic [ref=e483]:
+              - paragraph [ref=e484]: €900
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e485]:
+                - img [ref=e486]
+                - text: Retrait
+            - generic [ref=e488]:
+              - text: Voir l'annonce
+              - img [ref=e489]
+        - 'link "Eid Party Henna Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers oriental Anvers Henné de fête de l''Eid Zahra Henna Atelier €350 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e491] [cursor=pointer]':
+          - /url: /listings/demo-eid-party-henna/
+          - generic [ref=e492]:
+            - img "Eid Party Henna" [ref=e493]
+            - generic [ref=e494]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e496]:
+              - generic [ref=e497]: ✧
+              - text: Univers oriental
+          - generic [ref=e498]:
+            - paragraph [ref=e499]:
+              - img [ref=e500]
+              - text: Anvers
+            - heading "Henné de fête de l'Eid" [level=3] [ref=e503]
+            - paragraph [ref=e504]: Zahra Henna Atelier
+            - generic [ref=e505]:
+              - paragraph [ref=e506]: €350
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e507]:
+                - img [ref=e508]
+                - text: Sur place
+            - generic [ref=e510]:
+              - text: Voir l'annonce
+              - img [ref=e511]
+    - generic [ref=e513]:
+      - generic [ref=e514]:
+        - generic [ref=e515]: Continuez à explorer
+        - heading "Les autres univers" [level=2] [ref=e516]
+      - generic:
+        - link "Univers algérien Couscous, gâteaux algériens, robes traditionnelles, accueil familial — trouvez des prestataires qui font honneur à l'hospitalité algérienne.":
+          - /url: /univers/algerien/
+          - generic [ref=e517] [cursor=pointer]:
+            - generic [ref=e518]: 🇩🇿
+            - heading "Univers algérien" [level=3] [ref=e519]
+            - paragraph: Couscous, gâteaux algériens, robes traditionnelles, accueil familial — trouvez des prestataires qui font honneur à l'hospitalité algérienne.
+        - link "Univers tunisien Pâtisseries, baklava, cadeaux et décor inspirés de la Tunisie — des prestataires attachés au savoir-faire tunisien.":
+          - /url: /univers/tunisien/
+          - generic [ref=e520] [cursor=pointer]:
+            - generic [ref=e521]: 🇹🇳
+            - heading "Univers tunisien" [level=3] [ref=e522]
+            - paragraph: Pâtisseries, baklava, cadeaux et décor inspirés de la Tunisie — des prestataires attachés au savoir-faire tunisien.
+        - link "Univers oriental Épices, dattes, tenues khaleeji, parfums oud et coffrets cérémoniels — l'Orient pour vos événements les plus importants.":
+          - /url: /univers/oriental/
+          - generic [ref=e523] [cursor=pointer]:
+            - generic [ref=e524]: ✧
+            - heading "Univers oriental" [level=3] [ref=e525]
+            - paragraph: Épices, dattes, tenues khaleeji, parfums oud et coffrets cérémoniels — l'Orient pour vos événements les plus importants.
+  - contentinfo [ref=e526]:
+    - generic [ref=e527]:
+      - generic [ref=e528]:
+        - generic [ref=e529]:
+          - generic [ref=e530]:
+            - img [ref=e532]
+            - generic [ref=e534]: Souk
+          - paragraph [ref=e535]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e536]:
+          - heading "Découvrir" [level=3] [ref=e537]
+          - list [ref=e538]:
+            - listitem [ref=e539]:
+              - link "Événements" [ref=e540] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e541]:
+              - link "Catégories" [ref=e542] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e543]:
+          - heading "Pour les prestataires" [level=3] [ref=e544]
+          - list [ref=e545]:
+            - listitem [ref=e546]:
+              - link "Devenir prestataire" [ref=e547] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e548]:
+        - paragraph [ref=e549]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e550]: Construit avec soin pour la famille, la foi et la communauté.

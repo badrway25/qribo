@@ -1,0 +1,123 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Parcourir les événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégorie" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Près de chez vous" [ref=e13] [cursor=pointer]:
+            - /url: /belgique/
+            - img [ref=e14]
+            - text: Près de chez vous
+        - search [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]: Rechercher
+            - searchbox "Rechercher" [ref=e20]
+            - img [ref=e21]
+        - generic [ref=e24]:
+          - button "fr" [ref=e26] [cursor=pointer]:
+            - img [ref=e27]
+            - generic [ref=e30]: fr
+            - img [ref=e31]
+          - link "Service sur place" [ref=e34] [cursor=pointer]:
+            - /url: /dashboard/onboarding/
+          - link "Connexion" [ref=e35] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e36] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e37]:
+    - navigation "Breadcrumb" [ref=e39]:
+      - list [ref=e40]:
+        - listitem [ref=e41]:
+          - link "Événements" [ref=e42] [cursor=pointer]:
+            - /url: /events/
+        - listitem [ref=e43]:
+          - img [ref=e44]
+        - listitem [ref=e46]: Table de desserts Eid
+    - generic [ref=e48]:
+      - generic [ref=e50]:
+        - generic [ref=e51]:
+          - group "1 / 2" [ref=e52]:
+            - img "Eid Dessert Table" [ref=e53]
+          - group "2 / 2" [ref=e54]:
+            - img "Eid Dessert Table" [ref=e55]
+        - button "Previous slide" [ref=e56] [cursor=pointer]: prev
+        - button "Next slide" [ref=e57] [cursor=pointer]: next
+        - generic [ref=e58]:
+          - button "Go to slide 1" [ref=e59] [cursor=pointer]
+          - button "Go to slide 2" [ref=e60] [cursor=pointer]
+      - generic [ref=e61]:
+        - generic [ref=e62]: Produit
+        - heading "Table de desserts Eid" [level=1] [ref=e63]
+        - paragraph [ref=e64]:
+          - text: par
+          - link "Dar al-Walima Catering" [ref=e65] [cursor=pointer]:
+            - /url: /providers/demo-dar-al-walima/
+        - generic [ref=e66]:
+          - img [ref=e67]
+          - text: Prestataire vérifié
+        - generic [ref=e69]:
+          - link "Aïd el-Fitr" [ref=e70] [cursor=pointer]:
+            - /url: /events/eid-al-fitr/
+          - link "Sucreries et desserts" [ref=e71] [cursor=pointer]:
+            - /url: /categories/sweets-and-desserts/
+        - generic [ref=e72]:
+          - generic [ref=e74]:
+            - paragraph [ref=e75]: À partir de
+            - paragraph [ref=e76]: €180
+          - link "Voir le prestataire" [ref=e77] [cursor=pointer]:
+            - /url: /providers/demo-dar-al-walima/
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - img [ref=e81]
+            - generic [ref=e84]:
+              - heading "Demander un devis" [level=2] [ref=e85]
+              - paragraph [ref=e86]: Envoyez une demande structurée — date, nombre d'invités, budget — et recevez une estimation sur mesure.
+          - link "Connectez-vous pour demander un devis" [ref=e87] [cursor=pointer]:
+            - /url: /accounts/login/?next=/listings/demo-eid-dessert-table/quote/
+        - generic [ref=e88]:
+          - heading "Ou envoyez simplement une question" [level=2] [ref=e89]
+          - paragraph [ref=e90]: Plus rapide — mais le prestataire pourra avoir besoin de détails complémentaires.
+          - link "Connectez-vous pour envoyer une demande" [ref=e91] [cursor=pointer]:
+            - /url: /accounts/login/?next=/listings/demo-eid-dessert-table/
+    - generic [ref=e92]:
+      - heading "À propos de cette annonce" [level=2] [ref=e93]
+      - paragraph [ref=e95]: Une table de desserts soignée pour les matins d'Eid. Baklava, knefa, truffes aux dattes, mini basbousa et un sirop signature safran-rose.
+    - generic [ref=e96]:
+      - heading "Avis sur cette annonce" [level=2] [ref=e99]
+      - generic [ref=e101]:
+        - img [ref=e103]
+        - heading "Pas encore d'avis sur cette annonce" [level=3] [ref=e105]
+        - paragraph [ref=e106]: Soyez le premier à partager votre expérience avec ce prestataire.
+  - contentinfo [ref=e107]:
+    - generic [ref=e108]:
+      - generic [ref=e109]:
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - img [ref=e113]
+            - generic [ref=e115]: Souk
+          - paragraph [ref=e116]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e117]:
+          - heading "Découvrir" [level=3] [ref=e118]
+          - list [ref=e119]:
+            - listitem [ref=e120]:
+              - link "Événements" [ref=e121] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e122]:
+              - link "Catégories" [ref=e123] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e124]:
+          - heading "Pour les prestataires" [level=3] [ref=e125]
+          - list [ref=e126]:
+            - listitem [ref=e127]:
+              - link "Devenir prestataire" [ref=e128] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e129]:
+        - paragraph [ref=e130]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e131]: Construit avec soin pour la famille, la foi et la communauté.

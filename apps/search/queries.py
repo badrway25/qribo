@@ -40,6 +40,7 @@ class SearchParams:
     types: list[str] = field(default_factory=list)
     city_slugs: list[str] = field(default_factory=list)
     country: str = ""
+    universe_slugs: list[str] = field(default_factory=list)
 
     @property
     def has_facets(self) -> bool:
@@ -49,6 +50,7 @@ class SearchParams:
             or self.types
             or self.city_slugs
             or self.country
+            or self.universe_slugs
         )
 
     @property
@@ -137,5 +139,15 @@ def search_listings(params: SearchParams) -> QuerySet[Listing]:
         )
     if params.country:
         qs = qs.filter(provider__country=params.country)
+    if params.universe_slugs:
+        # Match either the explicit Listing.universes CSV or the
+        # provider's universes CSV. Keeps legacy untagged listings
+        # surfaceable via the provider's tagging.
+        u_q = Q()
+        for slug in params.universe_slugs:
+            u_q |= Q(universes__icontains=slug) | Q(
+                provider__universes__icontains=slug
+            )
+        qs = qs.filter(u_q)
 
     return qs.order_by(*ordering).distinct()

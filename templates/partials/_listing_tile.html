@@ -2,6 +2,9 @@
 {% comment %}
   Tile for a published listing. Mirrors _event_tile.html shape and motion.
   Expects: listing (Listing). Optional: show_provider (bool, default True).
+  M10.5: enriched with universe chip (top-right), city label (above title)
+  and product/service + delivery-mode chips (under price) so a buyer can
+  scan locality + cultural fit + fulfilment in one glance.
 {% endcomment %}
 <a href="{{ listing.get_absolute_url }}"
    class="tile card group relative overflow-hidden flex flex-col h-full">
@@ -25,9 +28,32 @@
     {# Subtle bottom gradient so the chip always has contrast over bright photos. #}
     <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink-900/25 to-transparent pointer-events-none"></div>
     <span class="absolute top-3 left-3 chip chip-accent shadow-soft">{{ listing.get_listing_type_display }}</span>
+    {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so
+       a buyer scanning the feed immediately sees cultural fit. #}
+    {% with ulabels=listing.universe_labels %}
+      {% if ulabels %}
+        <div class="absolute top-3 right-3 flex gap-1">
+          {% for slug, label, chip in ulabels|slice:":2" %}
+            <span class="inline-flex items-center gap-1 pl-1.5 pr-2 py-1 rounded-full bg-sand-50/90 text-ink-800 ring-1 ring-inset ring-ink-900/10 shadow-soft text-[11px] font-semibold tracking-tight">
+              <span aria-hidden="true" class="text-xs leading-none">{{ chip }}</span>
+              {{ label }}
+            </span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
   </div>
   <div class="flex-1 flex flex-col p-5 lg:p-6">
-    <h3 class="font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors line-clamp-2">
+    {# M10.5 — city above title so locality reads before the headline. #}
+    {% with area=listing.provider.primary_service_area %}
+      {% if area %}
+        <p class="text-xs font-semibold uppercase tracking-widest text-ink-400 inline-flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {{ area.localised_name }}
+        </p>
+      {% endif %}
+    {% endwith %}
+    <h3 class="mt-1 font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors line-clamp-2">
       {{ listing.title }}
     </h3>
     {% if show_provider|default_if_none:True %}
@@ -40,9 +66,18 @@
       {% else %}
         <p class="text-sm text-ink-400">{% trans "Contact for quote" %}</p>
       {% endif %}
-      {% if listing.provider.country %}
-        <span class="text-xs text-ink-400 uppercase tracking-widest">{{ listing.provider.get_country_display }}</span>
-      {% endif %}
+      {# M10.5 — delivery/pickup/on-site at the price line (first match only,
+         keeps the row calm). #}
+      {% with offers=listing.provider.service_offers %}
+        {% if offers %}
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-ink-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            {{ offers.0 }}
+          </span>
+        {% elif listing.provider.country %}
+          <span class="text-xs text-ink-400 uppercase tracking-widest">{{ listing.provider.get_country_display }}</span>
+        {% endif %}
+      {% endwith %}
     </div>
     <span class="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">
       {% trans "View listing" %}

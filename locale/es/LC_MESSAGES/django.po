@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 12:05+0200\n"
+"POT-Creation-Date: 2026-04-15 12:57+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -227,6 +227,30 @@ msgid ""
 "Direct shortcuts to the most-searched categories — tap, scroll, decide."
 msgstr ""
 "Atajos directos a las categorías más buscadas — toca, desplaza, decide."
+
+msgid "Browse by city"
+msgstr "Buscar por ciudad"
+
+msgid "Wherever you're based in Belgium."
+msgstr "Estés donde estés en Bélgica."
+
+msgid ""
+"Tap a city to see providers who cover it — from Brussels and Antwerp to "
+"Liège, Ghent and Charleroi."
+msgstr ""
+"Toca una ciudad para ver proveedores que la cubren — de Bruselas a Amberes, "
+"Lieja, Gante y Charleroi."
+
+msgid "Popular near you"
+msgstr "Popular cerca de ti"
+
+msgid "Fresh picks around Brussels."
+msgstr "Selección del momento en Bruselas."
+
+msgid "A fast peek at what buyers in Brussels are browsing this week."
+msgstr ""
+"Un vistazo rápido a lo que los compradores en Bruselas están explorando esta"
+" semana."
 
 msgid "Moroccan world"
 msgstr "Universo marroquí"
@@ -713,6 +737,14 @@ msgid "type"
 msgstr ""
 
 msgid "state"
+msgstr ""
+
+msgid "universes"
+msgstr "Universo"
+
+msgid ""
+"Comma-separated universe slugs (e.g. 'marocain,oriental'). Leave blank when "
+"the listing is universe-agnostic."
 msgstr ""
 
 msgid "price amount"
@@ -1219,6 +1251,11 @@ msgid "offers pickup"
 msgstr ""
 
 msgid "offers delivery"
+msgstr ""
+
+msgid ""
+"Comma-separated universe slugs (e.g. 'marocain,oriental'). Leave blank when "
+"the business is universe-agnostic."
 msgstr ""
 
 msgid "opening hours"
@@ -1883,6 +1920,9 @@ msgstr "Ver todas las categorías"
 msgid "Universe"
 msgstr "Universo"
 
+msgid "See all in Belgium"
+msgstr "Popular en Bélgica"
+
 msgid "For providers"
 msgstr "Para proveedores"
 
@@ -2319,9 +2359,6 @@ msgid_plural "%(counter)s published listings"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Browse by city"
-msgstr "Buscar por ciudad"
-
 msgid "Where do you need a provider?"
 msgstr "¿Dónde necesitas un proveedor?"
 
@@ -2369,9 +2406,29 @@ msgstr "Categorías seleccionadas"
 msgid "Popular events for this universe"
 msgstr "Eventos destacados de este universo"
 
-#, python-format
-msgid "Featured in the %(label)s"
-msgstr ""
+msgid "Close to home"
+msgstr "Cerca de ti"
+
+msgid "Where do you need it?"
+msgstr "¿Dónde necesitas un proveedor?"
+
+msgid "Shop now"
+msgstr "Compra ahora"
+
+msgid "Products to buy"
+msgstr "Productos para comprar"
+
+msgid "All products"
+msgstr "Todos los productos"
+
+msgid "Book a professional"
+msgstr "Reserva un profesional"
+
+msgid "Services to book"
+msgstr "Servicios para reservar"
+
+msgid "All services"
+msgstr "Todos los servicios"
 
 msgid "Universe coming to life"
 msgstr "Universo en construcción"
@@ -2382,9 +2439,6 @@ msgid ""
 msgstr ""
 "Nuestros primeros proveedores de este universo están preparando sus "
 "anuncios. Únete como proveedor para estar entre los primeros aquí."
-
-msgid "Close to home"
-msgstr "Cerca de ti"
 
 msgid "Popular in Belgium"
 msgstr "Popular en Bélgica"

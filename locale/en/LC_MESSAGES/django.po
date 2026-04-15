@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 12:05+0200\n"
+"POT-Creation-Date: 2026-04-15 12:57+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -213,6 +213,26 @@ msgstr ""
 
 msgid ""
 "Direct shortcuts to the most-searched categories — tap, scroll, decide."
+msgstr ""
+
+msgid "Browse by city"
+msgstr ""
+
+msgid "Wherever you're based in Belgium."
+msgstr ""
+
+msgid ""
+"Tap a city to see providers who cover it — from Brussels and Antwerp to "
+"Liège, Ghent and Charleroi."
+msgstr ""
+
+msgid "Popular near you"
+msgstr ""
+
+msgid "Fresh picks around Brussels."
+msgstr ""
+
+msgid "A fast peek at what buyers in Brussels are browsing this week."
 msgstr ""
 
 msgid "Moroccan world"
@@ -692,6 +712,14 @@ msgstr ""
 msgid "state"
 msgstr ""
 
+msgid "universes"
+msgstr ""
+
+msgid ""
+"Comma-separated universe slugs (e.g. 'marocain,oriental'). Leave blank when "
+"the listing is universe-agnostic."
+msgstr ""
+
 msgid "price amount"
 msgstr ""
 
@@ -1165,6 +1193,11 @@ msgid "offers pickup"
 msgstr ""
 
 msgid "offers delivery"
+msgstr ""
+
+msgid ""
+"Comma-separated universe slugs (e.g. 'marocain,oriental'). Leave blank when "
+"the business is universe-agnostic."
 msgstr ""
 
 msgid "opening hours"
@@ -1817,6 +1850,9 @@ msgstr ""
 msgid "Universe"
 msgstr ""
 
+msgid "See all in Belgium"
+msgstr ""
+
 msgid "For providers"
 msgstr ""
 
@@ -2235,9 +2271,6 @@ msgid_plural "%(counter)s published listings"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Browse by city"
-msgstr ""
-
 msgid "Where do you need a provider?"
 msgstr ""
 
@@ -2282,8 +2315,28 @@ msgstr ""
 msgid "Popular events for this universe"
 msgstr ""
 
-#, python-format
-msgid "Featured in the %(label)s"
+msgid "Close to home"
+msgstr ""
+
+msgid "Where do you need it?"
+msgstr ""
+
+msgid "Shop now"
+msgstr ""
+
+msgid "Products to buy"
+msgstr ""
+
+msgid "All products"
+msgstr ""
+
+msgid "Book a professional"
+msgstr ""
+
+msgid "Services to book"
+msgstr ""
+
+msgid "All services"
 msgstr ""
 
 msgid "Universe coming to life"
@@ -2292,9 +2345,6 @@ msgstr ""
 msgid ""
 "Our first providers for this universe are preparing their listings. Join as "
 "a provider to be among the first to appear here."
-msgstr ""
-
-msgid "Close to home"
 msgstr ""
 
 msgid "Popular in Belgium"

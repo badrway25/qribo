@@ -81,6 +81,7 @@ PROVIDERS: list[dict] = [
         "women_only_service": False,
         "event_slugs": ["wedding", "walima", "ramadan", "iftar", "eid-al-fitr"],
         "category_slugs": ["food-and-catering", "sweets-and-desserts", "full-catering"],
+        "universes": "marocain,oriental",
     },
     {
         "slug": "demo-zahra-henna",
@@ -114,6 +115,7 @@ PROVIDERS: list[dict] = [
         "women_only_service": True,
         "event_slugs": ["wedding", "henna-night-wedding", "eid-al-fitr", "eid-al-adha"],
         "category_slugs": ["beauty-and-adornment"],
+        "universes": "marocain,oriental",
     },
     {
         "slug": "demo-layla-couture",
@@ -139,6 +141,7 @@ PROVIDERS: list[dict] = [
         "offers_delivery": True,
         "event_slugs": ["wedding", "walima", "engagement", "eid-al-fitr"],
         "category_slugs": ["clothing-and-attire"],
+        "universes": "oriental,marocain",
     },
     {
         "slug": "demo-nour-photography",
@@ -164,6 +167,7 @@ PROVIDERS: list[dict] = [
         "offers_delivery": False,
         "event_slugs": ["wedding", "nikah", "walima", "engagement"],
         "category_slugs": ["events-and-entertainment"],
+        "universes": "",
     },
     {
         "slug": "demo-bayt-al-iftar",
@@ -189,6 +193,7 @@ PROVIDERS: list[dict] = [
         "offers_delivery": True,
         "event_slugs": ["ramadan", "iftar", "eid-al-fitr", "eid-al-adha"],
         "category_slugs": ["gifts-and-keepsakes"],
+        "universes": "oriental,marocain",
     },
 ]
 
@@ -225,6 +230,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/food/mezze.jpg",
         "event_slugs": ["wedding", "walima"],
         "category_slugs": ["full-catering"],
+        "universes": "marocain,oriental",
     },
     {
         "provider_slug": "demo-dar-al-walima",
@@ -253,6 +259,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/food/eid-dates.jpg",
         "event_slugs": ["eid-al-fitr"],
         "category_slugs": ["sweets-and-desserts"],
+        "universes": "oriental,tunisien",
     },
     # Zahra Henna
     {
@@ -279,6 +286,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/beauty/henna-hands.jpg",
         "event_slugs": ["henna-night-wedding"],
         "category_slugs": ["beauty-and-adornment"],
+        "universes": "marocain,oriental",
     },
     {
         "provider_slug": "demo-zahra-henna",
@@ -301,6 +309,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/hero/celebration.jpg",
         "event_slugs": ["eid-al-fitr"],
         "category_slugs": ["beauty-and-adornment"],
+        "universes": "oriental",
     },
     # Layla Couture
     {
@@ -325,6 +334,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/clothing/rack.jpg",
         "event_slugs": ["walima"],
         "category_slugs": ["clothing-and-attire"],
+        "universes": "oriental,marocain",
     },
     {
         "provider_slug": "demo-layla-couture",
@@ -347,6 +357,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/clothing/rack.jpg",
         "event_slugs": ["eid-al-fitr"],
         "category_slugs": ["clothing-and-attire"],
+        "universes": "oriental",
     },
     # Nour Photography
     {
@@ -371,6 +382,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/weddings/bouquet.jpg",
         "event_slugs": ["nikah", "walima"],
         "category_slugs": ["events-and-entertainment"],
+        "universes": "",
     },
     {
         "provider_slug": "demo-nour-photography",
@@ -394,6 +406,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/family/outdoor.jpg",
         "event_slugs": ["engagement"],
         "category_slugs": ["events-and-entertainment"],
+        "universes": "",
     },
     # Bayt al-Iftar
     {
@@ -418,6 +431,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/ramadan/sunset.jpg",
         "event_slugs": ["ramadan", "iftar"],
         "category_slugs": ["gifts-and-keepsakes"],
+        "universes": "oriental,marocain",
     },
     {
         "provider_slug": "demo-bayt-al-iftar",
@@ -441,6 +455,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/food/plated.jpg",
         "event_slugs": ["ramadan", "suhoor"],
         "category_slugs": ["gifts-and-keepsakes"],
+        "universes": "marocain,oriental",
     },
 ]
 
@@ -514,6 +529,8 @@ class Command(BaseCommand):
                     "minimum_notice_days": spec.get("minimum_notice_days") or None,
                     "typical_response_hours": spec.get("typical_response_hours") or None,
                     "women_only_service": spec.get("women_only_service", False),
+                    # M10.5 — explicit universe tagging.
+                    "universes": spec.get("universes", ""),
                     "verification_state": ProviderProfile.VerificationState.APPROVED,
                     "onboarding_step": ProviderProfile.ONBOARDING_COMPLETE,
                 },
@@ -556,6 +573,8 @@ class Command(BaseCommand):
                     "listing_type": spec["listing_type"],
                     "price_amount": spec.get("price_amount"),
                     "currency_code": spec.get("currency_code", "EUR"),
+                    # M10.5 — explicit universe tagging.
+                    "universes": spec.get("universes", ""),
                     # Start as draft; publishing happens after images are attached.
                     "state": Listing.State.DRAFT,
                 },

@@ -191,16 +191,24 @@ def universe_hub(request, slug: str):
         .prefetch_related("images", "categories", "events")
     )
 
-    # The universe is a *union* match: any curated category OR event OR a
-    # title keyword should surface. Keywords stay as a small OR-chain of
-    # ``icontains`` so SQLite doesn't choke.
+    # M10.5 — prefer the explicit tag when the listing/provider carries
+    # one. The curated-taxonomy + title-keyword heuristic stays as a
+    # fallback so legacy listings without a universe tag still surface on
+    # their cultural hub.
+    explicit_q = Q(universes__icontains=universe.slug) | Q(
+        provider__universes__icontains=universe.slug
+    )
     taxonomy_q = Q(categories__slug__in=universe.category_slugs) | Q(
         events__slug__in=universe.event_slugs
     )
     keyword_q = Q()
     for kw in universe.keywords:
         keyword_q |= Q(title_en__icontains=kw) | Q(title_fr__icontains=kw)
-    listings_qs = base_listings.filter(taxonomy_q | keyword_q).distinct().order_by("-updated_at")
+    listings_qs = (
+        base_listings.filter(explicit_q | taxonomy_q | keyword_q)
+        .distinct()
+        .order_by("-updated_at")
+    )
     listings = list(listings_qs[:12])
 
     # Belgium slice — stays silent when empty so the page doesn't carry
@@ -211,14 +219,35 @@ def universe_hub(request, slug: str):
 
     siblings = [u for u in all_universes() if u.slug != universe.slug]
 
+    # Belgium city chips — tap into the hub with a city pre-applied.
+    belgium_cities = list(
+        ServiceArea.objects.filter(
+            country="be",
+            is_active=True,
+            kind=ServiceArea.Kind.CITY,
+            slug__in=["brussels", "antwerp", "ghent", "liege", "charleroi", "bruges"],
+        )
+    )
+
+    # M10.5 — split the featured grid into products vs services so the
+    # marketplace feel is clearer. Each group caps at 6 to keep the page tight.
+    products = [l for l in listings if l.listing_type == Listing.Type.PRODUCT][:6]
+    services = [l for l in listings if l.listing_type == Listing.Type.SERVICE][:6]
+    # Hybrids fall into the services column by default — they're the
+    # rarer case and grouping them with products reads oddly.
+    services += [l for l in listings if l.listing_type == Listing.Type.HYBRID][:6]
+
     ctx = {
         "universe": universe,
         "categories": categories,
         "events": events,
         "listings": listings,
+        "products": products,
+        "services": services,
         "listing_count": listings_qs.count(),
         "be_listings": be_listings,
         "siblings": siblings,
+        "belgium_cities": belgium_cities,
     }
     return render(request, "markets/universe.html", ctx)
 

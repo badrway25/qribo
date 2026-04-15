@@ -28,7 +28,7 @@ def facet_toggle_url(request, key: str, value: str) -> str:
     if country:
         params.append(("country", country))
 
-    for facet in ("event", "category", "type", "city"):
+    for facet in ("event", "category", "type", "city", "universe"):
         for v in request.GET.getlist(facet):
             if facet == key and v == value:
                 # Drop this exact value — that's the "off" toggle.
@@ -58,7 +58,7 @@ def page_url(request, page_number) -> str:
     country = request.GET.get("country")
     if country:
         params.append(("country", country))
-    for facet in ("event", "category", "type", "city"):
+    for facet in ("event", "category", "type", "city", "universe"):
         for v in request.GET.getlist(facet):
             params.append((facet, v))
     params.append(("page", str(page_number)))

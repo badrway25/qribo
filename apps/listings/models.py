@@ -82,6 +82,23 @@ class Listing(TimeStampedModel):
         _("state"), max_length=16, choices=State.choices, default=State.DRAFT
     )
 
+    # M10.5 — explicit universe tagging (comma-separated registry slugs,
+    # e.g. "marocain,oriental"). The in-code registry in
+    # ``apps/markets/universes.py`` stays the source of truth for the
+    # universe *set*; this field opts a listing into 0+ of them. Kept as a
+    # CharField rather than a M2M because the universe count is fixed at 4
+    # and we want a cheap ``icontains`` filter on SQLite.
+    universes = models.CharField(
+        _("universes"),
+        max_length=120,
+        blank=True,
+        default="",
+        help_text=_(
+            "Comma-separated universe slugs (e.g. 'marocain,oriental'). "
+            "Leave blank when the listing is universe-agnostic."
+        ),
+    )
+
     price_amount = models.DecimalField(
         _("price amount"),
         max_digits=10,
@@ -156,6 +173,29 @@ class Listing(TimeStampedModel):
     def cover_image_url(self) -> str | None:
         img = self.cover_image
         return img.image.url if img else None
+
+    # -- Universe tagging (M10.5) -------------------------------------------
+    @property
+    def universe_slugs(self) -> list[str]:
+        """Registry slugs this listing is tagged with (stable order)."""
+        if not self.universes:
+            return []
+        return [s.strip() for s in self.universes.split(",") if s.strip()]
+
+    def has_universe(self, slug: str) -> bool:
+        return slug in self.universe_slugs
+
+    @property
+    def universe_labels(self) -> list[tuple[str, str, str]]:
+        """[(slug, label, chip)] for each tagged universe — template-ready."""
+        from apps.markets.universes import resolve as resolve_universe
+
+        out: list[tuple[str, str, str]] = []
+        for slug in self.universe_slugs:
+            u = resolve_universe(slug)
+            if u is not None:
+                out.append((u.slug, str(u.label), u.country_chip))
+        return out
 
     # -- Pricing helpers ----------------------------------------------------
     @property

@@ -296,6 +296,21 @@ class ProviderProfile(TimeStampedModel):
     offers_pickup = models.BooleanField(_("offers pickup"), default=False)
     offers_delivery = models.BooleanField(_("offers delivery"), default=False)
 
+    # M10.5 — explicit cultural universe tagging for the provider. Same
+    # CSV-of-registry-slugs shape as ``Listing.universes``; kept on the
+    # provider too so a buyer browsing a universe hub can also see "100%
+    # Moroccan" stamps on the provider card even for un-tagged listings.
+    universes = models.CharField(
+        _("universes"),
+        max_length=120,
+        blank=True,
+        default="",
+        help_text=_(
+            "Comma-separated universe slugs (e.g. 'marocain,oriental'). "
+            "Leave blank when the business is universe-agnostic."
+        ),
+    )
+
     # -- M8.7 Practical service info ---------------------------------------
     # All optional. Surfaced on the public provider page and dashboard so
     # customers know what to expect before they reach out — opening hours,
@@ -437,6 +452,32 @@ class ProviderProfile(TimeStampedModel):
         if self.offers_delivery:
             out.append(str(_("Delivery")))
         return out
+
+    # -- Universe tagging (M10.5) ------------------------------------------
+    @property
+    def universe_slugs(self) -> list[str]:
+        if not self.universes:
+            return []
+        return [s.strip() for s in self.universes.split(",") if s.strip()]
+
+    def has_universe(self, slug: str) -> bool:
+        return slug in self.universe_slugs
+
+    @property
+    def universe_labels(self) -> list[tuple[str, str, str]]:
+        from apps.markets.universes import resolve as resolve_universe
+
+        out: list[tuple[str, str, str]] = []
+        for slug in self.universe_slugs:
+            u = resolve_universe(slug)
+            if u is not None:
+                out.append((u.slug, str(u.label), u.country_chip))
+        return out
+
+    @property
+    def primary_service_area(self):
+        """First active service area — a reasonable "where are they?" signal."""
+        return self.service_areas.filter(is_active=True).order_by("kind", "name").first()
 
     # -- M8.7 practical-info helpers ---------------------------------------
     @property

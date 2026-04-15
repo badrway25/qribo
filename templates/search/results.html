@@ -40,6 +40,8 @@
     {% for slug in params.event_slugs %}<input type="hidden" name="event" value="{{ slug }}" />{% endfor %}
     {% for slug in params.category_slugs %}<input type="hidden" name="category" value="{{ slug }}" />{% endfor %}
     {% for t in params.types %}<input type="hidden" name="type" value="{{ t }}" />{% endfor %}
+    {% for slug in params.city_slugs %}<input type="hidden" name="city" value="{{ slug }}" />{% endfor %}
+    {% for slug in params.universe_slugs %}<input type="hidden" name="universe" value="{{ slug }}" />{% endfor %}
     <div class="flex gap-2">
       <input type="search" name="q" value="{{ query_for_form }}" class="input flex-1"
              placeholder="{% trans 'Search providers, listings, events…' %}"
@@ -47,6 +49,34 @@
       <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
     </div>
   </form>
+
+  {# M10.5 — quick-filter strips: universes + Belgium cities one-tap away. #}
+  <div class="mt-8 space-y-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs uppercase tracking-widest text-ink-400 me-1">{% trans "Universe" %}</span>
+      {% for u in universes_for_chips %}
+        <a href="{% facet_toggle_url request 'universe' u.slug %}"
+           class="inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-sm font-medium ring-1 ring-inset transition-colors
+                  {% if u.slug in selected.universes %}bg-primary-700 text-sand-50 ring-primary-700{% else %}bg-sand-50 text-ink-800 ring-ink-200 hover:bg-primary-50 hover:text-primary-700 hover:ring-primary-200{% endif %}">
+          <span aria-hidden="true">{{ u.country_chip }}</span>
+          <span>{{ u.label }}</span>
+        </a>
+      {% endfor %}
+    </div>
+    {% if belgium_city_chips %}
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs uppercase tracking-widest text-ink-400 me-1">{% trans "Near you" %}</span>
+        {% for city in belgium_city_chips %}
+          <a href="{% facet_toggle_url request 'city' city.slug %}"
+             class="inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-sm font-medium ring-1 ring-inset transition-colors
+                    {% if city.slug in selected.cities %}bg-accent-500 text-ink-900 ring-accent-500{% else %}bg-sand-50 text-ink-800 ring-ink-200 hover:bg-accent-50 hover:text-accent-800 hover:ring-accent-200{% endif %}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            {{ city.localised_name }}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
 </section>
 
 <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
