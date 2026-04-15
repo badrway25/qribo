@@ -195,6 +195,30 @@ class QuoteRequest(TimeStampedModel):
         _("status"), max_length=16, choices=Status.choices, default=Status.NEW
     )
 
+    # -- M9 provider response payload --------------------------------------
+    # Filled when the provider responds to the quote request from the
+    # in-product inbox. Empty until then.
+    class ResponseType(models.TextChoices):
+        ESTIMATE = "estimate", _("Sent an estimate")
+        ASK_MORE = "ask_more", _("Asked for more details")
+        DECLINE = "decline", _("Declined politely")
+
+    response_message = models.TextField(_("response message"), max_length=3000, blank=True)
+    response_type = models.CharField(
+        _("response type"),
+        max_length=16,
+        choices=ResponseType.choices,
+        blank=True,
+        help_text=_("What kind of reply the provider sent — surfaced to the customer."),
+    )
+    responded_at = models.DateTimeField(_("responded at"), null=True, blank=True)
+    follow_up_date = models.DateField(
+        _("follow-up date"),
+        null=True,
+        blank=True,
+        help_text=_("Optional — when the provider plans to follow up."),
+    )
+
     class Meta:
         verbose_name = _("quote request")
         verbose_name_plural = _("quote requests")
@@ -278,3 +302,40 @@ class QuoteRequest(TimeStampedModel):
         if save:
             self.save(update_fields=["status", "updated_at"])
         return True
+
+    # -- M9 in-product response --------------------------------------------
+    def mark_viewed(self, *, save: bool = True) -> bool:
+        """Move from NEW to VIEWED. No-op if not in NEW."""
+        if self.status != self.Status.NEW:
+            return False
+        return self.transition_to(self.Status.VIEWED, save=save)
+
+    def record_response(
+        self,
+        *,
+        message: str,
+        response_type: str,
+        follow_up_date=None,
+    ) -> None:
+        """Save the provider's response and advance the lifecycle to RESPONDED.
+
+        Idempotent in the sense that re-calling overwrites the previous
+        response message; the lifecycle flips RESPONDED only once. We don't
+        re-validate the transition path because RESPONDED is reachable from
+        every active state (NEW, VIEWED).
+        """
+        from django.utils import timezone
+        self.response_message = (message or "").strip()
+        self.response_type = response_type or self.ResponseType.ESTIMATE
+        self.follow_up_date = follow_up_date
+        self.responded_at = timezone.now()
+        if self.status in {self.Status.NEW, self.Status.VIEWED}:
+            self.status = self.Status.RESPONDED
+        self.save(update_fields=[
+            "response_message", "response_type", "follow_up_date",
+            "responded_at", "status", "updated_at",
+        ])
+
+    @property
+    def is_responded(self) -> bool:
+        return self.status in {self.Status.RESPONDED, self.Status.CLOSED} and bool(self.responded_at)

@@ -169,15 +169,22 @@
                 </div>
               </li>
             {% endif %}
-            {% if profile.response_time_label %}
-              <li class="flex items-start gap-3">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mt-0.5 shrink-0 text-primary-700"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <div class="min-w-0">
-                  <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Response time" %}</p>
-                  <p class="text-ink-900">{{ profile.response_time_label }}</p>
-                </div>
-              </li>
-            {% endif %}
+            {% with response=profile.effective_response_summary %}
+              {% if response %}
+                <li class="flex items-start gap-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mt-0.5 shrink-0 text-primary-700"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <div class="min-w-0">
+                    <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Response time" %}</p>
+                    <p class="text-ink-900">{{ response.label }}</p>
+                    {% if response.source == 'computed' %}
+                      <p class="text-xs text-ink-500 mt-0.5">{% blocktrans count n=response.sample %}Based on {{ n }} reply{% plural %}Based on {{ n }} replies{% endblocktrans %}</p>
+                    {% else %}
+                      <p class="text-xs text-ink-500 mt-0.5">{% trans "Self-reported" %}</p>
+                    {% endif %}
+                  </div>
+                </li>
+              {% endif %}
+            {% endwith %}
             {% if profile.women_only_service %}
               <li class="flex items-start gap-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="mt-0.5 shrink-0 text-primary-700"><circle cx="12" cy="9" r="5"/><line x1="12" y1="14" x2="12" y2="22"/><line x1="9" y1="19" x2="15" y2="19"/></svg>

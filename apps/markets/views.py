@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 from django.utils.translation import gettext_lazy as _
 
 from apps.listings.models import Listing
+from apps.markets.universes import all_universes, resolve as resolve_universe
 from apps.providers.models import Country, ProviderProfile, ServiceArea
 from apps.taxonomy.models import Category, Event
 
@@ -156,3 +158,73 @@ def _resolve_country_from_slug(slug: str) -> str:
     # France and Italy resolve but their landing pages currently render an
     # empty-state until their markets are opened.
     return code
+
+
+# ---------------------------------------------------------------------------
+# M10 — Cultural universe hubs (``/univers/<slug>/``).
+#
+# A universe is a curated cultural lens (Moroccan, Algerian, Tunisian,
+# Oriental). Each hub composes existing taxonomy rows + a keyword boost
+# filter into a discovery page; no new DB model is needed — the registry
+# in ``apps/markets/universes.py`` is the source of truth.
+# ---------------------------------------------------------------------------
+def universe_hub(request, slug: str):
+    universe = resolve_universe(slug)
+    if universe is None:
+        raise Http404("Unknown universe.")
+
+    categories = _ordered_by_slug(
+        Category.objects.filter(slug__in=universe.category_slugs, is_active=True),
+        universe.category_slugs,
+    )
+    events = _ordered_by_slug(
+        Event.objects.filter(slug__in=universe.event_slugs, is_active=True),
+        universe.event_slugs,
+    )
+
+    base_listings = (
+        Listing.objects.filter(
+            state=Listing.State.PUBLISHED,
+            provider__verification_state=ProviderProfile.VerificationState.APPROVED,
+        )
+        .select_related("provider")
+        .prefetch_related("images", "categories", "events")
+    )
+
+    # The universe is a *union* match: any curated category OR event OR a
+    # title keyword should surface. Keywords stay as a small OR-chain of
+    # ``icontains`` so SQLite doesn't choke.
+    taxonomy_q = Q(categories__slug__in=universe.category_slugs) | Q(
+        events__slug__in=universe.event_slugs
+    )
+    keyword_q = Q()
+    for kw in universe.keywords:
+        keyword_q |= Q(title_en__icontains=kw) | Q(title_fr__icontains=kw)
+    listings_qs = base_listings.filter(taxonomy_q | keyword_q).distinct().order_by("-updated_at")
+    listings = list(listings_qs[:12])
+
+    # Belgium slice — stays silent when empty so the page doesn't carry
+    # weight for markets we haven't opened yet.
+    be_listings = list(
+        listings_qs.filter(provider__country="be")[:6]
+    )
+
+    siblings = [u for u in all_universes() if u.slug != universe.slug]
+
+    ctx = {
+        "universe": universe,
+        "categories": categories,
+        "events": events,
+        "listings": listings,
+        "listing_count": listings_qs.count(),
+        "be_listings": be_listings,
+        "siblings": siblings,
+    }
+    return render(request, "markets/universe.html", ctx)
+
+
+def _ordered_by_slug(qs, slugs: tuple[str, ...]) -> list:
+    """Preserve the editorial ordering declared in the registry rather than
+    the DB default (alpha by ``name_en``)."""
+    by_slug = {row.slug: row for row in qs}
+    return [by_slug[s] for s in slugs if s in by_slug]

@@ -1,0 +1,86 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher" [ref=e16]
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "fr" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: fr
+            - img [ref=e27]
+          - link "Connexion" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - img [ref=e35]
+      - generic [ref=e38]:
+        - navigation "Breadcrumb" [ref=e39]:
+          - list [ref=e40]:
+            - listitem [ref=e41]:
+              - link "Événements" [ref=e42] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e43]:
+              - img [ref=e44]
+            - listitem [ref=e46]: Hajj et Omra
+        - generic [ref=e47]:
+          - generic [ref=e48]: Famille d'événements
+          - heading "Hajj et Omra" [level=1] [ref=e49]
+    - generic [ref=e50]:
+      - heading "Événements spécifiques de cette famille" [level=2] [ref=e52]
+      - list [ref=e53]:
+        - listitem [ref=e54]:
+          - link "Préparation du Hajj" [ref=e55] [cursor=pointer]:
+            - /url: /events/hajj-preparation/
+        - listitem [ref=e56]:
+          - link "Préparation de la Omra" [ref=e57] [cursor=pointer]:
+            - /url: /events/umrah-preparation/
+        - listitem [ref=e58]:
+          - link "Célébration du retour" [ref=e59] [cursor=pointer]:
+            - /url: /events/homecoming-celebration/
+    - generic [ref=e60]:
+      - heading "Prestataires et annonces" [level=2] [ref=e62]
+      - generic [ref=e64]:
+        - img [ref=e66]
+        - heading "Des annonces arrivent." [level=3] [ref=e68]
+        - paragraph [ref=e69]: Les prestataires commenceront bientôt à publier pour cet événement. En attendant, explorez les événements ou catégories proches.
+  - contentinfo [ref=e70]:
+    - generic [ref=e71]:
+      - generic [ref=e72]:
+        - generic [ref=e73]:
+          - generic [ref=e74]:
+            - img [ref=e76]
+            - generic [ref=e78]: Souk
+          - paragraph [ref=e79]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e80]:
+          - heading "Découvrir" [level=3] [ref=e81]
+          - list [ref=e82]:
+            - listitem [ref=e83]:
+              - link "Événements" [ref=e84] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e85]:
+              - link "Catégories" [ref=e86] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e87]:
+          - heading "Pour les prestataires" [level=3] [ref=e88]
+          - list [ref=e89]:
+            - listitem [ref=e90]:
+              - link "Devenir prestataire" [ref=e91] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e92]:
+        - paragraph [ref=e93]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e94]: Construit avec soin pour la famille, la foi et la communauté.

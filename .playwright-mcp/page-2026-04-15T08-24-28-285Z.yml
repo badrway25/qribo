@@ -1,0 +1,109 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher" [ref=e16]
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "fr" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: fr
+            - img [ref=e27]
+          - link "Connexion" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e32]:
+    - navigation "Breadcrumb" [ref=e34]:
+      - list [ref=e35]:
+        - listitem [ref=e36]:
+          - link "Événements" [ref=e37] [cursor=pointer]:
+            - /url: /events/
+        - listitem [ref=e38]:
+          - img [ref=e39]
+        - listitem [ref=e41]: Séance de henné de mariée
+    - generic [ref=e43]:
+      - generic [ref=e45]:
+        - img [ref=e46]
+        - img "Bridal Henna Session" [ref=e48]
+      - generic [ref=e49]:
+        - generic [ref=e50]: Service
+        - heading "Séance de henné de mariée" [level=1] [ref=e51]
+        - paragraph [ref=e52]:
+          - text: par
+          - link "Zahra Henna Atelier" [ref=e53] [cursor=pointer]:
+            - /url: /providers/demo-zahra-henna/
+        - generic [ref=e54]:
+          - img [ref=e55]
+          - text: Prestataire vérifié
+        - generic [ref=e57]:
+          - link "Soirée du henné (Mariage)" [ref=e58] [cursor=pointer]:
+            - /url: /events/henna-night-wedding/
+          - link "Beauté et parure" [ref=e59] [cursor=pointer]:
+            - /url: /categories/beauty-and-adornment/
+        - generic [ref=e60]:
+          - generic [ref=e62]:
+            - paragraph [ref=e63]: À partir de
+            - paragraph [ref=e64]: €220
+          - link "Voir le prestataire" [ref=e65] [cursor=pointer]:
+            - /url: /providers/demo-zahra-henna/
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - img [ref=e69]
+            - generic [ref=e72]:
+              - heading "Demander un devis" [level=2] [ref=e73]
+              - paragraph [ref=e74]: Envoyez une demande structurée — date, nombre d'invités, budget — et recevez une estimation sur mesure.
+          - link "Connectez-vous pour demander un devis" [ref=e75] [cursor=pointer]:
+            - /url: /accounts/login/?next=/listings/demo-bridal-henna-session/quote/
+        - generic [ref=e76]:
+          - heading "Ou envoyez simplement une question" [level=2] [ref=e77]
+          - paragraph [ref=e78]: Plus rapide — mais le prestataire pourra avoir besoin de détails complémentaires.
+          - link "Connectez-vous pour envoyer une demande" [ref=e79] [cursor=pointer]:
+            - /url: /accounts/login/?next=/listings/demo-bridal-henna-session/
+    - generic [ref=e80]:
+      - heading "À propos de cette annonce" [level=2] [ref=e81]
+      - paragraph [ref=e83]: Trois heures de henné de mariée à domicile ou sur le lieu du mariage. Esquisse préalable, motifs mains + avant-bras + pieds, kit de soin citron-sucre inclus.
+    - generic [ref=e84]:
+      - heading "Avis sur cette annonce" [level=2] [ref=e87]
+      - generic [ref=e89]:
+        - img [ref=e91]
+        - heading "Pas encore d'avis sur cette annonce" [level=3] [ref=e93]
+        - paragraph [ref=e94]: Soyez le premier à partager votre expérience avec ce prestataire.
+  - contentinfo [ref=e95]:
+    - generic [ref=e96]:
+      - generic [ref=e97]:
+        - generic [ref=e98]:
+          - generic [ref=e99]:
+            - img [ref=e101]
+            - generic [ref=e103]: Souk
+          - paragraph [ref=e104]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e105]:
+          - heading "Découvrir" [level=3] [ref=e106]
+          - list [ref=e107]:
+            - listitem [ref=e108]:
+              - link "Événements" [ref=e109] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e110]:
+              - link "Catégories" [ref=e111] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e112]:
+          - heading "Pour les prestataires" [level=3] [ref=e113]
+          - list [ref=e114]:
+            - listitem [ref=e115]:
+              - link "Devenir prestataire" [ref=e116] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e117]:
+        - paragraph [ref=e118]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e119]: Construit avec soin pour la famille, la foi et la communauté.

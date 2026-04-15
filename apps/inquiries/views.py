@@ -15,7 +15,7 @@ from django.views.generic import ListView
 
 from apps.listings.models import Listing
 
-from .forms import InquiryForm, QuoteRequestForm
+from .forms import InquiryForm, QuoteRequestForm, QuoteRequestResponseForm
 from .models import Inquiry, QuoteRequest
 
 
@@ -236,6 +236,62 @@ class ProviderQuoteInboxView(LoginRequiredMixin, ListView):
             .select_related("customer", "listing", "event", "category")
             .order_by("-created_at")
         )
+
+
+class QuoteRequestRespondView(LoginRequiredMixin, View):
+    """M9 — provider opens a quote request, sees the brief, and replies.
+
+    GET marks the row VIEWED (auto-advance from NEW), then renders the
+    detail + response form. POST validates the form and calls
+    ``record_response`` which advances the lifecycle to RESPONDED and
+    fires the customer-notification signal.
+
+    Owner-scoped at the queryset layer: a provider can only act on their
+    own quote requests.
+    """
+
+    template_name = "inquiries/provider_quote_respond.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated and getattr(
+            request.user, "provider_profile", None
+        ) is None:
+            return redirect("providers:onboarding")
+        return super().dispatch(request, *args, **kwargs)
+
+    def _get_quote(self, request, pk: int) -> QuoteRequest:
+        return get_object_or_404(
+            QuoteRequest.objects.select_related("customer", "listing", "event", "category", "provider")
+            .filter(provider=request.user.provider_profile),
+            pk=pk,
+        )
+
+    def get(self, request, pk: int):
+        qr = self._get_quote(request, pk)
+        # Auto-mark VIEWED on first open. Idempotent — no-op if not in NEW.
+        qr.mark_viewed()
+        form = QuoteRequestResponseForm(instance=qr)
+        return render(request, self.template_name, {"qr": qr, "form": form})
+
+    def post(self, request, pk: int):
+        qr = self._get_quote(request, pk)
+        form = QuoteRequestResponseForm(request.POST, instance=qr)
+        if not form.is_valid():
+            return render(request, self.template_name, {"qr": qr, "form": form})
+        qr.record_response(
+            message=form.cleaned_data["response_message"],
+            response_type=form.cleaned_data["response_type"],
+            follow_up_date=form.cleaned_data.get("follow_up_date"),
+        )
+        # Lazy import to avoid signals.py import-cycle gotchas.
+        from .signals import email_customer_on_quote_response
+        email_customer_on_quote_response(qr)
+        messages.success(
+            request,
+            _("Reply sent — %(name)s has been notified by email.")
+            % {"name": qr.customer_name or qr.customer.email},
+        )
+        return redirect("inquiries:provider_quote_inbox")
 
 
 class QuoteRequestTransitionView(LoginRequiredMixin, View):

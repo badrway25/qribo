@@ -9,27 +9,41 @@
     {% with cover=listing.cover_image %}
       {% if cover %}
         <img src="{{ cover.image.url }}" alt="{{ cover.alt_text|default:listing.title }}" loading="lazy"
-             class="absolute inset-0 w-full h-full object-cover" />
+             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
       {% else %}
-        <img src="{% static 'img/placeholders/tile-sand.svg' %}" alt="" aria-hidden="true" loading="lazy"
-             class="absolute inset-0 w-full h-full object-cover" />
+        {# M9.1: when no provider upload is present, fall through to topic imagery #}
+        {# based on the listing's primary category/event — keeps the grid from #}
+        {# looking patchy when a listing is published without a cover. #}
+        {% load imagery %}
+        {% with primary_cat=listing.categories.first primary_ev=listing.events.first %}
+          <img src="{% if primary_cat %}{% topic_image primary_cat.slug %}{% elif primary_ev %}{% topic_image primary_ev.slug %}{% else %}{% static 'img/placeholders/tile-sand.svg' %}{% endif %}"
+               alt="" aria-hidden="true" loading="lazy"
+               class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        {% endwith %}
       {% endif %}
     {% endwith %}
-    <span class="absolute top-3 left-3 chip chip-accent">{{ listing.get_listing_type_display }}</span>
+    {# Subtle bottom gradient so the chip always has contrast over bright photos. #}
+    <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink-900/25 to-transparent pointer-events-none"></div>
+    <span class="absolute top-3 left-3 chip chip-accent shadow-soft">{{ listing.get_listing_type_display }}</span>
   </div>
   <div class="flex-1 flex flex-col p-5 lg:p-6">
-    <h3 class="font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors">
+    <h3 class="font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors line-clamp-2">
       {{ listing.title }}
     </h3>
     {% if show_provider|default_if_none:True %}
       <p class="mt-1 text-sm text-ink-500 truncate">{{ listing.provider.business_name }}</p>
     {% endif %}
-    {% if listing.has_price %}
-      {# bdi isolates the LTR price from surrounding Arabic/RTL provider text. #}
-      <p class="mt-2 text-sm font-semibold text-ink-900"><bdi>{{ listing.display_price }}</bdi></p>
-    {% else %}
-      <p class="mt-2 text-sm text-ink-400">{% trans "Contact for quote" %}</p>
-    {% endif %}
+    <div class="mt-3 flex items-center justify-between gap-2">
+      {% if listing.has_price %}
+        {# bdi isolates the LTR price from surrounding Arabic/RTL provider text. #}
+        <p class="font-display text-base font-semibold text-ink-900 tabular-nums"><bdi>{{ listing.display_price }}</bdi></p>
+      {% else %}
+        <p class="text-sm text-ink-400">{% trans "Contact for quote" %}</p>
+      {% endif %}
+      {% if listing.provider.country %}
+        <span class="text-xs text-ink-400 uppercase tracking-widest">{{ listing.provider.get_country_display }}</span>
+      {% endif %}
+    </div>
     <span class="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">
       {% trans "View listing" %}
       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>

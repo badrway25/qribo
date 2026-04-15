@@ -1,0 +1,393 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "By event" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "By category" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Près de chez vous" [ref=e13] [cursor=pointer]:
+            - /url: /belgique/
+            - img [ref=e14]
+            - text: Près de chez vous
+        - search [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]: Rechercher
+            - searchbox "Rechercher" [ref=e20]
+            - img [ref=e21]
+        - generic [ref=e24]:
+          - button "fr" [ref=e26] [cursor=pointer]:
+            - img [ref=e27]
+            - generic [ref=e30]: fr
+            - img [ref=e31]
+          - link "Offer a service" [ref=e34] [cursor=pointer]:
+            - /url: /dashboard/onboarding/
+          - link "Connexion" [ref=e35] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e36] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e37]:
+    - generic [ref=e38]:
+      - img [ref=e40]
+      - generic [ref=e43]:
+        - navigation "Breadcrumb" [ref=e44]:
+          - list [ref=e45]:
+            - listitem [ref=e46]:
+              - link "Accueil" [ref=e47] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e48]:
+              - img [ref=e49]
+            - listitem [ref=e51]: Moroccan universe
+        - generic [ref=e52]:
+          - generic [ref=e53]: 🇲🇦
+          - text: Moroccan universe
+        - heading "L'univers marocain — du thé à la menthe à la walima." [level=1] [ref=e54]
+        - paragraph [ref=e55]: Pâtisseries marocaines, traiteurs, caftans, henné et décor inspirés du Maroc — choisis chez des prestataires qui vivent la tradition.
+        - generic [ref=e56]:
+          - generic [ref=e57]:
+            - img [ref=e58]
+            - text: 11 curated listings
+          - generic [ref=e63]:
+            - img [ref=e64]
+            - text: Manually vetted providers
+    - paragraph [ref=e67]: La table marocaine parle par le thé à la menthe, les épices chaleureuses et de fins fils d'or. Notre univers marocain réunit pâtissiers, traiteurs, stylistes de caftans, artistes du henné et décorateurs qui perpétuent cet héritage — choisis pour que votre prochaine célébration soit authentique, pas générique.
+    - generic [ref=e68]:
+      - generic [ref=e70]:
+        - generic [ref=e71]: What to explore
+        - heading "Curated categories" [level=2] [ref=e72]
+      - generic [ref=e73]:
+        - link "Sucreries et desserts" [ref=e74] [cursor=pointer]:
+          - /url: /categories/sweets-and-desserts/
+        - link "Traiteur complet" [ref=e75] [cursor=pointer]:
+          - /url: /categories/full-catering/
+        - link "Vêtements et tenues" [ref=e76] [cursor=pointer]:
+          - /url: /categories/clothing-and-attire/
+        - link "Beauté et parure" [ref=e77] [cursor=pointer]:
+          - /url: /categories/beauty-and-adornment/
+        - link "Maison et décoration" [ref=e78] [cursor=pointer]:
+          - /url: /categories/home-and-decor/
+        - link "Cadeaux et souvenirs" [ref=e79] [cursor=pointer]:
+          - /url: /categories/gifts-and-keepsakes/
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - generic [ref=e82]: Des moments qui comptent
+        - heading "Événements phares de cet univers" [level=2] [ref=e83]
+      - generic [ref=e84]:
+        - link "Mariage" [ref=e85] [cursor=pointer]:
+          - /url: /events/wedding/
+        - link "Walima" [ref=e86] [cursor=pointer]:
+          - /url: /events/walima/
+        - link "Nikah" [ref=e87] [cursor=pointer]:
+          - /url: /events/nikah/
+        - link "Aïd el-Fitr" [ref=e88] [cursor=pointer]:
+          - /url: /events/eid-al-fitr/
+        - link "Ramadan" [ref=e89] [cursor=pointer]:
+          - /url: /events/ramadan/
+    - generic [ref=e90]:
+      - generic [ref=e91]:
+        - generic [ref=e92]:
+          - generic [ref=e93]: Fraîchement sorti de la communauté
+          - heading "Featured in the Moroccan universe" [level=2] [ref=e94]
+        - link "Tout voir" [ref=e95] [cursor=pointer]:
+          - /url: /search/?q=marocain
+      - generic [ref=e96]:
+        - link "Ramadan Family Hamper Produit Panier familial Ramadan Bayt al-Iftar Gifting €95 Belgique Voir l'annonce" [ref=e97] [cursor=pointer]:
+          - /url: /listings/demo-ramadan-family-hamper/
+          - generic [ref=e98]:
+            - img "Ramadan Family Hamper" [ref=e99]
+            - generic [ref=e100]: Produit
+          - generic [ref=e101]:
+            - heading "Panier familial Ramadan" [level=3] [ref=e102]
+            - paragraph [ref=e103]: Bayt al-Iftar Gifting
+            - generic [ref=e104]:
+              - paragraph [ref=e105]: €95
+              - generic [ref=e106]: Belgique
+            - generic [ref=e107]:
+              - text: Voir l'annonce
+              - img [ref=e108]
+        - link "Curated Iftar Gift Boxes Produit Coffrets cadeaux iftar Bayt al-Iftar Gifting €58 Belgique Voir l'annonce" [ref=e110] [cursor=pointer]:
+          - /url: /listings/demo-iftar-gift-boxes/
+          - generic [ref=e111]:
+            - img "Curated Iftar Gift Boxes" [ref=e112]
+            - generic [ref=e113]: Produit
+          - generic [ref=e114]:
+            - heading "Coffrets cadeaux iftar" [level=3] [ref=e115]
+            - paragraph [ref=e116]: Bayt al-Iftar Gifting
+            - generic [ref=e117]:
+              - paragraph [ref=e118]: €58
+              - generic [ref=e119]: Belgique
+            - generic [ref=e120]:
+              - text: Voir l'annonce
+              - img [ref=e121]
+        - link "Nikah Day Photography Service Photographie du jour du nikah Nour Wedding Photography €2400 Belgique Voir l'annonce" [ref=e123] [cursor=pointer]:
+          - /url: /listings/demo-nikah-day-photography/
+          - generic [ref=e124]:
+            - img "Nikah Day Photography" [ref=e125]
+            - generic [ref=e126]: Service
+          - generic [ref=e127]:
+            - heading "Photographie du jour du nikah" [level=3] [ref=e128]
+            - paragraph [ref=e129]: Nour Wedding Photography
+            - generic [ref=e130]:
+              - paragraph [ref=e131]: €2400
+              - generic [ref=e132]: Belgique
+            - generic [ref=e133]:
+              - text: Voir l'annonce
+              - img [ref=e134]
+        - link "Hand-Printed Silk Scarves Produit Foulards en soie imprimés à la main Layla Couture Modest €120 Belgique Voir l'annonce" [ref=e136] [cursor=pointer]:
+          - /url: /listings/demo-modest-silk-scarves/
+          - generic [ref=e137]:
+            - img "Hand-Printed Silk Scarves" [ref=e138]
+            - generic [ref=e139]: Produit
+          - generic [ref=e140]:
+            - heading "Foulards en soie imprimés à la main" [level=3] [ref=e141]
+            - paragraph [ref=e142]: Layla Couture Modest
+            - generic [ref=e143]:
+              - paragraph [ref=e144]: €120
+              - generic [ref=e145]: Belgique
+            - generic [ref=e146]:
+              - text: Voir l'annonce
+              - img [ref=e147]
+        - link "Walima Abaya Collection Produit Collection d'abayas walima Layla Couture Modest €900 Belgique Voir l'annonce" [ref=e149] [cursor=pointer]:
+          - /url: /listings/demo-walima-abaya-collection/
+          - generic [ref=e150]:
+            - img "Walima Abaya Collection" [ref=e151]
+            - generic [ref=e152]: Produit
+          - generic [ref=e153]:
+            - heading "Collection d'abayas walima" [level=3] [ref=e154]
+            - paragraph [ref=e155]: Layla Couture Modest
+            - generic [ref=e156]:
+              - paragraph [ref=e157]: €900
+              - generic [ref=e158]: Belgique
+            - generic [ref=e159]:
+              - text: Voir l'annonce
+              - img [ref=e160]
+        - link "Eid Party Henna Service Henné de fête de l'Eid Zahra Henna Atelier €350 Belgique Voir l'annonce" [ref=e162] [cursor=pointer]:
+          - /url: /listings/demo-eid-party-henna/
+          - generic [ref=e163]:
+            - img "Eid Party Henna" [ref=e164]
+            - generic [ref=e165]: Service
+          - generic [ref=e166]:
+            - heading "Henné de fête de l'Eid" [level=3] [ref=e167]
+            - paragraph [ref=e168]: Zahra Henna Atelier
+            - generic [ref=e169]:
+              - paragraph [ref=e170]: €350
+              - generic [ref=e171]: Belgique
+            - generic [ref=e172]:
+              - text: Voir l'annonce
+              - img [ref=e173]
+        - link "Bridal Henna Session Service Séance de henné de mariée Zahra Henna Atelier €220 Belgique Voir l'annonce" [ref=e175] [cursor=pointer]:
+          - /url: /listings/demo-bridal-henna-session/
+          - generic [ref=e176]:
+            - img "Bridal Henna Session" [ref=e177]
+            - generic [ref=e178]: Service
+          - generic [ref=e179]:
+            - heading "Séance de henné de mariée" [level=3] [ref=e180]
+            - paragraph [ref=e181]: Zahra Henna Atelier
+            - generic [ref=e182]:
+              - paragraph [ref=e183]: €220
+              - generic [ref=e184]: Belgique
+            - generic [ref=e185]:
+              - text: Voir l'annonce
+              - img [ref=e186]
+        - link "Eid Dessert Table Produit Table de desserts Eid Dar al-Walima Catering €180 Belgique Voir l'annonce" [ref=e188] [cursor=pointer]:
+          - /url: /listings/demo-eid-dessert-table/
+          - generic [ref=e189]:
+            - img "Eid Dessert Table" [ref=e190]
+            - generic [ref=e191]: Produit
+          - generic [ref=e192]:
+            - heading "Table de desserts Eid" [level=3] [ref=e193]
+            - paragraph [ref=e194]: Dar al-Walima Catering
+            - generic [ref=e195]:
+              - paragraph [ref=e196]: €180
+              - generic [ref=e197]: Belgique
+            - generic [ref=e198]:
+              - text: Voir l'annonce
+              - img [ref=e199]
+        - link "Signature Walima Catering Service Traiteur walima signature Dar al-Walima Catering €45 Belgique Voir l'annonce" [ref=e201] [cursor=pointer]:
+          - /url: /listings/demo-walima-signature/
+          - generic [ref=e202]:
+            - img "Signature Walima Catering" [ref=e203]
+            - generic [ref=e204]: Service
+          - generic [ref=e205]:
+            - heading "Traiteur walima signature" [level=3] [ref=e206]
+            - paragraph [ref=e207]: Dar al-Walima Catering
+            - generic [ref=e208]:
+              - paragraph [ref=e209]: €45
+              - generic [ref=e210]: Belgique
+            - generic [ref=e211]:
+              - text: Voir l'annonce
+              - img [ref=e212]
+        - link "Bridal Henna Artistry image 1 Service Bridal Henna Artistry Henna Atelier Noor £250 Belgique Voir l'annonce" [ref=e214] [cursor=pointer]:
+          - /url: /listings/qa-bridal-henna/
+          - generic [ref=e215]:
+            - img "Bridal Henna Artistry image 1" [ref=e216]
+            - generic [ref=e217]: Service
+          - generic [ref=e218]:
+            - heading "Bridal Henna Artistry" [level=3] [ref=e219]
+            - paragraph [ref=e220]: Henna Atelier Noor
+            - generic [ref=e221]:
+              - paragraph [ref=e222]: £250
+              - generic [ref=e223]: Belgique
+            - generic [ref=e224]:
+              - text: Voir l'annonce
+              - img [ref=e225]
+        - link "Signature Walima Catering image 1 Service Signature Walima Catering Dar al-Walima Catering £1250 Belgique Voir l'annonce" [ref=e227] [cursor=pointer]:
+          - /url: /listings/qa-walima-premium/
+          - generic [ref=e228]:
+            - img "Signature Walima Catering image 1" [ref=e229]
+            - generic [ref=e230]: Service
+          - generic [ref=e231]:
+            - heading "Signature Walima Catering" [level=3] [ref=e232]
+            - paragraph [ref=e233]: Dar al-Walima Catering
+            - generic [ref=e234]:
+              - paragraph [ref=e235]: £1250
+              - generic [ref=e236]: Belgique
+            - generic [ref=e237]:
+              - text: Voir l'annonce
+              - img [ref=e238]
+    - generic [ref=e241]:
+      - generic [ref=e242]:
+        - generic [ref=e243]:
+          - generic [ref=e244]: Close to home
+          - heading "Popular in Belgium" [level=2] [ref=e245]
+        - link "Explorer le marché belge" [ref=e246] [cursor=pointer]:
+          - /url: /belgique/
+      - generic [ref=e247]:
+        - link "Ramadan Family Hamper Produit Panier familial Ramadan Bayt al-Iftar Gifting €95 Belgique Voir l'annonce" [ref=e248] [cursor=pointer]:
+          - /url: /listings/demo-ramadan-family-hamper/
+          - generic [ref=e249]:
+            - img "Ramadan Family Hamper" [ref=e250]
+            - generic [ref=e251]: Produit
+          - generic [ref=e252]:
+            - heading "Panier familial Ramadan" [level=3] [ref=e253]
+            - paragraph [ref=e254]: Bayt al-Iftar Gifting
+            - generic [ref=e255]:
+              - paragraph [ref=e256]: €95
+              - generic [ref=e257]: Belgique
+            - generic [ref=e258]:
+              - text: Voir l'annonce
+              - img [ref=e259]
+        - link "Curated Iftar Gift Boxes Produit Coffrets cadeaux iftar Bayt al-Iftar Gifting €58 Belgique Voir l'annonce" [ref=e261] [cursor=pointer]:
+          - /url: /listings/demo-iftar-gift-boxes/
+          - generic [ref=e262]:
+            - img "Curated Iftar Gift Boxes" [ref=e263]
+            - generic [ref=e264]: Produit
+          - generic [ref=e265]:
+            - heading "Coffrets cadeaux iftar" [level=3] [ref=e266]
+            - paragraph [ref=e267]: Bayt al-Iftar Gifting
+            - generic [ref=e268]:
+              - paragraph [ref=e269]: €58
+              - generic [ref=e270]: Belgique
+            - generic [ref=e271]:
+              - text: Voir l'annonce
+              - img [ref=e272]
+        - link "Nikah Day Photography Service Photographie du jour du nikah Nour Wedding Photography €2400 Belgique Voir l'annonce" [ref=e274] [cursor=pointer]:
+          - /url: /listings/demo-nikah-day-photography/
+          - generic [ref=e275]:
+            - img "Nikah Day Photography" [ref=e276]
+            - generic [ref=e277]: Service
+          - generic [ref=e278]:
+            - heading "Photographie du jour du nikah" [level=3] [ref=e279]
+            - paragraph [ref=e280]: Nour Wedding Photography
+            - generic [ref=e281]:
+              - paragraph [ref=e282]: €2400
+              - generic [ref=e283]: Belgique
+            - generic [ref=e284]:
+              - text: Voir l'annonce
+              - img [ref=e285]
+        - link "Hand-Printed Silk Scarves Produit Foulards en soie imprimés à la main Layla Couture Modest €120 Belgique Voir l'annonce" [ref=e287] [cursor=pointer]:
+          - /url: /listings/demo-modest-silk-scarves/
+          - generic [ref=e288]:
+            - img "Hand-Printed Silk Scarves" [ref=e289]
+            - generic [ref=e290]: Produit
+          - generic [ref=e291]:
+            - heading "Foulards en soie imprimés à la main" [level=3] [ref=e292]
+            - paragraph [ref=e293]: Layla Couture Modest
+            - generic [ref=e294]:
+              - paragraph [ref=e295]: €120
+              - generic [ref=e296]: Belgique
+            - generic [ref=e297]:
+              - text: Voir l'annonce
+              - img [ref=e298]
+        - link "Walima Abaya Collection Produit Collection d'abayas walima Layla Couture Modest €900 Belgique Voir l'annonce" [ref=e300] [cursor=pointer]:
+          - /url: /listings/demo-walima-abaya-collection/
+          - generic [ref=e301]:
+            - img "Walima Abaya Collection" [ref=e302]
+            - generic [ref=e303]: Produit
+          - generic [ref=e304]:
+            - heading "Collection d'abayas walima" [level=3] [ref=e305]
+            - paragraph [ref=e306]: Layla Couture Modest
+            - generic [ref=e307]:
+              - paragraph [ref=e308]: €900
+              - generic [ref=e309]: Belgique
+            - generic [ref=e310]:
+              - text: Voir l'annonce
+              - img [ref=e311]
+        - link "Eid Party Henna Service Henné de fête de l'Eid Zahra Henna Atelier €350 Belgique Voir l'annonce" [ref=e313] [cursor=pointer]:
+          - /url: /listings/demo-eid-party-henna/
+          - generic [ref=e314]:
+            - img "Eid Party Henna" [ref=e315]
+            - generic [ref=e316]: Service
+          - generic [ref=e317]:
+            - heading "Henné de fête de l'Eid" [level=3] [ref=e318]
+            - paragraph [ref=e319]: Zahra Henna Atelier
+            - generic [ref=e320]:
+              - paragraph [ref=e321]: €350
+              - generic [ref=e322]: Belgique
+            - generic [ref=e323]:
+              - text: Voir l'annonce
+              - img [ref=e324]
+    - generic [ref=e326]:
+      - generic [ref=e327]:
+        - generic [ref=e328]: Continuez à explorer
+        - heading "The other universes" [level=2] [ref=e329]
+      - generic:
+        - link "Algerian universe Couscous, gâteaux algériens, robes traditionnelles, accueil familial — trouvez des prestataires qui font honneur à l'hospitalité algérienne.":
+          - /url: /univers/algerien/
+          - generic [ref=e330] [cursor=pointer]:
+            - generic [ref=e331]: 🇩🇿
+            - heading "Algerian universe" [level=3] [ref=e332]
+            - paragraph: Couscous, gâteaux algériens, robes traditionnelles, accueil familial — trouvez des prestataires qui font honneur à l'hospitalité algérienne.
+        - link "Tunisian universe Pâtisseries, baklava, cadeaux et décor inspirés de la Tunisie — des prestataires attachés au savoir-faire tunisien.":
+          - /url: /univers/tunisien/
+          - generic [ref=e333] [cursor=pointer]:
+            - generic [ref=e334]: 🇹🇳
+            - heading "Tunisian universe" [level=3] [ref=e335]
+            - paragraph: Pâtisseries, baklava, cadeaux et décor inspirés de la Tunisie — des prestataires attachés au savoir-faire tunisien.
+        - link "Oriental universe Épices, dattes, tenues khaleeji, parfums oud et coffrets cérémoniels — l'Orient pour vos événements les plus importants.":
+          - /url: /univers/oriental/
+          - generic [ref=e336] [cursor=pointer]:
+            - generic [ref=e337]: ✧
+            - heading "Oriental universe" [level=3] [ref=e338]
+            - paragraph: Épices, dattes, tenues khaleeji, parfums oud et coffrets cérémoniels — l'Orient pour vos événements les plus importants.
+  - contentinfo [ref=e339]:
+    - generic [ref=e340]:
+      - generic [ref=e341]:
+        - generic [ref=e342]:
+          - generic [ref=e343]:
+            - img [ref=e345]
+            - generic [ref=e347]: Souk
+          - paragraph [ref=e348]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e349]:
+          - heading "Découvrir" [level=3] [ref=e350]
+          - list [ref=e351]:
+            - listitem [ref=e352]:
+              - link "Événements" [ref=e353] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e354]:
+              - link "Catégories" [ref=e355] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e356]:
+          - heading "Pour les prestataires" [level=3] [ref=e357]
+          - list [ref=e358]:
+            - listitem [ref=e359]:
+              - link "Devenir prestataire" [ref=e360] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e361]:
+        - paragraph [ref=e362]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e363]: Construit avec soin pour la famille, la foi et la communauté.

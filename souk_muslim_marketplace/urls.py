@@ -12,6 +12,7 @@ from apps.common.views import HomeView
 
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
+    path("admin/approvals/", include("apps.approvals.urls", namespace="approvals")),
     path("admin/", admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),  # exposes set_language POST
     path("accounts/", include("allauth.urls")),

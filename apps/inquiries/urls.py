@@ -6,6 +6,7 @@ from .views import (
     MyQuoteRequestsView,
     ProviderInquiriesView,
     ProviderQuoteInboxView,
+    QuoteRequestRespondView,
     QuoteRequestTransitionView,
     inquiry_create,
     quote_request_create,
@@ -23,5 +24,6 @@ urlpatterns = [
     path("listings/<slug:slug>/quote/", quote_request_create, name="quote_create"),
     path("me/quote-requests/", MyQuoteRequestsView.as_view(), name="my_quote_requests"),
     path("dashboard/quote-requests/", ProviderQuoteInboxView.as_view(), name="provider_quote_inbox"),
+    path("dashboard/quote-requests/<int:pk>/respond/", QuoteRequestRespondView.as_view(), name="quote_respond"),
     path("dashboard/quote-requests/<int:pk>/transition/", QuoteRequestTransitionView.as_view(), name="quote_transition"),
 ]

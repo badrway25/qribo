@@ -61,6 +61,10 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
             .annotate(n=Count("id"))
             .values_list("state", "n")
         )
+        # M9: action-required counts surface what needs the provider's
+        # attention right now (not just "what's open"). Inquiries that are
+        # NEW need a first action; quote requests that are NEW or VIEWED but
+        # not yet RESPONDED need a reply.
         ctx["glance"] = {
             "listings_draft": state_counts.get(Listing.State.DRAFT, 0),
             "listings_published": state_counts.get(Listing.State.PUBLISHED, 0),
@@ -69,14 +73,23 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
                 provider=profile,
                 status__in=[Inquiry.Status.NEW, Inquiry.Status.READ],
             ).count(),
+            "inquiries_new": Inquiry.objects.filter(
+                provider=profile, status=Inquiry.Status.NEW
+            ).count(),
             "quote_requests_open": QuoteRequest.objects.filter(
                 provider=profile,
                 status__in=[QuoteRequest.Status.NEW, QuoteRequest.Status.VIEWED],
+            ).count(),
+            "quote_requests_awaiting_reply": QuoteRequest.objects.filter(
+                provider=profile,
+                status__in=[QuoteRequest.Status.NEW, QuoteRequest.Status.VIEWED],
+                responded_at__isnull=True,
             ).count(),
             "review_summary": review_summary(
                 Review.objects.filter(provider=profile, status=Review.Status.PUBLISHED)
             ),
         }
+        ctx["response_summary"] = profile.effective_response_summary()
 
         ctx["recent_inquiries"] = list(
             Inquiry.objects.filter(provider=profile)

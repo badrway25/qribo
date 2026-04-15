@@ -1,0 +1,89 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher" [ref=e16]
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "fr" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: fr
+            - img [ref=e27]
+          - link "Connexion" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - img [ref=e35]
+      - generic [ref=e38]:
+        - navigation "Breadcrumb" [ref=e39]:
+          - list [ref=e40]:
+            - listitem [ref=e41]:
+              - link "Événements" [ref=e42] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e43]:
+              - img [ref=e44]
+            - listitem [ref=e46]:
+              - link "Mariage" [ref=e47] [cursor=pointer]:
+                - /url: /events/wedding/
+            - listitem [ref=e48]:
+              - img [ref=e49]
+            - listitem [ref=e51]: Soirée du henné (Mariage)
+        - generic [ref=e52]:
+          - generic [ref=e53]: Événement spécifique
+          - heading "Soirée du henné (Mariage)" [level=1] [ref=e54]
+    - generic [ref=e55]:
+      - heading "Prestataires et annonces" [level=2] [ref=e57]
+      - link "Bridal Henna Session Service Séance de henné de mariée Zahra Henna Atelier €220 Belgique Voir l'annonce" [ref=e60] [cursor=pointer]:
+        - /url: /listings/demo-bridal-henna-session/
+        - generic [ref=e61]:
+          - img "Bridal Henna Session" [ref=e62]
+          - generic [ref=e63]: Service
+        - generic [ref=e64]:
+          - heading "Séance de henné de mariée" [level=3] [ref=e65]
+          - paragraph [ref=e66]: Zahra Henna Atelier
+          - generic [ref=e67]:
+            - paragraph [ref=e68]: €220
+            - generic [ref=e69]: Belgique
+          - generic [ref=e70]:
+            - text: Voir l'annonce
+            - img [ref=e71]
+  - contentinfo [ref=e73]:
+    - generic [ref=e74]:
+      - generic [ref=e75]:
+        - generic [ref=e76]:
+          - generic [ref=e77]:
+            - img [ref=e79]
+            - generic [ref=e81]: Souk
+          - paragraph [ref=e82]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e83]:
+          - heading "Découvrir" [level=3] [ref=e84]
+          - list [ref=e85]:
+            - listitem [ref=e86]:
+              - link "Événements" [ref=e87] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e88]:
+              - link "Catégories" [ref=e89] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e90]:
+          - heading "Pour les prestataires" [level=3] [ref=e91]
+          - list [ref=e92]:
+            - listitem [ref=e93]:
+              - link "Devenir prestataire" [ref=e94] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e95]:
+        - paragraph [ref=e96]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e97]: Construit avec soin pour la famille, la foi et la communauté.

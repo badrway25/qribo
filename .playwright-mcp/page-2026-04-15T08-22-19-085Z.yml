@@ -1,0 +1,92 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher" [ref=e16]
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "fr" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: fr
+            - img [ref=e27]
+          - link "Connexion" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - img [ref=e35]
+      - generic [ref=e38]:
+        - navigation "Breadcrumb" [ref=e39]:
+          - list [ref=e40]:
+            - listitem [ref=e41]:
+              - link "Catégories" [ref=e42] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e43]:
+              - img [ref=e44]
+            - listitem [ref=e46]: Essentiels de la prière
+        - generic [ref=e47]:
+          - generic [ref=e48]: Produits
+          - heading "Essentiels de la prière" [level=1] [ref=e49]
+    - generic [ref=e50]:
+      - heading "Sous-catégories" [level=2] [ref=e52]
+      - list [ref=e53]:
+        - listitem [ref=e54]:
+          - link "Tapis de prière" [ref=e55] [cursor=pointer]:
+            - /url: /categories/prayer-rugs/
+        - listitem [ref=e56]:
+          - link "Vêtements de prière" [ref=e57] [cursor=pointer]:
+            - /url: /categories/prayer-clothes/
+        - listitem [ref=e58]:
+          - link "Tasbih et grains de dhikr" [ref=e59] [cursor=pointer]:
+            - /url: /categories/tasbih-dhikr/
+        - listitem [ref=e60]:
+          - link "Porte-Coran / Rehal" [ref=e61] [cursor=pointer]:
+            - /url: /categories/quran-holders-rehal/
+        - listitem [ref=e62]:
+          - link "Coffrets cadeaux islamiques" [ref=e63] [cursor=pointer]:
+            - /url: /categories/islamic-gift-sets/
+    - generic [ref=e64]:
+      - heading "Prestataires et annonces" [level=2] [ref=e66]
+      - generic [ref=e68]:
+        - img [ref=e70]
+        - heading "Des annonces arrivent." [level=3] [ref=e72]
+        - paragraph [ref=e73]: Les prestataires publieront bientôt dans cette catégorie. Parcourez les événements ou catégories liées en attendant.
+  - contentinfo [ref=e74]:
+    - generic [ref=e75]:
+      - generic [ref=e76]:
+        - generic [ref=e77]:
+          - generic [ref=e78]:
+            - img [ref=e80]
+            - generic [ref=e82]: Souk
+          - paragraph [ref=e83]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e84]:
+          - heading "Découvrir" [level=3] [ref=e85]
+          - list [ref=e86]:
+            - listitem [ref=e87]:
+              - link "Événements" [ref=e88] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e89]:
+              - link "Catégories" [ref=e90] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e91]:
+          - heading "Pour les prestataires" [level=3] [ref=e92]
+          - list [ref=e93]:
+            - listitem [ref=e94]:
+              - link "Devenir prestataire" [ref=e95] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e96]:
+        - paragraph [ref=e97]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e98]: Construit avec soin pour la famille, la foi et la communauté.

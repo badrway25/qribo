@@ -139,3 +139,46 @@ def _contact_value(qr: "QuoteRequest") -> str:
     if qr.preferred_contact_method == QuoteRequest.ContactMethod.WHATSAPP:
         return qr.customer_phone or qr.customer_email
     return qr.customer_email
+
+
+def email_customer_on_quote_response(qr: QuoteRequest) -> None:
+    """M9 — notify the customer that the provider has responded.
+
+    Triggered explicitly from ``QuoteRequestRespondView`` after
+    ``QuoteRequest.record_response`` saves; not via post_save because
+    field-level signal logic would be more fragile than a direct call.
+    """
+    listing = qr.listing
+    provider = qr.provider
+    subject = _("Reply from %(name)s on your quote request") % {"name": provider.business_name}
+
+    response_label = qr.get_response_type_display() or _("Sent a reply")
+    body_lines = [
+        _("Hi %(name)s,") % {"name": qr.customer_name or qr.customer.email},
+        "",
+        _("%(name)s replied to your quote request on:") % {"name": provider.business_name},
+        f"  {listing.title_en}",
+        "",
+        _("Reply type:") + f" {response_label}",
+        "",
+        _("Their message:"),
+        qr.response_message,
+        "",
+    ]
+    if qr.follow_up_date:
+        body_lines.append(_("They plan to follow up by: %(date)s") % {"date": qr.follow_up_date.isoformat()})
+        body_lines.append("")
+    body_lines.extend([
+        _("View it on Souk: %(url)s") % {
+            "url": _absolute_url(reverse("inquiries:my_quote_requests"))
+        },
+        "",
+        _("— Souk"),
+    ])
+    send_mail(
+        str(subject),
+        "\n".join(str(line) for line in body_lines),
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        recipient_list=[qr.customer.email],
+        fail_silently=True,
+    )

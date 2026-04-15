@@ -907,6 +907,231 @@ T: dict[str, dict[str, str]] = {
         "ar": "لم ينشر هذا المزود قوائم بعد. عُد قريبًا — أو تواصل مباشرة عبر بيانات التواصل على اليسار.",
         "es": "Este proveedor aún no ha publicado anuncios. Vuelve pronto — o contacta directamente usando los datos de la izquierda.",
     },
+
+    # ======================================================================
+    # M9.3 — repositioning (home hero, universes, themed browse, nav, CTAs)
+    # ======================================================================
+    "Local marketplace for Islamic events and the Arab-Maghrebi world": {
+        "fr": "La place de marché locale pour les événements islamiques et le monde arabo-maghrébin",
+        "it": "Il marketplace locale per gli eventi islamici e il mondo arabo-maghrebino",
+        "ar": "السوق المحلي لفعاليات المسلمين والعالم العربي والمغاربي",
+        "es": "El mercado local para eventos islámicos y el mundo árabe-magrebí",
+    },
+    "Local marketplace · Islamic events · Arab & Maghrebi world": {
+        "fr": "Marketplace locale · Événements islamiques · Monde arabo-maghrébin",
+        "it": "Marketplace locale · Eventi islamici · Mondo arabo-maghrebino",
+        "ar": "سوق محلي · فعاليات إسلامية · العالم العربي والمغاربي",
+        "es": "Mercado local · Eventos islámicos · Mundo árabe-magrebí",
+    },
+    "Find nearby products and services for your Islamic events.": {
+        "fr": "Trouvez près de chez vous les produits et services pour vos événements islamiques.",
+        "it": "Trova vicino a te prodotti e servizi per i tuoi eventi islamici.",
+        "ar": "اعثر قريبًا منك على المنتجات والخدمات لمناسباتك الإسلامية.",
+        "es": "Encuentra cerca de ti productos y servicios para tus eventos islámicos.",
+    },
+    "From Moroccan sweets to nikah catering, henna artists to Eid gifting — discover the Moroccan, Algerian, Tunisian and Oriental universes, close to home.": {
+        "fr": "Des pâtisseries marocaines aux traiteurs de nikah, des artistes du henné aux coffrets d'Eid — découvrez les univers marocain, algérien, tunisien et oriental, à deux pas de chez vous.",
+        "it": "Dai dolci marocchini al catering per nikah, dagli artisti dell'henné ai regali di Eid — scopri gli universi marocchino, algerino, tunisino e orientale, vicino a casa.",
+        "ar": "من الحلويات المغربية إلى ضيافة النكاح، ومن فنانات الحناء إلى هدايا العيد — اكتشف العوالم المغربية والجزائرية والتونسية والمشرقية قريبًا منك.",
+        "es": "De los dulces marroquíes al catering de nikah, de las artistas de henna a los regalos de Eid — descubre los universos marroquí, argelino, tunecino y oriental, cerca de ti.",
+    },
+
+    "By event": {"fr": "Par événement", "it": "Per evento", "ar": "حسب المناسبة", "es": "Por evento"},
+    "By category": {"fr": "Par catégorie", "it": "Per categoria", "ar": "حسب الفئة", "es": "Por categoría"},
+    "Near you": {"fr": "Près de chez vous", "it": "Vicino a te", "ar": "قريبًا منك", "es": "Cerca de ti"},
+    "Offer a service": {"fr": "Proposer un service", "it": "Proponi un servizio", "ar": "اعرض خدمة", "es": "Ofrecer un servicio"},
+    "Offer a product or service": {
+        "fr": "Proposer un produit ou un service",
+        "it": "Proponi un prodotto o servizio",
+        "ar": "اعرض منتجًا أو خدمة",
+        "es": "Ofrecer un producto o servicio",
+    },
+
+    "Popular now": {"fr": "Populaires", "it": "Popolari", "ar": "الأكثر رواجًا", "es": "Populares"},
+    "Moroccan sweets": {"fr": "Pâtisseries marocaines", "it": "Dolci marocchini", "ar": "حلويات مغربية", "es": "Dulces marroquíes"},
+    "Halal catering": {"fr": "Traiteurs halal", "it": "Catering halal", "ar": "ضيافة حلال", "es": "Catering halal"},
+    "Henna & beauty": {"fr": "Henné & beauté", "it": "Henné & bellezza", "ar": "الحناء والتجميل", "es": "Henna y belleza"},
+    "Nikah & wedding": {"fr": "Nikah & mariage", "it": "Nikah & matrimonio", "ar": "النكاح والزفاف", "es": "Nikah y boda"},
+    "Islamic books": {"fr": "Livres islamiques", "it": "Libri islamici", "ar": "كتب إسلامية", "es": "Libros islámicos"},
+    "Prayer essentials": {"fr": "Produits de prière", "it": "Essenziali per la preghiera", "ar": "مستلزمات الصلاة", "es": "Esenciales para la oración"},
+
+    "Find your universe": {"fr": "Trouvez votre univers", "it": "Trova il tuo universo", "ar": "اكتشف عالمك", "es": "Descubre tu universo"},
+    "The Arab and Maghrebi world, curated.": {
+        "fr": "Le monde arabo-maghrébin, soigneusement sélectionné.",
+        "it": "Il mondo arabo-maghrebino, selezionato con cura.",
+        "ar": "العالم العربي والمغاربي، منتقى بعناية.",
+        "es": "El mundo árabe-magrebí, cuidadosamente seleccionado.",
+    },
+    "Moroccan sweets, Algerian catering, Tunisian pastry, Oriental gifting — discover providers who live these traditions, close to home.": {
+        "fr": "Pâtisseries marocaines, traiteur algérien, sucreries tunisiennes, coffrets orientaux — découvrez des prestataires qui vivent ces traditions, près de chez vous.",
+        "it": "Dolci marocchini, catering algerino, pasticceria tunisina, regali orientali — scopri fornitori che vivono queste tradizioni, vicino a casa.",
+        "ar": "حلويات مغربية، ضيافة جزائرية، حلويات تونسية، هدايا مشرقية — اكتشف مزودين يعيشون هذه التقاليد قريبًا منك.",
+        "es": "Dulces marroquíes, catering argelino, repostería tunecina, regalos orientales — descubre proveedores que viven estas tradiciones, cerca de ti.",
+    },
+    "Shop by need": {"fr": "Parcourir par besoin", "it": "Sfoglia per esigenza", "ar": "تصفح حسب الحاجة", "es": "Buscar por necesidad"},
+    "What are you looking for today?": {
+        "fr": "Que cherchez-vous aujourd'hui ?",
+        "it": "Cosa stai cercando oggi?",
+        "ar": "ما الذي تبحث عنه اليوم؟",
+        "es": "¿Qué buscas hoy?",
+    },
+    "Direct shortcuts to the most-searched categories — tap, scroll, decide.": {
+        "fr": "Des raccourcis directs vers les catégories les plus recherchées — cliquez, parcourez, décidez.",
+        "it": "Scorciatoie dirette alle categorie più cercate — tocca, scorri, decidi.",
+        "ar": "اختصارات مباشرة إلى أكثر الفئات بحثًا — اضغط، تصفح، قرر.",
+        "es": "Atajos directos a las categorías más buscadas — toca, desplaza, decide.",
+    },
+    "Universe": {"fr": "Univers", "it": "Universo", "ar": "عالم", "es": "Universo"},
+    "Moroccan world": {"fr": "Univers marocain", "it": "Universo marocchino", "ar": "العالم المغربي", "es": "Universo marroquí"},
+    "Algerian world": {"fr": "Univers algérien", "it": "Universo algerino", "ar": "العالم الجزائري", "es": "Universo argelino"},
+    "Tunisian world": {"fr": "Univers tunisien", "it": "Universo tunisino", "ar": "العالم التونسي", "es": "Universo tunecino"},
+    "Oriental world": {"fr": "Univers oriental", "it": "Universo orientale", "ar": "العالم المشرقي", "es": "Universo oriental"},
+    "Mint tea, tagines, Moroccan sweets, and traditional attire.": {
+        "fr": "Thé à la menthe, tagines, pâtisseries marocaines et tenues traditionnelles.",
+        "it": "Tè alla menta, tajine, dolci marocchini e abiti tradizionali.",
+        "ar": "شاي بالنعناع، طاجين، حلويات مغربية وأزياء تقليدية.",
+        "es": "Té con menta, tajines, dulces marroquíes y trajes tradicionales.",
+    },
+    "Couscous, wedding catering, and family celebration traditions.": {
+        "fr": "Couscous, traiteur de mariage et traditions familiales de fête.",
+        "it": "Cous cous, catering per matrimoni e tradizioni familiari di festa.",
+        "ar": "كسكس، ضيافة الأعراس، وتقاليد الاحتفال العائلية.",
+        "es": "Cuscús, catering de boda y tradiciones familiares de celebración.",
+    },
+    "Pâtisseries, baklava, and refined hosting traditions.": {
+        "fr": "Pâtisseries, baklava et traditions d'accueil raffinées.",
+        "it": "Pasticceria, baklava e raffinate tradizioni di ospitalità.",
+        "ar": "حلويات وبقلاوة وتقاليد ضيافة راقية.",
+        "es": "Repostería, baklava y refinadas tradiciones de hospitalidad.",
+    },
+    "Spices, dates, Khaleeji attire, and ceremonial gifting.": {
+        "fr": "Épices, dattes, tenues khaleeji et coffrets cérémoniels.",
+        "it": "Spezie, datteri, abiti khaleeji e regali cerimoniali.",
+        "ar": "بهارات وتمور وأزياء خليجية وهدايا احتفالية.",
+        "es": "Especias, dátiles, trajes khaleeji y regalos ceremoniales.",
+    },
+
+    # ------------------------------------------------------------------
+    # M10 — dedicated universe hubs (/univers/<slug>/).
+    # Hero headlines + subtitles + longer editorials per universe, plus
+    # reusable chrome (breadcrumb "Home", chip-row titles, empty state).
+    # ------------------------------------------------------------------
+    "Moroccan universe": {"fr": "Univers marocain", "it": "Universo marocchino", "ar": "العالم المغربي", "es": "Universo marroquí"},
+    "Algerian universe": {"fr": "Univers algérien", "it": "Universo algerino", "ar": "العالم الجزائري", "es": "Universo argelino"},
+    "Tunisian universe": {"fr": "Univers tunisien", "it": "Universo tunisino", "ar": "العالم التونسي", "es": "Universo tunecino"},
+    "Oriental universe": {"fr": "Univers oriental", "it": "Universo orientale", "ar": "العالم المشرقي", "es": "Universo oriental"},
+
+    "The Moroccan universe — from mint tea to walima.": {
+        "fr": "L'univers marocain — du thé à la menthe à la walima.",
+        "it": "L'universo marocchino — dal tè alla menta alla walima.",
+        "ar": "العالم المغربي — من الشاي بالنعناع إلى الوليمة.",
+        "es": "El universo marroquí — del té con menta a la walima.",
+    },
+    "The Algerian universe — family tables, big welcomes.": {
+        "fr": "L'univers algérien — tables familiales, grand accueil.",
+        "it": "L'universo algerino — tavole di famiglia, accoglienza generosa.",
+        "ar": "العالم الجزائري — موائد العائلة وحفاوة الضيافة.",
+        "es": "El universo argelino — mesas familiares, acogida generosa.",
+    },
+    "The Tunisian universe — refined sweets, gentle hospitality.": {
+        "fr": "L'univers tunisien — douceurs raffinées, hospitalité délicate.",
+        "it": "L'universo tunisino — dolci raffinati, ospitalità delicata.",
+        "ar": "العالم التونسي — حلويات راقية وضيافة رقيقة.",
+        "es": "El universo tunecino — dulces refinados, hospitalidad delicada.",
+    },
+    "The Oriental universe — spices, dates, and refined gifting.": {
+        "fr": "L'univers oriental — épices, dattes et coffrets raffinés.",
+        "it": "L'universo orientale — spezie, datteri e regali raffinati.",
+        "ar": "العالم المشرقي — بهارات وتمور وهدايا راقية.",
+        "es": "El universo oriental — especias, dátiles y regalos refinados.",
+    },
+
+    "Pâtisseries marocaines, traiteurs, caftans, henné et décor inspirés du Maroc — choisis chez des prestataires qui vivent la tradition.": {
+        "fr": "Pâtisseries marocaines, traiteurs, caftans, henné et décor inspirés du Maroc — choisis chez des prestataires qui vivent la tradition.",
+        "it": "Pasticceria marocchina, catering, caftani, henné e decorazioni ispirate al Marocco — scelti presso fornitori che vivono la tradizione.",
+        "ar": "حلويات مغربية، ضيافة، قفاطين، حناء وديكور مستوحى من المغرب — من مزودين يعيشون التقاليد.",
+        "es": "Pastelería marroquí, catering, caftanes, henna y decoración inspirada en Marruecos — elegidos entre proveedores que viven la tradición.",
+    },
+    "Couscous, gâteaux algériens, robes traditionnelles, accueil familial — trouvez des prestataires qui font honneur à l'hospitalité algérienne.": {
+        "fr": "Couscous, gâteaux algériens, robes traditionnelles, accueil familial — trouvez des prestataires qui font honneur à l'hospitalité algérienne.",
+        "it": "Cous cous, dolci algerini, abiti tradizionali, accoglienza familiare — trova fornitori che onorano l'ospitalità algerina.",
+        "ar": "كسكس، حلويات جزائرية، فساتين تقليدية وحفاوة عائلية — مزودون يكرّمون الضيافة الجزائرية.",
+        "es": "Cuscús, dulces argelinos, vestidos tradicionales, acogida familiar — encuentra proveedores que honran la hospitalidad argelina.",
+    },
+    "Pâtisseries, baklava, cadeaux et décor inspirés de la Tunisie — des prestataires attachés au savoir-faire tunisien.": {
+        "fr": "Pâtisseries, baklava, cadeaux et décor inspirés de la Tunisie — des prestataires attachés au savoir-faire tunisien.",
+        "it": "Pasticceria, baklava, regali e decorazioni ispirati alla Tunisia — fornitori legati al saper fare tunisino.",
+        "ar": "حلويات، بقلاوة، هدايا وديكور مستوحى من تونس — مزودون يحرصون على الحرفة التونسية.",
+        "es": "Repostería, baklava, regalos y decoración inspirada en Túnez — proveedores comprometidos con el saber hacer tunecino.",
+    },
+    "Épices, dattes, tenues khaleeji, parfums oud et coffrets cérémoniels — l'Orient pour vos événements les plus importants.": {
+        "fr": "Épices, dattes, tenues khaleeji, parfums oud et coffrets cérémoniels — l'Orient pour vos événements les plus importants.",
+        "it": "Spezie, datteri, abiti khaleeji, profumi oud e regali cerimoniali — l'Oriente per i tuoi eventi più importanti.",
+        "ar": "بهارات، تمور، أزياء خليجية، عطور عود وهدايا احتفالية — المشرق لأهم مناسباتكم.",
+        "es": "Especias, dátiles, trajes khaleeji, perfumes oud y regalos ceremoniales — el Oriente para tus eventos más importantes.",
+    },
+
+    "The Moroccan table speaks in mint tea, warm spices, and soft threads of gold. Our Moroccan universe gathers bakers, caterers, caftan tailors, henna artists, and decorators who carry that heritage forward — curated so your next celebration feels authentic, not generic.": {
+        "fr": "La table marocaine parle par le thé à la menthe, les épices chaleureuses et de fins fils d'or. Notre univers marocain réunit pâtissiers, traiteurs, stylistes de caftans, artistes du henné et décorateurs qui perpétuent cet héritage — choisis pour que votre prochaine célébration soit authentique, pas générique.",
+        "it": "La tavola marocchina parla di tè alla menta, spezie calde e fili sottili d'oro. Il nostro universo marocchino riunisce pasticceri, chef, sarti di caftani, artiste di henné e decoratori che portano avanti quel patrimonio — selezionati perché la tua prossima festa sia autentica, non generica.",
+        "ar": "المائدة المغربية تنطق بالشاي بالنعناع والبهارات الدافئة وخيوط الذهب الرفيعة. يجمع عالمنا المغربي خبازين وطهاة وخياطي القفاطين وفناني الحناء والمزينين لنقل هذا التراث — مختارين ليكون احتفالك القادم أصيلًا لا نمطيًا.",
+        "es": "La mesa marroquí habla con té de menta, especias cálidas y finos hilos de oro. Nuestro universo marroquí reúne pasteleros, catering, sastres de caftanes, artistas de henna y decoradores que llevan ese legado — seleccionados para que tu próxima celebración se sienta auténtica, no genérica.",
+    },
+    "The Algerian celebration is generous, unhurried, rooted in family. This universe brings together caterers of couscous and mechoui, pastry chefs of baklawa and makrout, tailors of karakou and chedda, and hosting experts who know how to welcome a room full of guests.": {
+        "fr": "La fête algérienne est généreuse, sans précipitation, profondément familiale. Cet univers rassemble traiteurs de couscous et méchoui, pâtissiers de baklawa et makrout, couturiers de karakou et chedda, et experts de l'accueil qui savent recevoir une salle entière.",
+        "it": "La festa algerina è generosa, senza fretta, profondamente familiare. Questo universo riunisce chef di cous cous e mechoui, pasticceri di baklawa e makrout, sarti di karakou e chedda, ed esperti dell'accoglienza che sanno ricevere una sala intera.",
+        "ar": "الاحتفال الجزائري كريم، متأنٍ، عائلي الطابع. يجمع هذا العالم طهاة الكسكس والمشوي، وحلوانيي البقلاوة والمقروط، وخياطي القراقو والشدّة، وخبراء الاستقبال القادرين على احتضان قاعة بأكملها.",
+        "es": "La celebración argelina es generosa, sin prisas, profundamente familiar. Este universo reúne caterings de cuscús y méchoui, pasteleros de baklawa y makrout, sastres de karakou y chedda, y expertos en recepción que saben acoger a una sala entera.",
+    },
+    "Tunisian celebrations turn sweetness into an art form: baklava nests, samsa, kaak warka, orange-blossom everything. This universe gathers pastry specialists, gift-box curators, caterers and decorators whose craft carries the Tunisian eye for detail.": {
+        "fr": "Les célébrations tunisiennes font de la douceur un art : nids de baklava, samsa, kaak warka, tout à la fleur d'oranger. Cet univers rassemble pâtissiers spécialisés, créateurs de coffrets, traiteurs et décorateurs dont le savoir-faire porte le sens tunisien du détail.",
+        "it": "Le celebrazioni tunisine trasformano la dolcezza in arte: nidi di baklava, samsa, kaak warka, tutto al fiore d'arancio. Questo universo riunisce specialisti di pasticceria, curatori di cofanetti regalo, catering e decoratori la cui arte porta lo sguardo tunisino per il dettaglio.",
+        "ar": "تجعل الاحتفالات التونسية من الحلاوة فنًا: أعشاش البقلاوة، السمسة، كعك الورقة، وكل شيء معطر بزهر البرتقال. يجمع هذا العالم اختصاصيي الحلويات ومصممي العلب والطهاة والمزينين الذين تحمل حرفتهم الذوق التونسي للتفاصيل.",
+        "es": "Las celebraciones tunecinas convierten la dulzura en arte: nidos de baklava, samsa, kaak warka, todo con azahar. Este universo reúne especialistas en pastelería, creadores de cajas regalo, catering y decoradores cuyo oficio lleva la mirada tunecina para el detalle.",
+    },
+    "From the souqs of the Gulf to Levantine hospitality, the Oriental universe is built around abundance and refinement: oud perfumes, premium dates, khaleeji abayas, and gift boxes made to be passed from host to guest. Curated for the big, formal moments.": {
+        "fr": "Des souks du Golfe à l'hospitalité levantine, l'univers oriental est bâti sur l'abondance et le raffinement : parfums oud, dattes d'exception, abayas khaleeji et coffrets pensés pour passer de l'hôte à l'invité. Choisi pour les grandes occasions formelles.",
+        "it": "Dai souq del Golfo all'ospitalità levantina, l'universo orientale è costruito sull'abbondanza e la raffinatezza: profumi oud, datteri premium, abaya khaleeji e cofanetti pensati per passare dall'ospite all'invitato. Selezionato per i grandi momenti formali.",
+        "ar": "من أسواق الخليج إلى ضيافة بلاد الشام، يقوم العالم المشرقي على الوفرة والرقي: عطور العود، التمور الفاخرة، العباءات الخليجية، وهدايا تُمرَّر من المضيف إلى الضيف. مختار للمناسبات الكبرى.",
+        "es": "De los zocos del Golfo a la hospitalidad levantina, el universo oriental se construye sobre la abundancia y el refinamiento: perfumes oud, dátiles premium, abayas khaleeji y cajas regalo pensadas para pasar del anfitrión al invitado. Seleccionado para los grandes momentos formales.",
+    },
+
+    "Curated categories": {"fr": "Catégories sélectionnées", "it": "Categorie selezionate", "ar": "فئات منتقاة", "es": "Categorías seleccionadas"},
+    "What to explore": {"fr": "À explorer", "it": "Da esplorare", "ar": "ما يستحق الاكتشاف", "es": "Para explorar"},
+    "Popular events for this universe": {
+        "fr": "Événements phares de cet univers",
+        "it": "Eventi popolari di questo universo",
+        "ar": "المناسبات المميزة في هذا العالم",
+        "es": "Eventos destacados de este universo",
+    },
+    "Manually vetted providers": {
+        "fr": "Prestataires vérifiés manuellement",
+        "it": "Fornitori verificati manualmente",
+        "ar": "مزودون مدققون يدويًا",
+        "es": "Proveedores verificados manualmente",
+    },
+    "Close to home": {"fr": "Près de chez vous", "it": "Vicino a te", "ar": "قريب منك", "es": "Cerca de ti"},
+    "Popular in Belgium": {"fr": "Populaire en Belgique", "it": "Popolare in Belgio", "ar": "الأكثر رواجًا في بلجيكا", "es": "Popular en Bélgica"},
+    "Explore the Belgium market": {
+        "fr": "Explorer le marché belge",
+        "it": "Esplora il mercato belga",
+        "ar": "استكشف السوق البلجيكي",
+        "es": "Explorar el mercado belga",
+    },
+    "Keep exploring": {"fr": "Continuez à explorer", "it": "Continua a esplorare", "ar": "واصل الاكتشاف", "es": "Sigue explorando"},
+    "The other universes": {"fr": "Les autres univers", "it": "Gli altri universi", "ar": "العوالم الأخرى", "es": "Los otros universos"},
+    "Universe coming to life": {
+        "fr": "Univers en cours de constitution",
+        "it": "Universo in via di creazione",
+        "ar": "عالم قيد التكوين",
+        "es": "Universo en construcción",
+    },
+    "Our first providers for this universe are preparing their listings. Join as a provider to be among the first to appear here.": {
+        "fr": "Nos premiers prestataires de cet univers préparent leurs annonces. Devenez prestataire pour figurer parmi les premiers ici.",
+        "it": "I nostri primi fornitori di questo universo stanno preparando gli annunci. Iscriviti come fornitore per essere tra i primi qui.",
+        "ar": "يُعدّ مزودونا الأوائل لهذا العالم إعلاناتهم. انضم بصفتك مزودًا لتكون من الأوائل هنا.",
+        "es": "Nuestros primeros proveedores de este universo están preparando sus anuncios. Únete como proveedor para estar entre los primeros aquí.",
+    },
 }
 
 
@@ -918,6 +1143,7 @@ def apply(locale_code: str) -> tuple[int, int]:
         return 0, 0
     po = polib.pofile(str(po_path))
     applied = 0
+    unfuzzy = 0
     total = 0
     for entry in po:
         if entry.obsolete:
@@ -927,6 +1153,16 @@ def apply(locale_code: str) -> tuple[int, int]:
         if tr and not entry.msgstr:
             entry.msgstr = tr
             applied += 1
+        # msgfmt silently skips fuzzy entries, so new msgids that
+        # makemessages matched against a lookalike ship untranslated even
+        # when the msgstr is correct. Strip the fuzzy flag once we have a
+        # real msgstr so compilemessages honours it.
+        if entry.msgstr and "fuzzy" in entry.flags:
+            entry.flags = [f for f in entry.flags if f != "fuzzy"]
+            entry.previous_msgid = None
+            entry.previous_msgid_plural = None
+            entry.previous_msgctxt = None
+            unfuzzy += 1
     # Clear the fuzzy header flag so Django stops refusing to load the file.
     if po.metadata_is_fuzzy:
         po.metadata_is_fuzzy = []
@@ -934,13 +1170,13 @@ def apply(locale_code: str) -> tuple[int, int]:
     po.metadata["PO-Revision-Date"] = "2026-04-14 11:00+0200"
     po.metadata["Content-Type"] = "text/plain; charset=UTF-8"
     po.save(str(po_path))
-    return applied, total
+    return applied, total, unfuzzy
 
 
 def main():
     for code in ("fr", "it", "ar", "es", "en"):
-        applied, total = apply(code)
-        print(f"[{code}] applied {applied} / {total} entries")
+        applied, total, unfuzzy = apply(code)
+        print(f"[{code}] applied {applied} / {total} entries, unfuzzed {unfuzzy}")
 
 
 if __name__ == "__main__":

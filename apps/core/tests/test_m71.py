@@ -231,7 +231,9 @@ def test_topic_image_resolves_known_families():
     # Eid now shares the real celebration-table photo (M7.25).
     assert "curated/hero/celebration" in topic_image("eid-al-fitr")
     assert "curated/gifts/" in topic_image("wedding-favors")
-    assert "curated/hajj/" in topic_image("hajj-preparation")
+    # M9.2: Hajj/Umrah preparation now lands on the Kaaba Pexels photo —
+    # stronger than the original sand-dunes SVG.
+    assert "curated/devotion/kaaba" in topic_image("hajj-preparation")
     # M8.7: Quran-milestone celebrations (Khatm/Hifz/Ijazah) now use the
     # ceremonial calligraphy SVG instead of the education library photo —
     # they are achievement events, not study time.

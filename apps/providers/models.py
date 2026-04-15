@@ -50,6 +50,27 @@ class SpokenLanguage(models.TextChoices):
     ES = "es", _("Spanish")
 
 
+def _bucket_label(hours: float) -> str:
+    """Shared bucketed label used by both self-reported + computed response time.
+
+    Buckets:
+      ≤ 4h  → "Fast"
+      ≤ 12h → "Same day"
+      ≤ 24h → "Next day"
+      ≤ 48h → "Within 2 days"
+      else  → "Within a few days"
+    """
+    if hours <= 4:
+        return str(_("Fast — typically replies within a few hours"))
+    if hours <= 12:
+        return str(_("Same day — usually replies within 12 hours"))
+    if hours <= 24:
+        return str(_("Next day — typically replies within 24 hours"))
+    if hours <= 48:
+        return str(_("Within 2 days"))
+    return str(_("Within a few days"))
+
+
 class ServiceArea(TimeStampedModel):
     """A city, commune, or region a provider serves.
 
@@ -423,16 +444,68 @@ class ProviderProfile(TimeStampedModel):
         """Human-friendly response-time bucket. Returns ``None`` when unset."""
         if not self.typical_response_hours:
             return None
-        h = self.typical_response_hours
-        if h <= 4:
-            return str(_("Fast — typically replies within a few hours"))
-        if h <= 12:
-            return str(_("Same day — usually replies within 12 hours"))
-        if h <= 24:
-            return str(_("Next day — typically replies within 24 hours"))
-        if h <= 48:
-            return str(_("Within 2 days"))
-        return str(_("Within a few days"))
+        return _bucket_label(self.typical_response_hours)
+
+    # -- M9 computed response-time metric ----------------------------------
+    COMPUTED_RESPONSE_MIN_SAMPLE = 3
+
+    def computed_response_hours(self, *, max_sample: int = 30) -> float | None:
+        """Median first-response time (in hours) derived from real inquiries.
+
+        Definition of "first response": any Inquiry status that's not NEW.
+        We use the difference between ``Inquiry.updated_at`` and
+        ``Inquiry.created_at`` — when the provider transitions an inquiry
+        out of NEW, ``updated_at`` jumps. This is an approximation (later
+        status changes also bump ``updated_at``) but works well for fresh
+        inquiries that go straight from NEW to READ/REPLIED.
+
+        Returns ``None`` if the sample is too small (< 3 responded
+        inquiries) — surface logic should fall back to self-reported.
+        """
+        from statistics import median
+        from apps.inquiries.models import Inquiry
+        qs = (
+            Inquiry.objects.filter(provider=self)
+            .exclude(status=Inquiry.Status.NEW)
+            .order_by("-created_at")
+            .values_list("created_at", "updated_at")[:max_sample]
+        )
+        deltas = [
+            (u - c).total_seconds() / 3600.0
+            for c, u in qs
+            if u and c and (u - c).total_seconds() > 0
+        ]
+        if len(deltas) < self.COMPUTED_RESPONSE_MIN_SAMPLE:
+            return None
+        return median(deltas)
+
+    def effective_response_summary(self) -> dict | None:
+        """Best signal we have to surface to customers about response speed.
+
+        Order of preference:
+          1. Computed median (when sample >= 3) — labelled "based on N replies"
+          2. Self-reported ``typical_response_hours`` — labelled as such
+          3. ``None`` — render nothing.
+        """
+        computed = self.computed_response_hours()
+        if computed is not None:
+            return {
+                "source": "computed",
+                "hours": round(computed, 1),
+                "label": _bucket_label(computed),
+                "sample": min(
+                    30,
+                    self.inquiries_received.exclude(status="new").count(),
+                ),
+            }
+        if self.typical_response_hours:
+            return {
+                "source": "self_reported",
+                "hours": self.typical_response_hours,
+                "label": _bucket_label(self.typical_response_hours),
+                "sample": None,
+            }
+        return None
 
     @property
     def has_practical_info(self) -> bool:
@@ -554,6 +627,15 @@ class ProviderProfile(TimeStampedModel):
         return None
 
     # -- state machine ------------------------------------------------------
+    @property
+    def allowed_targets(self) -> list[str]:
+        """Sorted list of states this provider can transition to.
+
+        Used by the approvals queue + provider dashboard to render only the
+        moderation actions that are actually valid from the current state.
+        """
+        return sorted(self.ALLOWED_TRANSITIONS.get(self.verification_state, set()))
+
     def can_transition_to(self, new_state: str) -> bool:
         return new_state in self.ALLOWED_TRANSITIONS.get(self.verification_state, set())
 

@@ -249,7 +249,8 @@ LISTINGS: list[dict] = [
         "listing_type": "product",
         "price_amount": "180",
         "currency_code": "EUR",
-        "cover": "curated/food/samosa.jpg",
+        # M9.2: distinct Eid-coded dates still-life from Pexels.
+        "cover": "curated/food/eid-dates.jpg",
         "event_slugs": ["eid-al-fitr"],
         "category_slugs": ["sweets-and-desserts"],
     },
@@ -273,9 +274,9 @@ LISTINGS: list[dict] = [
         "listing_type": "service",
         "price_amount": "220",
         "currency_code": "EUR",
-        # Closest real photo to the bridal-adornment mood: the wedding bouquet
-        # backlit shot. Better than no cover.
-        "cover": "curated/weddings/bouquet.jpg",
+        # M9.2: Pexels intricate-henna close-up — the right visual for the
+        # bridal henna session listing (was a wedding bouquet stand-in).
+        "cover": "curated/beauty/henna-hands.jpg",
         "event_slugs": ["henna-night-wedding"],
         "category_slugs": ["beauty-and-adornment"],
     },
@@ -389,7 +390,8 @@ LISTINGS: list[dict] = [
         "listing_type": "service",
         "price_amount": "450",
         "currency_code": "EUR",
-        "cover": "curated/weddings/bouquet.jpg",
+        # M9.1: different from nikah-day listing to break repeated-cover fatigue
+        "cover": "curated/family/outdoor.jpg",
         "event_slugs": ["engagement"],
         "category_slugs": ["events-and-entertainment"],
     },
@@ -435,7 +437,8 @@ LISTINGS: list[dict] = [
         "listing_type": "product",
         "price_amount": "95",
         "currency_code": "EUR",
-        "cover": "curated/ramadan/sunset.jpg",
+        # M9.1: distinct from iftar gift box (which keeps sunset.jpg).
+        "cover": "curated/food/plated.jpg",
         "event_slugs": ["ramadan", "suhoor"],
         "category_slugs": ["gifts-and-keepsakes"],
     },

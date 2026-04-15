@@ -79,6 +79,82 @@ fallback; `topic_image` prefers the new `.jpg` for islamic-books / kids-books /
 quran-tutors / qaida slugs and the existing `quran.svg` continues to serve
 the more abstract education families.
 
+## Curated — real photography (M9.1 additions)
+
+Two photos added during M9.1 to break repeated-cover fatigue on demo listings.
+Sourced from Unsplash under the [Unsplash Licence](https://unsplash.com/license).
+
+| File path                              | Unsplash photo ID                | Reassigned listing                   | Licence           | Added on    |
+|----------------------------------------|----------------------------------|--------------------------------------|-------------------|-------------|
+| `curated/family/outdoor.jpg`           | `1542037104857-ffbb0b9155fb`     | `demo-pre-wedding-shoot`             | Unsplash Licence  | 2026-04-14  |
+| `curated/food/plated.jpg`              | `1476224203421-9ac39bcb3327`     | `demo-ramadan-family-hamper`         | Unsplash Licence  | 2026-04-14  |
+
+Before M9.1 the pre-wedding shoot shared its cover with the nikah-day
+photography listing (both used `curated/weddings/bouquet.jpg`), and the
+Ramadan family hamper shared its cover with the iftar gift boxes (both
+used `curated/ramadan/sunset.jpg`). Each reassigned listing now has a
+distinct cover; the formerly-shared photos stay bound to the other listing
+in each pair.
+
+## Curated — real photography (M9.15 additions)
+
+One photo added during M9.15 to give prayer-essentials / umrah / hajj /
+imam-officiant surfaces a real architectural hero instead of sand-dunes or
+calligraphy SVG fallbacks.
+
+| File path                                   | Unsplash photo ID                | Topic family                              | Licence           | Added on    |
+|---------------------------------------------|----------------------------------|-------------------------------------------|-------------------|-------------|
+| `curated/architecture/mosque.jpg`           | `1524492412937-b28074a5d7da`     | Islamic architecture — Taj Mahal symmetry | Unsplash Licence  | 2026-04-15  |
+
+Routes applied in `apps/common/templatetags/imagery.py`:
+`prayer-essentials`, `prayer-space`, `imam-officiant`, `imam`,
+`umrah-essentials`, `hajj-essentials` — all now land on this hero.
+
+## Curated — real photography (M9.2 — Pexels overhaul)
+
+Seven photos sourced from Pexels via `scripts/pexels_fetch.py`. All sit under
+the [Pexels Licence](https://www.pexels.com/license/) (free commercial use,
+attribution encouraged; attribution captured below). Fetched on 2026-04-15.
+
+| File path                                   | Pexels photo ID  | Photographer               | Source family                                    |
+|---------------------------------------------|------------------|----------------------------|--------------------------------------------------|
+| `curated/beauty/henna-hands.jpg`            | 28496968         | Sabir Khan Shourov         | Intricate bridal mehndi on bride's hands         |
+| `curated/beauty/bridal.jpg`                 | 14255459         | IN STORY                   | Bride's hands in lace with beaded adornment      |
+| `curated/devotion/prayer-rug.jpg`           | 7957070          | Thirdman                   | Man in prayer on rug with Ramadan calligraphy    |
+| `curated/devotion/tasbih.jpg`               | 36160369         | AZiZ AL-MLK                | Wooden prayer beads on warm leather              |
+| `curated/devotion/imam-reciter.jpg`         | 8164720          | Alena Darmel               | Imam reading Quran on carved wooden minbar       |
+| `curated/devotion/kaaba.jpg`                | 27490072         | KOFS 24                    | Kaaba with pilgrims during Hajj                  |
+| `curated/food/eid-dates.jpg`                | 7428090          | khats cassim               | Bowl of dates on Islamic cloth with ornament     |
+
+Routes applied in `apps/common/templatetags/imagery.py` — the ``henna``
+and ``beauty`` families no longer rely on hand-authored SVGs; ``prayer-*``
+/ ``tasbih`` / ``imam`` / ``umrah-essentials`` / ``hajj-essentials`` / the
+``hajj-and-umrah`` event group / ``dates-*`` / ``ramadan-pantry`` all now
+route to real Pexels photography.
+
+Demo listing cover reassignments:
+* `demo-bridal-henna-session` → `curated/beauty/henna-hands.jpg`
+  (was sharing `curated/weddings/bouquet.jpg` with the nikah photographer)
+* `demo-eid-dessert-table` → `curated/food/eid-dates.jpg`
+  (was sharing `curated/food/samosa.jpg` with the catering listings)
+
+## Curated — real photography (M9.3 — Arab/Maghrebi universes)
+
+Four Pexels photos powering the new "Par univers" home section — each one
+fronts one of the four cultural universes the marketplace highlights.
+
+| File path                                   | Pexels photo ID  | Photographer               | Universe  |
+|---------------------------------------------|------------------|----------------------------|-----------|
+| `curated/universes/morocco.jpg`             | 30906049         | Moussa Idrissi             | Maroc     |
+| `curated/universes/algeria.jpg`             | 36916123         | BOCHRA bouneb              | Algérie   |
+| `curated/universes/tunisia.jpg`             | 29114977         | Raouf Djaiz                | Tunisie   |
+| `curated/universes/orient.jpg`              | 30156546         | ANTOINE CHOUEIRI           | Orient    |
+
+All sourced via `scripts/pexels_fetch.py`; Pexels licence, attribution given
+above. Wired into `apps/common/views.py::_universes()` and — from M10 —
+also used as the hero backdrop on each `/univers/<slug>/` hub page
+(`templates/markets/universe.html`).
+
 ## Demo fixtures (M8) — reuse of the M7.25 photo set
 
 The M8 `seed_demo` management command (`apps/providers/management/commands/seed_demo.py`)

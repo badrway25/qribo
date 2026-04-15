@@ -38,9 +38,13 @@ def test_quran_milestones_keep_calligraphy_svg():
     assert "curated/calligraphy/script" in topic_image("ijazah-celebration")
 
 
-def test_prayer_essentials_resolves_to_lanterns_svg():
-    assert "curated/decor/lanterns" in topic_image("prayer-rugs")
-    assert "curated/decor/lanterns" in topic_image("tasbih-dhikr")
+def test_prayer_essentials_resolves_to_devotion_photos():
+    """M9.2: prayer-essentials sub-families now route to Pexels devotional
+    photography. Prayer rugs use the real prayer-rug shot; tasbih/dhikr use
+    the tasbih close-up; the rehal/quran-holder slug keeps the lantern SVG
+    (no dedicated photo yet)."""
+    assert "curated/devotion/prayer-rug" in topic_image("prayer-rugs")
+    assert "curated/devotion/tasbih" in topic_image("tasbih-dhikr")
     assert "curated/decor/lanterns" in topic_image("quran-holders-rehal")
 
 

@@ -78,7 +78,121 @@ class HomeView(TemplateView):
         )
         ctx["quality_pillars"] = _quality_pillars()
 
+        # M9.3 — repositioning: Arab/Maghrebi universes + themed quick-browse
+        # strip. These live as structured context so translations plug in
+        # cleanly and so the template stays declarative.
+        ctx["universes"] = _universes()
+        ctx["themed_browse"] = _themed_browse()
+        ctx["eyebrow_universes"] = _("Find your universe")
+        ctx["universes_title"] = _("The Arab and Maghrebi world, curated.")
+        ctx["universes_description"] = _(
+            "Moroccan sweets, Algerian catering, Tunisian pastry, Oriental gifting — "
+            "discover providers who live these traditions, close to home."
+        )
+        ctx["eyebrow_themed"] = _("Shop by need")
+        ctx["themed_title"] = _("What are you looking for today?")
+        ctx["themed_description"] = _(
+            "Direct shortcuts to the most-searched categories — tap, scroll, decide."
+        )
+
         return ctx
+
+
+def _universes() -> list[dict]:
+    """Four cultural universes, each pointing at a dedicated hub.
+
+    M10: tiles route to ``/univers/<canonical>/`` rather than a search
+    shim, so each universe is a real curated destination. The home-tile
+    slugs (maroc/algerie/tunisie/orient) stay stable for template parity;
+    the ``hub_slug`` field carries the canonical registry slug used by
+    ``apps.markets.urls``.
+    """
+    def _hub(canonical: str) -> str:
+        return reverse("markets:universe", kwargs={"slug": canonical})
+
+    return [
+        {
+            "slug": "maroc",
+            "hub_slug": "marocain",
+            "label": _("Moroccan world"),
+            "lead": _("Mint tea, tagines, Moroccan sweets, and traditional attire."),
+            "image": "img/curated/universes/morocco.jpg",
+            "country_chip": "🇲🇦",
+            "url": _hub("marocain"),
+        },
+        {
+            "slug": "algerie",
+            "hub_slug": "algerien",
+            "label": _("Algerian world"),
+            "lead": _("Couscous, wedding catering, and family celebration traditions."),
+            "image": "img/curated/universes/algeria.jpg",
+            "country_chip": "🇩🇿",
+            "url": _hub("algerien"),
+        },
+        {
+            "slug": "tunisie",
+            "hub_slug": "tunisien",
+            "label": _("Tunisian world"),
+            "lead": _("Pâtisseries, baklava, and refined hosting traditions."),
+            "image": "img/curated/universes/tunisia.jpg",
+            "country_chip": "🇹🇳",
+            "url": _hub("tunisien"),
+        },
+        {
+            "slug": "orient",
+            "hub_slug": "oriental",
+            "label": _("Oriental world"),
+            "lead": _("Spices, dates, Khaleeji attire, and ceremonial gifting."),
+            "image": "img/curated/universes/orient.jpg",
+            "country_chip": "✧",
+            "url": _hub("oriental"),
+        },
+    ]
+
+
+def _themed_browse() -> list[dict]:
+    """Six themed shortcuts for the quick-browse strip under the hero.
+
+    Each one resolves to a real discovery page — either a category detail or
+    a search facet — so the chips feel live, not decorative.
+    """
+    def _cat(slug: str, fallback: str) -> str:
+        return _category_url_or(slug, fallback)
+
+    from django.urls import reverse
+    cats_index = reverse("taxonomy:category_list")
+    return [
+        {
+            "label": _("Moroccan sweets"),
+            "icon": "🍯",
+            "url": _cat("sweets-and-desserts", cats_index),
+        },
+        {
+            "label": _("Halal catering"),
+            "icon": "🍽",
+            "url": _cat("full-catering", cats_index),
+        },
+        {
+            "label": _("Henna & beauty"),
+            "icon": "✦",
+            "url": _cat("beauty-and-adornment", cats_index),
+        },
+        {
+            "label": _("Nikah & wedding"),
+            "icon": "◈",
+            "url": _event_url_or("wedding", reverse("taxonomy:event_list")),
+        },
+        {
+            "label": _("Islamic books"),
+            "icon": "📖",
+            "url": _cat("islamic-books", cats_index),
+        },
+        {
+            "label": _("Prayer essentials"),
+            "icon": "☾",
+            "url": _cat("prayer-essentials-cat", cats_index),
+        },
+    ]
 
 
 def _event_url_or(fallback_slug: str, absolute_fallback: str) -> str:

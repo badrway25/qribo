@@ -36,53 +36,93 @@ _RULES: list[tuple[str, str]] = [
     ("dua-salah-learning", "img/curated/education/study.jpg"),
     ("dua-learning", "img/curated/education/study.jpg"),
     ("dua", "img/curated/education/study.jpg"),
-    ("prayer-rug", "img/curated/decor/lanterns.svg"),
+    # M9.2 — Pexels-sourced real photography replaces the previous
+    # abstract SVG / architecture fallback for every devotional family.
+    # Each route below points at a specific, contextually chosen shot.
+    ("prayer-rugs", "img/curated/devotion/prayer-rug.jpg"),
+    ("prayer-rug", "img/curated/devotion/prayer-rug.jpg"),
     ("prayer-clothes", "img/curated/clothing/rack.jpg"),
-    ("tasbih", "img/curated/decor/lanterns.svg"),
-    ("dhikr", "img/curated/decor/lanterns.svg"),
-    ("prayer-essentials", "img/curated/decor/lanterns.svg"),
-    ("prayer-space", "img/curated/decor/lanterns.svg"),
-    ("imam-officiant", "img/curated/calligraphy/script.svg"),
-    ("imam", "img/curated/calligraphy/script.svg"),
+    ("tasbih-dhikr", "img/curated/devotion/tasbih.jpg"),
+    ("tasbih", "img/curated/devotion/tasbih.jpg"),
+    ("dhikr", "img/curated/devotion/tasbih.jpg"),
+    # Prayer essentials parent + space setup: the man-on-rug shot reads as
+    # "this is what you'd be buying for" — warmer than the Kaaba shot.
+    ("prayer-essentials", "img/curated/devotion/prayer-rug.jpg"),
+    ("prayer-space", "img/curated/devotion/prayer-rug.jpg"),
+    # Imam / officiant / reciters get the imam-on-minbar photo — ceremonial,
+    # dignified, unambiguous.
+    ("imam-officiant", "img/curated/devotion/imam-reciter.jpg"),
+    ("imam", "img/curated/devotion/imam-reciter.jpg"),
+    ("officiants-and-reciters", "img/curated/devotion/imam-reciter.jpg"),
     ("event-signage", "img/curated/calligraphy/script.svg"),
     ("dessert-table", "img/curated/food/samosa.jpg"),
-    ("umrah-essentials", "img/curated/hajj/journey.svg"),
-    ("hajj-essentials", "img/curated/hajj/journey.svg"),
+    # Umrah + Hajj essentials + the whole hajj-and-umrah group get the
+    # Kaaba photo — the most trust-signalling image for a pilgrim-kit
+    # shopper. Parent group + preparation sub-events all share this.
+    ("umrah-essentials", "img/curated/devotion/kaaba.jpg"),
+    ("hajj-essentials", "img/curated/devotion/kaaba.jpg"),
+    ("hajj-and-umrah", "img/curated/devotion/kaaba.jpg"),
+    ("hajj-preparation", "img/curated/devotion/kaaba.jpg"),
+    ("umrah-preparation", "img/curated/devotion/kaaba.jpg"),
+    ("hajj", "img/curated/devotion/kaaba.jpg"),
+    ("umrah", "img/curated/devotion/kaaba.jpg"),
     ("islamic-gift-sets", "img/curated/gifts/boxes.svg"),
+    # Dates + Ramadan pantry get the dates-with-tasbih still life — more
+    # evocative than the curry/samosa food photos.
+    ("dates-and-ramadan-pantry", "img/curated/food/eid-dates.jpg"),
+    ("dates", "img/curated/food/eid-dates.jpg"),
+    ("ramadan-pantry", "img/curated/food/eid-dates.jpg"),
     # =====================================================================
     # Original (M3 / M7.x) rules below — order preserved for back-compat.
     # =====================================================================
-    # Hajj / Umrah
+    # Hajj / Umrah (retained as belt-and-braces; preempted by top block).
     ("hajj", "img/curated/hajj/journey.svg"),
     ("umrah", "img/curated/hajj/journey.svg"),
     # Calligraphy + invitations
     ("calligraphy", "img/curated/calligraphy/script.svg"),
     ("invitation", "img/curated/calligraphy/script.svg"),
-    # Eid — real celebration-table photo doubles for eid's "warm morning" mood
+    # Eid — M9.15 differentiates the two Eid families:
+    # Fitr evokes morning sweets + warm celebration → reuse celebration.jpg.
+    # Adha centres on qurbani / meat sharing → route to the mezze photo so
+    # the page reads as food/community, not sweets.
     ("eid-al-fitr", "img/curated/hero/celebration.jpg"),
-    ("eid-al-adha", "img/curated/hero/celebration.jpg"),
+    ("eid-al-adha", "img/curated/food/mezze.jpg"),
+    ("eid-outfits", "img/curated/clothing/rack.jpg"),
+    ("eid-sweets", "img/curated/food/samosa.jpg"),
+    ("eid-decor", "img/curated/decor/lanterns.svg"),
+    ("eid-gifts", "img/curated/gifts/boxes.svg"),
     ("eid", "img/curated/hero/celebration.jpg"),
     # Gifts / favors / packaging
     ("gift", "img/curated/gifts/boxes.svg"),
     ("favor", "img/curated/gifts/boxes.svg"),
     ("packag", "img/curated/gifts/boxes.svg"),
     ("keepsake", "img/curated/gifts/boxes.svg"),
+    # Beauty & adornment — M9.2 Pexels photography.
+    # MUST come before the wedding rules: slugs like "henna-night-wedding"
+    # contain "wedding" as a substring, and we want the henna-specific route
+    # to win the match.
+    ("henna-night-wedding", "img/curated/beauty/henna-hands.jpg"),
+    ("henna-night-engagement", "img/curated/beauty/henna-hands.jpg"),
+    ("henna-artists", "img/curated/beauty/henna-hands.jpg"),
+    ("henna", "img/curated/beauty/henna-hands.jpg"),
     # Wedding family — real bouquet close-up with warm backlight
     ("wedding", "img/curated/weddings/bouquet.jpg"),
     ("nikah", "img/curated/weddings/bouquet.jpg"),
     ("walima", "img/curated/weddings/bouquet.jpg"),
     ("engagement", "img/curated/weddings/bouquet.jpg"),
     ("khitbah", "img/curated/weddings/bouquet.jpg"),
-    # Beauty & adornment
-    ("henna", "img/curated/henna/artistry.svg"),
     ("modest", "img/curated/clothing/rack.jpg"),
-    ("beauty", "img/curated/beauty/adornment.svg"),
-    ("adornment", "img/curated/beauty/adornment.svg"),
-    ("bridal", "img/curated/beauty/adornment.svg"),
-    ("makeup", "img/curated/beauty/adornment.svg"),
-    ("hair", "img/curated/beauty/adornment.svg"),
-    ("skincare", "img/curated/beauty/adornment.svg"),
-    ("perfume", "img/curated/beauty/adornment.svg"),
+    # Bridal/makeup/adornment: the hands-in-lace photo fits everywhere.
+    ("bridal-makeup", "img/curated/beauty/bridal.jpg"),
+    ("bridal-wear", "img/curated/beauty/bridal.jpg"),
+    ("bridal", "img/curated/beauty/bridal.jpg"),
+    ("beauty-and-adornment", "img/curated/beauty/bridal.jpg"),
+    ("beauty", "img/curated/beauty/bridal.jpg"),
+    ("adornment", "img/curated/beauty/bridal.jpg"),
+    ("makeup", "img/curated/beauty/bridal.jpg"),
+    ("hair", "img/curated/beauty/bridal.jpg"),
+    ("skincare", "img/curated/beauty/bridal.jpg"),
+    ("perfume", "img/curated/beauty/bridal.jpg"),
     # Ramadan — warm golden-hour sunset, the moment iftar breaks
     ("ramadan", "img/curated/ramadan/sunset.jpg"),
     ("iftar", "img/curated/ramadan/sunset.jpg"),

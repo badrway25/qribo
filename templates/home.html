@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n static %}
 
-{% block title %}Souk — {% trans "The event-first marketplace for the Muslim & Arab community" %}{% endblock %}
+{% block title %}Souk — {% trans "Local marketplace for Islamic events and the Arab-Maghrebi world" %}{% endblock %}
 
 {% block content %}
 {# ============================================================ HERO #}
@@ -9,37 +9,59 @@
   <div class="absolute inset-0 -z-10">
     <img src="{% static 'img/curated/hero/celebration.jpg' %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
     {# Scrim: left-heavy so the headline reads confidently over the photo without muddying the right side. #}
-    <div class="absolute inset-0 bg-gradient-to-r from-ink-900/85 via-ink-900/65 to-ink-900/25"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/50 via-transparent to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-900/88 via-ink-900/70 to-ink-900/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/55 via-transparent to-transparent"></div>
   </div>
 
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-24 lg:pt-28 lg:pb-36 text-sand-50">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-16 lg:pt-24 lg:pb-24 text-sand-50">
     <div class="max-w-3xl">
-      <span class="eyebrow text-accent-400">{% trans "Start from the moment" %}</span>
+      <span class="eyebrow text-accent-400">{% trans "Local marketplace · Islamic events · Arab & Maghrebi world" %}</span>
       <h1 class="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight">
-        {% trans "Every celebration deserves the right people." %}
+        {% trans "Find nearby products and services for your Islamic events." %}
       </h1>
-      <p class="mt-6 text-lg lg:text-xl text-sand-100/85 leading-relaxed max-w-2xl">
-        {% trans "From Aqiqah to Nikah, Ramadan tables to Eid mornings — discover thoughtfully curated providers for the moments that matter most." %}
+      <p class="mt-6 text-lg lg:text-xl text-sand-100/90 leading-relaxed max-w-2xl">
+        {% trans "From Moroccan sweets to nikah catering, henna artists to Eid gifting — discover the Moroccan, Algerian, Tunisian and Oriental universes, close to home." %}
       </p>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <a href="{% url 'taxonomy:event_list' %}" class="btn btn-accent btn-lg">
-          {% trans "Browse events" %}
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="{% url 'taxonomy:category_list' %}" class="btn btn-accent btn-lg">
+          {% trans "Browse categories" %}
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-        <a href="{% url 'taxonomy:category_list' %}" class="btn btn-lg bg-white/10 text-sand-50 border border-white/20 hover:bg-white/15 hover:border-white/30">
-          {% trans "Browse categories" %}
+        <a href="{% url 'markets:country_home' country='belgique' %}" class="btn btn-lg bg-white/10 text-sand-50 border border-white/20 hover:bg-white/15 hover:border-white/30">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {% trans "Near you" %}
+        </a>
+        <a href="{% url 'providers:onboarding' %}" class="btn btn-lg bg-transparent text-sand-50 border border-accent-400/60 hover:bg-accent-400/10">
+          {% trans "Offer a product or service" %}
         </a>
       </div>
     </div>
 
-    {# Trust strip #}
-    <div class="mt-16 lg:mt-24 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl">
+    {# Trust strip — kept but compressed so the hero isn't so bottom-heavy. #}
+    <div class="mt-12 lg:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl">
       {% for stat in trust_strip %}
         <div>
           <p class="font-display text-2xl lg:text-3xl font-semibold text-accent-400">{{ stat.value }}</p>
           <p class="mt-1 text-sm text-sand-100/80">{{ stat.label }}</p>
         </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ============================================================ THEMED QUICK-BROWSE #}
+{# M9.3: horizontal chip row right under the hero. Marketplace-feel entry #}
+{# points customers can skim without drilling into taxonomy. #}
+<section class="bg-sand-50 border-b border-ink-100">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-5 lg:py-6">
+    <div class="flex items-center gap-3 overflow-x-auto scroll-x-clean">
+      <span class="shrink-0 text-xs uppercase tracking-widest text-ink-400 font-semibold me-1">{% trans "Popular now" %}</span>
+      {% for item in themed_browse %}
+        <a href="{{ item.url }}"
+           class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-ink-100 text-sm font-medium text-ink-700 hover:bg-primary-50 hover:text-primary-800 hover:border-primary-200 transition-colors whitespace-nowrap">
+          <span aria-hidden="true" class="text-base">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
       {% endfor %}
     </div>
   </div>
@@ -95,16 +117,41 @@
 
   <div class="mt-10 lg:mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {% for m in moments %}
-      <a href="{{ m.url }}" class="tile group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-soft">
-        <img src="{% static m.image %}" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-ink-900/20 to-transparent"></div>
+      <a href="{{ m.url }}" class="tile group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-soft hover:shadow-raised transition-shadow duration-300">
+        <img src="{% static m.image %}" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-ink-900/30 to-transparent"></div>
         <div class="absolute inset-0 p-6 lg:p-7 flex flex-col justify-end text-sand-50">
-          <span class="chip chip-accent self-start">{{ m.eyebrow }}</span>
+          <span class="chip chip-accent self-start shadow-soft">{{ m.eyebrow }}</span>
           <h3 class="mt-3 font-display text-xl lg:text-2xl font-semibold tracking-tight">{{ m.title }}</h3>
-          <p class="mt-1 text-sm text-sand-100/85">{{ m.description }}</p>
+          <p class="mt-1 text-sm text-sand-100/90">{{ m.description }}</p>
         </div>
       </a>
     {% endfor %}
+  </div>
+</section>
+
+{# ============================================================ UNIVERSES (M9.3) #}
+<section class="bg-sand-100/60 border-y border-ink-100">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+    {% include "partials/_section_header.html" with eyebrow=eyebrow_universes title=universes_title description=universes_description align="left" %}
+
+    <div class="mt-10 lg:mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {% for u in universes %}
+        <a href="{{ u.url }}" class="tile group relative overflow-hidden rounded-2xl aspect-[4/5] shadow-soft hover:shadow-raised transition-shadow duration-300">
+          <img src="{% static u.image %}" alt="" aria-hidden="true" loading="lazy"
+               class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-900/85 via-ink-900/30 to-transparent"></div>
+          <div class="absolute inset-0 p-6 flex flex-col justify-end text-sand-50">
+            <span class="self-start inline-flex items-center gap-1.5 chip chip-accent shadow-soft">
+              <span aria-hidden="true" class="text-base">{{ u.country_chip }}</span>
+              {% trans "Universe" %}
+            </span>
+            <h3 class="mt-3 font-display text-xl lg:text-2xl font-semibold tracking-tight">{{ u.label }}</h3>
+            <p class="mt-1 text-sm text-sand-100/90 leading-relaxed">{{ u.lead }}</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
   </div>
 </section>
 

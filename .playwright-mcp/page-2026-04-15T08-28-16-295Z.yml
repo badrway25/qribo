@@ -1,0 +1,188 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher" [ref=e16]
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "fr" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: fr
+            - img [ref=e27]
+          - link "Connexion" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - img [ref=e35]
+      - generic [ref=e37]:
+        - generic [ref=e38]: Prestataire
+        - heading "Zahra Henna Atelier" [level=1] [ref=e39]
+        - paragraph [ref=e40]: Fine-line bridal henna in Brussels and Antwerp. Booking for Nikah week fills up 3 months ahead — early dates get priority on intricate Moroccan-Khaleeji patterns.
+        - generic [ref=e41]:
+          - generic [ref=e42]:
+            - img [ref=e43]
+            - text: Validé manuellement
+          - generic [ref=e45]:
+            - img [ref=e46]
+            - text: 2 listings
+          - generic [ref=e51]:
+            - img [ref=e52]
+            - text: Sur Souk depuis 2026
+        - generic [ref=e54]:
+          - generic "KBO/BCE and VAT number verified" [ref=e55]:
+            - img [ref=e56]
+            - text: Entreprise vérifiée
+          - generic [ref=e59]:
+            - img [ref=e60]
+            - text: Facture disponible
+          - generic [ref=e63]:
+            - img [ref=e64]
+            - text: Français · Néerlandais · Arabe
+          - generic [ref=e67]: Sur place
+        - generic [ref=e68]:
+          - generic [ref=e69]: Zone d'intervention
+          - link "Anvers" [ref=e70] [cursor=pointer]:
+            - /url: /be/antwerp/
+          - text: ·
+          - link "Bruxelles" [ref=e71] [cursor=pointer]:
+            - /url: /be/brussels/
+          - text: ·
+          - link "Molenbeek-Saint-Jean" [ref=e72] [cursor=pointer]:
+            - /url: /be/molenbeek-saint-jean/
+          - text: ·
+          - link "Schaerbeek" [ref=e73] [cursor=pointer]:
+            - /url: /be/schaerbeek/
+    - generic [ref=e75]:
+      - generic [ref=e76]:
+        - heading "Contact" [level=2] [ref=e77]
+        - list [ref=e78]:
+          - listitem [ref=e79]:
+            - img [ref=e81]
+            - generic [ref=e84]:
+              - paragraph [ref=e85]: Courriel
+              - link "studio@zahra-henna.demo" [ref=e86] [cursor=pointer]:
+                - /url: mailto:studio@zahra-henna.demo
+          - listitem [ref=e87]:
+            - img [ref=e89]
+            - generic [ref=e91]:
+              - paragraph [ref=e92]: Téléphone
+              - link "+32 2 555 22 07" [ref=e93] [cursor=pointer]:
+                - /url: tel:+32 2 555 22 07
+          - listitem [ref=e94]:
+            - img [ref=e96]
+            - generic [ref=e98]:
+              - paragraph [ref=e99]: WhatsApp
+              - paragraph [ref=e100]: +32 470 80 02 07
+          - listitem [ref=e101]:
+            - img [ref=e103]
+            - generic [ref=e106]:
+              - paragraph [ref=e107]: Instagram
+              - link "@zahra.henna" [ref=e108] [cursor=pointer]:
+                - /url: https://instagram.com/zahra.henna
+        - generic [ref=e109]:
+          - heading "Good to know" [level=3] [ref=e110]
+          - list [ref=e111]:
+            - listitem [ref=e112]:
+              - img [ref=e113]
+              - generic [ref=e116]:
+                - paragraph [ref=e117]: Hours
+                - paragraph [ref=e118]: By appointment — Wed/Fri/Sat, evenings + weekends
+            - listitem [ref=e119]:
+              - img [ref=e120]
+              - paragraph [ref=e123]: Appointment only
+            - listitem [ref=e124]:
+              - img [ref=e125]
+              - generic [ref=e127]:
+                - paragraph [ref=e128]: Lead time
+                - paragraph [ref=e129]: 90 days ahead
+            - listitem [ref=e130]:
+              - img [ref=e131]
+              - generic [ref=e133]:
+                - paragraph [ref=e134]: Minimum notice
+                - paragraph [ref=e135]: 30 days
+            - listitem [ref=e136]:
+              - img [ref=e137]
+              - generic [ref=e140]:
+                - paragraph [ref=e141]: Response time
+                - paragraph [ref=e142]: Next day — typically replies within 24 hours
+                - paragraph [ref=e143]: Self-reported
+            - listitem [ref=e144]:
+              - img [ref=e145]
+              - paragraph [ref=e148]: Women-only service
+      - generic [ref=e149]:
+        - generic [ref=e150]:
+          - heading "Annonces" [level=2] [ref=e151]
+          - generic [ref=e152]: Bientôt disponible
+        - generic [ref=e154]:
+          - link "Eid Party Henna Service Henné de fête de l'Eid €350 Belgique Voir l'annonce" [ref=e155] [cursor=pointer]:
+            - /url: /listings/demo-eid-party-henna/
+            - generic [ref=e156]:
+              - img "Eid Party Henna" [ref=e157]
+              - generic [ref=e158]: Service
+            - generic [ref=e159]:
+              - heading "Henné de fête de l'Eid" [level=3] [ref=e160]
+              - generic [ref=e161]:
+                - paragraph [ref=e162]: €350
+                - generic [ref=e163]: Belgique
+              - generic [ref=e164]:
+                - text: Voir l'annonce
+                - img [ref=e165]
+          - link "Bridal Henna Session Service Séance de henné de mariée €220 Belgique Voir l'annonce" [ref=e167] [cursor=pointer]:
+            - /url: /listings/demo-bridal-henna-session/
+            - generic [ref=e168]:
+              - img "Bridal Henna Session" [ref=e169]
+              - generic [ref=e170]: Service
+            - generic [ref=e171]:
+              - heading "Séance de henné de mariée" [level=3] [ref=e172]
+              - generic [ref=e173]:
+                - paragraph [ref=e174]: €220
+                - generic [ref=e175]: Belgique
+              - generic [ref=e176]:
+                - text: Voir l'annonce
+                - img [ref=e177]
+    - generic [ref=e179]:
+      - heading "Avis" [level=2] [ref=e182]
+      - generic [ref=e184]:
+        - img [ref=e186]
+        - heading "Aucun avis pour l'instant" [level=3] [ref=e188]
+        - paragraph [ref=e189]: Soyez le premier à partager votre expérience avec ce prestataire.
+  - contentinfo [ref=e190]:
+    - generic [ref=e191]:
+      - generic [ref=e192]:
+        - generic [ref=e193]:
+          - generic [ref=e194]:
+            - img [ref=e196]
+            - generic [ref=e198]: Souk
+          - paragraph [ref=e199]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e200]:
+          - heading "Découvrir" [level=3] [ref=e201]
+          - list [ref=e202]:
+            - listitem [ref=e203]:
+              - link "Événements" [ref=e204] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e205]:
+              - link "Catégories" [ref=e206] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e207]:
+          - heading "Pour les prestataires" [level=3] [ref=e208]
+          - list [ref=e209]:
+            - listitem [ref=e210]:
+              - link "Devenir prestataire" [ref=e211] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e212]:
+        - paragraph [ref=e213]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e214]: Construit avec soin pour la famille, la foi et la communauté.

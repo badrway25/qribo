@@ -1,0 +1,442 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégories" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher" [ref=e16]
+            - img [ref=e17]
+        - generic [ref=e20]:
+          - button "fr" [ref=e22] [cursor=pointer]:
+            - img [ref=e23]
+            - generic [ref=e26]: fr
+            - img [ref=e27]
+          - link "Connexion" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - generic [ref=e34]: Parcourir par besoin
+      - heading "Catégories" [level=1] [ref=e35]
+      - paragraph [ref=e36]: Browse providers and products by the kind of need — from full catering to bridal henna, each family surfaces the specialists.
+    - generic [ref=e37]:
+      - generic [ref=e38]:
+        - link "Produits et services Alimentation et traiteur 6 sub-categories Découvrir" [ref=e39] [cursor=pointer]:
+          - /url: /categories/food-and-catering/
+          - generic [ref=e40]:
+            - img [ref=e41]
+            - generic [ref=e42]: Produits et services
+          - generic [ref=e43]:
+            - heading "Alimentation et traiteur" [level=3] [ref=e44]
+            - paragraph [ref=e45]: 6 sub-categories
+            - generic [ref=e46]:
+              - text: Découvrir
+              - img [ref=e47]
+        - link "Produits et services Beauté et parure 5 sub-categories Découvrir" [ref=e49] [cursor=pointer]:
+          - /url: /categories/beauty-and-adornment/
+          - generic [ref=e50]:
+            - img [ref=e51]
+            - generic [ref=e52]: Produits et services
+          - generic [ref=e53]:
+            - heading "Beauté et parure" [level=3] [ref=e54]
+            - paragraph [ref=e55]: 5 sub-categories
+            - generic [ref=e56]:
+              - text: Découvrir
+              - img [ref=e57]
+        - link "Produits Vêtements et tenues 7 sub-categories Découvrir" [ref=e59] [cursor=pointer]:
+          - /url: /categories/clothing-and-attire/
+          - generic [ref=e60]:
+            - img [ref=e61]
+            - generic [ref=e62]: Produits
+          - generic [ref=e63]:
+            - heading "Vêtements et tenues" [level=3] [ref=e64]
+            - paragraph [ref=e65]: 7 sub-categories
+            - generic [ref=e66]:
+              - text: Découvrir
+              - img [ref=e67]
+        - link "Produits Cadeaux et souvenirs 6 sub-categories Découvrir" [ref=e69] [cursor=pointer]:
+          - /url: /categories/gifts-and-keepsakes/
+          - generic [ref=e70]:
+            - img [ref=e71]
+            - generic [ref=e72]: Produits
+          - generic [ref=e73]:
+            - heading "Cadeaux et souvenirs" [level=3] [ref=e74]
+            - paragraph [ref=e75]: 6 sub-categories
+            - generic [ref=e76]:
+              - text: Découvrir
+              - img [ref=e77]
+        - link "Produits et services Maison et décoration 4 sub-categories Découvrir" [ref=e79] [cursor=pointer]:
+          - /url: /categories/home-and-decor/
+          - generic [ref=e80]:
+            - img [ref=e81]
+            - generic [ref=e82]: Produits et services
+          - generic [ref=e83]:
+            - heading "Maison et décoration" [level=3] [ref=e84]
+            - paragraph [ref=e85]: 4 sub-categories
+            - generic [ref=e86]:
+              - text: Découvrir
+              - img [ref=e87]
+        - link "Services Événements et animation 10 sub-categories Découvrir" [ref=e89] [cursor=pointer]:
+          - /url: /categories/events-and-entertainment/
+          - generic [ref=e90]:
+            - img [ref=e91]
+            - generic [ref=e92]: Services
+          - generic [ref=e93]:
+            - heading "Événements et animation" [level=3] [ref=e94]
+            - paragraph [ref=e95]: 10 sub-categories
+            - generic [ref=e96]:
+              - text: Découvrir
+              - img [ref=e97]
+        - link "Services Éducation et foi 4 sub-categories Découvrir" [ref=e99] [cursor=pointer]:
+          - /url: /categories/education-and-faith/
+          - generic [ref=e100]:
+            - img [ref=e101]
+            - generic [ref=e102]: Services
+          - generic [ref=e103]:
+            - heading "Éducation et foi" [level=3] [ref=e104]
+            - paragraph [ref=e105]: 4 sub-categories
+            - generic [ref=e106]:
+              - text: Découvrir
+              - img [ref=e107]
+        - link "Services Voyage et logistique 4 sub-categories Découvrir" [ref=e109] [cursor=pointer]:
+          - /url: /categories/travel-and-logistics/
+          - generic [ref=e110]:
+            - img [ref=e111]
+            - generic [ref=e112]: Services
+          - generic [ref=e113]:
+            - heading "Voyage et logistique" [level=3] [ref=e114]
+            - paragraph [ref=e115]: 4 sub-categories
+            - generic [ref=e116]:
+              - text: Découvrir
+              - img [ref=e117]
+        - link "Produits Livres islamiques 6 sub-categories Découvrir" [ref=e119] [cursor=pointer]:
+          - /url: /categories/islamic-books/
+          - generic [ref=e120]:
+            - img [ref=e121]
+            - generic [ref=e122]: Produits
+          - generic [ref=e123]:
+            - heading "Livres islamiques" [level=3] [ref=e124]
+            - paragraph [ref=e125]: 6 sub-categories
+            - generic [ref=e126]:
+              - text: Découvrir
+              - img [ref=e127]
+        - link "Produits Essentiels de la prière 5 sub-categories Découvrir" [ref=e129] [cursor=pointer]:
+          - /url: /categories/prayer-essentials-cat/
+          - generic [ref=e130]:
+            - img [ref=e131]
+            - generic [ref=e132]: Produits
+          - generic [ref=e133]:
+            - heading "Essentiels de la prière" [level=3] [ref=e134]
+            - paragraph [ref=e135]: 5 sub-categories
+            - generic [ref=e136]:
+              - text: Découvrir
+              - img [ref=e137]
+      - generic [ref=e139]:
+        - generic [ref=e140]:
+          - generic [ref=e141]:
+            - heading "Alimentation et traiteur" [level=2] [ref=e142]:
+              - link "Alimentation et traiteur" [ref=e143] [cursor=pointer]:
+                - /url: /categories/food-and-catering/
+            - link "View category" [ref=e144] [cursor=pointer]:
+              - /url: /categories/food-and-catering/
+              - text: View category
+              - img [ref=e145]
+          - list [ref=e147]:
+            - listitem [ref=e148]:
+              - link "Sucreries et desserts" [ref=e149] [cursor=pointer]:
+                - /url: /categories/sweets-and-desserts/
+            - listitem [ref=e150]:
+              - link "Traiteur complet" [ref=e151] [cursor=pointer]:
+                - /url: /categories/full-catering/
+            - listitem [ref=e152]:
+              - link "Boucherie / viande Qurbani" [ref=e153] [cursor=pointer]:
+                - /url: /categories/butchery-qurbani-meat/
+            - listitem [ref=e154]:
+              - link "Box d'Iftar" [ref=e155] [cursor=pointer]:
+                - /url: /categories/iftar-boxes/
+            - listitem [ref=e156]:
+              - link "Dattes et garde-manger Ramadan" [ref=e157] [cursor=pointer]:
+                - /url: /categories/dates-and-ramadan-pantry/
+            - listitem [ref=e158]:
+              - link "Spécialistes des tables de desserts" [ref=e159] [cursor=pointer]:
+                - /url: /categories/dessert-table-specialists/
+        - generic [ref=e160]:
+          - generic [ref=e161]:
+            - heading "Beauté et parure" [level=2] [ref=e162]:
+              - link "Beauté et parure" [ref=e163] [cursor=pointer]:
+                - /url: /categories/beauty-and-adornment/
+            - link "View category" [ref=e164] [cursor=pointer]:
+              - /url: /categories/beauty-and-adornment/
+              - text: View category
+              - img [ref=e165]
+          - list [ref=e167]:
+            - listitem [ref=e168]:
+              - link "Artistes du henné" [ref=e169] [cursor=pointer]:
+                - /url: /categories/henna-artists/
+            - listitem [ref=e170]:
+              - link "Maquillage de mariée" [ref=e171] [cursor=pointer]:
+                - /url: /categories/bridal-makeup/
+            - listitem [ref=e172]:
+              - link "Coiffure" [ref=e173] [cursor=pointer]:
+                - /url: /categories/hair-styling/
+            - listitem [ref=e174]:
+              - link "Soins de la peau et parfums" [ref=e175] [cursor=pointer]:
+                - /url: /categories/skincare-and-perfumes/
+            - listitem [ref=e176]:
+              - link "Spa réservé aux femmes" [ref=e177] [cursor=pointer]:
+                - /url: /categories/women-only-spa/
+        - generic [ref=e178]:
+          - generic [ref=e179]:
+            - heading "Vêtements et tenues" [level=2] [ref=e180]:
+              - link "Vêtements et tenues" [ref=e181] [cursor=pointer]:
+                - /url: /categories/clothing-and-attire/
+            - link "View category" [ref=e182] [cursor=pointer]:
+              - /url: /categories/clothing-and-attire/
+              - text: View category
+              - img [ref=e183]
+          - list [ref=e185]:
+            - listitem [ref=e186]:
+              - link "Mode pudique" [ref=e187] [cursor=pointer]:
+                - /url: /categories/modest-fashion/
+            - listitem [ref=e188]:
+              - link "Abayas et djilbabs" [ref=e189] [cursor=pointer]:
+                - /url: /categories/abayas-and-jilbabs/
+            - listitem [ref=e190]:
+              - link "Thobes" [ref=e191] [cursor=pointer]:
+                - /url: /categories/thobes/
+            - listitem [ref=e192]:
+              - link "Tenues d'Aïd pour enfants" [ref=e193] [cursor=pointer]:
+                - /url: /categories/kids-eid-outfits/
+            - listitem [ref=e194]:
+              - link "Tenues de mariée" [ref=e195] [cursor=pointer]:
+                - /url: /categories/bridal-wear/
+            - listitem [ref=e196]:
+              - link "Accessoires et hijabs" [ref=e197] [cursor=pointer]:
+                - /url: /categories/accessories-and-hijabs/
+            - listitem [ref=e198]:
+              - link "Mode pudique pour enfants" [ref=e199] [cursor=pointer]:
+                - /url: /categories/kids-modest-wear/
+        - generic [ref=e200]:
+          - generic [ref=e201]:
+            - heading "Cadeaux et souvenirs" [level=2] [ref=e202]:
+              - link "Cadeaux et souvenirs" [ref=e203] [cursor=pointer]:
+                - /url: /categories/gifts-and-keepsakes/
+            - link "View category" [ref=e204] [cursor=pointer]:
+              - /url: /categories/gifts-and-keepsakes/
+              - text: View category
+              - img [ref=e205]
+          - list [ref=e207]:
+            - listitem [ref=e208]:
+              - link "Calligraphie islamique" [ref=e209] [cursor=pointer]:
+                - /url: /categories/islamic-calligraphy/
+            - listitem [ref=e210]:
+              - link "Cadeaux personnalisés" [ref=e211] [cursor=pointer]:
+                - /url: /categories/personalised-gifts/
+            - listitem [ref=e212]:
+              - link "Coffrets cadeaux" [ref=e213] [cursor=pointer]:
+                - /url: /categories/gift-boxes/
+            - listitem [ref=e214]:
+              - link "Essentiels de la prière" [ref=e215] [cursor=pointer]:
+                - /url: /categories/prayer-essentials/
+            - listitem [ref=e216]:
+              - link "Cadeaux d'invités (mariage)" [ref=e217] [cursor=pointer]:
+                - /url: /categories/wedding-favors/
+            - listitem [ref=e218]:
+              - link "Emballage événementiel" [ref=e219] [cursor=pointer]:
+                - /url: /categories/event-packaging/
+        - generic [ref=e220]:
+          - generic [ref=e221]:
+            - heading "Maison et décoration" [level=2] [ref=e222]:
+              - link "Maison et décoration" [ref=e223] [cursor=pointer]:
+                - /url: /categories/home-and-decor/
+            - link "View category" [ref=e224] [cursor=pointer]:
+              - /url: /categories/home-and-decor/
+              - text: View category
+              - img [ref=e225]
+          - list [ref=e227]:
+            - listitem [ref=e228]:
+              - link "Décoration du Ramadan" [ref=e229] [cursor=pointer]:
+                - /url: /categories/home-ramadan-decor/
+            - listitem [ref=e230]:
+              - link "Décoration de l'Aïd" [ref=e231] [cursor=pointer]:
+                - /url: /categories/home-eid-decor/
+            - listitem [ref=e232]:
+              - link "Décoration de mariage" [ref=e233] [cursor=pointer]:
+                - /url: /categories/wedding-decor/
+            - listitem [ref=e234]:
+              - link "Aménagement du Majlis" [ref=e235] [cursor=pointer]:
+                - /url: /categories/majlis-setup/
+        - generic [ref=e236]:
+          - generic [ref=e237]:
+            - heading "Événements et animation" [level=2] [ref=e238]:
+              - link "Événements et animation" [ref=e239] [cursor=pointer]:
+                - /url: /categories/events-and-entertainment/
+            - link "View category" [ref=e240] [cursor=pointer]:
+              - /url: /categories/events-and-entertainment/
+              - text: View category
+              - img [ref=e241]
+          - list [ref=e243]:
+            - listitem [ref=e244]:
+              - link "Officiants et récitateurs" [ref=e245] [cursor=pointer]:
+                - /url: /categories/officiants-and-reciters/
+            - listitem [ref=e246]:
+              - link "Photographie et vidéographie" [ref=e247] [cursor=pointer]:
+                - /url: /categories/photography-and-videography/
+            - listitem [ref=e248]:
+              - link "Organisation d'événements" [ref=e249] [cursor=pointer]:
+                - /url: /categories/event-planning/
+            - listitem [ref=e250]:
+              - link "DJ / interprètes de nasheed" [ref=e251] [cursor=pointer]:
+                - /url: /categories/djs-nasheed-performers/
+            - listitem [ref=e252]:
+              - link "Animation pour enfants" [ref=e253] [cursor=pointer]:
+                - /url: /categories/kids-entertainment/
+            - listitem [ref=e254]:
+              - link "Création de faire-part" [ref=e255] [cursor=pointer]:
+                - /url: /categories/invitation-design/
+            - listitem [ref=e256]:
+              - link "Coordinateurs d'événements" [ref=e257] [cursor=pointer]:
+                - /url: /categories/event-coordinators/
+            - listitem [ref=e258]:
+              - link "Signalétique et calligraphie événementielles" [ref=e259] [cursor=pointer]:
+                - /url: /categories/event-signage/
+            - listitem [ref=e260]:
+              - link "Services d'imam et d'officiant" [ref=e261] [cursor=pointer]:
+                - /url: /categories/imam-officiant-services/
+            - listitem [ref=e262]:
+              - link "Aménagement d'espaces de prière" [ref=e263] [cursor=pointer]:
+                - /url: /categories/prayer-space-setup/
+        - generic [ref=e264]:
+          - generic [ref=e265]:
+            - heading "Éducation et foi" [level=2] [ref=e266]:
+              - link "Éducation et foi" [ref=e267] [cursor=pointer]:
+                - /url: /categories/education-and-faith/
+            - link "View category" [ref=e268] [cursor=pointer]:
+              - /url: /categories/education-and-faith/
+              - text: View category
+              - img [ref=e269]
+          - list [ref=e271]:
+            - listitem [ref=e272]:
+              - link "Professeurs de Coran" [ref=e273] [cursor=pointer]:
+                - /url: /categories/quran-tutors/
+            - listitem [ref=e274]:
+              - link "Professeurs d'arabe" [ref=e275] [cursor=pointer]:
+                - /url: /categories/arabic-tutors/
+            - listitem [ref=e276]:
+              - link "Coaching islamique" [ref=e277] [cursor=pointer]:
+                - /url: /categories/islamic-coaching/
+            - listitem [ref=e278]:
+              - link "Conseil prénuptial" [ref=e279] [cursor=pointer]:
+                - /url: /categories/nikah-counselling/
+        - generic [ref=e280]:
+          - generic [ref=e281]:
+            - heading "Voyage et logistique" [level=2] [ref=e282]:
+              - link "Voyage et logistique" [ref=e283] [cursor=pointer]:
+                - /url: /categories/travel-and-logistics/
+            - link "View category" [ref=e284] [cursor=pointer]:
+              - /url: /categories/travel-and-logistics/
+              - text: View category
+              - img [ref=e285]
+          - list [ref=e287]:
+            - listitem [ref=e288]:
+              - link "Transport pour événements" [ref=e289] [cursor=pointer]:
+                - /url: /categories/event-transport/
+            - listitem [ref=e290]:
+              - link "Hébergement des invités" [ref=e291] [cursor=pointer]:
+                - /url: /categories/accommodation-for-guests/
+            - listitem [ref=e292]:
+              - link "Essentiels pour la Omra" [ref=e293] [cursor=pointer]:
+                - /url: /categories/umrah-essentials/
+            - listitem [ref=e294]:
+              - link "Essentiels pour le Hajj" [ref=e295] [cursor=pointer]:
+                - /url: /categories/hajj-essentials/
+        - generic [ref=e296]:
+          - generic [ref=e297]:
+            - heading "Livres islamiques" [level=2] [ref=e298]:
+              - link "Livres islamiques" [ref=e299] [cursor=pointer]:
+                - /url: /categories/islamic-books/
+            - link "View category" [ref=e300] [cursor=pointer]:
+              - /url: /categories/islamic-books/
+              - text: View category
+              - img [ref=e301]
+          - list [ref=e303]:
+            - listitem [ref=e304]:
+              - link "Livres islamiques pour enfants" [ref=e305] [cursor=pointer]:
+                - /url: /categories/kids-islamic-books/
+            - listitem [ref=e306]:
+              - link "Histoires du Coran" [ref=e307] [cursor=pointer]:
+                - /url: /categories/quran-stories/
+            - listitem [ref=e308]:
+              - link "Histoires des Prophètes" [ref=e309] [cursor=pointer]:
+                - /url: /categories/prophet-stories/
+            - listitem [ref=e310]:
+              - link "Cahiers d'activités Ramadan et Aïd" [ref=e311] [cursor=pointer]:
+                - /url: /categories/ramadan-activity-books/
+            - listitem [ref=e312]:
+              - link "Qaïda et alphabet arabe" [ref=e313] [cursor=pointer]:
+                - /url: /categories/qaida-arabic-alphabet/
+            - listitem [ref=e314]:
+              - link "Apprentissage des doua et de la salat" [ref=e315] [cursor=pointer]:
+                - /url: /categories/dua-salah-learning/
+        - generic [ref=e316]:
+          - generic [ref=e317]:
+            - heading "Essentiels de la prière" [level=2] [ref=e318]:
+              - link "Essentiels de la prière" [ref=e319] [cursor=pointer]:
+                - /url: /categories/prayer-essentials-cat/
+            - link "View category" [ref=e320] [cursor=pointer]:
+              - /url: /categories/prayer-essentials-cat/
+              - text: View category
+              - img [ref=e321]
+          - list [ref=e323]:
+            - listitem [ref=e324]:
+              - link "Tapis de prière" [ref=e325] [cursor=pointer]:
+                - /url: /categories/prayer-rugs/
+            - listitem [ref=e326]:
+              - link "Vêtements de prière" [ref=e327] [cursor=pointer]:
+                - /url: /categories/prayer-clothes/
+            - listitem [ref=e328]:
+              - link "Tasbih et grains de dhikr" [ref=e329] [cursor=pointer]:
+                - /url: /categories/tasbih-dhikr/
+            - listitem [ref=e330]:
+              - link "Porte-Coran / Rehal" [ref=e331] [cursor=pointer]:
+                - /url: /categories/quran-holders-rehal/
+            - listitem [ref=e332]:
+              - link "Coffrets cadeaux islamiques" [ref=e333] [cursor=pointer]:
+                - /url: /categories/islamic-gift-sets/
+  - contentinfo [ref=e334]:
+    - generic [ref=e335]:
+      - generic [ref=e336]:
+        - generic [ref=e337]:
+          - generic [ref=e338]:
+            - img [ref=e340]
+            - generic [ref=e342]: Souk
+          - paragraph [ref=e343]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e344]:
+          - heading "Découvrir" [level=3] [ref=e345]
+          - list [ref=e346]:
+            - listitem [ref=e347]:
+              - link "Événements" [ref=e348] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e349]:
+              - link "Catégories" [ref=e350] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e351]:
+          - heading "Pour les prestataires" [level=3] [ref=e352]
+          - list [ref=e353]:
+            - listitem [ref=e354]:
+              - link "Devenir prestataire" [ref=e355] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e356]:
+        - paragraph [ref=e357]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e358]: Construit avec soin pour la famille, la foi et la communauté.

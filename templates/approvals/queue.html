@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Provider approvals" %} — Souk{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <span class="eyebrow">{% trans "Staff" %}</span>
+      <h1 class="mt-3 font-display text-3xl lg:text-4xl font-semibold tracking-tight text-ink-900">
+        {% trans "Provider approvals" %}
+      </h1>
+      <p class="mt-2 text-ink-500 max-w-2xl">{% trans "Review pending providers, approve or suspend them. Decisions trigger an email to the provider." %}</p>
+    </div>
+  </div>
+
+  {# ---- Counts strip ---- #}
+  <div class="mt-8 grid gap-3 sm:grid-cols-4">
+    <a href="?state=pending" class="card p-4 tile {% if selected.state == 'pending' %}ring-2 ring-primary-700{% endif %}">
+      <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Pending" %}</p>
+      <p class="mt-1 font-display text-2xl font-semibold text-ink-900 tabular-nums">{{ counts.pending }}</p>
+    </a>
+    <a href="?state=approved" class="card p-4 tile {% if selected.state == 'approved' %}ring-2 ring-primary-700{% endif %}">
+      <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Approved" %}</p>
+      <p class="mt-1 font-display text-2xl font-semibold text-primary-700 tabular-nums">{{ counts.approved }}</p>
+    </a>
+    <a href="?state=suspended" class="card p-4 tile {% if selected.state == 'suspended' %}ring-2 ring-primary-700{% endif %}">
+      <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Suspended" %}</p>
+      <p class="mt-1 font-display text-2xl font-semibold text-ink-900 tabular-nums">{{ counts.suspended }}</p>
+    </a>
+    <a href="?" class="card p-4 tile {% if not selected.state %}ring-2 ring-primary-700{% endif %}">
+      <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "All" %}</p>
+      <p class="mt-1 font-display text-2xl font-semibold text-ink-900 tabular-nums">{{ counts.total }}</p>
+    </a>
+  </div>
+</section>
+
+{# ---- Filter bar ---- #}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-6">
+  <form method="get" class="card p-4 lg:p-5 form-elegant">
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 items-end">
+      <div>
+        <label for="filter-state" class="text-xs uppercase tracking-widest text-ink-400">{% trans "State" %}</label>
+        <select id="filter-state" name="state">
+          <option value="">{% trans "Any state" %}</option>
+          {% for code, label in state_choices %}
+            <option value="{{ code }}" {% if code == selected.state %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="filter-country" class="text-xs uppercase tracking-widest text-ink-400">{% trans "Country" %}</label>
+        <select id="filter-country" name="country">
+          <option value="">{% trans "Any country" %}</option>
+          {% for code, label in country_choices %}
+            <option value="{{ code }}" {% if code == selected.country %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="filter-legal" class="text-xs uppercase tracking-widest text-ink-400">{% trans "Legal form" %}</label>
+        <select id="filter-legal" name="legal_form">
+          <option value="">{% trans "Any" %}</option>
+          {% for code, label in legal_form_choices %}
+            <option value="{{ code }}" {% if code == selected.legal_form %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="filter-invoice" class="text-xs uppercase tracking-widest text-ink-400">{% trans "Invoice" %}</label>
+        <select id="filter-invoice" name="invoice">
+          <option value="">{% trans "Any" %}</option>
+          <option value="yes" {% if selected.invoice == 'yes' %}selected{% endif %}>{% trans "Available" %}</option>
+          <option value="no" {% if selected.invoice == 'no' %}selected{% endif %}>{% trans "Not available" %}</option>
+        </select>
+      </div>
+      <div class="flex gap-2">
+        <button type="submit" class="btn btn-primary flex-1 justify-center">{% trans "Apply" %}</button>
+        <a href="?" class="btn btn-ghost">{% trans "Reset" %}</a>
+      </div>
+    </div>
+  </form>
+</section>
+
+{# ---- Provider rows ---- #}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+  {% if providers %}
+    <div class="card overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-sand-100/60 text-ink-500 text-xs uppercase tracking-widest">
+          <tr>
+            <th class="text-left px-5 py-3 font-semibold">{% trans "Business" %}</th>
+            <th class="text-left px-5 py-3 font-semibold">{% trans "State" %}</th>
+            <th class="text-left px-5 py-3 font-semibold">{% trans "Country" %}</th>
+            <th class="text-left px-5 py-3 font-semibold">{% trans "Verified" %}</th>
+            <th class="text-left px-5 py-3 font-semibold">{% trans "Listings" %}</th>
+            <th class="text-left px-5 py-3 font-semibold">{% trans "Submitted" %}</th>
+            <th class="text-right px-5 py-3 font-semibold">{% trans "Action" %}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-ink-100">
+          {% for p in providers %}
+            <tr class="hover:bg-sand-50/60">
+              <td class="px-5 py-4">
+                <a href="{% url 'approvals:detail' slug=p.slug %}" class="font-semibold text-ink-900 hover:text-primary-700">{{ p.business_name }}</a>
+                <p class="text-xs text-ink-500 mt-0.5">{{ p.user.email }}</p>
+              </td>
+              <td class="px-5 py-4">
+                <span class="state-badge state-badge-{{ p.verification_state }}">{{ p.get_verification_state_display }}</span>
+              </td>
+              <td class="px-5 py-4 text-ink-700">{{ p.get_country_display }}</td>
+              <td class="px-5 py-4">
+                {% if p.has_business_verification %}
+                  <span class="inline-flex items-center gap-1 text-primary-700 font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    {% trans "Yes" %}
+                  </span>
+                {% else %}
+                  <span class="text-ink-400">{% trans "No" %}</span>
+                {% endif %}
+              </td>
+              <td class="px-5 py-4 text-ink-700 tabular-nums"><bdi>{{ p.listings.count }}</bdi></td>
+              <td class="px-5 py-4 text-ink-500 text-xs"><bdi>{{ p.created_at|date:"j M Y" }}</bdi></td>
+              <td class="px-5 py-4 text-right">
+                <a href="{% url 'approvals:detail' slug=p.slug %}" class="btn btn-secondary btn-sm">{% trans "Review" %}</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    {% trans "No providers match these filters" as et %}
+    {% trans "Adjust the filters above or clear them to see the full queue." as em %}
+    {% include "partials/_empty_state.html" with title=et message=em %}
+  {% endif %}
+</section>
+{% endblock %}

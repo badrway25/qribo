@@ -83,3 +83,49 @@ class QuoteRequestForm(forms.ModelForm):
                 }
             ),
         }
+
+
+class QuoteRequestResponseForm(forms.ModelForm):
+    """M9 — provider's reply to a customer's quote request.
+
+    Free-form message + a small "what kind of reply" dropdown so the
+    customer-facing summary can phrase things appropriately ("Sent an
+    estimate" vs "Asked for more details" vs "Declined politely"). An
+    optional follow-up date for providers who want to commit to a date
+    rather than a vague "we'll be in touch."
+    """
+
+    class Meta:
+        model = QuoteRequest
+        fields = ("response_type", "response_message", "follow_up_date")
+        widgets = {
+            "response_message": forms.Textarea(
+                attrs={
+                    "rows": 8,
+                    "maxlength": 3000,
+                    "placeholder": _(
+                        "Your reply. Include the estimate range, any options, "
+                        "what you need from them next, and any constraints."
+                    ),
+                }
+            ),
+            "follow_up_date": forms.DateInput(
+                attrs={"type": "date", "class": "flatpickr-date"}
+            ),
+        }
+        labels = {
+            "response_type": _("How are you replying?"),
+            "response_message": _("Your message"),
+            "follow_up_date": _("Follow up by (optional)"),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["response_type"].required = True
+        self.fields["response_message"].required = True
+
+    def clean_response_message(self):
+        msg = (self.cleaned_data.get("response_message") or "").strip()
+        if not msg:
+            raise forms.ValidationError(_("Add a short message so the customer hears from you in your own words."))
+        return msg

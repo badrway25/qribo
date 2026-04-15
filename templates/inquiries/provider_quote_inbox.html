@@ -56,23 +56,29 @@
 
           <p class="mt-4 text-sm leading-relaxed text-ink-700 whitespace-pre-line">{{ qr.message }}</p>
 
-          {% if qr.allowed_targets %}
-            <div class="mt-5 pt-4 border-t border-ink-100 flex flex-wrap gap-2">
-              {% for target in qr.allowed_targets %}
-                <form method="post" action="{% url 'inquiries:quote_transition' pk=qr.pk %}">
-                  {% csrf_token %}
-                  <input type="hidden" name="to" value="{{ target }}" />
-                  <button type="submit"
-                          class="btn btn-sm {% if target == 'responded' %}btn-accent{% elif target == 'closed' %}btn-secondary{% else %}btn-ghost{% endif %}">
-                    {% if target == 'viewed' %}{% trans "Mark viewed" %}
-                    {% elif target == 'responded' %}{% trans "Mark responded" %}
-                    {% elif target == 'closed' %}{% trans "Close" %}
-                    {% else %}{{ target|title }}{% endif %}
-                  </button>
-                </form>
-              {% endfor %}
+          {# M9: provider response panel — shows the reply if sent, or the action buttons if not. #}
+          {% if qr.is_responded %}
+            <div class="mt-5 pt-4 border-t border-ink-100 rounded-xl bg-primary-50 p-4">
+              <p class="text-xs uppercase tracking-widest text-primary-800">{% trans "Your reply" %} · {{ qr.get_response_type_display }} · <bdi>{{ qr.responded_at|date:"j M Y, H:i" }}</bdi></p>
+              <p class="mt-2 text-sm text-ink-900 whitespace-pre-line">{{ qr.response_message }}</p>
+              {% if qr.follow_up_date %}<p class="mt-2 text-xs text-ink-700">{% trans "Follow up by:" %} <bdi>{{ qr.follow_up_date|date:"j M Y" }}</bdi></p>{% endif %}
             </div>
           {% endif %}
+
+          <div class="mt-5 pt-4 border-t border-ink-100 flex flex-wrap items-center gap-2">
+            {% if qr.status != 'closed' %}
+              <a href="{% url 'inquiries:quote_respond' pk=qr.pk %}" class="btn btn-sm btn-primary">
+                {% if qr.is_responded %}{% trans "Edit reply" %}{% else %}{% trans "Reply" %}{% endif %}
+              </a>
+            {% endif %}
+            {% if 'closed' in qr.allowed_targets %}
+              <form method="post" action="{% url 'inquiries:quote_transition' pk=qr.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="to" value="closed" />
+                <button type="submit" class="btn btn-sm btn-ghost">{% trans "Close" %}</button>
+              </form>
+            {% endif %}
+          </div>
         </article>
       {% endfor %}
     </div>

@@ -26,6 +26,34 @@
 </section>
 
 <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-10 space-y-4">
+  {# ---- M9: needs-attention strip — quote replies + new inquiries ---- #}
+  {% if glance.quote_requests_awaiting_reply or glance.inquiries_new %}
+    <div class="card p-5 lg:p-6 bg-accent-500/10 border-accent-400/40 flex items-start gap-4 flex-wrap">
+      <span class="shrink-0 w-10 h-10 rounded-xl bg-accent-500 text-sand-50 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </span>
+      <div class="flex-1 min-w-0">
+        <p class="font-display text-base lg:text-lg font-semibold text-ink-900">{% trans "Items waiting for you" %}</p>
+        <ul class="mt-1 text-sm text-ink-700 space-y-0.5">
+          {% if glance.quote_requests_awaiting_reply %}
+            <li>· {% blocktrans count n=glance.quote_requests_awaiting_reply %}{{ n }} quote request waiting for your reply{% plural %}{{ n }} quote requests waiting for your reply{% endblocktrans %}</li>
+          {% endif %}
+          {% if glance.inquiries_new %}
+            <li>· {% blocktrans count n=glance.inquiries_new %}{{ n }} new inquiry to read{% plural %}{{ n }} new inquiries to read{% endblocktrans %}</li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="flex flex-wrap gap-2 whitespace-nowrap">
+        {% if glance.quote_requests_awaiting_reply %}
+          <a href="{% url 'inquiries:provider_quote_inbox' %}" class="btn btn-primary btn-sm">{% trans "Reply to quotes" %}</a>
+        {% endif %}
+        {% if glance.inquiries_new %}
+          <a href="{% url 'inquiries:provider_inbox' %}" class="btn btn-secondary btn-sm">{% trans "Open inbox" %}</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
   {# ---- Next-step banner (priority-ranked actionable hint) ---- #}
   {% if next_action %}
     <div class="card p-5 lg:p-6 flex items-start gap-4 {% if next_action.kind == 'pending' %}bg-sand-100 border-sand-200{% else %}bg-primary-50 border-primary-100{% endif %}">

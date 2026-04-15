@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ profile.business_name }} — {% trans "Approval review" %} — Souk{% endblock %}
+
+{% block content %}
+<section class="max-w-5xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
+  <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+    <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
+      <li><a href="{% url 'approvals:queue' %}" class="hover:text-primary-700">{% trans "Approvals queue" %}</a></li>
+      <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>
+      <li><span aria-current="page" class="text-ink-700 font-medium">{{ profile.business_name }}</span></li>
+    </ol>
+  </nav>
+
+  <div class="mt-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <span class="eyebrow">{% trans "Approval review" %}</span>
+      <h1 class="mt-3 font-display text-3xl lg:text-4xl font-semibold tracking-tight text-ink-900">{{ profile.business_name }}</h1>
+      <p class="mt-2 text-ink-500">{{ profile.user.email }} · {{ profile.get_country_display }}</p>
+    </div>
+    <span class="state-badge state-badge-{{ profile.verification_state }}">{{ profile.get_verification_state_display }}</span>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 lg:px-10 pb-10">
+  <div class="grid gap-6 lg:grid-cols-3">
+    {# ---- Identity + business ---- #}
+    <div class="card p-6 lg:col-span-1">
+      <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Business" %}</h2>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div>
+          <dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "Legal form" %}</dt>
+          <dd class="text-ink-900">{{ profile.get_legal_form_display|default:"—" }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "Company number" %}</dt>
+          <dd class="text-ink-900"><bdi>{{ profile.company_number|default:"—" }}</bdi></dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "VAT number" %}</dt>
+          <dd class="text-ink-900"><bdi>{{ profile.vat_number|default:"—" }}</bdi></dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "Invoice available" %}</dt>
+          <dd class="text-ink-900">{% if profile.invoice_available %}{% trans "Yes" %}{% else %}{% trans "No" %}{% endif %}</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-widest text-ink-400">{% trans "Onboarding" %}</dt>
+          <dd class="text-ink-900"><bdi>{{ completeness.percent }}%</bdi> · <span class="text-ink-500">{{ completeness.pillars }}/{{ completeness.total }}</span></dd>
+        </div>
+      </dl>
+
+      <h3 class="mt-6 font-display text-sm font-semibold text-ink-900">{% trans "Languages" %}</h3>
+      <p class="mt-2 text-sm text-ink-700">{{ languages_display|join:" · "|default:"—" }}</p>
+
+      <h3 class="mt-6 font-display text-sm font-semibold text-ink-900">{% trans "Service offers" %}</h3>
+      <p class="mt-2 text-sm text-ink-700">{{ service_offers|join:" · "|default:"—" }}</p>
+    </div>
+
+    {# ---- Bio + contact + areas ---- #}
+    <div class="card p-6 lg:col-span-2">
+      <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Bio" %}</h2>
+      <p class="mt-2 text-sm text-ink-700 leading-relaxed">{{ profile.bio|default:"—"|linebreaksbr }}</p>
+
+      <h3 class="mt-6 font-display text-sm font-semibold text-ink-900">{% trans "Contact" %}</h3>
+      <dl class="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2 text-sm">
+        <div><dt class="text-ink-400 text-xs uppercase tracking-widest">{% trans "Email" %}</dt><dd class="text-ink-900">{{ profile.public_email }}</dd></div>
+        <div><dt class="text-ink-400 text-xs uppercase tracking-widest">{% trans "Phone" %}</dt><dd class="text-ink-900"><bdi>{{ profile.public_phone }}</bdi></dd></div>
+        {% if profile.whatsapp_number %}<div><dt class="text-ink-400 text-xs uppercase tracking-widest">{% trans "WhatsApp" %}</dt><dd class="text-ink-900"><bdi>{{ profile.whatsapp_number }}</bdi></dd></div>{% endif %}
+        {% if profile.instagram_handle %}<div><dt class="text-ink-400 text-xs uppercase tracking-widest">{% trans "Instagram" %}</dt><dd class="text-ink-900">@{{ profile.instagram_handle }}</dd></div>{% endif %}
+      </dl>
+
+      <h3 class="mt-6 font-display text-sm font-semibold text-ink-900">{% trans "Service areas" %}</h3>
+      {% if profile.service_areas.all %}
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {% for a in profile.service_areas.all %}
+            <li><span class="chip chip-ink">{{ a.localised_name }}{% if a.postcode %} · {{ a.postcode }}{% endif %}</span></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="mt-2 text-sm text-ink-500">{% trans "No service areas declared." %}</p>
+      {% endif %}
+
+      <h3 class="mt-6 font-display text-sm font-semibold text-ink-900">{% trans "Focus" %}</h3>
+      <div class="mt-2 flex flex-wrap gap-2">
+        {% for e in profile.events_served.all %}<span class="chip chip-accent">{{ e.name }}</span>{% endfor %}
+        {% for c in profile.categories_served.all %}<span class="chip">{{ c.name }}</span>{% endfor %}
+      </div>
+
+      {% if profile.has_practical_info %}
+        <h3 class="mt-6 font-display text-sm font-semibold text-ink-900">{% trans "Practical info" %}</h3>
+        <ul class="mt-2 space-y-1 text-sm text-ink-700">
+          {% if profile.opening_hours %}<li>{% trans "Hours:" %} {{ profile.opening_hours }}</li>{% endif %}
+          {% if profile.appointment_only %}<li>{% trans "Appointment only" %}</li>{% endif %}
+          {% if profile.lead_time_days %}<li>{% trans "Lead time:" %} <bdi>{{ profile.lead_time_days }}</bdi> {% trans "days" %}</li>{% endif %}
+          {% if profile.minimum_notice_days %}<li>{% trans "Minimum notice:" %} <bdi>{{ profile.minimum_notice_days }}</bdi> {% trans "days" %}</li>{% endif %}
+          {% if profile.typical_response_hours %}<li>{% trans "Self-reported response:" %} <bdi>{{ profile.typical_response_hours }}</bdi> h</li>{% endif %}
+          {% if profile.women_only_service %}<li>{% trans "Women-only service" %}</li>{% endif %}
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{# ---- First listing / drafts ---- #}
+{% if listings %}
+  <section class="max-w-5xl mx-auto px-6 lg:px-10 pb-10">
+    <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Listings submitted" %}</h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      {% for l in listings %}
+        <article class="card overflow-hidden">
+          {% if l.cover_image %}
+            <div class="relative aspect-[16/10] bg-ink-100 overflow-hidden">
+              <img src="{{ l.cover_image.image.url }}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+            </div>
+          {% endif %}
+          <div class="p-4">
+            <p class="font-semibold text-ink-900 truncate">{{ l.title_en|default:l.title }}</p>
+            <p class="text-xs text-ink-500 mt-1">
+              <span class="state-badge state-badge-{% if l.state == 'published' %}approved{% elif l.state == 'archived' %}suspended{% else %}pending{% endif %}">{{ l.get_state_display }}</span>
+              · <bdi>{{ l.images.count }}</bdi> {% trans "images" %}
+            </p>
+            {% if l.description_en %}<p class="mt-2 text-sm text-ink-700 line-clamp-3">{{ l.description_en }}</p>{% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{# ---- Action bar ---- #}
+<section class="max-w-5xl mx-auto px-6 lg:px-10 pb-24">
+  <div class="card p-5 lg:p-6 bg-sand-100/60 border-sand-200">
+    <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Moderation action" %}</h2>
+    <p class="mt-1 text-sm text-ink-500">{% trans "Decisions trigger a notification email to the provider." %}</p>
+    <div class="mt-4 flex flex-wrap gap-3">
+      {% if 'approved' in profile.allowed_targets %}
+        <form method="post" action="{% url 'approvals:transition' slug=profile.slug %}" class="inline">
+          {% csrf_token %}
+          <input type="hidden" name="to" value="approved" />
+          <input type="hidden" name="next" value="{{ request.path }}" />
+          <button type="submit" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            {% trans "Approve" %}
+          </button>
+        </form>
+      {% endif %}
+      {% if 'suspended' in profile.allowed_targets %}
+        <form method="post" action="{% url 'approvals:transition' slug=profile.slug %}" class="inline">
+          {% csrf_token %}
+          <input type="hidden" name="to" value="suspended" />
+          <input type="hidden" name="next" value="{{ request.path }}" />
+          <button type="submit" class="btn btn-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            {% trans "Suspend" %}
+          </button>
+        </form>
+      {% endif %}
+      <a href="{% url 'approvals:queue' %}" class="btn btn-ghost">{% trans "Back to queue" %}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
