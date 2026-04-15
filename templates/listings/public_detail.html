@@ -75,67 +75,50 @@
       {% endif %}
     </div>
 
-    {# Meta #}
+    {% comment %}
+      Meta — M11.6 simplification. The pill stack used to be five pills
+      deep; we now collapse the same signals into ONE quiet meta line and
+      a small "verified" lock next to the provider name. The category and
+      event chips below stay because they're real navigation targets, but
+      move to a single calmer chip variant.
+    {% endcomment %}
     <div class="lg:col-span-2">
-      <span class="chip chip-accent">{{ listing.get_listing_type_display }}</span>
-      <h1 class="mt-4 font-display text-3xl lg:text-4xl font-semibold tracking-tight text-ink-900">
+      <p class="text-[0.75rem] uppercase tracking-widest text-ink-400">{{ listing.get_listing_type_display }}</p>
+      <h1 class="mt-3 font-display text-3xl lg:text-[2.5rem] font-semibold leading-tight text-ink-900">
         {{ listing.title }}
       </h1>
-      <p class="mt-2 text-ink-500">
+      <p class="mt-2 text-[0.95rem] text-ink-500">
         {% trans "by" %}
-        <a href="{{ provider.get_absolute_url }}" class="font-semibold text-primary-700 hover:text-primary-800">{{ provider.business_name }}</a>
+        <a href="{{ provider.get_absolute_url }}" class="font-medium text-primary-800 hover:text-primary-900 underline-offset-2 hover:underline">{{ provider.business_name }}</a>
+        <span class="inline-flex items-center text-primary-700 ms-1" title="{% trans 'Verified provider' %}" aria-label="{% trans 'Verified provider' %}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4v6c0 5-3.5 9.5-9 10-5.5-.5-9-5-9-10V6l9-4z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </span>
       </p>
 
-      {# M11 — marketplace meta row: city · universe · delivery · response time · verified.
-         Each pill renders only when the underlying signal is present, so empty data
-         doesn't leave hollow chrome. #}
-      <ul class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-        <li>
-          <span class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-primary-50 text-primary-800 ring-1 ring-inset ring-primary-200 font-semibold">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            {% trans "Verified provider" %}
-          </span>
-        </li>
-        {% with area=provider.primary_service_area %}
-          {% if area %}
-            <li>
-              <a href="{% url 'markets:country_city' country='belgique' slug=area.slug %}" class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-sand-50 text-ink-800 ring-1 ring-inset ring-ink-200 hover:bg-primary-50 hover:text-primary-700 hover:ring-primary-200 transition-colors font-medium">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                {{ area.localised_name }}
-              </a>
-            </li>
-          {% endif %}
-        {% endwith %}
-        {% for slug, label, chip in listing.universe_labels %}
-          <li>
-            <a href="{% url 'markets:universe' slug=slug %}" class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-sand-50 text-ink-800 ring-1 ring-inset ring-ink-200 hover:bg-accent-50 hover:text-accent-800 hover:ring-accent-200 transition-colors font-medium">
-              <span aria-hidden="true">{{ chip }}</span>
-              {{ label }}
-            </a>
-          </li>
-        {% endfor %}
-        {% for offer in provider.service_offers %}
-          <li>
-            <span class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-sand-100 text-ink-700 ring-1 ring-inset ring-ink-200 font-medium">
-              {{ offer }}
-            </span>
-          </li>
-        {% endfor %}
-        {% with response=provider.effective_response_summary %}
-          {% if response %}
-            <li>
-              <span class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-sand-50 text-ink-700 ring-1 ring-inset ring-ink-200 font-medium" title="{% trans 'Typical reply time' %}">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                {{ response.label }}
-              </span>
-            </li>
-          {% endif %}
-        {% endwith %}
-      </ul>
+      {# Single calm meta line: Brussels · Univers marocain · Sur place · ~24h. #}
+      {% with area=provider.primary_service_area ulabels=listing.universe_labels offers=provider.service_offers response=provider.effective_response_summary %}
+        {% if area or ulabels or offers or response %}
+          <p class="mt-4 text-[0.9rem] text-ink-600 leading-relaxed">
+            {% if area %}
+              <a href="{% url 'markets:country_city' country='belgique' slug=area.slug %}" class="text-ink-700 hover:text-primary-800 transition-colors">{{ area.localised_name }}</a>
+            {% endif %}
+            {% if area and ulabels %} <span class="text-ink-300">·</span> {% endif %}
+            {% if ulabels %}
+              {% for slug, label, chip in ulabels|slice:":2" %}
+                <a href="{% url 'markets:universe' slug=slug %}" class="text-ink-700 hover:text-primary-800 transition-colors"><span aria-hidden="true">{{ chip }}</span>&nbsp;{{ label }}</a>{% if not forloop.last %}, {% endif %}
+              {% endfor %}
+            {% endif %}
+            {% if offers and area or offers and ulabels %} <span class="text-ink-300">·</span> {% endif %}
+            {% if offers %}<span>{{ offers.0 }}</span>{% endif %}
+            {% if response and area or response and ulabels or response and offers %} <span class="text-ink-300">·</span> {% endif %}
+            {% if response %}<span title="{% trans 'Typical reply time' %}">{{ response.label }}</span>{% endif %}
+          </p>
+        {% endif %}
+      {% endwith %}
 
-      <div class="mt-5 flex flex-wrap gap-2">
+      <div class="mt-5 flex flex-wrap gap-1.5">
         {% for ev in listing.events.all %}
-          {% if ev.is_active %}<a href="{{ ev.get_absolute_url }}" class="chip chip-ink">{{ ev.name }}</a>{% endif %}
+          {% if ev.is_active %}<a href="{{ ev.get_absolute_url }}" class="chip">{{ ev.name }}</a>{% endif %}
         {% endfor %}
         {% for cat in listing.categories.all %}
           {% if cat.is_active %}<a href="{{ cat.get_absolute_url }}" class="chip">{{ cat.name }}</a>{% endif %}

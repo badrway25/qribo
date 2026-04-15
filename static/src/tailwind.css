@@ -19,9 +19,11 @@
 /* ------------------------------------------------------------------------ */
 @layer base {
   :root {
-    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
-      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    /* M11.6 — Fraunces (display serif) + Inter (text). The opsz axis on
+       Fraunces lets headings feel literally heftier than body without
+       requiring multiple imports. */
+    --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
       "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-arabic: "Amiri", "Noto Naskh Arabic", "Segoe UI", serif;
   }
@@ -59,7 +61,9 @@
   /* ---- Typography accents ---- */
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    /* Fraunces has built-in optical-size axis; -0.01em is plenty. */
+    letter-spacing: -0.01em;
+    font-feature-settings: "ss01", "ss02";
   }
   .font-arabic {
     font-family: var(--font-arabic);
@@ -187,17 +191,31 @@
     @apply bg-transparent border border-ink-100 rounded-2xl;
   }
 
-  /* ---- Chips ---- */
+  /* ---- Chips (M11.6: less shouty by default) ----
+     Default chips were uppercase, semibold, and prominent — death by chip.
+     Reset to a calm, sentence-case pill that disappears into the page until
+     hovered or interacted with. The old uppercase look is now opt-in via
+     ``.chip-loud``, used only where a real CTA-tier callout earns it. */
   .chip {
-    @apply inline-flex items-center gap-1.5 px-3 py-[0.3rem] rounded-full bg-primary-50 text-primary-700 text-xs font-semibold uppercase;
-    letter-spacing: 0.02em;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sand-100 text-ink-700 text-[0.78rem] font-medium;
+    letter-spacing: 0;
   }
   .chip-accent {
-    background-color: rgba(214, 173, 99, 0.15);
+    background-color: rgba(214, 173, 99, 0.18);
     @apply text-accent-600;
   }
   .chip-ink {
     @apply bg-ink-100 text-ink-700;
+  }
+  .chip-loud {
+    @apply uppercase font-semibold text-xs;
+    letter-spacing: 0.04em;
+  }
+  /* Even quieter — used inline next to titles/prices where we just want a
+     cultural cue, not a button. */
+  .chip-soft {
+    @apply inline-flex items-center gap-1 text-[0.75rem] text-ink-500 font-medium;
+    letter-spacing: 0;
   }
 
   /* ---- State badges (provider verification) ---- */
@@ -227,16 +245,18 @@
   }
 
   /* ---- Section headers ---- */
+  /* M11.6: kept the gold ALL-CAPS eyebrow but quieter — slightly smaller,
+     thinner stroke, narrower rule. It now feels like a label, not a banner. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold uppercase text-accent-600;
-    letter-spacing: 0.14em;
+    @apply inline-flex items-center gap-2 text-[0.7rem] font-semibold uppercase text-accent-600;
+    letter-spacing: 0.16em;
   }
   .eyebrow::before {
     content: "";
-    width: 1.5rem;
+    width: 1.25rem;
     height: 1px;
     background-color: currentColor;
-    opacity: 0.6;
+    opacity: 0.4;
   }
 
   /* ---- Prose ---- */

@@ -194,6 +194,79 @@ def forget_city_view(request):
     return response
 
 
+# ---------------------------------------------------------------------------
+# M11.6 — browser geolocation: snap a (lat, lng) to the nearest seeded
+# Belgian city centroid and stamp the souk_city cookie.
+#
+# Hand-curated centroids: cheap, exact for the six markets we surface, and
+# avoids pulling in a GIS engine for a feature that just needs "which of
+# these six cities is closest". Coordinates are city-hall centres.
+# ---------------------------------------------------------------------------
+_BE_CITY_CENTROIDS: dict[str, tuple[float, float]] = {
+    "brussels":  (50.8467, 4.3525),
+    "antwerp":   (51.2194, 4.4025),
+    "ghent":     (51.0543, 3.7174),
+    "liege":     (50.6326, 5.5797),
+    "charleroi": (50.4108, 4.4446),
+    "bruges":    (51.2093, 3.2247),
+}
+
+
+def _haversine_km(a_lat: float, a_lng: float, b_lat: float, b_lng: float) -> float:
+    """Distance between two (lat, lng) pairs in kilometres."""
+    from math import asin, cos, radians, sin, sqrt
+
+    R = 6371.0
+    lat1, lat2 = radians(a_lat), radians(b_lat)
+    dlat = lat2 - lat1
+    dlng = radians(b_lng - a_lng)
+    h = sin(dlat / 2) ** 2 + cos(lat1) * cos(lat2) * sin(dlng / 2) ** 2
+    return 2 * R * asin(sqrt(h))
+
+
+def _nearest_seeded_city(lat: float, lng: float) -> str | None:
+    """Return the slug of the seeded BE city centroid closest to ``(lat, lng)``,
+    or ``None`` when the input is plainly out of any plausible range."""
+    if not (-90 <= lat <= 90 and -180 <= lng <= 180):
+        return None
+    nearest, best = None, float("inf")
+    for slug, (clat, clng) in _BE_CITY_CENTROIDS.items():
+        d = _haversine_km(lat, lng, clat, clng)
+        if d < best:
+            nearest, best = slug, d
+    return nearest
+
+
+@require_POST
+def snap_city_view(request):
+    """Pick the seeded city closest to the browser-supplied coordinates and
+    drop the souk_city cookie. Always redirects — never returns JSON — so
+    the navbar form-submit flow stays no-JS-friendly after the geolocation
+    callback fires."""
+    from apps.common.city_memory import remember as remember_city
+    from apps.providers.models import ServiceArea
+
+    next_url = request.POST.get("next") or request.META.get("HTTP_REFERER") or "/"
+    try:
+        lat = float(request.POST.get("lat"))
+        lng = float(request.POST.get("lng"))
+    except (TypeError, ValueError):
+        return HttpResponseRedirect(next_url)
+
+    slug = _nearest_seeded_city(lat, lng)
+    if not slug:
+        return HttpResponseRedirect(next_url)
+    # Verify the seeded row exists + is active so we never write a slug
+    # the rest of the system will resolve as None.
+    if not ServiceArea.objects.filter(
+        slug=slug, country="be", is_active=True, kind=ServiceArea.Kind.CITY
+    ).exists():
+        return HttpResponseRedirect(next_url)
+    response = HttpResponseRedirect(next_url)
+    remember_city(response, slug)
+    return response
+
+
 def _universes() -> list[dict]:
     """Four cultural universes, each pointing at a dedicated hub.
 

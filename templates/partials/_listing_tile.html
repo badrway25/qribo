@@ -1,87 +1,69 @@
 {% load i18n static %}
 {% comment %}
-  Tile for a published listing. Mirrors _event_tile.html shape and motion.
-  Expects: listing (Listing). Optional: show_provider (bool, default True).
-  M10.5: enriched with universe chip (top-right), city label (above title)
-  and product/service + delivery-mode chips (under price) so a buyer can
-  scan locality + cultural fit + fulfilment in one glance.
+  M11.6 — calm marketplace tile.
+
+  Old card stacked four chips (type + universe + city + delivery) and the
+  result felt like a sticker collection. The reset:
+  * No chip on the image at all by default. The cover does the work.
+  * Title in Fraunces sits next to the price — both readable at a glance.
+  * Single meta line under the title: city · universe · type — separated
+    by middots, one weight, one colour. No background pills.
+  * Provider name fades back into the secondary palette, since the
+    storefront link sits one click away on hover.
+  * Hover treatment: subtle scale on image + primary-700 title accent.
+
+  Inputs: ``listing`` (Listing). Optional ``show_provider`` (default True).
 {% endcomment %}
 <a href="{{ listing.get_absolute_url }}"
-   class="tile card group relative overflow-hidden flex flex-col h-full">
-  <div class="relative aspect-[4/3] overflow-hidden rounded-t-2xl bg-ink-100">
+   class="group flex flex-col h-full rounded-2xl bg-white border border-ink-100 overflow-hidden transition-shadow duration-200 hover:shadow-raised">
+  <div class="relative aspect-[5/4] overflow-hidden bg-ink-100">
     {% with cover=listing.cover_image %}
       {% if cover %}
         <img src="{{ cover.image.url }}" alt="{{ cover.alt_text|default:listing.title }}" loading="lazy"
-             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
       {% else %}
-        {# M9.1: when no provider upload is present, fall through to topic imagery #}
-        {# based on the listing's primary category/event — keeps the grid from #}
-        {# looking patchy when a listing is published without a cover. #}
         {% load imagery %}
         {% with primary_cat=listing.categories.first primary_ev=listing.events.first %}
           <img src="{% if primary_cat %}{% topic_image primary_cat.slug %}{% elif primary_ev %}{% topic_image primary_ev.slug %}{% else %}{% static 'img/placeholders/tile-sand.svg' %}{% endif %}"
                alt="" aria-hidden="true" loading="lazy"
-               class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+               class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
         {% endwith %}
       {% endif %}
     {% endwith %}
-    {# Subtle bottom gradient so the chip always has contrast over bright photos. #}
-    <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink-900/25 to-transparent pointer-events-none"></div>
-    <span class="absolute top-3 left-3 chip chip-accent shadow-soft">{{ listing.get_listing_type_display }}</span>
-    {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so
-       a buyer scanning the feed immediately sees cultural fit. #}
-    {% with ulabels=listing.universe_labels %}
-      {% if ulabels %}
-        <div class="absolute top-3 right-3 flex gap-1">
-          {% for slug, label, chip in ulabels|slice:":2" %}
-            <span class="inline-flex items-center gap-1 pl-1.5 pr-2 py-1 rounded-full bg-sand-50/90 text-ink-800 ring-1 ring-inset ring-ink-900/10 shadow-soft text-[11px] font-semibold tracking-tight">
-              <span aria-hidden="true" class="text-xs leading-none">{{ chip }}</span>
-              {{ label }}
-            </span>
-          {% endfor %}
-        </div>
-      {% endif %}
-    {% endwith %}
   </div>
-  <div class="flex-1 flex flex-col p-5 lg:p-6">
-    {# M10.5 — city above title so locality reads before the headline. #}
-    {% with area=listing.provider.primary_service_area %}
-      {% if area %}
-        <p class="text-xs font-semibold uppercase tracking-widest text-ink-400 inline-flex items-center gap-1">
-          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          {{ area.localised_name }}
+  <div class="flex-1 flex flex-col p-4 lg:p-5">
+    <div class="flex items-baseline justify-between gap-3">
+      <h3 class="font-display text-[1.05rem] font-semibold text-ink-900 leading-snug group-hover:text-primary-800 transition-colors line-clamp-2">
+        {{ listing.title }}
+      </h3>
+      {% if listing.has_price %}
+        <p class="font-display text-[0.95rem] font-semibold text-ink-900 tabular-nums whitespace-nowrap"><bdi>{{ listing.display_price }}</bdi></p>
+      {% endif %}
+    </div>
+
+    {% comment %}
+      One quiet meta line: city · universe · type. Each segment renders
+      only when the underlying signal exists, so empty data does not
+      leave dangling middots.
+    {% endcomment %}
+    {% with area=listing.provider.primary_service_area ulabels=listing.universe_labels %}
+      {% if area or ulabels or listing.listing_type %}
+        <p class="mt-1.5 text-[0.82rem] text-ink-500 leading-snug truncate">
+          {% if area %}{{ area.localised_name }}{% endif %}
+          {% if area and ulabels %} · {% endif %}
+          {% if ulabels %}<span aria-hidden="true">{{ ulabels.0.2 }}</span>&nbsp;{{ ulabels.0.1 }}{% endif %}
+          {% if listing.listing_type and area or listing.listing_type and ulabels %} · {% endif %}
+          {% if listing.listing_type %}<span class="text-ink-400">{{ listing.get_listing_type_display|lower }}</span>{% endif %}
         </p>
       {% endif %}
     {% endwith %}
-    <h3 class="mt-1 font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors line-clamp-2">
-      {{ listing.title }}
-    </h3>
+
     {% if show_provider|default_if_none:True %}
-      <p class="mt-1 text-sm text-ink-500 truncate">{{ listing.provider.business_name }}</p>
+      <p class="mt-3 text-[0.78rem] text-ink-400 truncate">{{ listing.provider.business_name }}</p>
     {% endif %}
-    <div class="mt-3 flex items-center justify-between gap-2">
-      {% if listing.has_price %}
-        {# bdi isolates the LTR price from surrounding Arabic/RTL provider text. #}
-        <p class="font-display text-base font-semibold text-ink-900 tabular-nums"><bdi>{{ listing.display_price }}</bdi></p>
-      {% else %}
-        <p class="text-sm text-ink-400">{% trans "Contact for quote" %}</p>
-      {% endif %}
-      {# M10.5 — delivery/pickup/on-site at the price line (first match only,
-         keeps the row calm). #}
-      {% with offers=listing.provider.service_offers %}
-        {% if offers %}
-          <span class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-widest text-ink-500">
-            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            {{ offers.0 }}
-          </span>
-        {% elif listing.provider.country %}
-          <span class="text-xs text-ink-400 uppercase tracking-widest">{{ listing.provider.get_country_display }}</span>
-        {% endif %}
-      {% endwith %}
-    </div>
-    <span class="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">
-      {% trans "View listing" %}
-      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </span>
+
+    {% if not listing.has_price %}
+      <p class="mt-2 text-[0.82rem] text-ink-500">{% trans "Contact for quote" %}</p>
+    {% endif %}
   </div>
 </a>

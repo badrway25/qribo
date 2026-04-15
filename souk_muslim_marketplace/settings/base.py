@@ -101,6 +101,9 @@ TEMPLATES = [
                 # M11 — exposes ``remembered_city`` (ServiceArea | None) to
                 # every template based on the ``souk_city`` cookie.
                 "apps.common.context_processors.city_memory",
+                # M11.6 — supplies ``nav_city_choices`` to the new location
+                # chip dropdown in the navbar.
+                "apps.common.context_processors.nav_chrome",
             ],
         },
     },

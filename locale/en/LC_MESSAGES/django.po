@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 14:15+0200\n"
+"POT-Creation-Date: 2026-04-15 17:53+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -653,6 +653,15 @@ msgstr ""
 msgid "At least one category is required to publish."
 msgstr ""
 
+msgid "Cultural universes"
+msgstr ""
+
+msgid ""
+"Tag this listing with one or two cultural universes. Buyers browsing the "
+"Moroccan, Algerian, Tunisian or Oriental hubs will see it surface there. "
+"Leave blank to use your business-level setting."
+msgstr ""
+
 msgid "Product"
 msgstr ""
 
@@ -900,6 +909,20 @@ msgid "Languages you speak with customers"
 msgstr ""
 
 msgid "At least one. French and Dutch are common in Belgium."
+msgstr ""
+
+msgid "Cultural universes you fit into"
+msgstr ""
+
+msgid ""
+"Pick one or two. This is how buyers find you when browsing the Moroccan, "
+"Algerian, Tunisian or Oriental hubs. Leave blank if your business is "
+"universe-agnostic."
+msgstr ""
+
+msgid ""
+"Optional. Wide hero image shown on your public storefront — 1600×800 or "
+"larger looks best. You can change this anytime."
 msgstr ""
 
 msgid "Pick at least one event or category so we know how to showcase you."
@@ -1202,6 +1225,14 @@ msgstr ""
 msgid ""
 "Comma-separated universe slugs (e.g. 'marocain,oriental'). Leave blank when "
 "the business is universe-agnostic."
+msgstr ""
+
+msgid "storefront cover"
+msgstr ""
+
+msgid ""
+"Wide hero image shown on your public page. Landscape works best — 1600×800 "
+"or larger. Leave blank to use the default emerald hero."
 msgstr ""
 
 msgid "opening hours"
@@ -2452,13 +2483,10 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-msgid "Search…"
+msgid "Search Souk"
 msgstr ""
 
 msgid "Log out"
-msgstr ""
-
-msgid "Offer a service"
 msgstr ""
 
 msgid "Log in"
@@ -2467,13 +2495,31 @@ msgstr ""
 msgid "Toggle menu"
 msgstr ""
 
+msgid "Offer a service"
+msgstr ""
+
 msgid "Mark read"
 msgstr ""
 
 msgid "Mark replied"
 msgstr ""
 
-msgid "View listing"
+msgid "Set your location"
+msgstr ""
+
+msgid "Location refused — you can pick a city below."
+msgstr ""
+
+msgid "Locating…"
+msgstr ""
+
+msgid "Use my current location"
+msgstr ""
+
+msgid "Or pick a city"
+msgstr ""
+
+msgid "Clear my location"
 msgstr ""
 
 #, python-format
@@ -2703,9 +2749,6 @@ msgstr ""
 msgid "Storefront"
 msgstr ""
 
-msgid "Manually approved"
-msgstr ""
-
 #, python-format
 msgid "%(counter)s listing"
 msgid_plural "%(counter)s listings"
@@ -2720,13 +2763,6 @@ msgid "KBO/BCE and VAT number verified"
 msgstr ""
 
 msgid "Verified business"
-msgstr ""
-
-msgid "Serves"
-msgstr ""
-
-#, python-format
-msgid "+%(n)s more"
 msgstr ""
 
 msgid "No listings yet."
@@ -2771,6 +2807,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Self-reported"
+msgstr ""
+
+msgid "Available as"
 msgstr ""
 
 msgid "About this provider"
@@ -2860,6 +2899,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Filters:"
+msgstr ""
+
+msgid "Remove this remembered filter just for this search"
+msgstr ""
+
+msgid "remembered"
 msgstr ""
 
 msgid "Remove filter"

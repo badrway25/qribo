@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 14:15+0200\n"
+"POT-Creation-Date: 2026-04-15 17:53+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -681,6 +681,18 @@ msgstr "Categorie"
 msgid "At least one category is required to publish."
 msgstr "È richiesta almeno una categoria per pubblicare."
 
+msgid "Cultural universes"
+msgstr "Universo orientale"
+
+msgid ""
+"Tag this listing with one or two cultural universes. Buyers browsing the "
+"Moroccan, Algerian, Tunisian or Oriental hubs will see it surface there. "
+"Leave blank to use your business-level setting."
+msgstr ""
+"Associa questo annuncio a uno o due universi culturali. Gli acquirenti che "
+"esplorano gli universi marocchino, algerino, tunisino od orientale lo "
+"vedranno qui. Lascia vuoto per usare l'impostazione della tua attività."
+
 msgid "Product"
 msgstr "Prodotto"
 
@@ -959,6 +971,26 @@ msgstr "Lingue parlate con i clienti"
 
 msgid "At least one. French and Dutch are common in Belgium."
 msgstr "Almeno una. Francese e olandese sono comuni in Belgio."
+
+msgid "Cultural universes you fit into"
+msgstr "Universi culturali a cui appartieni"
+
+msgid ""
+"Pick one or two. This is how buyers find you when browsing the Moroccan, "
+"Algerian, Tunisian or Oriental hubs. Leave blank if your business is "
+"universe-agnostic."
+msgstr ""
+"Scegline uno o due. È così che gli acquirenti ti trovano negli universi "
+"marocchino, algerino, tunisino od orientale. Lascia vuoto se la tua attività"
+" è universale."
+
+msgid ""
+"Optional. Wide hero image shown on your public storefront — 1600×800 or "
+"larger looks best. You can change this anytime."
+msgstr ""
+"Opzionale. Immagine hero ampia mostrata sulla tua vetrina pubblica — "
+"1600×800 o più grande per un risultato migliore. Modificabile in qualsiasi "
+"momento."
 
 msgid "Pick at least one event or category so we know how to showcase you."
 msgstr ""
@@ -1263,6 +1295,14 @@ msgstr ""
 msgid ""
 "Comma-separated universe slugs (e.g. 'marocain,oriental'). Leave blank when "
 "the business is universe-agnostic."
+msgstr ""
+
+msgid "storefront cover"
+msgstr "Negozio"
+
+msgid ""
+"Wide hero image shown on your public page. Landscape works best — 1600×800 "
+"or larger. Leave blank to use the default emerald hero."
 msgstr ""
 
 msgid "opening hours"
@@ -2552,14 +2592,11 @@ msgstr "Categoria"
 msgid "Search"
 msgstr "Cerca"
 
-msgid "Search…"
-msgstr ""
+msgid "Search Souk"
+msgstr "Cerca"
 
 msgid "Log out"
 msgstr ""
-
-msgid "Offer a service"
-msgstr "Servizio sul posto"
 
 msgid "Log in"
 msgstr ""
@@ -2567,14 +2604,32 @@ msgstr ""
 msgid "Toggle menu"
 msgstr ""
 
+msgid "Offer a service"
+msgstr "Servizio sul posto"
+
 msgid "Mark read"
 msgstr ""
 
 msgid "Mark replied"
 msgstr ""
 
-msgid "View listing"
-msgstr "Vedi annuncio"
+msgid "Set your location"
+msgstr "Imposta la tua posizione"
+
+msgid "Location refused — you can pick a city below."
+msgstr "Posizione rifiutata — puoi scegliere una città qui sotto."
+
+msgid "Locating…"
+msgstr "Localizzazione…"
+
+msgid "Use my current location"
+msgstr "Usa la mia posizione"
+
+msgid "Or pick a city"
+msgstr "O scegli una città"
+
+msgid "Clear my location"
+msgstr "Cancella la mia posizione"
 
 #, python-format
 msgid "Showing results around <strong class=\"font-semibold\">%(city)s</strong>"
@@ -2825,9 +2880,6 @@ msgstr "Invia per revisione"
 msgid "Storefront"
 msgstr "Negozio"
 
-msgid "Manually approved"
-msgstr "Approvato manualmente"
-
 #, python-format
 msgid "%(counter)s listing"
 msgid_plural "%(counter)s listings"
@@ -2843,13 +2895,6 @@ msgstr ""
 
 msgid "Verified business"
 msgstr "Attività verificata"
-
-msgid "Serves"
-msgstr "Serve"
-
-#, python-format
-msgid "+%(n)s more"
-msgstr ""
 
 msgid "No listings yet."
 msgstr "Ancora nessun annuncio."
@@ -2896,6 +2941,9 @@ msgstr[1] ""
 
 msgid "Self-reported"
 msgstr ""
+
+msgid "Available as"
+msgstr "fattura disponibile"
 
 msgid "About this provider"
 msgstr "Informazioni sul fornitore"
@@ -2985,6 +3033,12 @@ msgstr[1] ""
 
 msgid "Filters:"
 msgstr "Filtri:"
+
+msgid "Remove this remembered filter just for this search"
+msgstr "Rimuovi questo filtro ricordato solo per questa ricerca"
+
+msgid "remembered"
+msgstr "ricordata"
 
 msgid "Remove filter"
 msgstr ""
@@ -3092,6 +3146,15 @@ msgstr ""
 
 msgid "No events yet."
 msgstr "Ancora nessun evento."
+
+#~ msgid "View listing"
+#~ msgstr "Vedi annuncio"
+
+#~ msgid "Manually approved"
+#~ msgstr "Approvato manualmente"
+
+#~ msgid "Serves"
+#~ msgstr "Serve"
 
 #~ msgid "Provider"
 #~ msgstr "Fornitore"

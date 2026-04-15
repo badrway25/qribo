@@ -30,12 +30,14 @@ def test_qaida_and_dua_resolve_to_study_photo():
     assert "curated/education/study" in topic_image("salah-learning")
 
 
-def test_quran_milestones_keep_calligraphy_svg():
-    """Khatm/Hifz/Ijazah are achievements — they keep the calligraphy SVG, not
-    the new study photo."""
-    assert "curated/calligraphy/script" in topic_image("khatm-celebration")
-    assert "curated/calligraphy/script" in topic_image("hifz-celebration")
-    assert "curated/calligraphy/script" in topic_image("ijazah-celebration")
+def test_quran_milestones_route_to_library_photo():
+    """M11.6 reset: Khatm/Hifz/Ijazah are still distinct from generic
+    tutoring (they're achievements, not study time), but the calligraphy
+    SVG read as too abstract — the warm library photo from M8.7's set
+    works better. The study photo is reserved for tutoring slugs."""
+    assert "curated/education/library" in topic_image("khatm-celebration")
+    assert "curated/education/library" in topic_image("hifz-celebration")
+    assert "curated/education/library" in topic_image("ijazah-celebration")
 
 
 def test_prayer_essentials_resolves_to_devotion_photos():

@@ -8,9 +8,18 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans:    ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // M11.6 — premium pairing reset.
+        // Display: Fraunces — variable serif, gives Souk a real editorial
+        //   identity that stops it from reading like another SaaS landing.
+        // Text: Inter — crisp, neutral, holds 14–16px well and pairs with
+        //   Fraunces without competing.
+        display: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
+        sans:    ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         arabic:  ['Amiri', '"Noto Naskh Arabic"', 'serif'],
+      },
+      letterSpacing: {
+        // Slightly tighter display tracking — Fraunces breathes well at -0.01em.
+        tightish: '-0.01em',
       },
       colors: {
         primary: {

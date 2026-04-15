@@ -1,0 +1,483 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+        - generic [ref=e7]:
+          - link "Parcourir les événements" [ref=e8] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégorie" [ref=e9] [cursor=pointer]:
+            - /url: /categories/
+        - search [ref=e10]:
+          - generic [ref=e11]:
+            - generic [ref=e12]: Rechercher
+            - searchbox "Rechercher" [ref=e13]
+            - img [ref=e14]
+          - button "Bruxelles" [ref=e18] [cursor=pointer]:
+            - generic [ref=e19]:
+              - img [ref=e20]
+              - generic [ref=e23]: Bruxelles
+            - img [ref=e24]
+  - generic [ref=e27]:
+    - paragraph [ref=e28]:
+      - img [ref=e29]
+      - text: Showing results around
+      - strong [ref=e32]: Bruxelles
+    - button "Changer de ville" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e36]:
+      - img [ref=e38]
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]: Marketplace locale · Événements islamiques · Monde arabo-maghrébin
+          - heading "Trouvez près de chez vous les produits et services pour vos événements islamiques." [level=1] [ref=e44]
+          - paragraph [ref=e45]: Des pâtisseries marocaines aux traiteurs de nikah, des artistes du henné aux coffrets d'Eid — découvrez les univers marocain, algérien, tunisien et oriental, à deux pas de chez vous.
+          - generic [ref=e46]:
+            - link "Parcourir les catégories" [ref=e47] [cursor=pointer]:
+              - /url: /categories/
+              - text: Parcourir les catégories
+              - img [ref=e48]
+            - link "Près de chez vous" [ref=e50] [cursor=pointer]:
+              - /url: /belgique/
+              - img [ref=e51]
+              - text: Près de chez vous
+            - link "Produits et services" [ref=e54] [cursor=pointer]:
+              - /url: /dashboard/onboarding/
+        - generic [ref=e55]:
+          - generic [ref=e56]:
+            - paragraph [ref=e57]: "7"
+            - paragraph [ref=e58]: familles d'événements
+          - generic [ref=e59]:
+            - paragraph [ref=e60]: 25+
+            - paragraph [ref=e61]: moments spécifiques
+          - generic [ref=e62]:
+            - paragraph [ref=e63]: "8"
+            - paragraph [ref=e64]: familles de catégories
+          - generic [ref=e65]:
+            - paragraph [ref=e66]: 100%
+            - paragraph [ref=e67]: validé manuellement
+    - generic [ref=e70]:
+      - generic [ref=e71]: Populaires
+      - link "Pâtisseries marocaines" [ref=e72] [cursor=pointer]:
+        - /url: /categories/sweets-and-desserts/
+        - generic [ref=e73]: 🍯
+        - generic [ref=e74]: Pâtisseries marocaines
+      - link "Voir toutes les catégories" [ref=e75] [cursor=pointer]:
+        - /url: /categories/full-catering/
+        - generic [ref=e76]: 🍽
+        - generic [ref=e77]: Voir toutes les catégories
+      - link "Henné & beauté" [ref=e78] [cursor=pointer]:
+        - /url: /categories/beauty-and-adornment/
+        - generic [ref=e79]: ✦
+        - generic [ref=e80]: Henné & beauté
+      - link "Nikah et Walima" [ref=e81] [cursor=pointer]:
+        - /url: /events/wedding/
+        - generic [ref=e82]: ◈
+        - generic [ref=e83]: Nikah et Walima
+      - link "Livres islamiques" [ref=e84] [cursor=pointer]:
+        - /url: /categories/islamic-books/
+        - generic [ref=e85]: 📖
+        - generic [ref=e86]: Livres islamiques
+      - link "Produits de prière" [ref=e87] [cursor=pointer]:
+        - /url: /categories/prayer-essentials-cat/
+        - generic [ref=e88]: ☾
+        - generic [ref=e89]: Produits de prière
+    - generic [ref=e90]:
+      - generic [ref=e91]:
+        - generic [ref=e92]: Découverte par événement
+        - heading "Chaque moment, géré avec soin." [level=2] [ref=e93]
+        - paragraph [ref=e94]: Le calendrier musulman et arabe est riche en moments forts. Commencez par l'événement, et laissez les bons prestataires venir à vous.
+      - generic [ref=e95]:
+        - link "Famille d'événements Naissance et famille 3 specific events Découvrir" [ref=e96] [cursor=pointer]:
+          - /url: /events/birth-and-family/
+          - generic [ref=e97]:
+            - img [ref=e98]
+            - generic [ref=e100]: Famille d'événements
+          - generic [ref=e101]:
+            - heading "Naissance et famille" [level=3] [ref=e102]
+            - paragraph [ref=e103]: 3 specific events
+            - generic [ref=e104]:
+              - text: Découvrir
+              - img [ref=e105]
+        - link "Famille d'événements Fiançailles 2 specific events Découvrir" [ref=e107] [cursor=pointer]:
+          - /url: /events/engagement/
+          - generic [ref=e108]:
+            - img [ref=e109]
+            - generic [ref=e111]: Famille d'événements
+          - generic [ref=e112]:
+            - heading "Fiançailles" [level=3] [ref=e113]
+            - paragraph [ref=e114]: 2 specific events
+            - generic [ref=e115]:
+              - text: Découvrir
+              - img [ref=e116]
+        - link "Famille d'événements Mariage 4 specific events Découvrir" [ref=e118] [cursor=pointer]:
+          - /url: /events/wedding/
+          - generic [ref=e119]:
+            - img [ref=e120]
+            - generic [ref=e122]: Famille d'événements
+          - generic [ref=e123]:
+            - heading "Mariage" [level=3] [ref=e124]
+            - paragraph [ref=e125]: 4 specific events
+            - generic [ref=e126]:
+              - text: Découvrir
+              - img [ref=e127]
+        - link "Famille d'événements Ramadan 5 specific events Découvrir" [ref=e129] [cursor=pointer]:
+          - /url: /events/ramadan/
+          - generic [ref=e130]:
+            - img [ref=e131]
+            - generic [ref=e133]: Famille d'événements
+          - generic [ref=e134]:
+            - heading "Ramadan" [level=3] [ref=e135]
+            - paragraph [ref=e136]: 5 specific events
+            - generic [ref=e137]:
+              - text: Découvrir
+              - img [ref=e138]
+      - link "Voir tous les événements" [ref=e141] [cursor=pointer]:
+        - /url: /events/
+        - text: Voir tous les événements
+        - img [ref=e142]
+    - generic [ref=e145]:
+      - generic [ref=e146]:
+        - generic [ref=e147]: Explorer par besoin
+        - heading "D'un plat unique à une célébration complète." [level=2] [ref=e148]
+        - paragraph [ref=e149]: Parcourez par catégorie quand vous savez déjà ce que vous cherchez — cuisine, beauté, tenues, décor, cadeaux ou les professionnels qui font vivre l'événement.
+      - generic [ref=e150]:
+        - link "Produits et services Alimentation et traiteur 6 sub-categories Découvrir" [ref=e151] [cursor=pointer]:
+          - /url: /categories/food-and-catering/
+          - generic [ref=e152]:
+            - img [ref=e153]
+            - generic [ref=e154]: Produits et services
+          - generic [ref=e155]:
+            - heading "Alimentation et traiteur" [level=3] [ref=e156]
+            - paragraph [ref=e157]: 6 sub-categories
+            - generic [ref=e158]:
+              - text: Découvrir
+              - img [ref=e159]
+        - link "Produits et services Beauté et parure 5 sub-categories Découvrir" [ref=e161] [cursor=pointer]:
+          - /url: /categories/beauty-and-adornment/
+          - generic [ref=e162]:
+            - img [ref=e163]
+            - generic [ref=e164]: Produits et services
+          - generic [ref=e165]:
+            - heading "Beauté et parure" [level=3] [ref=e166]
+            - paragraph [ref=e167]: 5 sub-categories
+            - generic [ref=e168]:
+              - text: Découvrir
+              - img [ref=e169]
+        - link "Produits Vêtements et tenues 7 sub-categories Découvrir" [ref=e171] [cursor=pointer]:
+          - /url: /categories/clothing-and-attire/
+          - generic [ref=e172]:
+            - img [ref=e173]
+            - generic [ref=e174]: Produits
+          - generic [ref=e175]:
+            - heading "Vêtements et tenues" [level=3] [ref=e176]
+            - paragraph [ref=e177]: 7 sub-categories
+            - generic [ref=e178]:
+              - text: Découvrir
+              - img [ref=e179]
+        - link "Produits Cadeaux et souvenirs 6 sub-categories Découvrir" [ref=e181] [cursor=pointer]:
+          - /url: /categories/gifts-and-keepsakes/
+          - generic [ref=e182]:
+            - img [ref=e183]
+            - generic [ref=e184]: Produits
+          - generic [ref=e185]:
+            - heading "Cadeaux et souvenirs" [level=3] [ref=e186]
+            - paragraph [ref=e187]: 6 sub-categories
+            - generic [ref=e188]:
+              - text: Découvrir
+              - img [ref=e189]
+        - link "Produits et services Maison et décoration 4 sub-categories Découvrir" [ref=e191] [cursor=pointer]:
+          - /url: /categories/home-and-decor/
+          - generic [ref=e192]:
+            - img [ref=e193]
+            - generic [ref=e194]: Produits et services
+          - generic [ref=e195]:
+            - heading "Maison et décoration" [level=3] [ref=e196]
+            - paragraph [ref=e197]: 4 sub-categories
+            - generic [ref=e198]:
+              - text: Découvrir
+              - img [ref=e199]
+        - link "Services Événements et animation 10 sub-categories Découvrir" [ref=e201] [cursor=pointer]:
+          - /url: /categories/events-and-entertainment/
+          - generic [ref=e202]:
+            - img [ref=e203]
+            - generic [ref=e204]: Services
+          - generic [ref=e205]:
+            - heading "Événements et animation" [level=3] [ref=e206]
+            - paragraph [ref=e207]: 10 sub-categories
+            - generic [ref=e208]:
+              - text: Découvrir
+              - img [ref=e209]
+      - link "Voir toutes les catégories" [ref=e212] [cursor=pointer]:
+        - /url: /categories/
+        - text: Voir toutes les catégories
+        - img [ref=e213]
+    - generic [ref=e215]:
+      - generic [ref=e216]:
+        - generic [ref=e217]: Des moments qui comptent
+        - heading "Pensé pour les célébrations que vous connaissez par cœur." [level=2] [ref=e218]
+        - paragraph [ref=e219]: Une bibliothèque grandissante de prestataires de confiance pour chaque moment fort du calendrier musulman et arabe.
+      - generic [ref=e220]:
+        - link "Mariage Nikah et Walima Officiants, traiteurs, photographes et décorateurs." [ref=e221] [cursor=pointer]:
+          - /url: /events/wedding/
+          - img [ref=e222]
+          - generic [ref=e224]:
+            - generic [ref=e225]: Mariage
+            - heading "Nikah et Walima" [level=3] [ref=e226]
+            - paragraph [ref=e227]: Officiants, traiteurs, photographes et décorateurs.
+        - link "Ramadan Tables d'iftar et cadeaux Dattes, coffrets traiteur, lanternes et cadeaux." [ref=e228] [cursor=pointer]:
+          - /url: /events/ramadan/
+          - img [ref=e229]
+          - generic [ref=e231]:
+            - generic [ref=e232]: Ramadan
+            - heading "Tables d'iftar et cadeaux" [level=3] [ref=e233]
+            - paragraph [ref=e234]: Dattes, coffrets traiteur, lanternes et cadeaux.
+        - link "Cuisine Desserts et traiteur complet Du simple dessert au service traiteur complet." [ref=e235] [cursor=pointer]:
+          - /url: /categories/food-and-catering/
+          - img [ref=e236]
+          - generic [ref=e238]:
+            - generic [ref=e239]: Cuisine
+            - heading "Desserts et traiteur complet" [level=3] [ref=e240]
+            - paragraph [ref=e241]: Du simple dessert au service traiteur complet.
+        - link "Parure Henné et mode pudique Henné de mariée, maquillage, abayas et tenues." [ref=e242] [cursor=pointer]:
+          - /url: /categories/beauty-and-adornment/
+          - img [ref=e243]
+          - generic [ref=e245]:
+            - generic [ref=e246]: Parure
+            - heading "Henné et mode pudique" [level=3] [ref=e247]
+            - paragraph [ref=e248]: Henné de mariée, maquillage, abayas et tenues.
+        - link "Famille Rassemblements et accueil Installation de majlis, accueil et réception des invités." [ref=e249] [cursor=pointer]:
+          - /url: /events/community-and-guests/
+          - img [ref=e250]
+          - generic [ref=e252]:
+            - generic [ref=e253]: Famille
+            - heading "Rassemblements et accueil" [level=3] [ref=e254]
+            - paragraph [ref=e255]: Installation de majlis, accueil et réception des invités.
+        - link "Eid Tenues et cadeaux d'Eid Tenues, douceurs, décor et cadeaux attentionnés." [ref=e256] [cursor=pointer]:
+          - /url: /events/eid-al-fitr/
+          - img [ref=e257]
+          - generic [ref=e259]:
+            - generic [ref=e260]: Eid
+            - heading "Tenues et cadeaux d'Eid" [level=3] [ref=e261]
+            - paragraph [ref=e262]: Tenues, douceurs, décor et cadeaux attentionnés.
+    - generic [ref=e264]:
+      - generic [ref=e265]:
+        - generic [ref=e266]: Trouvez votre univers
+        - heading "Le monde arabo-maghrébin, soigneusement sélectionné." [level=2] [ref=e267]
+        - paragraph [ref=e268]: Pâtisseries marocaines, traiteur algérien, sucreries tunisiennes, coffrets orientaux — découvrez des prestataires qui vivent ces traditions, près de chez vous.
+      - generic [ref=e269]:
+        - link "Univers Univers marocain Thé à la menthe, tagines, pâtisseries marocaines et tenues traditionnelles." [ref=e270] [cursor=pointer]:
+          - /url: /univers/marocain/
+          - img [ref=e271]
+          - generic [ref=e273]:
+            - generic [ref=e274]:
+              - generic [ref=e275]: 🇲🇦
+              - text: Univers
+            - heading "Univers marocain" [level=3] [ref=e276]
+            - paragraph [ref=e277]: Thé à la menthe, tagines, pâtisseries marocaines et tenues traditionnelles.
+        - link "Univers Univers algérien Couscous, traiteur de mariage et traditions familiales de fête." [ref=e278] [cursor=pointer]:
+          - /url: /univers/algerien/
+          - img [ref=e279]
+          - generic [ref=e281]:
+            - generic [ref=e282]:
+              - generic [ref=e283]: 🇩🇿
+              - text: Univers
+            - heading "Univers algérien" [level=3] [ref=e284]
+            - paragraph [ref=e285]: Couscous, traiteur de mariage et traditions familiales de fête.
+        - link "Univers Univers tunisien Pâtisseries, baklava et traditions d'accueil raffinées." [ref=e286] [cursor=pointer]:
+          - /url: /univers/tunisien/
+          - img [ref=e287]
+          - generic [ref=e289]:
+            - generic [ref=e290]:
+              - generic [ref=e291]: 🇹🇳
+              - text: Univers
+            - heading "Univers tunisien" [level=3] [ref=e292]
+            - paragraph [ref=e293]: Pâtisseries, baklava et traditions d'accueil raffinées.
+        - link "Univers Univers oriental Épices, dattes, tenues khaleeji et coffrets cérémoniels." [ref=e294] [cursor=pointer]:
+          - /url: /univers/oriental/
+          - img [ref=e295]
+          - generic [ref=e297]:
+            - generic [ref=e298]:
+              - generic [ref=e299]: ✧
+              - text: Univers
+            - heading "Univers oriental" [level=3] [ref=e300]
+            - paragraph [ref=e301]: Épices, dattes, tenues khaleeji et coffrets cérémoniels.
+    - generic [ref=e302]:
+      - generic [ref=e303]:
+        - generic [ref=e304]: Parcourir par ville
+        - heading "Où que vous soyez en Belgique." [level=2] [ref=e305]
+        - paragraph [ref=e306]: Cliquez sur une ville pour voir les prestataires qui la couvrent — de Bruxelles à Anvers, Liège, Gand et Charleroi.
+      - generic [ref=e307]:
+        - link "Belgique Bruxelles 1000" [ref=e308] [cursor=pointer]:
+          - /url: /belgique/brussels/
+          - generic [ref=e309]:
+            - paragraph [ref=e310]: Belgique
+            - paragraph [ref=e311]: Bruxelles
+            - paragraph [ref=e312]: "1000"
+          - img [ref=e314]
+        - link "Belgique Anvers 2000" [ref=e316] [cursor=pointer]:
+          - /url: /belgique/antwerp/
+          - generic [ref=e317]:
+            - paragraph [ref=e318]: Belgique
+            - paragraph [ref=e319]: Anvers
+            - paragraph [ref=e320]: "2000"
+          - img [ref=e322]
+        - link "Belgique Gand 9000" [ref=e324] [cursor=pointer]:
+          - /url: /belgique/ghent/
+          - generic [ref=e325]:
+            - paragraph [ref=e326]: Belgique
+            - paragraph [ref=e327]: Gand
+            - paragraph [ref=e328]: "9000"
+          - img [ref=e330]
+        - link "Belgique Liège 4000" [ref=e332] [cursor=pointer]:
+          - /url: /belgique/liege/
+          - generic [ref=e333]:
+            - paragraph [ref=e334]: Belgique
+            - paragraph [ref=e335]: Liège
+            - paragraph [ref=e336]: "4000"
+          - img [ref=e338]
+        - link "Belgique Charleroi 6000" [ref=e340] [cursor=pointer]:
+          - /url: /belgique/charleroi/
+          - generic [ref=e341]:
+            - paragraph [ref=e342]: Belgique
+            - paragraph [ref=e343]: Charleroi
+            - paragraph [ref=e344]: "6000"
+          - img [ref=e346]
+        - link "Belgique Bruges 8000" [ref=e348] [cursor=pointer]:
+          - /url: /belgique/bruges/
+          - generic [ref=e349]:
+            - paragraph [ref=e350]: Belgique
+            - paragraph [ref=e351]: Bruges
+            - paragraph [ref=e352]: "8000"
+          - img [ref=e354]
+    - generic [ref=e357]:
+      - generic [ref=e358]:
+        - generic [ref=e360]:
+          - generic [ref=e361]: Populaire près de chez vous
+          - heading "Sélection du moment autour de Bruxelles." [level=2] [ref=e362]
+          - paragraph [ref=e363]: Un aperçu rapide de ce que les acheteurs de Bruxelles consultent cette semaine.
+        - link "Populaire en Belgique" [ref=e364] [cursor=pointer]:
+          - /url: /belgique/
+      - generic [ref=e365]:
+        - link "Ramadan Family Hamper Panier familial Ramadan €95 Anvers · Univers marocain · produit Bayt al-Iftar Gifting" [ref=e366] [cursor=pointer]:
+          - /url: /listings/demo-ramadan-family-hamper/
+          - generic:
+            - img "Ramadan Family Hamper"
+          - generic [ref=e367]:
+            - generic [ref=e368]:
+              - heading "Panier familial Ramadan" [level=3] [ref=e369]
+              - paragraph [ref=e370]: €95
+            - paragraph [ref=e371]: Anvers · 🇲🇦 Univers marocain · produit
+            - paragraph [ref=e372]: Bayt al-Iftar Gifting
+        - link "Curated Iftar Gift Boxes Coffrets cadeaux iftar €58 Anvers · Univers oriental · produit Bayt al-Iftar Gifting" [ref=e373] [cursor=pointer]:
+          - /url: /listings/demo-iftar-gift-boxes/
+          - generic:
+            - img "Curated Iftar Gift Boxes"
+          - generic [ref=e374]:
+            - generic [ref=e375]:
+              - heading "Coffrets cadeaux iftar" [level=3] [ref=e376]
+              - paragraph [ref=e377]: €58
+            - paragraph [ref=e378]: Anvers · ✧ Univers oriental · produit
+            - paragraph [ref=e379]: Bayt al-Iftar Gifting
+        - link "Pre-Wedding Couple Shoot Shooting pré-mariage €450 Anvers · service Nour Wedding Photography" [ref=e380] [cursor=pointer]:
+          - /url: /listings/demo-pre-wedding-shoot/
+          - generic:
+            - img "Pre-Wedding Couple Shoot"
+          - generic [ref=e381]:
+            - generic [ref=e382]:
+              - heading "Shooting pré-mariage" [level=3] [ref=e383]
+              - paragraph [ref=e384]: €450
+            - paragraph [ref=e385]: Anvers · service
+            - paragraph [ref=e386]: Nour Wedding Photography
+        - link "Nikah Day Photography Photographie du jour du nikah €2400 Anvers · service Nour Wedding Photography" [ref=e387] [cursor=pointer]:
+          - /url: /listings/demo-nikah-day-photography/
+          - generic:
+            - img "Nikah Day Photography"
+          - generic [ref=e388]:
+            - generic [ref=e389]:
+              - heading "Photographie du jour du nikah" [level=3] [ref=e390]
+              - paragraph [ref=e391]: €2400
+            - paragraph [ref=e392]: Anvers · service
+            - paragraph [ref=e393]: Nour Wedding Photography
+        - link "Hand-Printed Silk Scarves Foulards en soie imprimés à la main €120 Bruxelles · Univers oriental · produit Layla Couture Modest" [ref=e394] [cursor=pointer]:
+          - /url: /listings/demo-modest-silk-scarves/
+          - generic:
+            - img "Hand-Printed Silk Scarves"
+          - generic [ref=e395]:
+            - generic [ref=e396]:
+              - heading "Foulards en soie imprimés à la main" [level=3] [ref=e397]
+              - paragraph [ref=e398]: €120
+            - paragraph [ref=e399]: Bruxelles · ✧ Univers oriental · produit
+            - paragraph [ref=e400]: Layla Couture Modest
+        - link "Walima Abaya Collection Collection d'abayas walima €900 Bruxelles · Univers oriental · produit Layla Couture Modest" [ref=e401] [cursor=pointer]:
+          - /url: /listings/demo-walima-abaya-collection/
+          - generic:
+            - img "Walima Abaya Collection"
+          - generic [ref=e402]:
+            - generic [ref=e403]:
+              - heading "Collection d'abayas walima" [level=3] [ref=e404]
+              - paragraph [ref=e405]: €900
+            - paragraph [ref=e406]: Bruxelles · ✧ Univers oriental · produit
+            - paragraph [ref=e407]: Layla Couture Modest
+    - generic [ref=e409]:
+      - generic [ref=e411]:
+        - generic [ref=e412]: Pourquoi Souk
+        - heading "Qualité, communauté et fluidité culturelle." [level=2] [ref=e413]
+        - paragraph [ref=e414]: Nous validons chaque prestataire manuellement. Pas de bruit de marketplace générique — seulement des personnes qui comprennent les moments vers lesquels nous construisons tous.
+      - generic [ref=e415]:
+        - generic [ref=e416]:
+          - img [ref=e418]
+          - heading "Prestataires vérifiés" [level=3] [ref=e420]
+          - paragraph [ref=e421]: Chaque prestataire est validé manuellement avant d'apparaître. Nous privilégions le métier, la réactivité et l'adéquation communautaire.
+        - generic [ref=e422]:
+          - img [ref=e424]
+          - heading "Conçu autour de vos moments" [level=3] [ref=e426]
+          - paragraph [ref=e427]: La découverte commence par l'événement — Nikah, Eid, Ramadan — pour que vous voyiez les prestataires prêts pour ce dont vous avez vraiment besoin.
+        - generic [ref=e428]:
+          - img [ref=e430]
+          - heading "Arabe, anglais, français" [level=3] [ref=e433]
+          - paragraph [ref=e434]: Prestataires et visiteurs se rencontrent dans leur propre langue. Le site est prêt pour le sens droite-gauche dès le premier jour.
+        - generic [ref=e435]:
+          - img [ref=e437]
+          - heading "Local et de confiance" [level=3] [ref=e439]
+          - paragraph [ref=e440]: La proximité compte. Les prestataires qui couvrent votre zone apparaissent en premier, avec un contact clair et une réputation qui les précède.
+    - generic [ref=e442]:
+      - img [ref=e444]
+      - generic [ref=e445]:
+        - generic [ref=e446]:
+          - generic [ref=e447]: Pour les prestataires
+          - heading "Atteignez des familles prêtes à réserver — au bon moment." [level=2] [ref=e448]
+          - paragraph [ref=e449]: "Souk est pensé pour les prestataires au service de la communauté : traiteurs, artistes du henné, photographes, couturiers, calligraphes et plus encore. Publiez une fois, soyez trouvé pour chaque événement pertinent."
+        - generic [ref=e450]:
+          - link "Devenir prestataire" [ref=e451] [cursor=pointer]:
+            - /url: /dashboard/onboarding/
+          - link "Create account" [ref=e452] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - contentinfo [ref=e453]:
+    - generic [ref=e454]:
+      - generic [ref=e455]:
+        - generic [ref=e456]:
+          - generic [ref=e457]:
+            - img [ref=e459]
+            - generic [ref=e461]: Souk
+          - paragraph [ref=e462]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e463]:
+          - heading "Découvrir" [level=3] [ref=e464]
+          - list [ref=e465]:
+            - listitem [ref=e466]:
+              - link "Événements" [ref=e467] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e468]:
+              - link "Catégories" [ref=e469] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e470]:
+          - heading "Pour les prestataires" [level=3] [ref=e471]
+          - list [ref=e472]:
+            - listitem [ref=e473]:
+              - link "Devenir prestataire" [ref=e474] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e475]:
+        - paragraph [ref=e476]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e477]: Construit avec soin pour la famille, la foi et la communauté.

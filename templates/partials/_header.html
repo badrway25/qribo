@@ -1,114 +1,124 @@
 {% load i18n static %}
-<header class="sticky top-0 z-40 bg-sand-50/85 backdrop-blur-md border-b border-ink-100">
-  <nav class="max-w-7xl mx-auto px-6 lg:px-10" x-data="{ open: false }" aria-label="{% trans 'Main' %}">
-    <div class="flex items-center justify-between h-16 lg:h-20">
+{% comment %}
+  M11.6 — premium navbar reset.
 
-      <a href="{% url 'home' %}" class="flex items-center gap-2.5 group">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary-700 text-sand-50 shadow-soft group-hover:bg-primary-800 transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.39 5.84L20 9l-4.5 3.74L17 19l-5-3-5 3 1.5-6.26L4 9l5.61-1.16L12 2z"/></svg>
-        </span>
-        <span class="font-display text-lg font-semibold tracking-tight text-ink-900">Souk</span>
+  Goals:
+  * One row, breathable.
+  * Lighter brand mark (no chunky tile, no shadow), serif wordmark in Fraunces.
+  * Two primary nav links — By event, By category. Everything else moved
+    behind a single "account" trigger or into the search bar.
+  * Inline location pill replaces the wordy "Près de chez vous" link;
+    binds to the new geolocation snap endpoint when JS is on.
+  * Compact search input grows on focus.
+  * Mobile: minimal sheet with the same flat hierarchy.
+{% endcomment %}
+<header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur border-b border-ink-100">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-10" x-data="{ open: false, account: false }" aria-label="{% trans 'Main' %}">
+    <div class="flex items-center gap-6 h-16 lg:h-[4.5rem]">
+
+      {# ----- Wordmark ---------------------------------------------------- #}
+      <a href="{% url 'home' %}" class="flex items-center gap-2 group shrink-0">
+        <span class="font-display text-[1.6rem] font-semibold text-primary-800 leading-none">Souk</span>
+        <span class="hidden sm:inline-block w-1 h-1 rounded-full bg-accent-500 mt-1" aria-hidden="true"></span>
       </a>
 
-      {# M9.3: richer desktop nav — positions the product as a local marketplace. #}
-      {# "Près de chez vous" routes to the active Belgium landing until geo is live. #}
-      <div class="hidden lg:flex items-center gap-1 text-sm font-medium text-ink-700">
-        <a href="{% url 'taxonomy:event_list' %}" class="px-3 py-2 rounded-lg hover:bg-primary-50 hover:text-primary-700 transition-colors">{% trans "By event" %}</a>
-        <a href="{% url 'taxonomy:category_list' %}" class="px-3 py-2 rounded-lg hover:bg-primary-50 hover:text-primary-700 transition-colors">{% trans "By category" %}</a>
-        <a href="{% url 'markets:country_home' country='belgique' %}" class="px-3 py-2 rounded-lg hover:bg-primary-50 hover:text-primary-700 transition-colors inline-flex items-center gap-1.5">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          {% trans "Near you" %}
-        </a>
-        {% if user.is_authenticated and user.provider_profile %}
-          <span class="w-px h-5 bg-ink-100 mx-1" aria-hidden="true"></span>
-          <a href="{% url 'providers:dashboard' %}" class="px-3 py-2 rounded-lg hover:bg-primary-50 hover:text-primary-700 transition-colors">{% trans "Provider dashboard" %}</a>
-          <a href="{% url 'listings:dashboard_list' %}" class="px-3 py-2 rounded-lg hover:bg-primary-50 hover:text-primary-700 transition-colors">{% trans "My listings" %}</a>
-        {% endif %}
+      {# ----- Primary nav (desktop) -------------------------------------- #}
+      <div class="hidden lg:flex items-center gap-1 text-[0.9rem] text-ink-700">
+        <a href="{% url 'taxonomy:event_list' %}" class="px-3 py-2 rounded-md hover:text-primary-800 transition-colors">{% trans "By event" %}</a>
+        <a href="{% url 'taxonomy:category_list' %}" class="px-3 py-2 rounded-md hover:text-primary-800 transition-colors">{% trans "By category" %}</a>
       </div>
 
-      {# Desktop search input — compact, premium, GET to /search/ #}
-      <form action="{% url 'search:search' %}" method="get" class="hidden lg:flex items-center" role="search">
+      <div class="flex-1"></div>
+
+      {# ----- Search + location (desktop) ------------------------------- #}
+      <form action="{% url 'search:search' %}" method="get" class="hidden lg:flex items-center gap-2" role="search">
         <label class="relative">
           <span class="sr-only">{% trans "Search" %}</span>
           <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
-                 placeholder="{% trans 'Search…' %}"
-                 class="ps-9 pe-3 py-2 w-56 rounded-lg border border-ink-200 bg-white text-sm text-ink-900 placeholder:text-ink-400 focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-700/20 transition-colors" />
+                 placeholder="{% trans 'Search Souk' %}"
+                 class="ps-9 pe-3 py-2 w-56 focus:w-72 transition-[width] duration-200 rounded-full border border-ink-200 bg-white text-[0.9rem] text-ink-900 placeholder:text-ink-400 focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-700/15" />
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-3 top-1/2 -translate-y-1/2 text-ink-400">
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
         </label>
+        {% include "partials/_location_chip.html" %}
       </form>
 
-      {# Desktop auth / CTA #}
-      <div class="hidden lg:flex items-center gap-2">
-        {% include "partials/_language_switcher.html" %}
-        <span class="w-px h-5 bg-ink-100 mx-1" aria-hidden="true"></span>
+      {# ----- Account ---------------------------------------------------- #}
+      <div class="hidden lg:block relative" @click.outside="account = false">
         {% if user.is_authenticated %}
-          <a href="{% url 'accounts:dashboard' %}" class="btn btn-ghost btn-sm">{% trans "My account" %}</a>
-          {% if not user.provider_profile %}
-            <a href="{% url 'providers:onboarding' %}" class="btn btn-primary btn-sm">{% trans "Become a provider" %}</a>
-          {% endif %}
-          <form method="post" action="{% url 'account_logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-ghost btn-sm">{% trans "Log out" %}</button>
-          </form>
+          <button type="button" @click="account = !account" class="inline-flex items-center gap-2 px-3 py-2 rounded-full text-[0.9rem] text-ink-700 hover:text-primary-800 transition-colors">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-100 text-primary-800 text-[0.7rem] font-semibold">{{ user.email|first|upper }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="account ? 'rotate-180' : ''" class="transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div x-show="account" x-transition.origin.top.right x-cloak class="absolute end-0 mt-2 w-64 rounded-2xl border border-ink-100 bg-white shadow-raised p-2 text-[0.9rem]">
+            <a href="{% url 'accounts:dashboard' %}" class="block px-3 py-2 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "My account" %}</a>
+            {% if user.provider_profile %}
+              <a href="{% url 'providers:dashboard' %}" class="block px-3 py-2 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "Provider dashboard" %}</a>
+              <a href="{% url 'listings:dashboard_list' %}" class="block px-3 py-2 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "My listings" %}</a>
+            {% else %}
+              <a href="{% url 'providers:onboarding' %}" class="block px-3 py-2 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "Become a provider" %}</a>
+            {% endif %}
+            <div class="my-1 border-t border-ink-100"></div>
+            <div class="px-3 py-2">{% include "partials/_language_switcher.html" %}</div>
+            <div class="my-1 border-t border-ink-100"></div>
+            <form method="post" action="{% url 'account_logout' %}" class="px-1">
+              {% csrf_token %}
+              <button type="submit" class="w-full text-start px-2 py-2 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "Log out" %}</button>
+            </form>
+          </div>
         {% else %}
-          {# M9.3: a visible "Offer a service" CTA on every desktop page so #}
-          {# the marketplace feels open, not just a directory for buyers. #}
-          <a href="{% url 'providers:onboarding' %}" class="btn btn-ghost btn-sm hidden xl:inline-flex">{% trans "Offer a service" %}</a>
-          <a href="{% url 'account_login' %}" class="btn btn-ghost btn-sm">{% trans "Log in" %}</a>
-          <a href="{% url 'account_signup' %}" class="btn btn-primary btn-sm">{% trans "Sign up" %}</a>
+          <div class="flex items-center gap-2">
+            <a href="{% url 'account_login' %}" class="text-[0.9rem] text-ink-700 hover:text-primary-800 px-3 py-2 transition-colors">{% trans "Log in" %}</a>
+            <a href="{% url 'account_signup' %}" class="inline-flex items-center px-4 py-2 rounded-full bg-primary-800 text-sand-50 text-[0.85rem] font-medium hover:bg-primary-900 transition-colors">{% trans "Sign up" %}</a>
+          </div>
         {% endif %}
       </div>
 
-      {# Mobile menu toggle #}
+      {# ----- Mobile toggle --------------------------------------------- #}
       <button type="button"
-              class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-ink-700 hover:bg-primary-50 transition-colors"
-              aria-expanded="false"
-              :aria-expanded="open.toString()"
-              aria-controls="mobile-menu"
-              @click="open = !open">
+              class="lg:hidden ms-auto inline-flex items-center justify-center w-10 h-10 rounded-lg text-ink-700 hover:bg-sand-100 transition-colors"
+              :aria-expanded="open.toString()" aria-controls="mobile-menu" @click="open = !open">
         <span class="sr-only">{% trans "Toggle menu" %}</span>
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" x-show="!open"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" x-show="open" x-cloak><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
 
-    {# Mobile menu panel #}
-    <div id="mobile-menu" class="lg:hidden pb-4" x-show="open" x-transition.origin.top x-cloak>
-      <div class="flex flex-col gap-1 py-2">
-        <form action="{% url 'search:search' %}" method="get" class="px-3 py-2" role="search">
-          <label class="relative block">
-            <span class="sr-only">{% trans "Search" %}</span>
-            <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
-                   placeholder="{% trans 'Search…' %}"
-                   class="ps-9 pe-3 py-2 w-full rounded-lg border border-ink-200 bg-white text-sm text-ink-900 placeholder:text-ink-400 focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-700/20" />
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-3 top-1/2 -translate-y-1/2 text-ink-400">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-          </label>
-        </form>
-        <div class="px-3 py-2">{% include "partials/_language_switcher.html" %}</div>
-        <a href="{% url 'taxonomy:event_list' %}" class="px-3 py-2 rounded-lg text-ink-700 font-medium hover:bg-primary-50 hover:text-primary-700">{% trans "By event" %}</a>
-        <a href="{% url 'taxonomy:category_list' %}" class="px-3 py-2 rounded-lg text-ink-700 font-medium hover:bg-primary-50 hover:text-primary-700">{% trans "By category" %}</a>
-        <a href="{% url 'markets:country_home' country='belgique' %}" class="px-3 py-2 rounded-lg text-ink-700 font-medium hover:bg-primary-50 hover:text-primary-700">{% trans "Near you" %}</a>
-        {% if not user.is_authenticated or not user.provider_profile %}
-          <a href="{% url 'providers:onboarding' %}" class="px-3 py-2 rounded-lg text-ink-700 font-medium hover:bg-primary-50 hover:text-primary-700">{% trans "Offer a product or service" %}</a>
-        {% endif %}
+    {# ----- Mobile sheet ---------------------------------------------- #}
+    <div id="mobile-menu" class="lg:hidden pb-5" x-show="open" x-transition.origin.top x-cloak>
+      <form action="{% url 'search:search' %}" method="get" class="mt-2 mb-3" role="search">
+        <label class="relative block">
+          <span class="sr-only">{% trans "Search" %}</span>
+          <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
+                 placeholder="{% trans 'Search Souk' %}"
+                 class="ps-9 pe-3 py-2.5 w-full rounded-full border border-ink-200 bg-white text-[0.95rem] text-ink-900 placeholder:text-ink-400 focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-700/15" />
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-3 top-1/2 -translate-y-1/2 text-ink-400">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </label>
+      </form>
+      <div class="px-1">{% include "partials/_location_chip.html" with mobile=True %}</div>
+      <div class="mt-3 flex flex-col gap-0.5 text-[0.95rem]">
+        <a href="{% url 'taxonomy:event_list' %}" class="px-3 py-2.5 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "By event" %}</a>
+        <a href="{% url 'taxonomy:category_list' %}" class="px-3 py-2.5 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "By category" %}</a>
+        <div class="my-2 border-t border-ink-100"></div>
         {% if user.is_authenticated %}
-          <a href="{% url 'accounts:dashboard' %}" class="px-3 py-2 rounded-lg text-ink-700 font-medium hover:bg-primary-50 hover:text-primary-700">{% trans "My account" %}</a>
+          <a href="{% url 'accounts:dashboard' %}" class="px-3 py-2.5 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "My account" %}</a>
           {% if user.provider_profile %}
-            <a href="{% url 'providers:dashboard' %}" class="px-3 py-2 rounded-lg text-ink-700 font-medium hover:bg-primary-50 hover:text-primary-700">{% trans "Provider dashboard" %}</a>
+            <a href="{% url 'providers:dashboard' %}" class="px-3 py-2.5 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "Provider dashboard" %}</a>
           {% else %}
-            <a href="{% url 'providers:onboarding' %}" class="px-3 py-2 rounded-lg text-ink-700 font-medium hover:bg-primary-50 hover:text-primary-700">{% trans "Become a provider" %}</a>
+            <a href="{% url 'providers:onboarding' %}" class="px-3 py-2.5 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "Become a provider" %}</a>
           {% endif %}
-          <form method="post" action="{% url 'account_logout' %}" class="px-3 py-2">
+          <div class="px-3 py-2">{% include "partials/_language_switcher.html" %}</div>
+          <form method="post" action="{% url 'account_logout' %}" class="px-1 mt-1">
             {% csrf_token %}
-            <button type="submit" class="text-ink-700 font-medium hover:text-primary-700">{% trans "Log out" %}</button>
+            <button type="submit" class="w-full text-start px-2 py-2.5 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "Log out" %}</button>
           </form>
         {% else %}
-          <a href="{% url 'account_login' %}" class="px-3 py-2 rounded-lg text-ink-700 font-medium hover:bg-primary-50 hover:text-primary-700">{% trans "Log in" %}</a>
-          <a href="{% url 'account_signup' %}" class="px-3 py-2 rounded-lg text-primary-700 font-semibold hover:bg-primary-50">{% trans "Sign up" %}</a>
+          <a href="{% url 'account_login' %}" class="px-3 py-2.5 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "Log in" %}</a>
+          <a href="{% url 'account_signup' %}" class="mt-1 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-primary-800 text-sand-50 text-[0.95rem] font-medium hover:bg-primary-900 transition-colors">{% trans "Sign up" %}</a>
+          <a href="{% url 'providers:onboarding' %}" class="mt-1 px-3 py-2.5 rounded-lg text-ink-500 hover:bg-sand-100">{% trans "Offer a service" %}</a>
         {% endif %}
       </div>
     </div>

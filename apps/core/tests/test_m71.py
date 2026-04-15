@@ -138,6 +138,12 @@ def _publish(listing: Listing) -> Listing:
 
 
 def test_public_provider_page_shows_trust_strip(client):
+    """M11.6 reset replaced the multi-pill trust strip with a single
+    middot-separated line. The "Manually approved" pill is gone — the
+    "verified" signal now lives as a small lock icon next to the listing
+    title and as the "Verified business" mention in the hero footer when
+    business verification is set. ``On Souk since`` and the listing count
+    remain — they're the load-bearing trust signals."""
     p = ProviderProfileFactory(
         verification_state=ProviderProfile.VerificationState.APPROVED
     )
@@ -145,7 +151,6 @@ def test_public_provider_page_shows_trust_strip(client):
     _publish(ListingFactory(provider=p))
     resp = client.get(p.get_absolute_url())
     assert resp.status_code == 200
-    assert b"Manually approved" in resp.content
     assert b"On Souk since" in resp.content
     assert b"2 listings" in resp.content
 
@@ -234,10 +239,10 @@ def test_topic_image_resolves_known_families():
     # M9.2: Hajj/Umrah preparation now lands on the Kaaba Pexels photo —
     # stronger than the original sand-dunes SVG.
     assert "curated/devotion/kaaba" in topic_image("hajj-preparation")
-    # M8.7: Quran-milestone celebrations (Khatm/Hifz/Ijazah) now use the
-    # ceremonial calligraphy SVG instead of the education library photo —
-    # they are achievement events, not study time.
-    assert "curated/calligraphy/" in topic_image("khatm-celebration")
+    # M11.6: Quran milestones (Khatm/Hifz/Ijazah) now route to the real
+    # library photo. The ceremonial calligraphy SVG was too abstract for
+    # an achievement event — a photograph reads truer.
+    assert "curated/education/library" in topic_image("khatm-celebration")
 
 
 def test_topic_image_falls_back_to_placeholder_for_unknown_slug():

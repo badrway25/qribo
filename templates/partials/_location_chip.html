@@ -1,0 +1,87 @@
+{% load i18n %}
+{% comment %}
+  M11.6 — inline location pill in the navbar.
+
+  Three states:
+  * remembered_city set         → "📍 Bruxelles ▾" (opens the picker)
+  * unset                        → "📍 Use my location" (asks browser)
+  * picker open                  → city list (no JS required to choose manually)
+
+  Behaviour:
+  * Browser geolocation is requested only on the "Use my location" click —
+    no permission prompt on page load.
+  * Resolved coordinates POST to {% url 'common:snap_city' %} which
+    snaps to the nearest seeded BE city centroid and sets the souk_city
+    cookie. No raw coordinates are persisted server-side.
+  * The picker drop-down lists the same six BE cities the home strip uses,
+    so refusing geolocation still gives the user a clean way to choose.
+
+  ``mobile`` boolean variant collapses the dropdown into a stacked block.
+{% endcomment %}
+<div x-data="{ open: false, asking: false }" @click.outside="open = false"
+     class="{% if mobile %}block{% else %}relative inline-block{% endif %}">
+  <button type="button" @click="open = !open"
+          class="inline-flex items-center gap-1.5 ps-2.5 pe-2 py-1.5 rounded-full bg-sand-100 text-ink-700 text-[0.85rem] hover:bg-sand-200 transition-colors {% if mobile %}w-full justify-between{% endif %}">
+    <span class="inline-flex items-center gap-1.5">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-primary-700"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      {% if remembered_city %}
+        <span class="font-medium text-ink-800">{{ remembered_city.localised_name }}</span>
+      {% else %}
+        <span>{% trans "Set your location" %}</span>
+      {% endif %}
+    </span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="open ? 'rotate-180' : ''" class="transition-transform text-ink-400"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+
+  <div x-show="open" x-transition.origin.top.right x-cloak
+       class="{% if mobile %}mt-2{% else %}absolute end-0 mt-2 w-72 z-50{% endif %} rounded-2xl border border-ink-100 bg-white shadow-raised p-2 text-[0.9rem]">
+
+    <button type="button"
+            @click="asking = true; navigator.geolocation && navigator.geolocation.getCurrentPosition(
+              p => {
+                const f = document.createElement('form');
+                f.method = 'POST';
+                f.action = '{% url 'snap_city' %}';
+                const csrf = document.querySelector('[name=csrfmiddlewaretoken]');
+                const inputs = {
+                  csrfmiddlewaretoken: csrf ? csrf.value : '',
+                  lat: p.coords.latitude,
+                  lng: p.coords.longitude,
+                  next: window.location.pathname + window.location.search,
+                };
+                Object.entries(inputs).forEach(([k, v]) => {
+                  const i = document.createElement('input');
+                  i.type = 'hidden'; i.name = k; i.value = v; f.appendChild(i);
+                });
+                document.body.appendChild(f); f.submit();
+              },
+              err => { asking = false; alert('{% trans 'Location refused — you can pick a city below.' %}'); },
+              { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+            )"
+            class="w-full inline-flex items-center gap-2 px-3 py-2.5 rounded-lg text-primary-800 hover:bg-primary-50 transition-colors font-medium">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
+      <span x-text="asking ? '{% trans 'Locating…' %}' : '{% trans 'Use my current location' %}'"></span>
+    </button>
+
+    <div class="my-1 border-t border-ink-100"></div>
+    <p class="px-3 pt-2 pb-1 text-[0.7rem] uppercase tracking-widest text-ink-400">{% trans "Or pick a city" %}</p>
+    <ul class="grid grid-cols-2 gap-1 px-1 pb-1">
+      {% for slug, label in nav_city_choices %}
+        <li>
+          <a href="{% url 'markets:country_city' country='belgique' slug=slug %}"
+             class="block px-3 py-1.5 rounded-lg text-ink-700 hover:bg-sand-100 truncate">{{ label }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+    {% if remembered_city %}
+      <div class="my-1 border-t border-ink-100"></div>
+      <form method="post" action="{% url 'forget_city' %}" class="px-1">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+        <button type="submit" class="w-full text-start px-3 py-2 rounded-lg text-ink-500 hover:bg-sand-100 text-[0.85rem]">{% trans "Clear my location" %}</button>
+      </form>
+    {% endif %}
+    {# Hidden CSRF source for the geolocation auto-form. #}
+    <form style="display:none">{% csrf_token %}</form>
+  </div>
+</div>

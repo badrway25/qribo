@@ -1212,6 +1212,62 @@ T: dict[str, dict[str, str]] = {
     "Products": {"fr": "Produits", "it": "Prodotti", "ar": "منتجات", "es": "Productos"},
     "Services": {"fr": "Services", "it": "Servizi", "ar": "خدمات", "es": "Servicios"},
     "Service areas": {"fr": "Zones desservies", "it": "Zone di servizio", "ar": "مناطق الخدمة", "es": "Zonas de servicio"},
+
+    # ---------------------------------------------------------------------
+    # M11.5 — search city-memory chip + provider storefront cover +
+    # universe self-tagging copy.
+    # ---------------------------------------------------------------------
+    "remembered": {"fr": "mémorisée", "it": "ricordata", "ar": "محفوظة", "es": "recordada"},
+    "Remove this remembered filter just for this search": {
+        "fr": "Retirer ce filtre mémorisé uniquement pour cette recherche",
+        "it": "Rimuovi questo filtro ricordato solo per questa ricerca",
+        "ar": "إزالة هذا الفلتر المحفوظ لهذا البحث فقط",
+        "es": "Quitar este filtro recordado solo para esta búsqueda",
+    },
+    "Cultural universes you fit into": {
+        "fr": "Univers culturels qui vous correspondent",
+        "it": "Universi culturali a cui appartieni",
+        "ar": "العوالم الثقافية التي تنتمي إليها",
+        "es": "Universos culturales que te representan",
+    },
+    "Pick one or two. This is how buyers find you when browsing the Moroccan, Algerian, Tunisian or Oriental hubs. Leave blank if your business is universe-agnostic.": {
+        "fr": "Choisissez-en un ou deux. C'est ainsi que les acheteurs vous trouvent dans les univers marocain, algérien, tunisien ou oriental. Laissez vide si votre activité est universelle.",
+        "it": "Scegline uno o due. È così che gli acquirenti ti trovano negli universi marocchino, algerino, tunisino od orientale. Lascia vuoto se la tua attività è universale.",
+        "ar": "اختر واحدًا أو اثنين. هكذا يجدك المشترون عند تصفح العوالم المغربية، الجزائرية، التونسية أو المشرقية. اتركه فارغًا إذا كان نشاطك غير محدد.",
+        "es": "Elige uno o dos. Así es como los compradores te encuentran al explorar los universos marroquí, argelino, tunecino u oriental. Déjalo en blanco si tu negocio no se ajusta a ninguno.",
+    },
+    "Cultural universes": {"fr": "Univers culturels", "it": "Universi culturali", "ar": "العوالم الثقافية", "es": "Universos culturales"},
+    "Tag this listing with one or two cultural universes. Buyers browsing the Moroccan, Algerian, Tunisian or Oriental hubs will see it surface there. Leave blank to use your business-level setting.": {
+        "fr": "Associez cette annonce à un ou deux univers culturels. Les acheteurs qui explorent les univers marocain, algérien, tunisien ou oriental la verront apparaître. Laissez vide pour utiliser le réglage de votre activité.",
+        "it": "Associa questo annuncio a uno o due universi culturali. Gli acquirenti che esplorano gli universi marocchino, algerino, tunisino od orientale lo vedranno qui. Lascia vuoto per usare l'impostazione della tua attività.",
+        "ar": "اربط هذا الإعلان بواحد أو اثنين من العوالم الثقافية. سيظهر للمشترين الذين يتصفحون العوالم المغربية، الجزائرية، التونسية أو المشرقية. اتركه فارغًا لاستخدام إعداد نشاطك.",
+        "es": "Asocia este anuncio a uno o dos universos culturales. Los compradores que exploran los universos marroquí, argelino, tunecino u oriental lo verán aquí. Déjalo en blanco para usar el ajuste de tu negocio.",
+    },
+    "Optional. Wide hero image shown on your public storefront — 1600×800 or larger looks best. You can change this anytime.": {
+        "fr": "Optionnel. Bannière large affichée sur votre boutique publique — 1600×800 ou plus pour un meilleur rendu. Modifiable à tout moment.",
+        "it": "Opzionale. Immagine hero ampia mostrata sulla tua vetrina pubblica — 1600×800 o più grande per un risultato migliore. Modificabile in qualsiasi momento.",
+        "ar": "اختياري. صورة عريضة تُعرض على متجرك العام — 1600×800 أو أكبر تعطي أفضل نتيجة. يمكن تغييرها في أي وقت.",
+        "es": "Opcional. Imagen hero amplia mostrada en tu tienda pública — 1600×800 o mayor para mejor resultado. Editable en cualquier momento.",
+    },
+
+    # ---------------------------------------------------------------------
+    # M11.6 — premium reset: navbar location chip + Pexels copy.
+    # ---------------------------------------------------------------------
+    "Search Souk": {"fr": "Rechercher sur Souk", "it": "Cerca su Souk", "ar": "ابحث في سوق", "es": "Buscar en Souk"},
+    "Set your location": {"fr": "Définissez votre position", "it": "Imposta la tua posizione", "ar": "حدد موقعك", "es": "Establece tu ubicación"},
+    "Use my current location": {"fr": "Utiliser ma position actuelle", "it": "Usa la mia posizione", "ar": "استخدام موقعي الحالي", "es": "Usar mi ubicación actual"},
+    "Locating…": {"fr": "Localisation…", "it": "Localizzazione…", "ar": "جارٍ التحديد…", "es": "Localizando…"},
+    "Or pick a city": {"fr": "Ou choisissez une ville", "it": "O scegli una città", "ar": "أو اختر مدينة", "es": "O elige una ciudad"},
+    "Clear my location": {"fr": "Effacer ma position", "it": "Cancella la mia posizione", "ar": "مسح موقعي", "es": "Borrar mi ubicación"},
+    "Location refused — you can pick a city below.": {
+        "fr": "Position refusée — vous pouvez choisir une ville ci-dessous.",
+        "it": "Posizione rifiutata — puoi scegliere una città qui sotto.",
+        "ar": "تم رفض الموقع — يمكنك اختيار مدينة بالأسفل.",
+        "es": "Ubicación rechazada — puedes elegir una ciudad debajo.",
+    },
+    "Available as": {"fr": "Disponible en", "it": "Disponibile come", "ar": "متاح بصيغة", "es": "Disponible como"},
+    "Languages": {"fr": "Langues", "it": "Lingue", "ar": "اللغات", "es": "Idiomas"},
+    "Typical reply time": {"fr": "Temps de réponse habituel", "it": "Tempo di risposta tipico", "ar": "وقت الرد المعتاد", "es": "Tiempo de respuesta habitual"},
 }
 
 

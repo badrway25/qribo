@@ -54,7 +54,10 @@ _RULES: list[tuple[str, str]] = [
     ("imam-officiant", "img/curated/devotion/imam-reciter.jpg"),
     ("imam", "img/curated/devotion/imam-reciter.jpg"),
     ("officiants-and-reciters", "img/curated/devotion/imam-reciter.jpg"),
-    ("event-signage", "img/curated/calligraphy/script.svg"),
+    # M11.6 — event signage gets the real wedding-bouquet shot rather than
+    # an abstract calligraphy SVG; signage is hung *at* an event, so an
+    # event-coded photo reads better than a script glyph.
+    ("event-signage", "img/curated/weddings/bouquet.jpg"),
     ("dessert-table", "img/curated/food/samosa.jpg"),
     # Umrah + Hajj essentials + the whole hajj-and-umrah group get the
     # Kaaba photo — the most trust-signalling image for a pilgrim-kit
@@ -158,28 +161,35 @@ _RULES: list[tuple[str, str]] = [
     ("accessor", "img/curated/clothing/rack.jpg"),
     ("outfit", "img/curated/clothing/rack.jpg"),
     ("fashion", "img/curated/clothing/rack.jpg"),
-    # Home & decor
-    ("home", "img/curated/decor/lanterns.svg"),
-    ("decor", "img/curated/decor/lanterns.svg"),
-    # Events & entertainment
-    ("entertain", "img/curated/entertainment/stage.svg"),
-    ("officiant", "img/curated/entertainment/stage.svg"),
-    ("reciter", "img/curated/entertainment/stage.svg"),
-    ("photograph", "img/curated/entertainment/stage.svg"),
-    ("videograph", "img/curated/entertainment/stage.svg"),
-    ("planning", "img/curated/entertainment/stage.svg"),
-    ("coordinat", "img/curated/entertainment/stage.svg"),
-    ("djs", "img/curated/entertainment/stage.svg"),
-    ("nasheed", "img/curated/entertainment/stage.svg"),
-    ("kids", "img/curated/entertainment/stage.svg"),
-    ("event-", "img/curated/entertainment/stage.svg"),
+    # M11.6 — home & decor reroutes from the abstract lanterns SVG to the
+    # warm Taj-Mahal interior shot (Pexels). Reads as "premium decor for a
+    # gathering", which is what these slugs really cover.
+    ("home", "img/curated/architecture/mosque.jpg"),
+    ("decor", "img/curated/architecture/mosque.jpg"),
+    # Events & entertainment — M11.6: every photograph/videograph/officiant
+    # routes to the bouquet shot (event-coded, warm, premium). Family +
+    # community planners route to the gathering photo. The stage SVG was
+    # too abstract to read as a real service.
+    ("photograph", "img/curated/weddings/bouquet.jpg"),
+    ("videograph", "img/curated/weddings/bouquet.jpg"),
+    ("officiant", "img/curated/devotion/imam-reciter.jpg"),
+    ("reciter", "img/curated/devotion/imam-reciter.jpg"),
+    ("entertain", "img/curated/family/gathering.jpg"),
+    ("planning", "img/curated/family/gathering.jpg"),
+    ("coordinat", "img/curated/family/gathering.jpg"),
+    ("djs", "img/curated/family/gathering.jpg"),
+    ("nasheed", "img/curated/devotion/imam-reciter.jpg"),
+    ("kids", "img/curated/family/gathering.jpg"),
+    ("event-", "img/curated/family/gathering.jpg"),
     # Education & faith — Quran milestones (Khatm / Hifz / Ijazah) keep the
     # ceremonial calligraphy/script SVG — those are achievement events, not
     # study time. Tutoring + general Quran/Arabic falls to the quiet-study
     # photo via the M8.7 top-block rules above.
-    ("khatm", "img/curated/calligraphy/script.svg"),
-    ("hifz", "img/curated/calligraphy/script.svg"),
-    ("ijazah", "img/curated/calligraphy/script.svg"),
+    # M11.6 — Quran milestones (Khatm/Hifz/Ijazah) get the real library
+    # photo. Achievement events deserve a photograph, not a glyph.
+    ("khatm", "img/curated/education/library.jpg"),
+    ("hifz", "img/curated/education/library.jpg"),
+    ("ijazah", "img/curated/education/library.jpg"),
     ("quran-tutors", "img/curated/education/study.jpg"),
     ("arabic-tutors", "img/curated/education/study.jpg"),
     ("tutor", "img/curated/education/study.jpg"),
@@ -188,11 +198,13 @@ _RULES: list[tuple[str, str]] = [
     ("quran", "img/curated/education/study.jpg"),
     ("education", "img/curated/education/library.jpg"),
     ("faith", "img/curated/education/study.jpg"),
-    # Travel & logistics
-    ("travel", "img/curated/travel/path.svg"),
-    ("logistics", "img/curated/travel/path.svg"),
-    ("transport", "img/curated/travel/path.svg"),
-    ("accommodation", "img/curated/travel/path.svg"),
+    # M11.6 — travel/logistics route to the architectural mosque shot —
+    # signals "trip to the holy lands", which is what these categories are
+    # really about, instead of a sand-dunes SVG.
+    ("travel", "img/curated/architecture/mosque.jpg"),
+    ("logistics", "img/curated/architecture/mosque.jpg"),
+    ("transport", "img/curated/architecture/mosque.jpg"),
+    ("accommodation", "img/curated/architecture/mosque.jpg"),
 ]
 
 _FALLBACK = "img/placeholders/tile-sand.svg"
