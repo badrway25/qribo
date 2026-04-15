@@ -8,10 +8,13 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from apps.common.views import HomeView
+from apps.common.views import HomeView, forget_city_view
 
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
+    # M11 — clears the city-memory cookie. POST-only (CSRF-protected),
+    # redirects to ?next or the referer so it works from any page.
+    path("near-you/forget/", forget_city_view, name="forget_city"),
     path("admin/approvals/", include("apps.approvals.urls", namespace="approvals")),
     path("admin/", admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),  # exposes set_language POST

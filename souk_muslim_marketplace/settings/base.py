@@ -98,6 +98,9 @@ TEMPLATES = [
                 "django.template.context_processors.i18n",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                # M11 — exposes ``remembered_city`` (ServiceArea | None) to
+                # every template based on the ``souk_city`` cookie.
+                "apps.common.context_processors.city_memory",
             ],
         },
     },

@@ -1,0 +1,267 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Parcourir les événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégorie" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Près de chez vous" [ref=e13] [cursor=pointer]:
+            - /url: /belgique/
+            - img [ref=e14]
+            - text: Près de chez vous
+        - search [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]: Rechercher
+            - searchbox "Rechercher" [ref=e20]
+            - img [ref=e21]
+        - generic [ref=e24]:
+          - button "fr" [ref=e26] [cursor=pointer]:
+            - img [ref=e27]
+            - generic [ref=e30]: fr
+            - img [ref=e31]
+          - link "Service sur place" [ref=e34] [cursor=pointer]:
+            - /url: /dashboard/onboarding/
+          - link "Connexion" [ref=e35] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e36] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e37]:
+    - generic [ref=e38]:
+      - img [ref=e40]
+      - generic [ref=e42]:
+        - generic [ref=e43]: Boutique
+        - heading "Dar al-Walima Catering" [level=1] [ref=e44]
+        - text: "{# M11 — primary city + universe pills surface the marketplace context immediately under the name, before the bio. #}"
+        - generic [ref=e45]:
+          - link "Anvers" [ref=e46] [cursor=pointer]:
+            - /url: /belgique/antwerp/
+            - img [ref=e47]
+            - text: Anvers
+          - link "Univers marocain" [ref=e50] [cursor=pointer]:
+            - /url: /univers/marocain/
+            - generic [ref=e51]: 🇲🇦
+            - text: Univers marocain
+          - link "Univers oriental" [ref=e52] [cursor=pointer]:
+            - /url: /univers/oriental/
+            - generic [ref=e53]: ✧
+            - text: Univers oriental
+          - generic [ref=e54]:
+            - img [ref=e55]
+            - text: Fast — typically replies within a few hours
+        - paragraph [ref=e58]: Chef-led walima and iftar catering rooted in Shami and North African kitchens. Every mezze, rice, and dessert is prepped the day of service — nothing from a freezer. Based in Brussels, service across Wallonia and Flanders.
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - img [ref=e61]
+            - text: Validé manuellement
+          - generic [ref=e63]:
+            - img [ref=e64]
+            - text: 2 listings
+          - generic [ref=e69]:
+            - img [ref=e70]
+            - text: Sur Souk depuis 2026
+        - generic [ref=e72]:
+          - generic "KBO/BCE and VAT number verified" [ref=e73]:
+            - img [ref=e74]
+            - text: Entreprise vérifiée
+          - generic [ref=e77]:
+            - img [ref=e78]
+            - text: Facture disponible
+          - generic [ref=e81]:
+            - img [ref=e82]
+            - text: Français · Néerlandais · Arabe · Anglais
+          - generic [ref=e85]: Sur place
+          - generic [ref=e86]: Retrait
+          - generic [ref=e87]: Livraison
+        - generic [ref=e88]:
+          - generic [ref=e89]: Zone d'intervention
+          - link "Anderlecht" [ref=e90] [cursor=pointer]:
+            - /url: /be/anderlecht/
+          - text: ·
+          - link "Anvers" [ref=e91] [cursor=pointer]:
+            - /url: /be/antwerp/
+          - text: ·
+          - link "Bruxelles" [ref=e92] [cursor=pointer]:
+            - /url: /be/brussels/
+          - text: ·
+          - link "Ixelles" [ref=e93] [cursor=pointer]:
+            - /url: /be/ixelles/
+          - text: ·
+          - link "Schaerbeek" [ref=e94] [cursor=pointer]:
+            - /url: /be/schaerbeek/
+    - generic [ref=e95]:
+      - generic [ref=e97]:
+        - generic [ref=e98]: Achetez maintenant
+        - heading "Produits" [level=2] [ref=e99]
+      - 'link "Eid Dessert Table Produit {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers oriental Univers tunisien Anvers Table de desserts Eid €180 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e101] [cursor=pointer]':
+        - /url: /listings/demo-eid-dessert-table/
+        - generic [ref=e102]:
+          - img "Eid Dessert Table" [ref=e103]
+          - generic [ref=e104]: Produit
+          - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+          - generic [ref=e105]:
+            - generic [ref=e106]:
+              - generic [ref=e107]: ✧
+              - text: Univers oriental
+            - generic [ref=e108]:
+              - generic [ref=e109]: 🇹🇳
+              - text: Univers tunisien
+        - generic [ref=e110]:
+          - paragraph [ref=e111]:
+            - img [ref=e112]
+            - text: Anvers
+          - heading "Table de desserts Eid" [level=3] [ref=e115]
+          - generic [ref=e116]:
+            - paragraph [ref=e117]: €180
+            - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+            - generic [ref=e118]:
+              - img [ref=e119]
+              - text: Sur place
+          - generic [ref=e121]:
+            - text: Voir l'annonce
+            - img [ref=e122]
+      - generic [ref=e125]:
+        - generic [ref=e126]: Réservez un professionnel
+        - heading "Services" [level=2] [ref=e127]
+      - 'link "Signature Walima Catering Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers marocain Univers oriental Anvers Traiteur walima signature €45 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e129] [cursor=pointer]':
+        - /url: /listings/demo-walima-signature/
+        - generic [ref=e130]:
+          - img "Signature Walima Catering" [ref=e131]
+          - generic [ref=e132]: Service
+          - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+          - generic [ref=e133]:
+            - generic [ref=e134]:
+              - generic [ref=e135]: 🇲🇦
+              - text: Univers marocain
+            - generic [ref=e136]:
+              - generic [ref=e137]: ✧
+              - text: Univers oriental
+        - generic [ref=e138]:
+          - paragraph [ref=e139]:
+            - img [ref=e140]
+            - text: Anvers
+          - heading "Traiteur walima signature" [level=3] [ref=e143]
+          - generic [ref=e144]:
+            - paragraph [ref=e145]: €45
+            - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+            - generic [ref=e146]:
+              - img [ref=e147]
+              - text: Sur place
+          - generic [ref=e149]:
+            - text: Voir l'annonce
+            - img [ref=e150]
+    - generic [ref=e154]:
+      - generic [ref=e155]:
+        - heading "Contact" [level=2] [ref=e156]
+        - list [ref=e157]:
+          - listitem [ref=e158]:
+            - img [ref=e160]
+            - generic [ref=e163]:
+              - paragraph [ref=e164]: Courriel
+              - link "hello@dar-al-walima.demo" [ref=e165] [cursor=pointer]:
+                - /url: mailto:hello@dar-al-walima.demo
+          - listitem [ref=e166]:
+            - img [ref=e168]
+            - generic [ref=e170]:
+              - paragraph [ref=e171]: Téléphone
+              - link "+32 2 512 08 00" [ref=e172] [cursor=pointer]:
+                - /url: tel:+32 2 512 08 00
+          - listitem [ref=e173]:
+            - img [ref=e175]
+            - generic [ref=e177]:
+              - paragraph [ref=e178]: WhatsApp
+              - paragraph [ref=e179]: +32 470 12 34 56
+          - listitem [ref=e180]:
+            - img [ref=e182]
+            - generic [ref=e185]:
+              - paragraph [ref=e186]: Instagram
+              - link "@dar_al_walima" [ref=e187] [cursor=pointer]:
+                - /url: https://instagram.com/dar_al_walima
+        - generic [ref=e188]:
+          - heading "Good to know" [level=3] [ref=e189]
+          - list [ref=e190]:
+            - listitem [ref=e191]:
+              - img [ref=e192]
+              - generic [ref=e195]:
+                - paragraph [ref=e196]: Hours
+                - paragraph [ref=e197]: Tue–Sat 10:00–19:00, closed Sun–Mon
+            - listitem [ref=e198]:
+              - img [ref=e199]
+              - generic [ref=e201]:
+                - paragraph [ref=e202]: Lead time
+                - paragraph [ref=e203]: 14 days ahead
+            - listitem [ref=e204]:
+              - img [ref=e205]
+              - generic [ref=e207]:
+                - paragraph [ref=e208]: Minimum notice
+                - paragraph [ref=e209]: 7 days
+            - listitem [ref=e210]:
+              - img [ref=e211]
+              - generic [ref=e214]:
+                - paragraph [ref=e215]: Traité
+                - paragraph [ref=e216]: Fast — typically replies within a few hours
+                - paragraph [ref=e217]: Self-reported
+      - text: "{# M11 — bio promoted from hero into the body so the storefront leads with listings. The hero now shows a 3-line summary; the full bio lives here for buyers who want depth. #}"
+      - generic [ref=e218]:
+        - heading "À propos de ce prestataire" [level=2] [ref=e219]
+        - paragraph [ref=e221]: Chef-led walima and iftar catering rooted in Shami and North African kitchens. Every mezze, rice, and dessert is prepped the day of service — nothing from a freezer. Based in Brussels, service across Wallonia and Flanders.
+        - generic [ref=e222]:
+          - heading "Zones desservies" [level=3] [ref=e223]
+          - generic [ref=e224]:
+            - link "Anderlecht" [ref=e225] [cursor=pointer]:
+              - /url: /belgique/anderlecht/
+              - img [ref=e226]
+              - text: Anderlecht
+            - link "Anvers" [ref=e229] [cursor=pointer]:
+              - /url: /belgique/antwerp/
+              - img [ref=e230]
+              - text: Anvers
+            - link "Bruxelles" [ref=e233] [cursor=pointer]:
+              - /url: /belgique/brussels/
+              - img [ref=e234]
+              - text: Bruxelles
+            - link "Ixelles" [ref=e237] [cursor=pointer]:
+              - /url: /belgique/ixelles/
+              - img [ref=e238]
+              - text: Ixelles
+            - link "Schaerbeek" [ref=e241] [cursor=pointer]:
+              - /url: /belgique/schaerbeek/
+              - img [ref=e242]
+              - text: Schaerbeek
+    - generic [ref=e245]:
+      - heading "Avis" [level=2] [ref=e248]
+      - generic [ref=e250]:
+        - img [ref=e252]
+        - heading "Aucun avis pour l'instant" [level=3] [ref=e254]
+        - paragraph [ref=e255]: Soyez le premier à partager votre expérience avec ce prestataire.
+  - contentinfo [ref=e256]:
+    - generic [ref=e257]:
+      - generic [ref=e258]:
+        - generic [ref=e259]:
+          - generic [ref=e260]:
+            - img [ref=e262]
+            - generic [ref=e264]: Souk
+          - paragraph [ref=e265]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e266]:
+          - heading "Découvrir" [level=3] [ref=e267]
+          - list [ref=e268]:
+            - listitem [ref=e269]:
+              - link "Événements" [ref=e270] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e271]:
+              - link "Catégories" [ref=e272] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e273]:
+          - heading "Pour les prestataires" [level=3] [ref=e274]
+          - list [ref=e275]:
+            - listitem [ref=e276]:
+              - link "Devenir prestataire" [ref=e277] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e278]:
+        - paragraph [ref=e279]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e280]: Construit avec soin pour la famille, la foi et la communauté.

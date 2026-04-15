@@ -72,7 +72,12 @@ def country_home(request, country: str):
 
 
 def country_city(request, country: str, slug: str):
-    """``/belgique/bruxelles/``. City-scoped provider + listing snapshot."""
+    """``/belgique/bruxelles/``. City-scoped provider + listing snapshot.
+
+    M11 — landing on a city page is treated as soft consent to remember
+    that city in a cookie (``souk_city``), which then personalises home,
+    listing-detail and category/event pages until the user clears it.
+    """
     country_code = _resolve_country_from_slug(country)
     area = get_object_or_404(
         ServiceArea,
@@ -121,7 +126,14 @@ def country_city(request, country: str, slug: str):
             .order_by("name")[:10]
         ),
     }
-    return render(request, "markets/country_city.html", ctx)
+    response = render(request, "markets/country_city.html", ctx)
+    # M11 — remember the city for future "near you" surfaces. Only stamp
+    # CITY-kind areas (not communes), so the cookie maps cleanly to the
+    # markets we built locality features around.
+    if area.kind == ServiceArea.Kind.CITY:
+        from apps.common.city_memory import remember as remember_city
+        remember_city(response, area.slug)
+    return response
 
 
 # ---------------------------------------------------------------------------

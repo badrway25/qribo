@@ -1,0 +1,24 @@
+{% load i18n %}
+{% comment %}
+  M11 — slim ribbon under the header that announces the remembered city
+  and offers a one-click "forget". Pulled into base.html so it persists
+  across pages whenever ``remembered_city`` is set by the city_memory
+  context processor.
+{% endcomment %}
+{% if remembered_city %}
+  <div class="bg-primary-50 border-b border-primary-100 text-primary-900">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-2.5 flex items-center justify-between gap-3 text-sm">
+      <p class="inline-flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-primary-700"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        {% blocktrans with city=remembered_city.localised_name %}Showing results around <strong class="font-semibold">{{ city }}</strong>{% endblocktrans %}
+      </p>
+      <form method="post" action="{% url 'forget_city' %}" class="inline">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+        <button type="submit" class="text-xs font-medium text-primary-700 hover:text-primary-900 underline underline-offset-2 decoration-primary-300 hover:decoration-primary-700">
+          {% trans "Change city" %}
+        </button>
+      </form>
+    </div>
+  </div>
+{% endif %}

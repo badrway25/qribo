@@ -422,8 +422,18 @@ class ProviderPublicDetailView(DetailView):
             .prefetch_related("images", "categories", "events")
             .order_by("-updated_at")
         )
-        ctx["listings"] = listings_qs
-        ctx["listings_count"] = listings_qs.count()
+        # M11 — split into products vs services so the storefront reads
+        # like a real merchant page rather than a homogenous tile dump.
+        all_listings = list(listings_qs)
+        ctx["listings"] = all_listings  # legacy access kept for old templates
+        ctx["listings_count"] = len(all_listings)
+        ctx["product_listings"] = [
+            l for l in all_listings if l.listing_type == Listing.Type.PRODUCT
+        ]
+        ctx["service_listings"] = [
+            l for l in all_listings
+            if l.listing_type in (Listing.Type.SERVICE, Listing.Type.HYBRID)
+        ]
 
         reviews_qs = published_reviews_for_provider(profile).order_by("-created_at")
         ctx["review_summary"] = review_summary(reviews_qs)

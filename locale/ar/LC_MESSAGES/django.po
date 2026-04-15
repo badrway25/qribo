@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 12:57+0200\n"
+"POT-Creation-Date: 2026-04-15 14:15+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -241,10 +241,14 @@ msgstr ""
 msgid "Popular near you"
 msgstr "الأكثر رواجًا بالقرب منك"
 
+#, python-format
+msgid "Fresh picks around %(city)s."
+msgstr "اختيارات جديدة حول %(city)s."
+
 msgid "Fresh picks around Brussels."
 msgstr "اختيارات جديدة حول بروكسل."
 
-msgid "A fast peek at what buyers in Brussels are browsing this week."
+msgid "A fast peek at what buyers nearby are browsing this week."
 msgstr "نظرة سريعة على ما يتصفحه المشترون في بروكسل هذا الأسبوع."
 
 msgid "Moroccan world"
@@ -1719,7 +1723,7 @@ msgid "Instagram"
 msgstr "إنستغرام"
 
 msgid "Service areas"
-msgstr "خدمات"
+msgstr "مناطق الخدمة"
 
 msgid "No service areas declared."
 msgstr ""
@@ -2191,6 +2195,9 @@ msgstr "بواسطة"
 msgid "Verified provider"
 msgstr "مزود موثق"
 
+msgid "Typical reply time"
+msgstr "وقت الرد المعتاد"
+
 msgid "Starting from"
 msgstr "ابتداءً من"
 
@@ -2262,6 +2269,50 @@ msgstr "لا توجد مراجعات بعد لهذه القائمة"
 msgid ""
 "Be the first to share your experience after working with this provider."
 msgstr "كن أول من يشارك تجربته مع هذا المزود."
+
+msgid "Same provider"
+msgstr "المزود نفسه"
+
+#, python-format
+msgid "More from %(name)s"
+msgstr "مزيد من %(name)s"
+
+msgid "Visit storefront"
+msgstr "زيارة المتجر"
+
+msgid "Same universe"
+msgstr "العالم ذاته"
+
+#, python-format
+msgid "Similar in the %(label)s"
+msgstr "مماثل في %(label)s"
+
+msgid "Similar in this universe"
+msgstr "مماثل في هذا العالم"
+
+msgid "All in this universe"
+msgstr "عرض كل شيء في هذا العالم"
+
+msgid "For this moment"
+msgstr "لهذه المناسبة"
+
+#, python-format
+msgid "Other providers for %(name)s"
+msgstr "مزودون آخرون لـ %(name)s"
+
+msgid "All providers for this event"
+msgstr "جميع المزودين لهذه المناسبة"
+
+msgid "Same area"
+msgstr "المنطقة ذاتها"
+
+#, python-format
+msgid "Other listings around %(city)s"
+msgstr "إعلانات أخرى حول %(city)s"
+
+#, python-format
+msgid "All in %(city)s"
+msgstr "عرض الكل في %(city)s"
 
 msgid "Local discovery"
 msgstr "اكتشاف محلي"
@@ -2491,6 +2542,13 @@ msgstr ""
 
 msgid "View listing"
 msgstr "عرض القائمة"
+
+#, python-format
+msgid "Showing results around <strong class=\"font-semibold\">%(city)s</strong>"
+msgstr ""
+
+msgid "Change city"
+msgstr "تغيير المدينة"
 
 #, python-format
 msgid "%(rating)s out of 5"
@@ -2728,8 +2786,8 @@ msgstr ""
 msgid "Submit for review"
 msgstr "إرسال للمراجعة"
 
-msgid "Provider"
-msgstr "المزود"
+msgid "Storefront"
+msgstr "المتجر"
 
 msgid "Manually approved"
 msgstr "معتمد يدويًا"
@@ -2756,6 +2814,16 @@ msgstr "يخدم"
 #, python-format
 msgid "+%(n)s more"
 msgstr ""
+
+msgid "No listings yet."
+msgstr "لا توجد قوائم بعد."
+
+msgid ""
+"This provider hasn't published any listings yet. Check back soon — or reach "
+"out directly using the contact details below."
+msgstr ""
+"لم ينشر هذا المزود قوائم بعد. عُد قريبًا — أو تواصل مباشرة عبر بيانات "
+"التواصل على اليسار."
 
 msgid "Good to know"
 msgstr ""
@@ -2805,18 +2873,11 @@ msgstr[5] ""
 msgid "Self-reported"
 msgstr ""
 
-msgid "Coming soon"
-msgstr "قريبًا"
+msgid "About this provider"
+msgstr "حول هذا المزود"
 
-msgid "No listings yet."
-msgstr "لا توجد قوائم بعد."
-
-msgid ""
-"This provider hasn't published any listings yet. Check back soon — or reach "
-"out directly using the contact details on the left."
-msgstr ""
-"لم ينشر هذا المزود قوائم بعد. عُد قريبًا — أو تواصل مباشرة عبر بيانات "
-"التواصل على اليسار."
+msgid "No description provided yet."
+msgstr "لم يُقدَّم وصف بعد."
 
 msgid "Reviews"
 msgstr "المراجعات"
@@ -2953,6 +3014,10 @@ msgstr "الفئات الفرعية"
 msgid "Providers and listings"
 msgstr "المزودون والقوائم"
 
+#, python-format
+msgid "Only in %(city)s"
+msgstr "فقط في %(city)s"
+
 msgid "Listings are on the way."
 msgstr "القوائم في الطريق."
 
@@ -3004,8 +3069,11 @@ msgstr ""
 msgid "No events yet."
 msgstr "لا توجد أحداث بعد."
 
-#~ msgid "Start from the moment"
-#~ msgstr "ابدأ من اللحظة"
+#~ msgid "Provider"
+#~ msgstr "المزود"
+
+#~ msgid "Coming soon"
+#~ msgstr "قريبًا"
 
 #~ msgid "Every celebration deserves the right people."
 #~ msgstr "كل احتفال يستحق الأشخاص المناسبين."

@@ -85,13 +85,55 @@
         {% trans "by" %}
         <a href="{{ provider.get_absolute_url }}" class="font-semibold text-primary-700 hover:text-primary-800">{{ provider.business_name }}</a>
       </p>
-      {# Verified-provider trust pill — only shown when truly approved (views.py gates the page on it). #}
-      <span class="mt-3 inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-primary-50 text-primary-800 ring-1 ring-inset ring-primary-200 text-xs font-semibold">
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-        {% trans "Verified provider" %}
-      </span>
 
-      <div class="mt-6 flex flex-wrap gap-2">
+      {# M11 — marketplace meta row: city · universe · delivery · response time · verified.
+         Each pill renders only when the underlying signal is present, so empty data
+         doesn't leave hollow chrome. #}
+      <ul class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+        <li>
+          <span class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-primary-50 text-primary-800 ring-1 ring-inset ring-primary-200 font-semibold">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            {% trans "Verified provider" %}
+          </span>
+        </li>
+        {% with area=provider.primary_service_area %}
+          {% if area %}
+            <li>
+              <a href="{% url 'markets:country_city' country='belgique' slug=area.slug %}" class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-sand-50 text-ink-800 ring-1 ring-inset ring-ink-200 hover:bg-primary-50 hover:text-primary-700 hover:ring-primary-200 transition-colors font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                {{ area.localised_name }}
+              </a>
+            </li>
+          {% endif %}
+        {% endwith %}
+        {% for slug, label, chip in listing.universe_labels %}
+          <li>
+            <a href="{% url 'markets:universe' slug=slug %}" class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-sand-50 text-ink-800 ring-1 ring-inset ring-ink-200 hover:bg-accent-50 hover:text-accent-800 hover:ring-accent-200 transition-colors font-medium">
+              <span aria-hidden="true">{{ chip }}</span>
+              {{ label }}
+            </a>
+          </li>
+        {% endfor %}
+        {% for offer in provider.service_offers %}
+          <li>
+            <span class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-sand-100 text-ink-700 ring-1 ring-inset ring-ink-200 font-medium">
+              {{ offer }}
+            </span>
+          </li>
+        {% endfor %}
+        {% with response=provider.effective_response_summary %}
+          {% if response %}
+            <li>
+              <span class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-sand-50 text-ink-700 ring-1 ring-inset ring-ink-200 font-medium" title="{% trans 'Typical reply time' %}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                {{ response.label }}
+              </span>
+            </li>
+          {% endif %}
+        {% endwith %}
+      </ul>
+
+      <div class="mt-5 flex flex-wrap gap-2">
         {% for ev in listing.events.all %}
           {% if ev.is_active %}<a href="{{ ev.get_absolute_url }}" class="chip chip-ink">{{ ev.name }}</a>{% endif %}
         {% endfor %}
@@ -247,4 +289,108 @@
     {% endif %}
   </div>
 </section>
+
+{# ===================================================================== #}
+{# M11 — continuation feeds. Each block renders only when it has rows so #}
+{# the bottom of the page never reads as empty padding.                   #}
+{# ===================================================================== #}
+{% if more_from_provider %}
+<section class="bg-sand-100/60 border-t border-ink-100">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <span class="eyebrow">{% trans "Same provider" %}</span>
+        <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">
+          {% blocktrans with name=provider.business_name %}More from {{ name }}{% endblocktrans %}
+        </h2>
+      </div>
+      <a href="{{ provider.get_absolute_url }}" class="btn btn-ghost btn-sm">
+        {% trans "Visit storefront" %}
+      </a>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {% for l in more_from_provider %}
+        {% include "partials/_listing_tile.html" with listing=l show_provider=False %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if similar_in_universe %}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+  <div class="flex items-end justify-between flex-wrap gap-4">
+    <div>
+      <span class="eyebrow">{% trans "Same universe" %}</span>
+      <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">
+        {% with first=listing.universe_labels.0 %}
+          {% if first %}
+            {% blocktrans with label=first.1 %}Similar in the {{ label }}{% endblocktrans %}
+          {% else %}
+            {% trans "Similar in this universe" %}
+          {% endif %}
+        {% endwith %}
+      </h2>
+    </div>
+    {% with first=listing.universe_labels.0 %}
+      {% if first %}
+        <a href="{% url 'markets:universe' slug=first.0 %}" class="btn btn-ghost btn-sm">
+          {% trans "All in this universe" %}
+        </a>
+      {% endif %}
+    {% endwith %}
+  </div>
+  <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {% for l in similar_in_universe %}
+      {% include "partials/_listing_tile.html" with listing=l %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if related_for_event %}
+<section class="bg-sand-100/60 border-y border-ink-100">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <span class="eyebrow">{% trans "For this moment" %}</span>
+        <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">
+          {% blocktrans with name=related_event.name %}Other providers for {{ name }}{% endblocktrans %}
+        </h2>
+      </div>
+      <a href="{{ related_event.get_absolute_url }}" class="btn btn-ghost btn-sm">
+        {% trans "All providers for this event" %}
+      </a>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {% for l in related_for_event %}
+        {% include "partials/_listing_tile.html" with listing=l %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if near_anchor and anchor_area %}
+<section class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+  <div class="flex items-end justify-between flex-wrap gap-4">
+    <div>
+      <span class="eyebrow">
+        {% if anchor_is_remembered %}{% trans "Near you" %}{% else %}{% trans "Same area" %}{% endif %}
+      </span>
+      <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">
+        {% blocktrans with city=anchor_area.localised_name %}Other listings around {{ city }}{% endblocktrans %}
+      </h2>
+    </div>
+    <a href="{% url 'markets:country_city' country='belgique' slug=anchor_area.slug %}" class="btn btn-ghost btn-sm">
+      {% blocktrans with city=anchor_area.localised_name %}All in {{ city }}{% endblocktrans %}
+    </a>
+  </div>
+  <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {% for l in near_anchor %}
+      {% include "partials/_listing_tile.html" with listing=l %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}

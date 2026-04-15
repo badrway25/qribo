@@ -1172,6 +1172,46 @@ T: dict[str, dict[str, str]] = {
     "Book a professional": {"fr": "Réservez un professionnel", "it": "Prenota un professionista", "ar": "احجز محترفًا", "es": "Reserva un profesional"},
     "Services to book": {"fr": "Services à réserver", "it": "Servizi da prenotare", "ar": "خدمات للحجز", "es": "Servicios para reservar"},
     "All services": {"fr": "Tous les services", "it": "Tutti i servizi", "ar": "كل الخدمات", "es": "Todos los servicios"},
+
+    # ---------------------------------------------------------------------
+    # M11 — listing detail + provider storefront + city memory.
+    # ---------------------------------------------------------------------
+    "Storefront": {"fr": "Boutique", "it": "Negozio", "ar": "المتجر", "es": "Tienda"},
+    "Typical reply time": {"fr": "Temps de réponse habituel", "it": "Tempo di risposta tipico", "ar": "وقت الرد المعتاد", "es": "Tiempo de respuesta habitual"},
+    "About this provider": {"fr": "À propos de ce prestataire", "it": "Informazioni sul fornitore", "ar": "حول هذا المزود", "es": "Sobre este proveedor"},
+    "No description provided yet.": {
+        "fr": "Aucune description renseignée pour le moment.",
+        "it": "Nessuna descrizione disponibile.",
+        "ar": "لم يُقدَّم وصف بعد.",
+        "es": "Aún no se ha añadido una descripción.",
+    },
+    "Same provider": {"fr": "Même prestataire", "it": "Stesso fornitore", "ar": "المزود نفسه", "es": "Mismo proveedor"},
+    "Visit storefront": {"fr": "Visiter la boutique", "it": "Visita il negozio", "ar": "زيارة المتجر", "es": "Visitar tienda"},
+    "Same universe": {"fr": "Même univers", "it": "Stesso universo", "ar": "العالم ذاته", "es": "Mismo universo"},
+    "Similar in this universe": {
+        "fr": "Similaires dans cet univers",
+        "it": "Simili in questo universo",
+        "ar": "مماثل في هذا العالم",
+        "es": "Similares en este universo",
+    },
+    "All in this universe": {
+        "fr": "Tout voir dans cet univers",
+        "it": "Tutto in questo universo",
+        "ar": "عرض كل شيء في هذا العالم",
+        "es": "Ver todo en este universo",
+    },
+    "For this moment": {"fr": "Pour cette occasion", "it": "Per questo momento", "ar": "لهذه المناسبة", "es": "Para este momento"},
+    "All providers for this event": {
+        "fr": "Tous les prestataires pour cet événement",
+        "it": "Tutti i fornitori per questo evento",
+        "ar": "جميع المزودين لهذه المناسبة",
+        "es": "Todos los proveedores para este evento",
+    },
+    "Same area": {"fr": "Même zone", "it": "Stessa zona", "ar": "المنطقة ذاتها", "es": "Misma zona"},
+    "Change city": {"fr": "Changer de ville", "it": "Cambia città", "ar": "تغيير المدينة", "es": "Cambiar ciudad"},
+    "Products": {"fr": "Produits", "it": "Prodotti", "ar": "منتجات", "es": "Productos"},
+    "Services": {"fr": "Services", "it": "Servizi", "ar": "خدمات", "es": "Servicios"},
+    "Service areas": {"fr": "Zones desservies", "it": "Zone di servizio", "ar": "مناطق الخدمة", "es": "Zonas de servicio"},
 }
 
 

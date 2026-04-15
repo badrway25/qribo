@@ -193,8 +193,10 @@ class PublicListingDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         # Local imports to avoid an apps.listings ↔ engagement import cycle.
+        from apps.common.city_memory import get_remembered_city
         from apps.favorites.models import Favorite
         from apps.inquiries.forms import InquiryForm
+        from apps.providers.models import ProviderProfile
         from apps.reviews.models import Review
         from apps.reviews.views import published_reviews_for_listing, review_summary
 
@@ -226,4 +228,69 @@ class PublicListingDetailView(DetailView):
                 customer=self.request.user, listing=listing
             ).exists()
         )
+
+        # ----- M11: continuation feeds ---------------------------------
+        # Base queryset of publicly visible siblings (excludes the current
+        # listing). Reused by every continuation block so we only build the
+        # JOIN/filter chain once.
+        siblings = (
+            Listing.objects.filter(
+                state=Listing.State.PUBLISHED,
+                provider__verification_state=ProviderProfile.VerificationState.APPROVED,
+            )
+            .exclude(pk=listing.pk)
+            .select_related("provider")
+            .prefetch_related("images", "categories", "events")
+            .order_by("-updated_at")
+        )
+
+        # 1. More from this provider — strongest cross-link.
+        ctx["more_from_provider"] = list(siblings.filter(provider=listing.provider)[:3])
+
+        # 2. Same universe(s). Match listings tagged with any of *this*
+        #    listing's universes OR whose provider is tagged with one.
+        #    Build a single OR-of-Q filter — SQLite rejects sliced-union.
+        if listing.universe_slugs:
+            from django.db.models import Q
+
+            u_q = Q()
+            for u_slug in listing.universe_slugs:
+                u_q |= Q(universes__icontains=u_slug) | Q(
+                    provider__universes__icontains=u_slug
+                )
+            ctx["similar_in_universe"] = list(siblings.filter(u_q).distinct()[:3])
+        else:
+            ctx["similar_in_universe"] = []
+
+        # 3. Same primary event — useful for "you're shopping for a wedding,
+        #    here are other wedding-ready providers".
+        primary_event = listing.events.first()
+        if primary_event is not None:
+            ctx["related_for_event"] = list(
+                siblings.filter(events=primary_event).distinct()[:3]
+            )
+            ctx["related_event"] = primary_event
+        else:
+            ctx["related_for_event"] = []
+            ctx["related_event"] = None
+
+        # 4. M11 city memory — listings whose provider serves the
+        #    remembered city (or this provider's primary area as fallback).
+        remembered = get_remembered_city(self.request)
+        anchor_area = remembered or listing.provider.primary_service_area
+        if anchor_area is not None:
+            target_slugs = [anchor_area.slug] + list(
+                anchor_area.children.values_list("slug", flat=True)
+            )
+            ctx["near_anchor"] = list(
+                siblings.filter(provider__service_areas__slug__in=target_slugs)
+                .distinct()[:3]
+            )
+            ctx["anchor_area"] = anchor_area
+            ctx["anchor_is_remembered"] = remembered is not None
+        else:
+            ctx["near_anchor"] = []
+            ctx["anchor_area"] = None
+            ctx["anchor_is_remembered"] = False
+
         return ctx

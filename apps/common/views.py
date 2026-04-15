@@ -1,8 +1,11 @@
+from django.http import HttpResponseRedirect
 from django.urls import NoReverseMatch, reverse
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.http import require_POST
 from django.views.generic import TemplateView
 
+from apps.common.city_memory import forget as forget_city, get_remembered_city
 from apps.taxonomy.models import Category, Event
 from apps.listings.models import Listing
 from apps.providers.models import ProviderProfile, ServiceArea
@@ -98,8 +101,10 @@ class HomeView(TemplateView):
         )
 
         # M10.5 — local-marketplace feed teasers.
+        # M11 — slide the "near you" feed to the remembered city when present.
+        remembered = get_remembered_city(self.request)
         ctx["belgium_cities"] = _belgium_city_shortcuts()
-        ctx["popular_near_you"] = _popular_near_brussels()
+        ctx["popular_near_you"] = _popular_near_brussels(remembered=remembered)
         ctx["eyebrow_cities"] = _("Browse by city")
         ctx["cities_title"] = _("Wherever you're based in Belgium.")
         ctx["cities_description"] = _(
@@ -107,9 +112,14 @@ class HomeView(TemplateView):
             "to Liège, Ghent and Charleroi."
         )
         ctx["eyebrow_near_you"] = _("Popular near you")
-        ctx["near_you_title"] = _("Fresh picks around Brussels.")
+        if remembered is not None:
+            ctx["near_you_title"] = _("Fresh picks around %(city)s.") % {
+                "city": remembered.localised_name
+            }
+        else:
+            ctx["near_you_title"] = _("Fresh picks around Brussels.")
         ctx["near_you_description"] = _(
-            "A fast peek at what buyers in Brussels are browsing this week."
+            "A fast peek at what buyers nearby are browsing this week."
         )
 
         return ctx
@@ -145,23 +155,43 @@ def _belgium_city_shortcuts() -> list[dict]:
     return out
 
 
-def _popular_near_brussels() -> list[Listing]:
-    """Six most-recent published listings whose provider serves Brussels.
+def _popular_near_brussels(remembered=None) -> list[Listing]:
+    """Six most-recent published listings whose provider serves the
+    remembered city (or Brussels by default).
 
-    Keeps the homepage feed section feeling alive without any geo engine —
-    we lean on ServiceArea as the lightweight locality proxy.
+    M11: when the user has a remembered city cookie, the slice slides to
+    that city automatically. Brussels-area + its inner communes stays as
+    the fallback so a fresh visitor still sees a populated feed.
     """
+    if remembered is not None:
+        target_slugs = [remembered.slug]
+        # Include any sub-areas (commune children) so e.g. selecting
+        # "Brussels" still surfaces Ixelles/Schaerbeek listings.
+        target_slugs += list(remembered.children.values_list("slug", flat=True))
+    else:
+        target_slugs = ["brussels", "ixelles", "schaerbeek"]
     return list(
         Listing.objects.filter(
             state=Listing.State.PUBLISHED,
             provider__verification_state=ProviderProfile.VerificationState.APPROVED,
-            provider__service_areas__slug__in=["brussels", "ixelles", "schaerbeek"],
+            provider__service_areas__slug__in=target_slugs,
         )
         .select_related("provider")
         .prefetch_related("images", "categories", "events")
         .order_by("-updated_at")
         .distinct()[:6]
     )
+
+
+# ---------------------------------------------------------------------------
+# M11 — clear the city-memory cookie. POST-only to keep it CSRF-protected.
+# ---------------------------------------------------------------------------
+@require_POST
+def forget_city_view(request):
+    next_url = request.POST.get("next") or request.META.get("HTTP_REFERER") or "/"
+    response = HttpResponseRedirect(next_url)
+    forget_city(response)
+    return response
 
 
 def _universes() -> list[dict]:

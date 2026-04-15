@@ -1,0 +1,168 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - img [ref=e7]
+          - generic [ref=e9]: Souk
+        - generic [ref=e10]:
+          - link "Parcourir les événements" [ref=e11] [cursor=pointer]:
+            - /url: /events/
+          - link "Catégorie" [ref=e12] [cursor=pointer]:
+            - /url: /categories/
+          - link "Près de chez vous" [ref=e13] [cursor=pointer]:
+            - /url: /belgique/
+            - img [ref=e14]
+            - text: Près de chez vous
+        - search [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]: Rechercher
+            - searchbox "Rechercher" [ref=e20]
+            - img [ref=e21]
+        - generic [ref=e24]:
+          - button "fr" [ref=e26] [cursor=pointer]:
+            - img [ref=e27]
+            - generic [ref=e30]: fr
+            - img [ref=e31]
+          - link "Service sur place" [ref=e34] [cursor=pointer]:
+            - /url: /dashboard/onboarding/
+          - link "Connexion" [ref=e35] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e36] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - generic [ref=e38]:
+    - paragraph [ref=e39]:
+      - img [ref=e40]
+      - text: Showing results around
+      - strong [ref=e43]: Anvers
+    - button "Changer de ville" [ref=e45] [cursor=pointer]
+  - main [ref=e46]:
+    - generic [ref=e47]:
+      - img [ref=e49]
+      - generic [ref=e52]:
+        - navigation "Breadcrumb" [ref=e53]:
+          - list [ref=e54]:
+            - listitem [ref=e55]:
+              - link "Événements" [ref=e56] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e57]:
+              - img [ref=e58]
+            - listitem [ref=e60]: Mariage
+        - generic [ref=e61]:
+          - generic [ref=e62]: Famille d'événements
+          - heading "Mariage" [level=1] [ref=e63]
+    - generic [ref=e64]:
+      - heading "Événements spécifiques de cette famille" [level=2] [ref=e66]
+      - list [ref=e67]:
+        - listitem [ref=e68]:
+          - link "Nikah" [ref=e69] [cursor=pointer]:
+            - /url: /events/nikah/
+        - listitem [ref=e70]:
+          - link "Walima" [ref=e71] [cursor=pointer]:
+            - /url: /events/walima/
+        - listitem [ref=e72]:
+          - link "Soirée du henné (Mariage)" [ref=e73] [cursor=pointer]:
+            - /url: /events/henna-night-wedding/
+        - listitem [ref=e74]:
+          - link "Cadeaux de pré-mariage" [ref=e75] [cursor=pointer]:
+            - /url: /events/pre-wedding-gifts/
+    - generic [ref=e76]:
+      - generic [ref=e77]:
+        - heading "Prestataires et annonces" [level=2] [ref=e78]
+        - text: "{# M11 — when the user has a remembered city, offer a one-tap \"near me\" filter that funnels them straight into search with both the event and city pre-applied. #}"
+        - link "Uniquement à Anvers" [ref=e79] [cursor=pointer]:
+          - /url: /search/?event=wedding&city=antwerp
+          - img [ref=e80]
+          - text: Uniquement à Anvers
+      - generic [ref=e84]:
+        - 'link "Signature Walima Catering Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Univers marocain Univers oriental Anvers Traiteur walima signature Dar al-Walima Catering €45 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e85] [cursor=pointer]':
+          - /url: /listings/demo-walima-signature/
+          - generic [ref=e86]:
+            - img "Signature Walima Catering" [ref=e87]
+            - generic [ref=e88]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+            - generic [ref=e89]:
+              - generic [ref=e90]:
+                - generic [ref=e91]: 🇲🇦
+                - text: Univers marocain
+              - generic [ref=e92]:
+                - generic [ref=e93]: ✧
+                - text: Univers oriental
+          - generic [ref=e94]:
+            - paragraph [ref=e95]:
+              - img [ref=e96]
+              - text: Anvers
+            - heading "Traiteur walima signature" [level=3] [ref=e99]
+            - paragraph [ref=e100]: Dar al-Walima Catering
+            - generic [ref=e101]:
+              - paragraph [ref=e102]: €45
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e103]:
+                - img [ref=e104]
+                - text: Sur place
+            - generic [ref=e106]:
+              - text: Voir l'annonce
+              - img [ref=e107]
+        - 'link "Bridal Henna Artistry image 1 Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Bridal Henna Artistry Henna Atelier Noor £250 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e109] [cursor=pointer]':
+          - /url: /listings/qa-bridal-henna/
+          - generic [ref=e110]:
+            - img "Bridal Henna Artistry image 1" [ref=e111]
+            - generic [ref=e112]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+          - generic [ref=e113]:
+            - heading "Bridal Henna Artistry" [level=3] [ref=e114]
+            - paragraph [ref=e115]: Henna Atelier Noor
+            - generic [ref=e116]:
+              - paragraph [ref=e117]: £250
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e118]:
+                - img [ref=e119]
+                - text: Sur place
+            - generic [ref=e121]:
+              - text: Voir l'annonce
+              - img [ref=e122]
+        - 'link "Signature Walima Catering image 1 Service {# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #} Signature Walima Catering Dar al-Walima Catering £1250 {# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #} Sur place Voir l''annonce" [ref=e124] [cursor=pointer]':
+          - /url: /listings/qa-walima-premium/
+          - generic [ref=e125]:
+            - img "Signature Walima Catering image 1" [ref=e126]
+            - generic [ref=e127]: Service
+            - text: "{# M10.5 — universe chip(s): tiny flag pill(s) on the top-right so a buyer scanning the feed immediately sees cultural fit. #}"
+          - generic [ref=e128]:
+            - heading "Signature Walima Catering" [level=3] [ref=e129]
+            - paragraph [ref=e130]: Dar al-Walima Catering
+            - generic [ref=e131]:
+              - paragraph [ref=e132]: £1250
+              - text: "{# M10.5 — delivery/pickup/on-site at the price line (first match only, keeps the row calm). #}"
+              - generic [ref=e133]:
+                - img [ref=e134]
+                - text: Sur place
+            - generic [ref=e136]:
+              - text: Voir l'annonce
+              - img [ref=e137]
+  - contentinfo [ref=e139]:
+    - generic [ref=e140]:
+      - generic [ref=e141]:
+        - generic [ref=e142]:
+          - generic [ref=e143]:
+            - img [ref=e145]
+            - generic [ref=e147]: Souk
+          - paragraph [ref=e148]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Découvrir" [ref=e149]:
+          - heading "Découvrir" [level=3] [ref=e150]
+          - list [ref=e151]:
+            - listitem [ref=e152]:
+              - link "Événements" [ref=e153] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e154]:
+              - link "Catégories" [ref=e155] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e156]:
+          - heading "Pour les prestataires" [level=3] [ref=e157]
+          - list [ref=e158]:
+            - listitem [ref=e159]:
+              - link "Devenir prestataire" [ref=e160] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e161]:
+        - paragraph [ref=e162]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e163]: Construit avec soin pour la famille, la foi et la communauté.

@@ -9,11 +9,41 @@
     <img src="{% static 'img/placeholders/hero-emerald.svg' %}" alt="" aria-hidden="true" class="w-full h-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-r from-ink-900/25 via-transparent to-transparent"></div>
   </div>
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-24 text-sand-50">
-    <span class="eyebrow text-accent-400">{% trans "Provider" %}</span>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-20 text-sand-50">
+    <span class="eyebrow text-accent-400">{% trans "Storefront" %}</span>
     <h1 class="mt-3 font-display text-4xl lg:text-6xl font-semibold tracking-tight">{{ profile.business_name }}</h1>
+
+    {# M11 — primary city + universe pills surface the marketplace context
+       immediately under the name, before the bio. #}
+    <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+      {% with area=profile.primary_service_area %}
+        {% if area %}
+          <a href="{% url 'markets:country_city' country='belgique' slug=area.slug %}"
+             class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-sand-50/15 text-sand-50 ring-1 ring-inset ring-sand-50/25 hover:bg-sand-50/25 transition-colors font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            {{ area.localised_name }}
+          </a>
+        {% endif %}
+      {% endwith %}
+      {% for slug, label, chip in profile.universe_labels %}
+        <a href="{% url 'markets:universe' slug=slug %}"
+           class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-accent-500/25 text-accent-100 ring-1 ring-inset ring-accent-400/40 hover:bg-accent-500/35 transition-colors font-medium">
+          <span aria-hidden="true">{{ chip }}</span>
+          {{ label }}
+        </a>
+      {% endfor %}
+      {% with response=profile.effective_response_summary %}
+        {% if response %}
+          <span class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-sand-50/10 text-sand-100/85 ring-1 ring-inset ring-sand-50/15">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            {{ response.label }}
+          </span>
+        {% endif %}
+      {% endwith %}
+    </div>
+
     {% if profile.bio %}
-      <p class="mt-5 max-w-2xl text-base lg:text-lg text-sand-100/85 leading-relaxed">{{ profile.bio|linebreaksbr }}</p>
+      <p class="mt-5 max-w-2xl text-base lg:text-lg text-sand-100/85 leading-relaxed line-clamp-3">{{ profile.bio|linebreaksbr }}</p>
     {% endif %}
 
     {# ---- Trust-signal pills: verified · rating · reviews · listings · tenure ---- #}
@@ -84,7 +114,53 @@
   </div>
 </section>
 
+{# ===================================================================== #}
+{# M11 — STOREFRONT-FIRST PROVIDER PAGE.                                   #}
+{# Order is now: listings (products + services) → practical info + contact #}
+{# → bio → reviews. The bio used to lead the page; clicking through to a   #}
+{# provider really wants to land on what they sell.                        #}
+{# ===================================================================== #}
+
+{# ---- Listings: products first, then services ---- #}
 <section class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
+  {% if product_listings %}
+    <div class="flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <span class="eyebrow">{% trans "Shop now" %}</span>
+        <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">{% trans "Products" %}</h2>
+      </div>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {% for listing in product_listings %}
+        {% include "partials/_listing_tile.html" with listing=listing show_provider=False %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if service_listings %}
+    <div class="{% if product_listings %}mt-14{% endif %} flex items-end justify-between flex-wrap gap-4">
+      <div>
+        <span class="eyebrow">{% trans "Book a professional" %}</span>
+        <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">{% trans "Services" %}</h2>
+      </div>
+    </div>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {% for listing in service_listings %}
+        {% include "partials/_listing_tile.html" with listing=listing show_provider=False %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if not product_listings and not service_listings %}
+    {% trans "No listings yet." as et %}
+    {% trans "This provider hasn't published any listings yet. Check back soon — or reach out directly using the contact details below." as em %}
+    {% include "partials/_empty_state.html" with title=et message=em %}
+  {% endif %}
+</section>
+
+{# ---- Practical info + contact (side-by-side) ---- #}
+<section class="bg-sand-100/60 border-y border-ink-100">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14">
   <div class="grid gap-6 lg:grid-cols-3">
     <div class="card p-6 lg:p-8 lg:col-span-1">
       <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Contact" %}</h2>
@@ -196,25 +272,37 @@
       {% endif %}
     </div>
 
-    <div class="lg:col-span-2">
-      <div class="flex items-end justify-between flex-wrap gap-4">
-        <h2 class="font-display text-2xl lg:text-3xl font-semibold text-ink-900">{% trans "Listings" %}</h2>
-        <span class="text-sm text-ink-500">{% trans "Coming soon" %}</span>
-      </div>
-      <div class="mt-6">
-        {% if listings %}
-          <div class="grid gap-5 sm:grid-cols-2">
-            {% for listing in listings %}
-              {% include "partials/_listing_tile.html" with listing=listing show_provider=False %}
-            {% endfor %}
+    {# M11 — bio promoted from hero into the body so the storefront leads
+       with listings. The hero now shows a 3-line summary; the full bio
+       lives here for buyers who want depth. #}
+    <div class="lg:col-span-2 card p-6 lg:p-8">
+      <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "About this provider" %}</h2>
+      {% if profile.bio %}
+        <div class="mt-4 prose-sand">
+          <p>{{ profile.bio|linebreaksbr }}</p>
+        </div>
+      {% else %}
+        <p class="mt-4 text-ink-500 text-sm">{% trans "No description provided yet." %}</p>
+      {% endif %}
+
+      {% with areas=profile.service_areas.all %}
+        {% if areas %}
+          <div class="mt-6 pt-6 border-t border-ink-100">
+            <h3 class="font-display text-base font-semibold text-ink-900">{% trans "Service areas" %}</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {% for area in areas %}
+                <a href="{% url 'markets:country_city' country='belgique' slug=area.slug %}"
+                   class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors inline-flex items-center gap-1.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  {{ area.localised_name }}
+                </a>
+              {% endfor %}
+            </div>
           </div>
-        {% else %}
-          {% trans "No listings yet." as et %}
-          {% trans "This provider hasn't published any listings yet. Check back soon — or reach out directly using the contact details on the left." as em %}
-          {% include "partials/_empty_state.html" with title=et message=em %}
         {% endif %}
-      </div>
+      {% endwith %}
     </div>
+  </div>
   </div>
 </section>
 

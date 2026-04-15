@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 12:57+0200\n"
+"POT-Creation-Date: 2026-04-15 14:15+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -249,10 +249,14 @@ msgstr ""
 msgid "Popular near you"
 msgstr "Populaire près de chez vous"
 
+#, python-format
+msgid "Fresh picks around %(city)s."
+msgstr "Sélection du moment autour de %(city)s."
+
 msgid "Fresh picks around Brussels."
 msgstr "Sélection du moment autour de Bruxelles."
 
-msgid "A fast peek at what buyers in Brussels are browsing this week."
+msgid "A fast peek at what buyers nearby are browsing this week."
 msgstr ""
 "Un aperçu rapide de ce que les acheteurs de Bruxelles consultent cette "
 "semaine."
@@ -1767,7 +1771,7 @@ msgid "Instagram"
 msgstr "Instagram"
 
 msgid "Service areas"
-msgstr "Services"
+msgstr "Zones desservies"
 
 msgid "No service areas declared."
 msgstr ""
@@ -2248,6 +2252,9 @@ msgstr "par"
 msgid "Verified provider"
 msgstr "Prestataire vérifié"
 
+msgid "Typical reply time"
+msgstr "Temps de réponse habituel"
+
 msgid "Starting from"
 msgstr "À partir de"
 
@@ -2324,6 +2331,50 @@ msgstr "Pas encore d'avis sur cette annonce"
 msgid ""
 "Be the first to share your experience after working with this provider."
 msgstr "Soyez le premier à partager votre expérience avec ce prestataire."
+
+msgid "Same provider"
+msgstr "Même prestataire"
+
+#, python-format
+msgid "More from %(name)s"
+msgstr "Plus de %(name)s"
+
+msgid "Visit storefront"
+msgstr "Visiter la boutique"
+
+msgid "Same universe"
+msgstr "Même univers"
+
+#, python-format
+msgid "Similar in the %(label)s"
+msgstr "Similaires dans l’%(label)s"
+
+msgid "Similar in this universe"
+msgstr "Similaires dans cet univers"
+
+msgid "All in this universe"
+msgstr "Tout voir dans cet univers"
+
+msgid "For this moment"
+msgstr "Pour cette occasion"
+
+#, python-format
+msgid "Other providers for %(name)s"
+msgstr "Autres prestataires pour %(name)s"
+
+msgid "All providers for this event"
+msgstr "Tous les prestataires pour cet événement"
+
+msgid "Same area"
+msgstr "Même zone"
+
+#, python-format
+msgid "Other listings around %(city)s"
+msgstr "Autres annonces autour de %(city)s"
+
+#, python-format
+msgid "All in %(city)s"
+msgstr "Tout voir à %(city)s"
 
 msgid "Local discovery"
 msgstr "Découverte locale"
@@ -2554,6 +2605,13 @@ msgstr ""
 
 msgid "View listing"
 msgstr "Voir l'annonce"
+
+#, python-format
+msgid "Showing results around <strong class=\"font-semibold\">%(city)s</strong>"
+msgstr ""
+
+msgid "Change city"
+msgstr "Changer de ville"
 
 #, python-format
 msgid "%(rating)s out of 5"
@@ -2801,8 +2859,8 @@ msgstr ""
 msgid "Submit for review"
 msgstr "Soumettre à validation"
 
-msgid "Provider"
-msgstr "Prestataire"
+msgid "Storefront"
+msgstr "Boutique"
 
 msgid "Manually approved"
 msgstr "Validé manuellement"
@@ -2829,6 +2887,16 @@ msgstr "Zone d'intervention"
 #, python-format
 msgid "+%(n)s more"
 msgstr ""
+
+msgid "No listings yet."
+msgstr "Aucune annonce pour l'instant."
+
+msgid ""
+"This provider hasn't published any listings yet. Check back soon — or reach "
+"out directly using the contact details below."
+msgstr ""
+"Ce prestataire n'a pas encore publié d'annonce. Revenez bientôt — ou "
+"contactez-le directement via les coordonnées à gauche."
 
 msgid "Good to know"
 msgstr ""
@@ -2866,18 +2934,11 @@ msgstr[1] ""
 msgid "Self-reported"
 msgstr ""
 
-msgid "Coming soon"
-msgstr "Bientôt disponible"
+msgid "About this provider"
+msgstr "À propos de ce prestataire"
 
-msgid "No listings yet."
-msgstr "Aucune annonce pour l'instant."
-
-msgid ""
-"This provider hasn't published any listings yet. Check back soon — or reach "
-"out directly using the contact details on the left."
-msgstr ""
-"Ce prestataire n'a pas encore publié d'annonce. Revenez bientôt — ou "
-"contactez-le directement via les coordonnées à gauche."
+msgid "No description provided yet."
+msgstr "Aucune description renseignée pour le moment."
 
 msgid "Reviews"
 msgstr "Avis"
@@ -3014,6 +3075,10 @@ msgstr "Sous-catégories"
 msgid "Providers and listings"
 msgstr "Prestataires et annonces"
 
+#, python-format
+msgid "Only in %(city)s"
+msgstr "Uniquement à %(city)s"
+
 msgid "Listings are on the way."
 msgstr "Des annonces arrivent."
 
@@ -3065,8 +3130,11 @@ msgstr ""
 msgid "No events yet."
 msgstr "Aucun événement pour l'instant."
 
-#~ msgid "Start from the moment"
-#~ msgstr "Partez du moment"
+#~ msgid "Provider"
+#~ msgstr "Prestataire"
+
+#~ msgid "Coming soon"
+#~ msgstr "Bientôt disponible"
 
 #~ msgid "Every celebration deserves the right people."
 #~ msgstr "Chaque célébration mérite les bonnes personnes."

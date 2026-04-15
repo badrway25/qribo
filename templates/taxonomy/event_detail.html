@@ -55,6 +55,16 @@
 <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-24">
   <div class="flex items-end justify-between flex-wrap gap-4">
     <h2 class="font-display text-2xl lg:text-3xl font-semibold text-ink-900">{% trans "Providers and listings" %}</h2>
+    {# M11 — when the user has a remembered city, offer a one-tap "near
+       me" filter that funnels them straight into search with both the
+       event and city pre-applied. #}
+    {% if remembered_city %}
+      <a href="{% url 'search:search' %}?event={{ event.slug }}&amp;city={{ remembered_city.slug }}"
+         class="btn btn-secondary btn-sm inline-flex items-center gap-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        {% blocktrans with city=remembered_city.localised_name %}Only in {{ city }}{% endblocktrans %}
+      </a>
+    {% endif %}
   </div>
   <div class="mt-6">
     {% if listings %}

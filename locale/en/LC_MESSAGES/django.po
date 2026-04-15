@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 12:57+0200\n"
+"POT-Creation-Date: 2026-04-15 14:15+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -229,10 +229,14 @@ msgstr ""
 msgid "Popular near you"
 msgstr ""
 
+#, python-format
+msgid "Fresh picks around %(city)s."
+msgstr ""
+
 msgid "Fresh picks around Brussels."
 msgstr ""
 
-msgid "A fast peek at what buyers in Brussels are browsing this week."
+msgid "A fast peek at what buyers nearby are browsing this week."
 msgstr ""
 
 msgid "Moroccan world"
@@ -2136,6 +2140,9 @@ msgstr ""
 msgid "Verified provider"
 msgstr ""
 
+msgid "Typical reply time"
+msgstr ""
+
 msgid "Starting from"
 msgstr ""
 
@@ -2205,6 +2212,50 @@ msgstr ""
 
 msgid ""
 "Be the first to share your experience after working with this provider."
+msgstr ""
+
+msgid "Same provider"
+msgstr ""
+
+#, python-format
+msgid "More from %(name)s"
+msgstr ""
+
+msgid "Visit storefront"
+msgstr ""
+
+msgid "Same universe"
+msgstr ""
+
+#, python-format
+msgid "Similar in the %(label)s"
+msgstr ""
+
+msgid "Similar in this universe"
+msgstr ""
+
+msgid "All in this universe"
+msgstr ""
+
+msgid "For this moment"
+msgstr ""
+
+#, python-format
+msgid "Other providers for %(name)s"
+msgstr ""
+
+msgid "All providers for this event"
+msgstr ""
+
+msgid "Same area"
+msgstr ""
+
+#, python-format
+msgid "Other listings around %(city)s"
+msgstr ""
+
+#, python-format
+msgid "All in %(city)s"
 msgstr ""
 
 msgid "Local discovery"
@@ -2426,6 +2477,13 @@ msgid "View listing"
 msgstr ""
 
 #, python-format
+msgid "Showing results around <strong class=\"font-semibold\">%(city)s</strong>"
+msgstr ""
+
+msgid "Change city"
+msgstr ""
+
+#, python-format
 msgid "%(rating)s out of 5"
 msgstr ""
 
@@ -2642,7 +2700,7 @@ msgstr ""
 msgid "Submit for review"
 msgstr ""
 
-msgid "Provider"
+msgid "Storefront"
 msgstr ""
 
 msgid "Manually approved"
@@ -2669,6 +2727,14 @@ msgstr ""
 
 #, python-format
 msgid "+%(n)s more"
+msgstr ""
+
+msgid "No listings yet."
+msgstr ""
+
+msgid ""
+"This provider hasn't published any listings yet. Check back soon — or reach "
+"out directly using the contact details below."
 msgstr ""
 
 msgid "Good to know"
@@ -2707,15 +2773,10 @@ msgstr[1] ""
 msgid "Self-reported"
 msgstr ""
 
-msgid "Coming soon"
+msgid "About this provider"
 msgstr ""
 
-msgid "No listings yet."
-msgstr ""
-
-msgid ""
-"This provider hasn't published any listings yet. Check back soon — or reach "
-"out directly using the contact details on the left."
+msgid "No description provided yet."
 msgstr ""
 
 msgid "Reviews"
@@ -2851,6 +2912,10 @@ msgid "Sub-categories"
 msgstr ""
 
 msgid "Providers and listings"
+msgstr ""
+
+#, python-format
+msgid "Only in %(city)s"
 msgstr ""
 
 msgid "Listings are on the way."
