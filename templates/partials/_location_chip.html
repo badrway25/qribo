@@ -34,8 +34,8 @@
   <div x-show="open" x-transition.origin.top.right x-cloak
        class="{% if mobile %}mt-2{% else %}absolute end-0 mt-2 w-72 z-50{% endif %} rounded-2xl border border-ink-100 bg-white shadow-raised p-2 text-[0.9rem]">
 
-    {# Country header (M13). Belgium is the only seeded country; revisit when FR/IT seed lands. #}
-    <p class="px-3 pt-2 pb-1 text-[0.7rem] uppercase tracking-widest text-ink-400 font-semibold">{% trans "Country" %} · {% trans "Belgium" %}</p>
+    {# Country header (M13) — reflects remembered_city.country; BE default. #}
+    <p class="px-3 pt-2 pb-1 text-[0.7rem] uppercase tracking-widest text-ink-400 font-semibold">{% trans "Country" %} · {{ nav_country_label }}</p>
 
     <button type="button"
             @click="asking = true; navigator.geolocation && navigator.geolocation.getCurrentPosition(
@@ -74,8 +74,11 @@
         </li>
       {% endfor %}
     </ul>
-    <a href="{% url 'markets:country_home' country='belgique' %}"
-       class="block px-3 py-2 rounded-lg text-[0.82rem] font-medium text-primary-700 hover:bg-sand-100">{% trans "All Belgian cities" %} →</a>
+    {# Footer link (M13) — only render when we have a country landing page slug we can honestly route to. #}
+    {% if nav_country_slug %}
+      <a href="{% url 'markets:country_home' country=nav_country_slug %}"
+         class="block px-3 py-2 rounded-lg text-[0.82rem] font-medium text-primary-700 hover:bg-sand-100">{{ nav_country_all_cities_label }} →</a>
+    {% endif %}
 
     {% if remembered_city %}
       <div class="my-1 border-t border-ink-100"></div>

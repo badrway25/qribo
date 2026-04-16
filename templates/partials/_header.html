@@ -232,6 +232,11 @@
     {# ====================================================== MOBILE SHEET #}
     <div id="mobile-menu" class="lg:hidden pb-5" x-show="open" x-transition.origin.top x-cloak>
 
+      {# M13 — full-width city picker inside the sheet so phones get a real picker, not just the compact chip in the top bar. #}
+      <div class="mb-3">
+        {% include "partials/_location_chip.html" with mobile=True %}
+      </div>
+
       <div class="grid grid-cols-2 gap-2 mb-3">
         <a href="{% if remembered_city %}{% url 'markets:country_city' country='belgique' slug=remembered_city.slug %}{% else %}{% url 'markets:country_home' country='belgique' %}{% endif %}"
            class="flex items-center gap-2 px-3 py-3 rounded-xl bg-primary-50 text-primary-900 text-[0.92rem] font-medium">

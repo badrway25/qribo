@@ -48,6 +48,65 @@ def _country_ctx(country_code: str) -> dict:
     }
 
 
+_FLAGSHIP_CITY_SLUGS: dict[str, tuple[str, ...]] = {
+    # BE is the only seeded market today; extend when FR/IT open.
+    "be": ("brussels", "antwerp", "ghent", "liege", "charleroi", "bruges"),
+}
+
+# Historical slug duplicates we want to collapse so the sibling-cities row
+# never renders "Antwerp" + "Antwerpen" side-by-side. Flagship slug wins.
+_SIBLING_SLUG_DEDUPE: dict[str, str] = {
+    "antwerpen": "antwerp",
+    "brugge": "bruges",
+    "gent": "ghent",
+}
+
+
+def _sibling_cities(country_code: str, current_area) -> list:
+    """Curated six-city row for ``country_city.html``.
+
+    M13 — prefer the flagship BE cities (the ones the nav picker shows)
+    so the page reads consistently with the rest of the marketplace.
+    Fall back to alphabetical neighbours only when there are fewer than
+    six flagships to pull from. Collapses the Flemish/French slug
+    duplicates (antwerp vs antwerpen) in favour of the flagship.
+    """
+    flagships = _FLAGSHIP_CITY_SLUGS.get(country_code, ())
+    base_qs = ServiceArea.objects.filter(
+        country=country_code,
+        kind=ServiceArea.Kind.CITY,
+        is_active=True,
+    ).exclude(pk=current_area.pk)
+
+    canonical_current = _SIBLING_SLUG_DEDUPE.get(current_area.slug, current_area.slug)
+
+    by_slug = {a.slug: a for a in base_qs.filter(slug__in=flagships)}
+    picks: list = []
+    seen_canonical: set[str] = {canonical_current}
+    for slug in flagships:
+        area = by_slug.get(slug)
+        if not area:
+            continue
+        canonical = _SIBLING_SLUG_DEDUPE.get(area.slug, area.slug)
+        if canonical in seen_canonical:
+            continue
+        seen_canonical.add(canonical)
+        picks.append(area)
+        if len(picks) == 6:
+            return picks
+
+    if len(picks) < 6:
+        for area in base_qs.order_by("name"):
+            canonical = _SIBLING_SLUG_DEDUPE.get(area.slug, area.slug)
+            if canonical in seen_canonical:
+                continue
+            seen_canonical.add(canonical)
+            picks.append(area)
+            if len(picks) == 6:
+                break
+    return picks
+
+
 def country_home(request, country: str):
     """``/belgique/`` (or ``/france/``, ``/italie/`` later).
 
@@ -118,13 +177,7 @@ def country_city(request, country: str, slug: str):
         "provider_count": providers_qs.count(),
         "listings": listings_qs,
         "listing_count": listings_qs.count(),
-        "sibling_cities": list(
-            ServiceArea.objects.filter(
-                country=country_code, kind=ServiceArea.Kind.CITY, is_active=True
-            )
-            .exclude(pk=area.pk)
-            .order_by("name")[:10]
-        ),
+        "sibling_cities": _sibling_cities(country_code, area),
     }
     response = render(request, "markets/country_city.html", ctx)
     # M11 — remember the city for future "near you" surfaces. Only stamp

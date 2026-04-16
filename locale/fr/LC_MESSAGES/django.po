@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-16 21:09+0200\n"
+"POT-Creation-Date: 2026-04-16 23:05+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -124,6 +124,33 @@ msgstr "%(name)s a été suspendu·e — un e-mail vient d'être envoyé."
 msgid "State changed to %(state)s."
 msgstr "État modifié en %(state)s."
 
+#: .\apps\common\context_processors.py:87
+#: .\apps\common\context_processors.py:97 .\apps\providers\models.py:24
+#: .\templates\home.html:204
+msgid "Belgium"
+msgstr "Belgique"
+
+#: .\apps\common\context_processors.py:88 .\apps\providers\models.py:25
+msgid "France"
+msgstr "France"
+
+#: .\apps\common\context_processors.py:89 .\apps\providers\models.py:26
+msgid "Italy"
+msgstr "Italie"
+
+#: .\apps\common\context_processors.py:92
+#: .\apps\common\context_processors.py:99 .\templates\home.html:182
+msgid "All Belgian cities"
+msgstr "Toutes les villes belges"
+
+#: .\apps\common\context_processors.py:93
+msgid "All French cities"
+msgstr "Toutes les villes françaises"
+
+#: .\apps\common\context_processors.py:94
+msgid "All Italian cities"
+msgstr "Toutes les villes italiennes"
+
 #: .\apps\common\views.py:42
 msgid "curated event hubs"
 msgstr "familles d'événements"
@@ -180,8 +207,8 @@ msgid ""
 "attire, decor, gifts, or the people who make events happen."
 msgstr ""
 "Parcourez par catégorie quand vous savez déjà ce que vous cherchez — "
-"cuisine, beauté, tenues, décor, cadeaux ou les professionnels qui font vivre"
-" l'événement."
+"cuisine, beauté, tenues, décor, cadeaux ou les professionnels qui font vivre "
+"l'événement."
 
 #: .\apps\common\views.py:65
 msgid "No categories yet"
@@ -252,8 +279,7 @@ msgid "What are you looking for today?"
 msgstr "Que cherchez-vous aujourd’hui ?"
 
 #: .\apps\common\views.py:100
-msgid ""
-"Direct shortcuts to the most-searched categories — tap, scroll, decide."
+msgid "Direct shortcuts to the most-searched categories — tap, scroll, decide."
 msgstr ""
 "Des raccourcis directs vers les catégories les plus recherchées — cliquez, "
 "parcourez, décidez."
@@ -274,7 +300,7 @@ msgstr ""
 "Cliquez sur une ville pour voir les prestataires qui la couvrent — de "
 "Bruxelles à Anvers, Liège, Gand et Charleroi."
 
-#: .\apps\common\views.py:114
+#: .\apps\common\views.py:115
 msgid "Popular near you"
 msgstr "Populaire près de chez vous"
 
@@ -284,190 +310,198 @@ msgid "Fresh picks around %(city)s."
 msgstr "Sélection du moment autour de %(city)s."
 
 #: .\apps\common\views.py:120
-msgid "Fresh picks around Brussels."
-msgstr "Sélection du moment autour de Bruxelles."
-
-#: .\apps\common\views.py:122
 msgid "A fast peek at what buyers nearby are browsing this week."
 msgstr ""
-"Un aperçu rapide de ce que les acheteurs de Bruxelles consultent cette "
+"Un aperçu rapide de ce que les acheteurs près de chez vous consultent cette "
 "semaine."
 
-#: .\apps\common\views.py:299
+#: .\apps\common\views.py:127
+msgid "Popular right now"
+msgstr "Populaire en ce moment"
+
+#: .\apps\common\views.py:128
+msgid "Selected right now on Souk."
+msgstr "Sélection du moment sur Souk."
+
+#: .\apps\common\views.py:130
+msgid "Pick a city to see what's trending near you."
+msgstr "Choisissez une ville pour voir ce qui est tendance autour de vous."
+
+#: .\apps\common\views.py:310
 #, python-format
 msgid "Thanks — we've flagged %(city)s for an upcoming launch."
 msgstr "Merci — nous avons noté %(city)s pour un lancement à venir."
 
-#: .\apps\common\views.py:460
+#: .\apps\common\views.py:476
 msgid "Moroccan world"
 msgstr "Univers marocain"
 
-#: .\apps\common\views.py:461
+#: .\apps\common\views.py:477
 msgid "Mint tea, tagines, Moroccan sweets, and traditional attire."
 msgstr ""
 "Thé à la menthe, tagines, pâtisseries marocaines et tenues traditionnelles."
 
-#: .\apps\common\views.py:469
+#: .\apps\common\views.py:485
 msgid "Algerian world"
 msgstr "Univers algérien"
 
-#: .\apps\common\views.py:470
+#: .\apps\common\views.py:486
 msgid "Couscous, wedding catering, and family celebration traditions."
 msgstr "Couscous, traiteur de mariage et traditions familiales de fête."
 
-#: .\apps\common\views.py:478
+#: .\apps\common\views.py:494
 msgid "Tunisian world"
 msgstr "Univers tunisien"
 
-#: .\apps\common\views.py:479
+#: .\apps\common\views.py:495
 msgid "Pâtisseries, baklava, and refined hosting traditions."
 msgstr "Pâtisseries, baklava et traditions d'accueil raffinées."
 
-#: .\apps\common\views.py:487
+#: .\apps\common\views.py:503
 msgid "Oriental world"
 msgstr "Univers oriental"
 
-#: .\apps\common\views.py:488
+#: .\apps\common\views.py:504
 msgid "Spices, dates, Khaleeji attire, and ceremonial gifting."
 msgstr "Épices, dattes, tenues khaleeji et coffrets cérémoniels."
 
-#: .\apps\common\views.py:509
+#: .\apps\common\views.py:525
 msgid "Moroccan sweets"
 msgstr "Pâtisseries marocaines"
 
-#: .\apps\common\views.py:514
+#: .\apps\common\views.py:530
 msgid "Halal catering"
 msgstr "Traiteur halal"
 
-#: .\apps\common\views.py:519
+#: .\apps\common\views.py:535
 msgid "Henna & beauty"
 msgstr "Henné & beauté"
 
-#: .\apps\common\views.py:524
+#: .\apps\common\views.py:540
 msgid "Nikah & wedding"
 msgstr "Nikah et Walima"
 
-#: .\apps\common\views.py:529
+#: .\apps\common\views.py:545
 msgid "Islamic books"
 msgstr "Livres islamiques"
 
-#: .\apps\common\views.py:534
+#: .\apps\common\views.py:550
 msgid "Prayer essentials"
 msgstr "Produits de prière"
 
-#: .\apps\common\views.py:571
+#: .\apps\common\views.py:587
 msgid "Wedding"
 msgstr "Mariage"
 
-#: .\apps\common\views.py:572
+#: .\apps\common\views.py:588
 msgid "Nikah & Walima"
 msgstr "Nikah et Walima"
 
-#: .\apps\common\views.py:573
+#: .\apps\common\views.py:589
 msgid "Officiants, catering, photography, and decor."
 msgstr "Officiants, traiteurs, photographes et décorateurs."
 
-#: .\apps\common\views.py:578
+#: .\apps\common\views.py:594
 msgid "Ramadan"
 msgstr "Ramadan"
 
-#: .\apps\common\views.py:579
+#: .\apps\common\views.py:595
 msgid "Iftar tables & gifting"
 msgstr "Tables d'iftar et cadeaux"
 
-#: .\apps\common\views.py:580
+#: .\apps\common\views.py:596
 msgid "Dates, catering boxes, lanterns, and gifts."
 msgstr "Dattes, coffrets traiteur, lanternes et cadeaux."
 
-#: .\apps\common\views.py:585
+#: .\apps\common\views.py:601
 msgid "Food"
 msgstr "Cuisine"
 
-#: .\apps\common\views.py:586
+#: .\apps\common\views.py:602
 msgid "Sweets & full catering"
 msgstr "Desserts et traiteur complet"
 
-#: .\apps\common\views.py:587
+#: .\apps\common\views.py:603
 msgid "From single-dish desserts to end-to-end catering."
 msgstr "Du simple dessert au service traiteur complet."
 
-#: .\apps\common\views.py:592
+#: .\apps\common\views.py:608
 msgid "Adornment"
 msgstr "Parure"
 
-#: .\apps\common\views.py:593
+#: .\apps\common\views.py:609
 msgid "Henna artists & modest fashion"
 msgstr "Henné et mode pudique"
 
-#: .\apps\common\views.py:594
+#: .\apps\common\views.py:610
 msgid "Bridal henna, makeup, abayas, and attire."
 msgstr "Henné de mariée, maquillage, abayas et tenues."
 
-#: .\apps\common\views.py:599
+#: .\apps\common\views.py:615
 msgid "Family"
 msgstr "Famille"
 
-#: .\apps\common\views.py:600
+#: .\apps\common\views.py:616
 msgid "Gatherings & hosting"
 msgstr "Rassemblements et accueil"
 
-#: .\apps\common\views.py:601
+#: .\apps\common\views.py:617
 msgid "Majlis setup, hosting, and welcoming guests."
 msgstr "Installation de majlis, accueil et réception des invités."
 
-#: .\apps\common\views.py:606
+#: .\apps\common\views.py:622
 msgid "Eid"
 msgstr "Eid"
 
-#: .\apps\common\views.py:607
+#: .\apps\common\views.py:623
 msgid "Eid outfits & gifts"
 msgstr "Tenues et cadeaux d'Eid"
 
-#: .\apps\common\views.py:608
+#: .\apps\common\views.py:624
 msgid "Outfits, sweets, decor, and thoughtful gifts."
 msgstr "Tenues, douceurs, décor et cadeaux attentionnés."
 
-#: .\apps\common\views.py:650 .\templates\home.html:255
+#: .\apps\common\views.py:666 .\templates\home.html:255
 msgid "Vetted providers"
 msgstr "Prestataires vérifiés"
 
-#: .\apps\common\views.py:652
+#: .\apps\common\views.py:668
 msgid ""
-"Every provider is manually approved before they appear. We prioritise craft,"
-" responsiveness, and community fit."
+"Every provider is manually approved before they appear. We prioritise craft, "
+"responsiveness, and community fit."
 msgstr ""
 "Chaque prestataire est validé manuellement avant d'apparaître. Nous "
 "privilégions le métier, la réactivité et l'adéquation communautaire."
 
-#: .\apps\common\views.py:658 .\templates\home.html:262
+#: .\apps\common\views.py:674 .\templates\home.html:262
 msgid "Built around your moments"
 msgstr "Conçu autour de vos moments"
 
-#: .\apps\common\views.py:660
+#: .\apps\common\views.py:676
 msgid ""
-"Discovery starts with the event — Nikah, Eid, Ramadan — so you see providers"
-" ready for what you actually need."
+"Discovery starts with the event — Nikah, Eid, Ramadan — so you see providers "
+"ready for what you actually need."
 msgstr ""
-"La découverte commence par l'événement — Nikah, Eid, Ramadan — pour que vous"
-" voyiez les prestataires prêts pour ce dont vous avez vraiment besoin."
+"La découverte commence par l'événement — Nikah, Eid, Ramadan — pour que vous "
+"voyiez les prestataires prêts pour ce dont vous avez vraiment besoin."
 
-#: .\apps\common\views.py:666
+#: .\apps\common\views.py:682
 msgid "Arabic, English, French"
 msgstr "Arabe, anglais, français"
 
-#: .\apps\common\views.py:668
+#: .\apps\common\views.py:684
 msgid ""
-"Providers and browsers meet in their own language. The site is right-to-left"
-" ready from day one."
+"Providers and browsers meet in their own language. The site is right-to-left "
+"ready from day one."
 msgstr ""
 "Prestataires et visiteurs se rencontrent dans leur propre langue. Le site "
 "est prêt pour le sens droite-gauche dès le premier jour."
 
-#: .\apps\common\views.py:674 .\templates\home.html:269
+#: .\apps\common\views.py:690 .\templates\home.html:269
 msgid "Local and trusted"
 msgstr "Local et de confiance"
 
-#: .\apps\common\views.py:676
+#: .\apps\common\views.py:692
 msgid ""
 "Proximity matters. Providers who serve your area surface first, with clear "
 "contact and a reputation that travels."
@@ -530,17 +564,16 @@ msgstr "Facultatif — précise le type de prestation recherchée."
 #: .\apps\inquiries\forms.py:79
 msgid ""
 "Anything that helps the provider give you an accurate estimate — venue, "
-"dietary needs, style references, delivery vs pick-up, anything else "
-"relevant."
+"dietary needs, style references, delivery vs pick-up, anything else relevant."
 msgstr ""
 "Tout ce qui aide le prestataire à établir un devis précis — lieu, "
-"préférences alimentaires, références de style, livraison ou retrait, ou tout"
-" autre détail utile."
+"préférences alimentaires, références de style, livraison ou retrait, ou tout "
+"autre détail utile."
 
 #: .\apps\inquiries\forms.py:107
 msgid ""
-"Your reply. Include the estimate range, any options, what you need from them"
-" next, and any constraints."
+"Your reply. Include the estimate range, any options, what you need from them "
+"next, and any constraints."
 msgstr ""
 "Votre réponse. Indiquez la fourchette de devis, les options, ce qu’il vous "
 "faut ensuite du client et vos éventuelles contraintes."
@@ -851,8 +884,7 @@ msgid "Quote request was already %(state)s."
 msgstr "La demande de devis était déjà %(state)s."
 
 #: .\apps\listings\forms.py:29 .\templates\listings\public_detail.html:14
-#: .\templates\partials\_footer.html:27
-#: .\templates\search\_filter_rail.html:41
+#: .\templates\partials\_footer.html:27 .\templates\search\_filter_rail.html:41
 #: .\templates\taxonomy\event_detail.html:18
 #: .\templates\taxonomy\event_list.html:4
 #: .\templates\taxonomy\event_list.html:10
@@ -888,8 +920,8 @@ msgid ""
 "Optional. Leave blank to inherit your storefront's service areas. Set to "
 "narrow where THIS listing is offered (e.g. delivery only in Brussels)."
 msgstr ""
-"Facultatif. Laissez vide pour hériter des zones de votre boutique. À remplir"
-" pour restreindre CETTE annonce (par ex. livraison uniquement à Bruxelles)."
+"Facultatif. Laissez vide pour hériter des zones de votre boutique. À remplir "
+"pour restreindre CETTE annonce (par ex. livraison uniquement à Bruxelles)."
 
 #: .\apps\listings\forms.py:61
 msgid "Cultural universes"
@@ -998,8 +1030,7 @@ msgstr "Ajoutez au moins une image."
 #: .\apps\listings\models.py:97
 msgid "Optional. Leave blank to inherit your storefront's service areas."
 msgstr ""
-"Facultatif. Laissez vide pour hériter des zones de service de votre "
-"boutique."
+"Facultatif. Laissez vide pour hériter des zones de service de votre boutique."
 
 #: .\apps\listings\models.py:108 .\apps\providers\models.py:304
 msgid "universes"
@@ -1010,8 +1041,8 @@ msgid ""
 "Comma-separated universe slugs (e.g. 'marocain,oriental'). Leave blank when "
 "the listing is universe-agnostic."
 msgstr ""
-"Identifiants d'univers séparés par des virgules (ex. « marocain,oriental »)."
-" Laissez vide si l'annonce n'est rattachée à aucun univers."
+"Identifiants d'univers séparés par des virgules (ex. « marocain,oriental »). "
+"Laissez vide si l'annonce n'est rattachée à aucun univers."
 
 #: .\apps\listings\models.py:119
 msgid "price amount"
@@ -1067,8 +1098,7 @@ msgstr "images d’annonces"
 
 #: .\apps\listings\views.py:35
 msgid "Your provider profile must be approved before you can do that."
-msgstr ""
-"Votre profil prestataire doit être validé avant de pouvoir faire cela."
+msgstr "Votre profil prestataire doit être validé avant de pouvoir faire cela."
 
 #: .\apps\listings\views.py:164
 #, python-format
@@ -1142,11 +1172,11 @@ msgstr "L'univers marocain — du thé à la menthe à la walima."
 
 #: .\apps\markets\universes.py:45
 msgid ""
-"Pâtisseries marocaines, traiteurs, caftans, henné et décor inspirés du Maroc"
-" — choisis chez des prestataires qui vivent la tradition."
+"Pâtisseries marocaines, traiteurs, caftans, henné et décor inspirés du Maroc "
+"— choisis chez des prestataires qui vivent la tradition."
 msgstr ""
-"Pâtisseries marocaines, traiteurs, caftans, henné et décor inspirés du Maroc"
-" — choisis chez des prestataires qui vivent la tradition."
+"Pâtisseries marocaines, traiteurs, caftans, henné et décor inspirés du Maroc "
+"— choisis chez des prestataires qui vivent la tradition."
 
 #: .\apps\markets\universes.py:49
 msgid ""
@@ -1207,15 +1237,15 @@ msgstr ""
 
 #: .\apps\markets\universes.py:104
 msgid ""
-"Tunisian celebrations turn sweetness into an art form: baklava nests, samsa,"
-" kaak warka, orange-blossom everything. This universe gathers pastry "
+"Tunisian celebrations turn sweetness into an art form: baklava nests, samsa, "
+"kaak warka, orange-blossom everything. This universe gathers pastry "
 "specialists, gift-box curators, caterers and decorators whose craft carries "
 "the Tunisian eye for detail."
 msgstr ""
 "Les célébrations tunisiennes font de la douceur un art : nids de baklava, "
 "samsa, kaak warka, tout à la fleur d'oranger. Cet univers rassemble "
-"pâtissiers spécialisés, créateurs de coffrets, traiteurs et décorateurs dont"
-" le savoir-faire porte le sens tunisien du détail."
+"pâtissiers spécialisés, créateurs de coffrets, traiteurs et décorateurs dont "
+"le savoir-faire porte le sens tunisien du détail."
 
 #: .\apps\markets\universes.py:123
 msgid "Oriental universe"
@@ -1274,8 +1304,7 @@ msgstr ""
 #: .\apps\providers\forms.py:73
 msgid "Optional at this step — add it now if you have it handy."
 msgstr ""
-"Facultatif à cette étape — ajoutez-le maintenant si vous l'avez sous la "
-"main."
+"Facultatif à cette étape — ajoutez-le maintenant si vous l'avez sous la main."
 
 #: .\apps\providers\forms.py:92
 msgid "Events you can support"
@@ -1322,8 +1351,7 @@ msgstr "Langues parlées avec les clients"
 
 #: .\apps\providers\forms.py:131
 msgid "At least one. French and Dutch are common in Belgium."
-msgstr ""
-"Au moins une. Le français et le néerlandais sont courants en Belgique."
+msgstr "Au moins une. Le français et le néerlandais sont courants en Belgique."
 
 #: .\apps\providers\forms.py:140
 msgid "Cultural universes you fit into"
@@ -1344,8 +1372,8 @@ msgid ""
 "Optional. Wide hero image shown on your public storefront — 1600×800 or "
 "larger looks best. You can change this anytime."
 msgstr ""
-"Optionnel. Bannière large affichée sur votre boutique publique — 1600×800 ou"
-" plus pour un meilleur rendu. Modifiable à tout moment."
+"Optionnel. Bannière large affichée sur votre boutique publique — 1600×800 ou "
+"plus pour un meilleur rendu. Modifiable à tout moment."
 
 #: .\apps\providers\forms.py:200
 msgid "Pick at least one event or category so we know how to showcase you."
@@ -1434,8 +1462,8 @@ msgstr "Image de couverture"
 #: .\apps\providers\forms.py:293
 msgid "A single good photo goes a long way. You can add more later."
 msgstr ""
-"Une bonne photo suffit pour commencer. Vous pourrez en ajouter d'autres plus"
-" tard."
+"Une bonne photo suffit pour commencer. Vous pourrez en ajouter d'autres plus "
+"tard."
 
 #: .\apps\providers\forms.py:306
 msgid "e.g. Signature Walima Catering"
@@ -1468,24 +1496,10 @@ msgid "Currency"
 msgstr "Devise"
 
 #: .\apps\providers\forms.py:329
-msgid ""
-"Pick at least one event or category so customers can find this listing."
+msgid "Pick at least one event or category so customers can find this listing."
 msgstr ""
 "Choisissez au moins un événement ou une catégorie pour que les clients "
 "puissent trouver cette annonce."
-
-#: .\apps\providers\models.py:24 .\templates\home.html:204
-#: .\templates\partials\_location_chip.html:38
-msgid "Belgium"
-msgstr "Belgique"
-
-#: .\apps\providers\models.py:25
-msgid "France"
-msgstr "France"
-
-#: .\apps\providers\models.py:26
-msgid "Italy"
-msgstr "Italie"
 
 #: .\apps\providers\models.py:34
 msgid "Independent / sole trader"
@@ -1673,8 +1687,8 @@ msgstr "étape d’inscription"
 #: .\apps\providers\models.py:221
 #, python-format
 msgid ""
-"Current step in the provider onboarding wizard. 0 means not started; reaches"
-" %(complete)d when the wizard has been submitted."
+"Current step in the provider onboarding wizard. 0 means not started; reaches "
+"%(complete)d when the wizard has been submitted."
 msgstr ""
 "Étape courante de l’assistant d’inscription prestataire. 0 signifie non "
 "démarré ; atteint %(complete)d quand l’assistant est validé."
@@ -1686,8 +1700,7 @@ msgstr "état de vérification"
 #: .\apps\providers\models.py:239
 msgid "Primary country of operation. Belgium-first in launch phase."
 msgstr ""
-"Pays principal d’activité. Belgique en priorité durant la phase de "
-"lancement."
+"Pays principal d’activité. Belgique en priorité durant la phase de lancement."
 
 #: .\apps\providers\models.py:242
 msgid "legal form"
@@ -1699,8 +1712,8 @@ msgstr "numéro d'entreprise"
 
 #: .\apps\providers\models.py:252
 msgid ""
-"Belgian BCE/KBO number (10 digits, usually displayed as 0xxx.xxx.xxx). Leave"
-" blank outside Belgium for now."
+"Belgian BCE/KBO number (10 digits, usually displayed as 0xxx.xxx.xxx). Leave "
+"blank outside Belgium for now."
 msgstr ""
 "Numéro BCE/KBO belge (10 chiffres, généralement affichés 0xxx.xxx.xxx). "
 "Laissez vide hors Belgique pour l’instant."
@@ -1771,8 +1784,8 @@ msgid ""
 "Comma-separated universe slugs (e.g. 'marocain,oriental'). Leave blank when "
 "the business is universe-agnostic."
 msgstr ""
-"Identifiants d'univers séparés par des virgules (ex. « marocain,oriental »)."
-" Laissez vide si l'entreprise n'est rattachée à aucun univers."
+"Identifiants d'univers séparés par des virgules (ex. « marocain,oriental »). "
+"Laissez vide si l'entreprise n'est rattachée à aucun univers."
 
 #: .\apps\providers\models.py:317
 msgid "storefront cover"
@@ -1784,8 +1797,8 @@ msgid ""
 "or larger. Leave blank to use the default emerald hero."
 msgstr ""
 "Large image d’en-tête affichée sur votre page publique. Le format paysage "
-"fonctionne le mieux — 1600×800 ou plus. Laissez vide pour utiliser l’en-tête"
-" émeraude par défaut."
+"fonctionne le mieux — 1600×800 ou plus. Laissez vide pour utiliser l’en-tête "
+"émeraude par défaut."
 
 #: .\apps\providers\models.py:332
 msgid "opening hours"
@@ -1851,11 +1864,11 @@ msgstr "Service sur place"
 
 #: .\apps\providers\models.py:376
 msgid ""
-"Switch on if your service is offered exclusively to women (common for bridal"
-" henna, spa, certain coaching services)."
+"Switch on if your service is offered exclusively to women (common for bridal "
+"henna, spa, certain coaching services)."
 msgstr ""
-"Activez si votre service est proposé exclusivement aux femmes (fréquent pour"
-" le henné de mariée, les soins spa et certains accompagnements)."
+"Activez si votre service est proposé exclusivement aux femmes (fréquent pour "
+"le henné de mariée, les soins spa et certains accompagnements)."
 
 #: .\apps\providers\models.py:382
 msgid "provider profile"
@@ -1990,8 +2003,8 @@ msgid ""
 "A Souk team member will be in touch. New listings will not appear publicly "
 "until you're restored."
 msgstr ""
-"Un membre de l'équipe Souk vous contactera. Les nouvelles annonces ne seront"
-" pas visibles tant que votre compte n'est pas rétabli."
+"Un membre de l'équipe Souk vous contactera. Les nouvelles annonces ne seront "
+"pas visibles tant que votre compte n'est pas rétabli."
 
 #: .\apps\providers\views.py:155
 msgid "Your storefront is under review."
@@ -2016,8 +2029,7 @@ msgid "Business basics"
 msgstr "L'essentiel de votre activité"
 
 #: .\apps\providers\views.py:184
-msgid ""
-"Tell us the name customers will see and a short story about your craft."
+msgid "Tell us the name customers will see and a short story about your craft."
 msgstr ""
 "Indiquez le nom que verront les clients et racontez brièvement votre savoir-"
 "faire."
@@ -2050,8 +2062,8 @@ msgid ""
 "How customers reach you. Email and phone are required; WhatsApp and "
 "Instagram are a nice touch."
 msgstr ""
-"Comment les clients vous contactent. Courriel et téléphone requis ; WhatsApp"
-" et Instagram sont un plus."
+"Comment les clients vous contactent. Courriel et téléphone requis ; WhatsApp "
+"et Instagram sont un plus."
 
 #: .\apps\providers\views.py:203
 msgid "Step 4 of 5"
@@ -2166,8 +2178,7 @@ msgstr ""
 
 #: .\apps\reviews\views.py:124
 msgid ""
-"Thanks for your review — it'll appear publicly once our team has reviewed "
-"it."
+"Thanks for your review — it'll appear publicly once our team has reviewed it."
 msgstr ""
 "Merci pour votre avis — il sera publié après validation par notre équipe."
 
@@ -2272,8 +2283,8 @@ msgid ""
 "Please confirm this email address is yours — we use it to notify you about "
 "approvals, inquiries, and quote responses."
 msgstr ""
-"Merci de confirmer que cette adresse vous appartient — nous l'utilisons pour"
-" vos notifications d'approbation, de contact et de devis."
+"Merci de confirmer que cette adresse vous appartient — nous l'utilisons pour "
+"vos notifications d'approbation, de contact et de devis."
 
 #: .\templates\account\email\email_confirmation_message.html:19
 msgid "Your verification code is:"
@@ -2284,20 +2295,18 @@ msgid "Confirm my email"
 msgstr "Confirmer mon email"
 
 #: .\templates\account\email\email_confirmation_message.html:31
-msgid ""
-"If the button doesn't work, copy and paste this link into your browser:"
+msgid "If the button doesn't work, copy and paste this link into your browser:"
 msgstr ""
-"Si le bouton ne fonctionne pas, copiez-collez ce lien dans votre navigateur "
-":"
+"Si le bouton ne fonctionne pas, copiez-collez ce lien dans votre navigateur :"
 
 #: .\templates\account\email\email_confirmation_message.html:39
 msgid ""
 "You received this because someone gave your email when creating an account "
 "on Souk. If that wasn't you, ignore this email — nothing will happen."
 msgstr ""
-"Vous recevez ce message parce que quelqu'un a saisi cette adresse pour créer"
-" un compte Souk. Si ce n'était pas vous, ignorez simplement cet email — rien"
-" ne se passera."
+"Vous recevez ce message parce que quelqu'un a saisi cette adresse pour créer "
+"un compte Souk. Si ce n'était pas vous, ignorez simplement cet email — rien "
+"ne se passera."
 
 #: .\templates\account\email\email_confirmation_subject.txt:1
 msgid "Confirm your email — Souk"
@@ -2338,8 +2347,7 @@ msgstr ""
 msgid "Password"
 msgstr "Mot de passe"
 
-#: .\templates\account\login.html:38
-#: .\templates\account\password_reset.html:11
+#: .\templates\account\login.html:38 .\templates\account\password_reset.html:11
 msgid "Forgot your password?"
 msgstr "Mot de passe oublié ?"
 
@@ -2364,8 +2372,7 @@ msgstr "Compte"
 msgid "Are you sure you want to sign out?"
 msgstr "Voulez-vous vraiment vous déconnecter ?"
 
-#: .\templates\account\logout.html:18
-#: .\templates\accounts\profile_edit.html:16
+#: .\templates\account\logout.html:18 .\templates\accounts\profile_edit.html:16
 #: .\templates\inquiries\provider_quote_respond.html:76
 #: .\templates\inquiries\quote_request_form.html:138
 #: .\templates\reviews\create.html:52
@@ -2382,8 +2389,8 @@ msgid ""
 "Enter the email you signed up with. We'll send you a link to set a new "
 "password."
 msgstr ""
-"Saisissez l'e-mail avec lequel vous vous êtes inscrit·e. Nous vous enverrons"
-" un lien pour définir un nouveau mot de passe."
+"Saisissez l'e-mail avec lequel vous vous êtes inscrit·e. Nous vous enverrons "
+"un lien pour définir un nouveau mot de passe."
 
 #: .\templates\account\password_reset.html:28
 msgid "Send reset link"
@@ -2411,7 +2418,7 @@ msgid "Create account"
 msgstr "Créer un compte"
 
 #: .\templates\account\signup.html:11 .\templates\partials\_header.html:196
-#: .\templates\partials\_header.html:271
+#: .\templates\partials\_header.html:277
 msgid "Sign up"
 msgstr "Créer un compte"
 
@@ -2422,8 +2429,7 @@ msgid ""
 "font-semibold hover:text-primary-800\">Sign in</a> instead."
 msgstr ""
 "Vous avez déjà un compte ? <a href=\"%(login_url)s\" class=\"text-"
-"primary-700 font-semibold hover:text-primary-800\">Connectez-vous</a> "
-"plutôt."
+"primary-700 font-semibold hover:text-primary-800\">Connectez-vous</a> plutôt."
 
 #: .\templates\account\signup.html:40
 msgid ""
@@ -2438,7 +2444,7 @@ msgstr ""
 #: .\templates\favorites\my_favorites.html:8
 #: .\templates\inquiries\my_inquiries.html:8
 #: .\templates\inquiries\my_quote_requests.html:8
-#: .\templates\partials\_header.html:178 .\templates\partials\_header.html:256
+#: .\templates\partials\_header.html:178 .\templates\partials\_header.html:262
 #: .\templates\reviews\my_reviews.html:8
 msgid "My account"
 msgstr "Mon compte"
@@ -2498,8 +2504,7 @@ msgstr "Mes demandes de devis"
 msgid "Structured estimate requests."
 msgstr "Demandes d’estimation structurées."
 
-#: .\templates\accounts\dashboard.html:62
-#: .\templates\reviews\my_reviews.html:4
+#: .\templates\accounts\dashboard.html:62 .\templates\reviews\my_reviews.html:4
 #: .\templates\reviews\my_reviews.html:10
 msgid "My reviews"
 msgstr "Mes avis"
@@ -2514,8 +2519,7 @@ msgstr "Avis que vous avez rédigés."
 #: .\templates\inquiries\provider_quote_respond.html:10
 #: .\templates\listings\dashboard_form.html:21
 #: .\templates\partials\_footer.html:38 .\templates\partials\_header.html:180
-#: .\templates\partials\_header.html:258
-#: .\templates\providers\dashboard.html:4
+#: .\templates\partials\_header.html:264 .\templates\providers\dashboard.html:4
 #: .\templates\providers\dashboard.html:12
 #: .\templates\reviews\provider_inbox.html:10
 msgid "Provider dashboard"
@@ -2528,8 +2532,8 @@ msgstr ""
 
 #: .\templates\accounts\dashboard.html:83 .\templates\home.html:294
 #: .\templates\partials\_footer.html:41 .\templates\partials\_header.html:158
-#: .\templates\partials\_header.html:183 .\templates\partials\_header.html:260
-#: .\templates\partials\_header.html:269
+#: .\templates\partials\_header.html:183 .\templates\partials\_header.html:266
+#: .\templates\partials\_header.html:275
 #: .\templates\providers\onboarding\_base.html:10
 msgid "Become a provider"
 msgstr "Devenir prestataire"
@@ -2551,8 +2555,8 @@ msgstr ""
 
 #: .\templates\accounts\profile_edit.html:10
 msgid ""
-"Your display name and language preference. This appears when you favorite or"
-" review listings."
+"Your display name and language preference. This appears when you favorite or "
+"review listings."
 msgstr ""
 "Votre nom affiché et votre langue préférée. Ils apparaissent lorsque vous "
 "mettez en favori ou évaluez des annonces."
@@ -2734,7 +2738,7 @@ msgid "Any state"
 msgstr "Tous les états"
 
 #: .\templates\approvals\queue.html:53 .\templates\approvals\queue.html:95
-#: .\templates\partials\_location_chip.html:38
+#: .\templates\partials\_location_chip.html:39
 msgid "Country"
 msgstr "Pays"
 
@@ -2770,8 +2774,7 @@ msgstr "Réinitialiser"
 msgid "Verified"
 msgstr "Prestataire vérifié"
 
-#: .\templates\approvals\queue.html:97
-#: .\templates\markets\country_city.html:37
+#: .\templates\approvals\queue.html:97 .\templates\markets\country_city.html:37
 #: .\templates\providers\dashboard.html:257
 msgid "Listings"
 msgstr "Annonces"
@@ -2799,8 +2802,7 @@ msgstr "Ajustez les filtres ci-dessus ou videz-les pour voir toute la file."
 #: .\templates\base.html:7 .\templates\home.html:4
 msgid "The marketplace for Maghrebi and Muslim providers near you"
 msgstr ""
-"La place de marché des prestataires maghrébins et musulmans près de chez "
-"vous"
+"La place de marché des prestataires maghrébins et musulmans près de chez vous"
 
 #: .\templates\base.html:8
 msgid ""
@@ -2914,8 +2916,8 @@ msgstr ""
 
 #: .\templates\emails\provider_suspended.html:15
 msgid ""
-"This is reversible. A Souk team member will be in touch shortly — or you can"
-" reply to this email to reach us directly."
+"This is reversible. A Souk team member will be in touch shortly — or you can "
+"reply to this email to reach us directly."
 msgstr ""
 "C'est réversible. Un membre de l'équipe Souk vous contactera sous peu — ou "
 "répondez directement à cet email pour nous joindre."
@@ -2981,7 +2983,7 @@ msgid "Tap the heart on any listing to save it here for later."
 msgstr "Cliquez sur le cœur d’une annonce pour la retrouver ici plus tard."
 
 #: .\templates\favorites\my_favorites.html:27
-#: .\templates\partials\_header.html:248
+#: .\templates\partials\_header.html:254
 msgid "Browse events"
 msgstr "Parcourir les événements"
 
@@ -2999,8 +3001,8 @@ msgid ""
 "Tunisian and Oriental providers across Belgium, France and Italy."
 msgstr ""
 "Traiteur, henné, mode pudique, pâtisseries, cadeaux — des prestataires "
-"marocains, algériens, tunisiens et orientaux vérifiés en Belgique, en France"
-" et en Italie."
+"marocains, algériens, tunisiens et orientaux vérifiés en Belgique, en France "
+"et en Italie."
 
 #: .\templates\home.html:46
 msgid "What are you looking for?"
@@ -3014,8 +3016,7 @@ msgstr "Traiteurs, henné, pâtisseries, cadeaux…"
 msgid "All cities"
 msgstr "Toutes les villes"
 
-#: .\templates\home.html:68 .\templates\partials\_header.html:137
-#: .\templates\partials\_header.html:145 .\templates\partials\_header.html:219
+#: .\templates\home.html:68 .\templates\partials\_header.html:145
 #: .\templates\partials\_header.html:227 .\templates\search\results.html:6
 #: .\templates\search\results.html:14 .\templates\search\results.html:45
 msgid "Search"
@@ -3051,10 +3052,6 @@ msgstr "Tout voir"
 #: .\templates\home.html:121 .\templates\partials\_header.html:68
 msgid "By category"
 msgstr "Par catégorie"
-
-#: .\templates\home.html:182
-msgid "All Belgian cities"
-msgstr "Toutes les villes belges"
 
 #: .\templates\home.html:216
 msgid "More near you"
@@ -3102,8 +3099,8 @@ msgstr "Atteignez des familles prêtes à réserver — au bon moment."
 #: .\templates\home.html:288
 msgid "List once, get found for every event that fits your craft."
 msgstr ""
-"Inscrivez-vous une fois, soyez trouvé pour chaque événement qui correspond à"
-" votre savoir-faire."
+"Inscrivez-vous une fois, soyez trouvé pour chaque événement qui correspond à "
+"votre savoir-faire."
 
 #: .\templates\inquiries\my_inquiries.html:23
 #: .\templates\inquiries\provider_inbox.html:30
@@ -3425,8 +3422,8 @@ msgstr "Nouvelle annonce — en attente d’approbation"
 
 #: .\templates\listings\dashboard_list.html:36
 msgid ""
-"Your provider profile is awaiting approval. You can prepare drafts here, but"
-" creating and publishing new listings unlocks once you're approved."
+"Your provider profile is awaiting approval. You can prepare drafts here, but "
+"creating and publishing new listings unlocks once you're approved."
 msgstr ""
 "Votre profil prestataire attend l'approbation. Vous pouvez préparer des "
 "brouillons ici, mais la création et la publication d'annonces se débloquent "
@@ -3487,8 +3484,7 @@ msgstr "Créer une annonce"
 
 #: .\templates\listings\public_detail.html:12
 #: .\templates\markets\country_city.html:14
-#: .\templates\markets\universe.html:16
-#: .\templates\partials\_breadcrumb.html:8
+#: .\templates\markets\universe.html:16 .\templates\partials\_breadcrumb.html:8
 #: .\templates\taxonomy\category_detail.html:16
 #: .\templates\taxonomy\event_detail.html:16
 msgid "Breadcrumb"
@@ -3538,8 +3534,8 @@ msgid ""
 "Send a structured request — date, headcount, budget — and get a tailored "
 "estimate."
 msgstr ""
-"Envoyez une demande structurée — date, nombre d'invités, budget — et recevez"
-" une estimation sur mesure."
+"Envoyez une demande structurée — date, nombre d'invités, budget — et recevez "
+"une estimation sur mesure."
 
 #: .\templates\listings\public_detail.html:182
 msgid "Sign in to request a quote"
@@ -3603,8 +3599,8 @@ msgid ""
 "Reviewing unlocks after the provider has replied to or closed an inquiry "
 "from you."
 msgstr ""
-"Laisser un avis est possible après que le prestataire a répondu à ou clôturé"
-" une de vos demandes."
+"Laisser un avis est possible après que le prestataire a répondu à ou clôturé "
+"une de vos demandes."
 
 #: .\templates\listings\public_detail.html:270
 msgid "No reviews of this listing yet"
@@ -3612,8 +3608,7 @@ msgstr "Pas encore d'avis sur cette annonce"
 
 #: .\templates\listings\public_detail.html:271
 #: .\templates\providers\public_detail.html:364
-msgid ""
-"Be the first to share your experience after working with this provider."
+msgid "Be the first to share your experience after working with this provider."
 msgstr "Soyez le premier à partager votre expérience avec ce prestataire."
 
 #: .\templates\listings\public_detail.html:286
@@ -3660,7 +3655,7 @@ msgid "All providers for this event"
 msgstr "Tous les prestataires pour cet événement"
 
 #: .\templates\listings\public_detail.html:363
-#: .\templates\partials\_header.html:106 .\templates\partials\_header.html:239
+#: .\templates\partials\_header.html:106 .\templates\partials\_header.html:245
 msgid "Near you"
 msgstr "Près de chez vous"
 
@@ -3695,16 +3690,22 @@ msgstr "Code postal %(pc)s"
 #: .\templates\markets\country_city.html:29
 #, python-format
 msgid ""
-"%(count)s approved providers who serve %(name)s or cover it from a nearby "
-"base."
-msgstr ""
-"%(count)s prestataires validés qui couvrent %(name)s, ou qui s'y déplacent "
-"depuis une base proche."
+"%(count)s approved provider serves %(name)s or covers it from a nearby base."
+msgid_plural ""
+"%(count)s approved providers serve %(name)s or cover it from a nearby base."
+msgstr[0] ""
+"%(count)s prestataire validé couvre %(name)s, ou s'y déplace depuis une "
+"base proche."
+msgstr[1] ""
+"%(count)s prestataires validés couvrent %(name)s, ou s'y déplacent depuis "
+"une base proche."
 
 #: .\templates\markets\country_city.html:39
 #, python-format
-msgid "%(count)s listings for %(name)s"
-msgstr "%(count)s annonces pour %(name)s"
+msgid "%(count)s listing for %(name)s"
+msgid_plural "%(count)s listings for %(name)s"
+msgstr[0] "%(count)s annonce pour %(name)s"
+msgstr[1] "%(count)s annonces pour %(name)s"
 
 #: .\templates\markets\country_city.html:43
 msgid "Filter further"
@@ -3717,11 +3718,11 @@ msgstr "Aucun prestataire ici pour l'instant"
 #: .\templates\markets\country_city.html:54
 #, python-format
 msgid ""
-"We're building our provider roster in %(name)s. Check back shortly, or widen"
-" your search."
+"We're building our provider roster in %(name)s. Check back shortly, or widen "
+"your search."
 msgstr ""
-"Nous constituons notre réseau de prestataires à %(name)s. Revenez bientôt ou"
-" élargissez votre recherche."
+"Nous constituons notre réseau de prestataires à %(name)s. Revenez bientôt ou "
+"élargissez votre recherche."
 
 #: .\templates\markets\country_city.html:61
 msgid "Other cities"
@@ -3911,8 +3912,8 @@ msgstr[1] "%(counter)s événements spécifiques"
 #: .\templates\partials\_footer.html:13
 msgid ""
 "A marketplace for the Maghrebi and Muslim community in Belgium, France and "
-"Italy. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find vetted"
-" providers nearby."
+"Italy. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find vetted "
+"providers nearby."
 msgstr ""
 "La place de marché de la communauté maghrébine et musulmane en Belgique, en "
 "France et en Italie. Partez du moment — Aqiqa, Nikah, Ramadan, Aïd — et "
@@ -3964,6 +3965,11 @@ msgstr "Tous les prestataires"
 msgid "List your service"
 msgstr "Référencer votre service"
 
+#: .\templates\partials\_header.html:137 .\templates\partials\_header.html:219
+#: .\templates\search\results.html:41 .\templates\search\results.html:44
+msgid "Search query"
+msgstr "Requête de recherche"
+
 #: .\templates\partials\_header.html:139
 msgid "Search caterers, henna, sweets, gifts…"
 msgstr "Rechercher traiteurs, henné, pâtisseries, cadeaux…"
@@ -3972,11 +3978,11 @@ msgstr "Rechercher traiteurs, henné, pâtisseries, cadeaux…"
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: .\templates\partials\_header.html:190 .\templates\partials\_header.html:265
+#: .\templates\partials\_header.html:190 .\templates\partials\_header.html:271
 msgid "Log out"
 msgstr "Se déconnecter"
 
-#: .\templates\partials\_header.html:195 .\templates\partials\_header.html:272
+#: .\templates\partials\_header.html:195 .\templates\partials\_header.html:278
 msgid "Log in"
 msgstr "Se connecter"
 
@@ -3988,12 +3994,12 @@ msgstr "Ouvrir le menu"
 msgid "Search caterers, henna, sweets…"
 msgstr "Traiteurs, henné, pâtisseries…"
 
-#: .\templates\partials\_header.html:243
+#: .\templates\partials\_header.html:249
 #: .\templates\partials\_universe_flag_row.html:12
 msgid "Universes"
 msgstr "Univers"
 
-#: .\templates\partials\_header.html:249
+#: .\templates\partials\_header.html:255
 msgid "Browse categories"
 msgstr "Parcourir les catégories"
 
@@ -4009,27 +4015,23 @@ msgstr "Marquer comme répondu"
 msgid "Set your location"
 msgstr "Définir votre ville"
 
-#: .\templates\partials\_location_chip.html:59
+#: .\templates\partials\_location_chip.html:60
 msgid "Location refused — you can pick a city below."
 msgstr "Position refusée — vous pouvez choisir une ville ci-dessous."
 
-#: .\templates\partials\_location_chip.html:64
+#: .\templates\partials\_location_chip.html:65
 msgid "Locating…"
 msgstr "Localisation…"
 
-#: .\templates\partials\_location_chip.html:64
+#: .\templates\partials\_location_chip.html:65
 msgid "Use my current location"
 msgstr "Utiliser ma position actuelle"
 
-#: .\templates\partials\_location_chip.html:68
+#: .\templates\partials\_location_chip.html:69
 msgid "Or pick a city"
 msgstr "Ou choisissez une ville"
 
-#: .\templates\partials\_location_chip.html:78
-msgid "See all Belgian cities"
-msgstr "Voir toutes les villes belges"
-
-#: .\templates\partials\_location_chip.html:85
+#: .\templates\partials\_location_chip.html:91
 msgid "Clear my location"
 msgstr "Effacer ma position"
 
@@ -4044,7 +4046,8 @@ msgstr ""
 
 #: .\templates\partials\_remembered_city_strip.html:21
 #, python-format
-msgid "Showing results around <strong class=\"font-semibold\">%(city)s</strong>"
+msgid ""
+"Showing results around <strong class=\"font-semibold\">%(city)s</strong>"
 msgstr "Résultats autour de <strong class=\"font-semibold\">%(city)s</strong>"
 
 #: .\templates\partials\_remembered_city_strip.html:30
@@ -4249,8 +4252,8 @@ msgstr "flexible"
 
 #: .\templates\providers\dashboard.html:319
 msgid ""
-"No structured quote requests yet. Customers can send them from any published"
-" listing page."
+"No structured quote requests yet. Customers can send them from any published "
+"listing page."
 msgstr ""
 "Aucune demande de devis structurée pour l'instant. Les clients peuvent en "
 "envoyer depuis n'importe quelle annonce publiée."
@@ -4272,8 +4275,8 @@ msgstr ""
 
 #: .\templates\providers\onboarding\_base.html:13
 msgid ""
-"Five short steps. You can leave and come back — we'll pick up where you left"
-" off."
+"Five short steps. You can leave and come back — we'll pick up where you left "
+"off."
 msgstr ""
 "Cinq étapes courtes. Vous pouvez partir et revenir — nous reprendrons où "
 "vous en étiez."
@@ -4314,8 +4317,7 @@ msgstr "Facultatif. Indiquez l'indicatif du pays, par ex. +32…"
 
 #: .\templates\providers\onboarding\step_contact.html:36
 msgid ""
-"Without the @. Strongly recommended — visual proof matters in our "
-"categories."
+"Without the @. Strongly recommended — visual proof matters in our categories."
 msgstr ""
 "Sans le @. Fortement recommandé — la preuve visuelle compte dans nos "
 "catégories."
@@ -4350,8 +4352,8 @@ msgid ""
 "All optional, but customers love knowing what to expect before they reach "
 "out."
 msgstr ""
-"Tout est facultatif, mais les clients apprécient de savoir à quoi s’attendre"
-" avant de vous contacter."
+"Tout est facultatif, mais les clients apprécient de savoir à quoi s’attendre "
+"avant de vous contacter."
 
 #: .\templates\providers\onboarding\step_contact.html:164
 #: .\templates\providers\onboarding\step_focus.html:82
@@ -4372,8 +4374,8 @@ msgid ""
 "JPG or PNG, at least 1200px wide for the best look. Skip if you prefer to "
 "add photos later."
 msgstr ""
-"JPG ou PNG, au moins 1200 px de large pour un meilleur rendu. Passez si vous"
-" préférez ajouter des photos plus tard."
+"JPG ou PNG, au moins 1200 px de large pour un meilleur rendu. Passez si vous "
+"préférez ajouter des photos plus tard."
 
 #: .\templates\providers\onboarding\step_listing.html:81
 msgid "Skip — I'll add another later"
@@ -4511,8 +4513,7 @@ msgid "No description provided yet."
 msgstr "Aucune description renseignée pour le moment."
 
 #: .\templates\providers\public_detail.html:318
-#: .\templates\reviews\create.html:17
-#: .\templates\reviews\provider_inbox.html:4
+#: .\templates\reviews\create.html:17 .\templates\reviews\provider_inbox.html:4
 #: .\templates\reviews\provider_inbox.html:12
 msgid "Reviews"
 msgstr "Avis"
@@ -4558,8 +4559,8 @@ msgstr ""
 
 #: .\templates\reviews\create.html:56
 msgid ""
-"Reviews are pre-moderated. Yours will appear publicly once our team approves"
-" it."
+"Reviews are pre-moderated. Yours will appear publicly once our team approves "
+"it."
 msgstr ""
 "Les avis sont modérés en amont. Le vôtre sera publié après validation par "
 "notre équipe."
@@ -4591,8 +4592,8 @@ msgstr "Les avis vous concernant"
 
 #: .\templates\reviews\provider_inbox.html:19
 msgid ""
-"Read-only. Souk staff handle moderation; please contact us if a review needs"
-" review."
+"Read-only. Souk staff handle moderation; please contact us if a review needs "
+"review."
 msgstr ""
 "Lecture seule. L’équipe Souk gère la modération ; contactez-nous si un avis "
 "doit être revu."
@@ -4632,10 +4633,6 @@ msgid "%(counter)s result"
 msgid_plural "%(counter)s results"
 msgstr[0] "%(counter)s résultat"
 msgstr[1] "%(counter)s résultats"
-
-#: .\templates\search\results.html:41 .\templates\search\results.html:44
-msgid "Search query"
-msgstr "Requête de recherche"
 
 #: .\templates\search\results.html:43
 msgid "Search providers, listings, events…"
@@ -4708,8 +4705,8 @@ msgid ""
 "Try a different word, clear your filters, or explore one of the suggestions "
 "below."
 msgstr ""
-"Essayez un autre mot, effacez vos filtres, ou explorez l'une des suggestions"
-" ci-dessous."
+"Essayez un autre mot, effacez vos filtres, ou explorez l'une des suggestions "
+"ci-dessous."
 
 #: .\templates\search\results.html:214
 msgid "Browse popular events"
@@ -4747,8 +4744,8 @@ msgstr "Des annonces arrivent."
 
 #: .\templates\taxonomy\category_detail.html:99
 msgid ""
-"Providers will publish listings in this category soon. In the meantime, keep"
-" exploring below."
+"Providers will publish listings in this category soon. In the meantime, keep "
+"exploring below."
 msgstr ""
 "Les prestataires publieront bientôt des annonces dans cette catégorie. En "
 "attendant, continuez à explorer ci-dessous."
@@ -4866,3 +4863,9 @@ msgstr "Parcourir par catégorie"
 #: .\templates\taxonomy\event_list.html:78
 msgid "No events yet."
 msgstr "Aucun événement pour l'instant."
+
+#~ msgid "Fresh picks around Brussels."
+#~ msgstr "Sélection du moment autour de Bruxelles."
+
+#~ msgid "See all Belgian cities"
+#~ msgstr "Voir toutes les villes belges"
