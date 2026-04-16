@@ -1,4 +1,4 @@
-{% load i18n static %}
+{% load i18n static imagery %}
 {% comment %}
   M13 — dense marketplace tile (search feed polish pass).
 
@@ -19,9 +19,8 @@
         <img src="{{ cover.image.url }}" alt="{{ cover.alt_text|default:listing.title }}" loading="lazy"
              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
       {% else %}
-        {% load imagery %}
         {% with primary_cat=listing.categories.first primary_ev=listing.events.first %}
-          <img src="{% if primary_cat %}{% topic_image primary_cat.slug %}{% elif primary_ev %}{% topic_image primary_ev.slug %}{% else %}{% static 'img/placeholders/tile-sand.svg' %}{% endif %}"
+          <img src="{% if primary_cat %}{% topic_image primary_cat.slug %}{% elif primary_ev %}{% topic_image primary_ev.slug %}{% else %}{% static 'img/curated/hero/moroccan-tea.jpg' %}{% endif %}"
                alt="" aria-hidden="true" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
         {% endwith %}

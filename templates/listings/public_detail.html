@@ -66,7 +66,7 @@
         {# Falls back to the neutral sand gradient if nothing matches. #}
         {% with primary_cat=listing.categories.first primary_ev=listing.events.first %}
           <div class="relative aspect-[16/10] overflow-hidden rounded-2xl">
-            <img src="{% if primary_cat %}{% topic_image primary_cat.slug %}{% elif primary_ev %}{% topic_image primary_ev.slug %}{% else %}{% static 'img/placeholders/tile-sand.svg' %}{% endif %}"
+            <img src="{% if primary_cat %}{% topic_image primary_cat.slug %}{% elif primary_ev %}{% topic_image primary_ev.slug %}{% else %}{% static 'img/curated/hero/moroccan-tea.jpg' %}{% endif %}"
                  alt="" aria-hidden="true"
                  class="absolute inset-0 w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-ink-900/40 via-transparent to-transparent"></div>

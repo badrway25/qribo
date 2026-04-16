@@ -211,7 +211,7 @@ These SVGs are a **production-capable first layer** — the homepage hero, momen
 
 ### Placeholder surfaces
 
-Generic gradient SVGs remain in `placeholders/` (`hero-emerald.svg`, `tile-sand.svg`, `tile-emerald.svg`, `pattern-dots.svg`) as fallback tones for `_event_tile.html` and `_category_tile.html`. They are neutral and topic-agnostic — they won't suddenly look wrong if a new event slug appears before a curated image is commissioned.
+User-facing fallbacks are now curated Pexels photos, not SVGs: `img/curated/hero/moroccan-tea.jpg` is the neutral resolver fallback for unknown slugs, and `img/curated/hero/celebration.jpg` is the provider-page hero fallback when no storefront cover is uploaded. The legacy `placeholders/hero-emerald.svg` and `placeholders/tile-sand.svg` gradients are retired from user-facing flows; the remaining SVGs in `placeholders/` (`tile-emerald.svg`, `pattern-dots.svg`) are decorative-only.
 
 ---
 

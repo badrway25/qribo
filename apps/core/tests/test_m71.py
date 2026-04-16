@@ -248,7 +248,7 @@ def test_topic_image_resolves_known_families():
 def test_topic_image_falls_back_to_placeholder_for_unknown_slug():
     from apps.common.templatetags.imagery import topic_image
 
-    assert "placeholders/tile-sand.svg" in topic_image("some-unknown-slug")
+    assert "img/curated/hero/moroccan-tea.jpg" in topic_image("some-unknown-slug")
 
 
 # ===========================================================================

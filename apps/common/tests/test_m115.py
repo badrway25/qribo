@@ -107,8 +107,8 @@ def test_provider_storefront_cover_url_returns_none_when_blank():
 def test_provider_page_uses_placeholder_when_no_cover(client, seeded):
     resp = client.get("/providers/demo-dar-al-walima/")
     body = resp.content.decode()
-    # Without an upload, the SVG fallback is what loads in the hero.
-    assert "placeholders/hero-emerald.svg" in body
+    # Without an upload, the curated celebration hero loads as the fallback.
+    assert "img/curated/hero/celebration.jpg" in body
 
 
 def test_provider_page_uses_storefront_cover_when_set(client, seeded):
@@ -117,9 +117,9 @@ def test_provider_page_uses_storefront_cover_when_set(client, seeded):
     try:
         resp = client.get("/providers/demo-dar-al-walima/")
         body = resp.content.decode()
-        # Real cover is referenced by its uploaded URL; placeholder is gone.
+        # Real cover is referenced by its uploaded URL; fallback hero is gone.
         assert "providers/storefronts/" in body
-        assert "placeholders/hero-emerald.svg" not in body
+        assert "img/curated/hero/celebration.jpg" not in body
     finally:
         profile.storefront_cover.delete(save=True)
 

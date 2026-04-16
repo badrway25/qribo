@@ -92,8 +92,8 @@ def test_event_grid_falls_back_to_placeholder_when_image_missing(client):
     resp = client.get(event.get_absolute_url())
     assert resp.status_code == 200
     assert b"QA Tile Fallback" in resp.content
-    # Placeholder is used as the cover image src...
-    assert b"img/placeholders/tile-sand.svg" in resp.content
+    # Curated neutral hero is used as the cover image src...
+    assert b"img/curated/hero/moroccan-tea.jpg" in resp.content
     # ...and the broken file's URL is NOT in the rendered page.
     assert bad_name.encode() not in resp.content
 

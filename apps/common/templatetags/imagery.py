@@ -10,7 +10,9 @@ lookup.
     2. ``FAMILY_RULES`` — ordered substring rules used only when the
        exact map doesn't hit. Still order-sensitive.
 
-    3. A sand-gradient fallback for anything else.
+    3. A warm Maghrebi tea-service fallback for anything else — so
+       surfaces with non-taxonomy slugs (e.g. city pages passing
+       ``area.slug``) still read as Souk, not as a placeholder.
 
 Duplication audit lives next to the constants so anyone reworking imagery
 can see at a glance which photos are shared and which are exclusive.
@@ -28,7 +30,7 @@ register = template.Library()
 # ============================================================================
 EXACT_MAP: dict[str, str] = {
     # -- Top-level categories (guarantee all 8 are distinct) ---------------
-    "food-and-catering":        "img/curated/food/curry.jpg",
+    "food-and-catering":        "img/curated/food/plated.jpg",
     "sweets-and-desserts":      "img/curated/food/samosa.jpg",
     "full-catering":            "img/curated/food/mezze.jpg",
     "beauty-and-adornment":     "img/curated/beauty/bridal.jpg",
@@ -98,15 +100,15 @@ EXACT_MAP: dict[str, str] = {
     "photographers-videographers": "img/curated/entertainment/wedding-photographer.jpg",
     "photography":              "img/curated/entertainment/wedding-photographer.jpg",
     "videography":              "img/curated/entertainment/wedding-photographer.jpg",
-    "event-planning":           "img/curated/family/gathering.jpg",
-    "event-coordination":       "img/curated/family/gathering.jpg",
+    "event-planning":           "img/curated/decor/arab-lanterns.jpg",
+    "event-coordination":       "img/curated/decor/arab-lanterns.jpg",
     "officiant-imam":           "img/curated/devotion/imam-reciter.jpg",
     "imam-officiant":           "img/curated/devotion/imam-reciter.jpg",
     "imam":                     "img/curated/devotion/imam-reciter.jpg",
     "reciters":                 "img/curated/devotion/imam-reciter.jpg",
     "officiants-and-reciters":  "img/curated/devotion/imam-reciter.jpg",
     "nasheed-artists":          "img/curated/devotion/imam-reciter.jpg",
-    "kids-entertainment":       "img/curated/family/gathering.jpg",
+    "kids-entertainment":       "img/curated/hero/celebration.jpg",
 }
 
 
@@ -206,12 +208,12 @@ FAMILY_RULES: list[tuple[str, str]] = [
     ("officiant",       "img/curated/devotion/imam-reciter.jpg"),
     ("reciter",         "img/curated/devotion/imam-reciter.jpg"),
     ("nasheed",         "img/curated/devotion/imam-reciter.jpg"),
-    ("planning",        "img/curated/family/gathering.jpg"),
-    ("coordinat",       "img/curated/family/gathering.jpg"),
-    ("djs",             "img/curated/family/gathering.jpg"),
-    ("entertain",       "img/curated/family/gathering.jpg"),
-    ("kids",            "img/curated/family/gathering.jpg"),
-    ("event-",          "img/curated/family/gathering.jpg"),
+    ("planning",        "img/curated/decor/arab-lanterns.jpg"),
+    ("coordinat",       "img/curated/decor/arab-lanterns.jpg"),
+    ("djs",             "img/curated/hero/celebration.jpg"),
+    ("entertain",       "img/curated/hero/celebration.jpg"),
+    ("kids",            "img/curated/hero/celebration.jpg"),
+    ("event-",          "img/curated/decor/arab-lanterns.jpg"),
     ("invitation",      "img/curated/decor/arab-lanterns.jpg"),
     ("calligraphy",     "img/curated/decor/arab-lanterns.jpg"),
 
@@ -225,7 +227,9 @@ FAMILY_RULES: list[tuple[str, str]] = [
     ("arabic-alphabet", "img/curated/education/study.jpg"),
     ("quran",           "img/curated/education/study.jpg"),
     ("education",       "img/curated/education/library.jpg"),
-    ("faith",           "img/curated/education/library.jpg"),
+    ("masjid",          "img/curated/architecture/mosque.jpg"),
+    ("mosque",          "img/curated/architecture/mosque.jpg"),
+    ("faith",           "img/curated/architecture/mosque.jpg"),
 
     # Eid sub-events
     ("eid",             "img/curated/eid/arabian-tea.jpg"),
@@ -237,7 +241,7 @@ FAMILY_RULES: list[tuple[str, str]] = [
     ("accommodation",   "img/curated/travel/pilgrims-ihram.jpg"),
 ]
 
-_FALLBACK = "img/placeholders/tile-sand.svg"
+_FALLBACK = "img/curated/hero/moroccan-tea.jpg"
 
 
 def _resolve_path(slug: str) -> str:
