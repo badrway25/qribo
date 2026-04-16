@@ -230,25 +230,29 @@ def test_ribbon_shows_detected_note_when_present(client, seeded):
 def test_home_renders_universe_flag_row(client, seeded):
     resp = client.get("/")
     body = resp.content.decode()
-    # Four flags side-by-side in the row.
-    assert "🇲🇦" in body
-    assert "🇩🇿" in body
-    assert "🇹🇳" in body
+    # M13 — emoji flags replaced with circular MA/DZ/TN/OR Fraunces marks
+    # rendered inside the universes band on the home page (no longer the
+    # _universe_flag_row.html partial, which renders on category/event lists).
+    import re
+    for mark in ("MA", "DZ", "TN"):
+        assert re.search(rf">\s*{mark}\s*<", body), f"missing universe mark: {mark}"
     # Row label.
-    assert "Universes" in body or "Univers" in body
+    assert "Universes" in body or "Univers" in body or "Maghrebi" in body
 
 
 def test_category_list_renders_universe_flag_row(client, seeded):
     resp = client.get("/categories/")
     body = resp.content.decode()
-    assert "🇲🇦" in body
-    assert "🇩🇿" in body
-    assert "🇹🇳" in body
+    # M13 — text marks replace emoji on the universe row partial.
+    import re
+    for mark in ("MA", "DZ", "TN"):
+        assert re.search(rf">\s*{mark}\s*<", body), f"missing universe mark: {mark}"
 
 
 def test_event_list_renders_universe_flag_row(client, seeded):
     resp = client.get("/events/")
     body = resp.content.decode()
-    assert "🇲🇦" in body
-    assert "🇩🇿" in body
-    assert "🇹🇳" in body
+    # M13 — text marks replace emoji on the universe row partial.
+    import re
+    for mark in ("MA", "DZ", "TN"):
+        assert re.search(rf">\s*{mark}\s*<", body), f"missing universe mark: {mark}"

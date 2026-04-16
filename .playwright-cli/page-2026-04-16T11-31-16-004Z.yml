@@ -1,0 +1,785 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Principal" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+          - img [ref=e7]
+        - button "Parcourir" [ref=e10] [cursor=pointer]:
+          - text: Parcourir
+          - img [ref=e11]
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Rechercher
+            - searchbox "Rechercher Rechercher" [ref=e16]: henne
+            - img [ref=e17]
+            - button "Rechercher" [ref=e20] [cursor=pointer]
+        - button "Bruxelles" [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]:
+            - img [ref=e25]
+            - generic [ref=e28]: Bruxelles
+          - img [ref=e29]
+        - link "Devenir prestataire" [ref=e31] [cursor=pointer]:
+          - /url: /dashboard/onboarding/
+        - generic [ref=e33]:
+          - link "Se connecter" [ref=e34] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e35] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - generic [ref=e37]:
+    - paragraph [ref=e38]:
+      - img [ref=e39]
+      - generic [ref=e42]:
+        - text: Résultats autour de
+        - strong [ref=e43]: Bruxelles
+    - button "Changer de ville" [ref=e46] [cursor=pointer]
+  - main [ref=e47]:
+    - generic [ref=e48]:
+      - generic [ref=e49]: Rechercher
+      - heading "Results for \"henne\"" [level=1] [ref=e50]
+      - paragraph [ref=e51]: 0 résultat
+      - generic [ref=e52]:
+        - generic [ref=e53]: "Filtres :"
+        - link "Brussels mémorisée" [ref=e54] [cursor=pointer]:
+          - /url: "?q=henne&city="
+          - img [ref=e55]
+          - generic [ref=e58]: Brussels
+          - generic [ref=e59]: mémorisée
+          - img [ref=e60]
+      - generic [ref=e64]:
+        - searchbox "Search query" [ref=e65]: henne
+        - button "Rechercher" [ref=e66] [cursor=pointer]
+      - generic [ref=e67]:
+        - generic [ref=e68]:
+          - generic [ref=e69]: Univers
+          - link "Univers marocain" [ref=e70] [cursor=pointer]:
+            - /url: "?q=henne&universe=marocain"
+            - generic [ref=e71]: 🇲🇦
+            - generic [ref=e72]: Univers marocain
+          - link "Univers algérien" [ref=e73] [cursor=pointer]:
+            - /url: "?q=henne&universe=algerien"
+            - generic [ref=e74]: 🇩🇿
+            - generic [ref=e75]: Univers algérien
+          - link "Univers tunisien" [ref=e76] [cursor=pointer]:
+            - /url: "?q=henne&universe=tunisien"
+            - generic [ref=e77]: 🇹🇳
+            - generic [ref=e78]: Univers tunisien
+          - link "Univers oriental" [ref=e79] [cursor=pointer]:
+            - /url: "?q=henne&universe=oriental"
+            - generic [ref=e80]: ✧
+            - generic [ref=e81]: Univers oriental
+        - generic [ref=e82]:
+          - generic [ref=e83]: Près de chez vous
+          - link "Bruxelles" [ref=e84] [cursor=pointer]:
+            - /url: "?q=henne&city=brussels"
+            - img [ref=e85]
+            - text: Bruxelles
+          - link "Anvers" [ref=e88] [cursor=pointer]:
+            - /url: "?q=henne&city=antwerp"
+            - img [ref=e89]
+            - text: Anvers
+          - link "Gand" [ref=e92] [cursor=pointer]:
+            - /url: "?q=henne&city=ghent"
+            - img [ref=e93]
+            - text: Gand
+          - link "Liège" [ref=e96] [cursor=pointer]:
+            - /url: "?q=henne&city=liege"
+            - img [ref=e97]
+            - text: Liège
+          - link "Charleroi" [ref=e100] [cursor=pointer]:
+            - /url: "?q=henne&city=charleroi"
+            - img [ref=e101]
+            - text: Charleroi
+          - link "Bruges" [ref=e104] [cursor=pointer]:
+            - /url: "?q=henne&city=bruges"
+            - img [ref=e105]
+            - text: Bruges
+    - generic [ref=e109]:
+      - complementary [ref=e110]:
+        - generic [ref=e111]:
+          - generic [ref=e112]:
+            - button "Type" [ref=e113] [cursor=pointer]:
+              - heading "Type" [level=2] [ref=e114]
+              - img [ref=e115]
+            - list [ref=e117]:
+              - listitem [ref=e118]:
+                - link "Produit 0" [ref=e119] [cursor=pointer]:
+                  - /url: "?q=henne&type=product"
+                  - generic [ref=e120]: Produit
+                  - generic [ref=e122]: "0"
+              - listitem [ref=e123]:
+                - link "Service 0" [ref=e124] [cursor=pointer]:
+                  - /url: "?q=henne&type=service"
+                  - generic [ref=e125]: Service
+                  - generic [ref=e127]: "0"
+              - listitem [ref=e128]:
+                - link "Hybride 0" [ref=e129] [cursor=pointer]:
+                  - /url: "?q=henne&type=hybrid"
+                  - generic [ref=e130]: Hybride
+                  - generic [ref=e132]: "0"
+          - generic [ref=e133]:
+            - button "Événements" [ref=e134] [cursor=pointer]:
+              - heading "Événements" [level=2] [ref=e135]
+              - img [ref=e136]
+            - list [ref=e138]:
+              - listitem [ref=e139]:
+                - link "Naissance et famille 0" [ref=e140] [cursor=pointer]:
+                  - /url: "?q=henne&event=birth-and-family"
+                  - generic [ref=e143]: Naissance et famille
+                  - generic [ref=e144]: "0"
+              - listitem [ref=e145]:
+                - link "Fiançailles 0" [ref=e146] [cursor=pointer]:
+                  - /url: "?q=henne&event=engagement"
+                  - generic [ref=e149]: Fiançailles
+                  - generic [ref=e150]: "0"
+              - listitem [ref=e151]:
+                - link "Mariage 0" [ref=e152] [cursor=pointer]:
+                  - /url: "?q=henne&event=wedding"
+                  - generic [ref=e155]: Mariage
+                  - generic [ref=e156]: "0"
+              - listitem [ref=e157]:
+                - link "Ramadan 0" [ref=e158] [cursor=pointer]:
+                  - /url: "?q=henne&event=ramadan"
+                  - generic [ref=e161]: Ramadan
+                  - generic [ref=e162]: "0"
+              - listitem [ref=e163]:
+                - link "Aïd el-Fitr 0" [ref=e164] [cursor=pointer]:
+                  - /url: "?q=henne&event=eid-al-fitr"
+                  - generic [ref=e167]: Aïd el-Fitr
+                  - generic [ref=e168]: "0"
+              - listitem [ref=e169]:
+                - link "Aïd el-Adha 0" [ref=e170] [cursor=pointer]:
+                  - /url: "?q=henne&event=eid-al-adha"
+                  - generic [ref=e173]: Aïd el-Adha
+                  - generic [ref=e174]: "0"
+              - listitem [ref=e175]:
+                - link "Communauté et invités 0" [ref=e176] [cursor=pointer]:
+                  - /url: "?q=henne&event=community-and-guests"
+                  - generic [ref=e179]: Communauté et invités
+                  - generic [ref=e180]: "0"
+              - listitem [ref=e181]:
+                - link "Hajj et Omra 0" [ref=e182] [cursor=pointer]:
+                  - /url: "?q=henne&event=hajj-and-umrah"
+                  - generic [ref=e185]: Hajj et Omra
+                  - generic [ref=e186]: "0"
+              - listitem [ref=e187]:
+                - link "Étapes du Coran 0" [ref=e188] [cursor=pointer]:
+                  - /url: "?q=henne&event=quran-milestones"
+                  - generic [ref=e191]: Étapes du Coran
+                  - generic [ref=e192]: "0"
+              - listitem [ref=e193]:
+                - link "— Accueil du nouveau-né 0" [ref=e194] [cursor=pointer]:
+                  - /url: "?q=henne&event=newborn-welcome"
+                  - generic [ref=e197]: — Accueil du nouveau-né
+                  - generic [ref=e198]: "0"
+              - listitem [ref=e199]:
+                - link "— Aqiqah 0" [ref=e200] [cursor=pointer]:
+                  - /url: "?q=henne&event=aqiqah"
+                  - generic [ref=e203]: — Aqiqah
+                  - generic [ref=e204]: "0"
+              - listitem [ref=e205]:
+                - link "— Cadeaux de Tahneek 0" [ref=e206] [cursor=pointer]:
+                  - /url: "?q=henne&event=tahneek-gifts"
+                  - generic [ref=e209]: — Cadeaux de Tahneek
+                  - generic [ref=e210]: "0"
+              - listitem [ref=e211]:
+                - link "— Khitbah 0" [ref=e212] [cursor=pointer]:
+                  - /url: "?q=henne&event=khitbah"
+                  - generic [ref=e215]: — Khitbah
+                  - generic [ref=e216]: "0"
+              - listitem [ref=e217]:
+                - link "— Soirée du henné (Fiançailles) 0" [ref=e218] [cursor=pointer]:
+                  - /url: "?q=henne&event=henna-night-engagement"
+                  - generic [ref=e221]: — Soirée du henné (Fiançailles)
+                  - generic [ref=e222]: "0"
+              - listitem [ref=e223]:
+                - link "— Nikah 0" [ref=e224] [cursor=pointer]:
+                  - /url: "?q=henne&event=nikah"
+                  - generic [ref=e227]: — Nikah
+                  - generic [ref=e228]: "0"
+              - listitem [ref=e229]:
+                - link "— Walima 0" [ref=e230] [cursor=pointer]:
+                  - /url: "?q=henne&event=walima"
+                  - generic [ref=e233]: — Walima
+                  - generic [ref=e234]: "0"
+              - listitem [ref=e235]:
+                - link "— Soirée du henné (Mariage) 0" [ref=e236] [cursor=pointer]:
+                  - /url: "?q=henne&event=henna-night-wedding"
+                  - generic [ref=e239]: — Soirée du henné (Mariage)
+                  - generic [ref=e240]: "0"
+              - listitem [ref=e241]:
+                - link "— Cadeaux de pré-mariage 0" [ref=e242] [cursor=pointer]:
+                  - /url: "?q=henne&event=pre-wedding-gifts"
+                  - generic [ref=e245]: — Cadeaux de pré-mariage
+                  - generic [ref=e246]: "0"
+              - listitem [ref=e247]:
+                - link "— Suhoor 0" [ref=e248] [cursor=pointer]:
+                  - /url: "?q=henne&event=suhoor"
+                  - generic [ref=e251]: — Suhoor
+                  - generic [ref=e252]: "0"
+              - listitem [ref=e253]:
+                - link "— Iftar 0" [ref=e254] [cursor=pointer]:
+                  - /url: "?q=henne&event=iftar"
+                  - generic [ref=e257]: — Iftar
+                  - generic [ref=e258]: "0"
+              - listitem [ref=e259]:
+                - link "— Décoration du Ramadan 0" [ref=e260] [cursor=pointer]:
+                  - /url: "?q=henne&event=ramadan-decor"
+                  - generic [ref=e263]: — Décoration du Ramadan
+                  - generic [ref=e264]: "0"
+              - listitem [ref=e265]:
+                - link "— Cadeaux du Ramadan 0" [ref=e266] [cursor=pointer]:
+                  - /url: "?q=henne&event=ramadan-gifting"
+                  - generic [ref=e269]: — Cadeaux du Ramadan
+                  - generic [ref=e270]: "0"
+              - listitem [ref=e271]:
+                - link "— Essentiels du Tarawih 0" [ref=e272] [cursor=pointer]:
+                  - /url: "?q=henne&event=taraweeh-essentials"
+                  - generic [ref=e275]: — Essentiels du Tarawih
+                  - generic [ref=e276]: "0"
+              - listitem [ref=e277]:
+                - link "— Cadeaux de l'Aïd (Fitr) 0" [ref=e278] [cursor=pointer]:
+                  - /url: "?q=henne&event=eid-gifts-fitr"
+                  - generic [ref=e281]: — Cadeaux de l'Aïd (Fitr)
+                  - generic [ref=e282]: "0"
+              - listitem [ref=e283]:
+                - link "— Tenues de l'Aïd (Fitr) 0" [ref=e284] [cursor=pointer]:
+                  - /url: "?q=henne&event=eid-outfits-fitr"
+                  - generic [ref=e287]: — Tenues de l'Aïd (Fitr)
+                  - generic [ref=e288]: "0"
+              - listitem [ref=e289]:
+                - link "— Pâtisseries de l'Aïd 0" [ref=e290] [cursor=pointer]:
+                  - /url: "?q=henne&event=eid-sweets"
+                  - generic [ref=e293]: — Pâtisseries de l'Aïd
+                  - generic [ref=e294]: "0"
+              - listitem [ref=e295]:
+                - link "— Décoration de l'Aïd (Fitr) 0" [ref=e296] [cursor=pointer]:
+                  - /url: "?q=henne&event=eid-decor-fitr"
+                  - generic [ref=e299]: — Décoration de l'Aïd (Fitr)
+                  - generic [ref=e300]: "0"
+              - listitem [ref=e301]:
+                - link "— Qurbani / Udhiya 0" [ref=e302] [cursor=pointer]:
+                  - /url: "?q=henne&event=qurbani-udhiya"
+                  - generic [ref=e305]: — Qurbani / Udhiya
+                  - generic [ref=e306]: "0"
+              - listitem [ref=e307]:
+                - link "— Cadeaux de l'Aïd (Adha) 0" [ref=e308] [cursor=pointer]:
+                  - /url: "?q=henne&event=eid-gifts-adha"
+                  - generic [ref=e311]: — Cadeaux de l'Aïd (Adha)
+                  - generic [ref=e312]: "0"
+              - listitem [ref=e313]:
+                - link "— Tenues de l'Aïd (Adha) 0" [ref=e314] [cursor=pointer]:
+                  - /url: "?q=henne&event=eid-outfits-adha"
+                  - generic [ref=e317]: — Tenues de l'Aïd (Adha)
+                  - generic [ref=e318]: "0"
+              - listitem [ref=e319]:
+                - link "— Traiteur pour réunions familiales 0" [ref=e320] [cursor=pointer]:
+                  - /url: "?q=henne&event=family-gathering-catering"
+                  - generic [ref=e323]: — Traiteur pour réunions familiales
+                  - generic [ref=e324]: "0"
+              - listitem [ref=e325]:
+                - link "— Majlis / réception 0" [ref=e326] [cursor=pointer]:
+                  - /url: "?q=henne&event=majlis-hosting"
+                  - generic [ref=e329]: — Majlis / réception
+                  - generic [ref=e330]: "0"
+              - listitem [ref=e331]:
+                - link "— Dîners en groupe 0" [ref=e332] [cursor=pointer]:
+                  - /url: "?q=henne&event=dinner-gatherings"
+                  - generic [ref=e335]: — Dîners en groupe
+                  - generic [ref=e336]: "0"
+              - listitem [ref=e337]:
+                - link "— Accueil des invités 0" [ref=e338] [cursor=pointer]:
+                  - /url: "?q=henne&event=welcoming-guests"
+                  - generic [ref=e341]: — Accueil des invités
+                  - generic [ref=e342]: "0"
+              - listitem [ref=e343]:
+                - link "— Préparation du Hajj 0" [ref=e344] [cursor=pointer]:
+                  - /url: "?q=henne&event=hajj-preparation"
+                  - generic [ref=e347]: — Préparation du Hajj
+                  - generic [ref=e348]: "0"
+              - listitem [ref=e349]:
+                - link "— Préparation de la Omra 0" [ref=e350] [cursor=pointer]:
+                  - /url: "?q=henne&event=umrah-preparation"
+                  - generic [ref=e353]: — Préparation de la Omra
+                  - generic [ref=e354]: "0"
+              - listitem [ref=e355]:
+                - link "— Célébration du retour 0" [ref=e356] [cursor=pointer]:
+                  - /url: "?q=henne&event=homecoming-celebration"
+                  - generic [ref=e359]: — Célébration du retour
+                  - generic [ref=e360]: "0"
+              - listitem [ref=e361]:
+                - link "— Célébration du Khatm 0" [ref=e362] [cursor=pointer]:
+                  - /url: "?q=henne&event=khatm-celebration"
+                  - generic [ref=e365]: — Célébration du Khatm
+                  - generic [ref=e366]: "0"
+              - listitem [ref=e367]:
+                - link "— Célébration du Hifz 0" [ref=e368] [cursor=pointer]:
+                  - /url: "?q=henne&event=hifz-celebration"
+                  - generic [ref=e371]: — Célébration du Hifz
+                  - generic [ref=e372]: "0"
+              - listitem [ref=e373]:
+                - link "— Célébration de l'Ijaza 0" [ref=e374] [cursor=pointer]:
+                  - /url: "?q=henne&event=ijazah-celebration"
+                  - generic [ref=e377]: — Célébration de l'Ijaza
+                  - generic [ref=e378]: "0"
+          - generic [ref=e379]:
+            - button "Catégories" [ref=e380] [cursor=pointer]:
+              - heading "Catégories" [level=2] [ref=e381]
+              - img [ref=e382]
+            - list [ref=e384]:
+              - listitem [ref=e385]:
+                - link "Alimentation et traiteur 0" [ref=e386] [cursor=pointer]:
+                  - /url: "?q=henne&category=food-and-catering"
+                  - generic [ref=e389]: Alimentation et traiteur
+                  - generic [ref=e390]: "0"
+              - listitem [ref=e391]:
+                - link "Beauté et parure 0" [ref=e392] [cursor=pointer]:
+                  - /url: "?q=henne&category=beauty-and-adornment"
+                  - generic [ref=e395]: Beauté et parure
+                  - generic [ref=e396]: "0"
+              - listitem [ref=e397]:
+                - link "Vêtements et tenues 0" [ref=e398] [cursor=pointer]:
+                  - /url: "?q=henne&category=clothing-and-attire"
+                  - generic [ref=e401]: Vêtements et tenues
+                  - generic [ref=e402]: "0"
+              - listitem [ref=e403]:
+                - link "Cadeaux et souvenirs 0" [ref=e404] [cursor=pointer]:
+                  - /url: "?q=henne&category=gifts-and-keepsakes"
+                  - generic [ref=e407]: Cadeaux et souvenirs
+                  - generic [ref=e408]: "0"
+              - listitem [ref=e409]:
+                - link "Maison et décoration 0" [ref=e410] [cursor=pointer]:
+                  - /url: "?q=henne&category=home-and-decor"
+                  - generic [ref=e413]: Maison et décoration
+                  - generic [ref=e414]: "0"
+              - listitem [ref=e415]:
+                - link "Événements et animation 0" [ref=e416] [cursor=pointer]:
+                  - /url: "?q=henne&category=events-and-entertainment"
+                  - generic [ref=e419]: Événements et animation
+                  - generic [ref=e420]: "0"
+              - listitem [ref=e421]:
+                - link "Éducation et foi 0" [ref=e422] [cursor=pointer]:
+                  - /url: "?q=henne&category=education-and-faith"
+                  - generic [ref=e425]: Éducation et foi
+                  - generic [ref=e426]: "0"
+              - listitem [ref=e427]:
+                - link "Voyage et logistique 0" [ref=e428] [cursor=pointer]:
+                  - /url: "?q=henne&category=travel-and-logistics"
+                  - generic [ref=e431]: Voyage et logistique
+                  - generic [ref=e432]: "0"
+              - listitem [ref=e433]:
+                - link "Livres islamiques 0" [ref=e434] [cursor=pointer]:
+                  - /url: "?q=henne&category=islamic-books"
+                  - generic [ref=e437]: Livres islamiques
+                  - generic [ref=e438]: "0"
+              - listitem [ref=e439]:
+                - link "Essentiels de la prière 0" [ref=e440] [cursor=pointer]:
+                  - /url: "?q=henne&category=prayer-essentials-cat"
+                  - generic [ref=e443]: Essentiels de la prière
+                  - generic [ref=e444]: "0"
+              - listitem [ref=e445]:
+                - link "— Sucreries et desserts 0" [ref=e446] [cursor=pointer]:
+                  - /url: "?q=henne&category=sweets-and-desserts"
+                  - generic [ref=e449]: — Sucreries et desserts
+                  - generic [ref=e450]: "0"
+              - listitem [ref=e451]:
+                - link "— Traiteur complet 0" [ref=e452] [cursor=pointer]:
+                  - /url: "?q=henne&category=full-catering"
+                  - generic [ref=e455]: — Traiteur complet
+                  - generic [ref=e456]: "0"
+              - listitem [ref=e457]:
+                - link "— Boucherie / viande Qurbani 0" [ref=e458] [cursor=pointer]:
+                  - /url: "?q=henne&category=butchery-qurbani-meat"
+                  - generic [ref=e461]: — Boucherie / viande Qurbani
+                  - generic [ref=e462]: "0"
+              - listitem [ref=e463]:
+                - link "— Box d'Iftar 0" [ref=e464] [cursor=pointer]:
+                  - /url: "?q=henne&category=iftar-boxes"
+                  - generic [ref=e467]: — Box d'Iftar
+                  - generic [ref=e468]: "0"
+              - listitem [ref=e469]:
+                - link "— Dattes et garde-manger Ramadan 0" [ref=e470] [cursor=pointer]:
+                  - /url: "?q=henne&category=dates-and-ramadan-pantry"
+                  - generic [ref=e473]: — Dattes et garde-manger Ramadan
+                  - generic [ref=e474]: "0"
+              - listitem [ref=e475]:
+                - link "— Spécialistes des tables de desserts 0" [ref=e476] [cursor=pointer]:
+                  - /url: "?q=henne&category=dessert-table-specialists"
+                  - generic [ref=e479]: — Spécialistes des tables de desserts
+                  - generic [ref=e480]: "0"
+              - listitem [ref=e481]:
+                - link "— Artistes du henné 0" [ref=e482] [cursor=pointer]:
+                  - /url: "?q=henne&category=henna-artists"
+                  - generic [ref=e485]: — Artistes du henné
+                  - generic [ref=e486]: "0"
+              - listitem [ref=e487]:
+                - link "— Maquillage de mariée 0" [ref=e488] [cursor=pointer]:
+                  - /url: "?q=henne&category=bridal-makeup"
+                  - generic [ref=e491]: — Maquillage de mariée
+                  - generic [ref=e492]: "0"
+              - listitem [ref=e493]:
+                - link "— Coiffure 0" [ref=e494] [cursor=pointer]:
+                  - /url: "?q=henne&category=hair-styling"
+                  - generic [ref=e497]: — Coiffure
+                  - generic [ref=e498]: "0"
+              - listitem [ref=e499]:
+                - link "— Soins de la peau et parfums 0" [ref=e500] [cursor=pointer]:
+                  - /url: "?q=henne&category=skincare-and-perfumes"
+                  - generic [ref=e503]: — Soins de la peau et parfums
+                  - generic [ref=e504]: "0"
+              - listitem [ref=e505]:
+                - link "— Spa réservé aux femmes 0" [ref=e506] [cursor=pointer]:
+                  - /url: "?q=henne&category=women-only-spa"
+                  - generic [ref=e509]: — Spa réservé aux femmes
+                  - generic [ref=e510]: "0"
+              - listitem [ref=e511]:
+                - link "— Mode pudique 0" [ref=e512] [cursor=pointer]:
+                  - /url: "?q=henne&category=modest-fashion"
+                  - generic [ref=e515]: — Mode pudique
+                  - generic [ref=e516]: "0"
+              - listitem [ref=e517]:
+                - link "— Abayas et djilbabs 0" [ref=e518] [cursor=pointer]:
+                  - /url: "?q=henne&category=abayas-and-jilbabs"
+                  - generic [ref=e521]: — Abayas et djilbabs
+                  - generic [ref=e522]: "0"
+              - listitem [ref=e523]:
+                - link "— Thobes 0" [ref=e524] [cursor=pointer]:
+                  - /url: "?q=henne&category=thobes"
+                  - generic [ref=e527]: — Thobes
+                  - generic [ref=e528]: "0"
+              - listitem [ref=e529]:
+                - link "— Tenues d'Aïd pour enfants 0" [ref=e530] [cursor=pointer]:
+                  - /url: "?q=henne&category=kids-eid-outfits"
+                  - generic [ref=e533]: — Tenues d'Aïd pour enfants
+                  - generic [ref=e534]: "0"
+              - listitem [ref=e535]:
+                - link "— Tenues de mariée 0" [ref=e536] [cursor=pointer]:
+                  - /url: "?q=henne&category=bridal-wear"
+                  - generic [ref=e539]: — Tenues de mariée
+                  - generic [ref=e540]: "0"
+              - listitem [ref=e541]:
+                - link "— Accessoires et hijabs 0" [ref=e542] [cursor=pointer]:
+                  - /url: "?q=henne&category=accessories-and-hijabs"
+                  - generic [ref=e545]: — Accessoires et hijabs
+                  - generic [ref=e546]: "0"
+              - listitem [ref=e547]:
+                - link "— Mode pudique pour enfants 0" [ref=e548] [cursor=pointer]:
+                  - /url: "?q=henne&category=kids-modest-wear"
+                  - generic [ref=e551]: — Mode pudique pour enfants
+                  - generic [ref=e552]: "0"
+              - listitem [ref=e553]:
+                - link "— Calligraphie islamique 0" [ref=e554] [cursor=pointer]:
+                  - /url: "?q=henne&category=islamic-calligraphy"
+                  - generic [ref=e557]: — Calligraphie islamique
+                  - generic [ref=e558]: "0"
+              - listitem [ref=e559]:
+                - link "— Cadeaux personnalisés 0" [ref=e560] [cursor=pointer]:
+                  - /url: "?q=henne&category=personalised-gifts"
+                  - generic [ref=e563]: — Cadeaux personnalisés
+                  - generic [ref=e564]: "0"
+              - listitem [ref=e565]:
+                - link "— Coffrets cadeaux 0" [ref=e566] [cursor=pointer]:
+                  - /url: "?q=henne&category=gift-boxes"
+                  - generic [ref=e569]: — Coffrets cadeaux
+                  - generic [ref=e570]: "0"
+              - listitem [ref=e571]:
+                - link "— Essentiels de la prière 0" [ref=e572] [cursor=pointer]:
+                  - /url: "?q=henne&category=prayer-essentials"
+                  - generic [ref=e575]: — Essentiels de la prière
+                  - generic [ref=e576]: "0"
+              - listitem [ref=e577]:
+                - link "— Cadeaux d'invités (mariage) 0" [ref=e578] [cursor=pointer]:
+                  - /url: "?q=henne&category=wedding-favors"
+                  - generic [ref=e581]: — Cadeaux d'invités (mariage)
+                  - generic [ref=e582]: "0"
+              - listitem [ref=e583]:
+                - link "— Emballage événementiel 0" [ref=e584] [cursor=pointer]:
+                  - /url: "?q=henne&category=event-packaging"
+                  - generic [ref=e587]: — Emballage événementiel
+                  - generic [ref=e588]: "0"
+              - listitem [ref=e589]:
+                - link "— Décoration du Ramadan 0" [ref=e590] [cursor=pointer]:
+                  - /url: "?q=henne&category=home-ramadan-decor"
+                  - generic [ref=e593]: — Décoration du Ramadan
+                  - generic [ref=e594]: "0"
+              - listitem [ref=e595]:
+                - link "— Décoration de l'Aïd 0" [ref=e596] [cursor=pointer]:
+                  - /url: "?q=henne&category=home-eid-decor"
+                  - generic [ref=e599]: — Décoration de l'Aïd
+                  - generic [ref=e600]: "0"
+              - listitem [ref=e601]:
+                - link "— Décoration de mariage 0" [ref=e602] [cursor=pointer]:
+                  - /url: "?q=henne&category=wedding-decor"
+                  - generic [ref=e605]: — Décoration de mariage
+                  - generic [ref=e606]: "0"
+              - listitem [ref=e607]:
+                - link "— Aménagement du Majlis 0" [ref=e608] [cursor=pointer]:
+                  - /url: "?q=henne&category=majlis-setup"
+                  - generic [ref=e611]: — Aménagement du Majlis
+                  - generic [ref=e612]: "0"
+              - listitem [ref=e613]:
+                - link "— Officiants et récitateurs 0" [ref=e614] [cursor=pointer]:
+                  - /url: "?q=henne&category=officiants-and-reciters"
+                  - generic [ref=e617]: — Officiants et récitateurs
+                  - generic [ref=e618]: "0"
+              - listitem [ref=e619]:
+                - link "— Photographie et vidéographie 0" [ref=e620] [cursor=pointer]:
+                  - /url: "?q=henne&category=photography-and-videography"
+                  - generic [ref=e623]: — Photographie et vidéographie
+                  - generic [ref=e624]: "0"
+              - listitem [ref=e625]:
+                - link "— Organisation d'événements 0" [ref=e626] [cursor=pointer]:
+                  - /url: "?q=henne&category=event-planning"
+                  - generic [ref=e629]: — Organisation d'événements
+                  - generic [ref=e630]: "0"
+              - listitem [ref=e631]:
+                - link "— DJ / interprètes de nasheed 0" [ref=e632] [cursor=pointer]:
+                  - /url: "?q=henne&category=djs-nasheed-performers"
+                  - generic [ref=e635]: — DJ / interprètes de nasheed
+                  - generic [ref=e636]: "0"
+              - listitem [ref=e637]:
+                - link "— Animation pour enfants 0" [ref=e638] [cursor=pointer]:
+                  - /url: "?q=henne&category=kids-entertainment"
+                  - generic [ref=e641]: — Animation pour enfants
+                  - generic [ref=e642]: "0"
+              - listitem [ref=e643]:
+                - link "— Création de faire-part 0" [ref=e644] [cursor=pointer]:
+                  - /url: "?q=henne&category=invitation-design"
+                  - generic [ref=e647]: — Création de faire-part
+                  - generic [ref=e648]: "0"
+              - listitem [ref=e649]:
+                - link "— Coordinateurs d'événements 0" [ref=e650] [cursor=pointer]:
+                  - /url: "?q=henne&category=event-coordinators"
+                  - generic [ref=e653]: — Coordinateurs d'événements
+                  - generic [ref=e654]: "0"
+              - listitem [ref=e655]:
+                - link "— Services d'imam et d'officiant 0" [ref=e656] [cursor=pointer]:
+                  - /url: "?q=henne&category=imam-officiant-services"
+                  - generic [ref=e659]: — Services d'imam et d'officiant
+                  - generic [ref=e660]: "0"
+              - listitem [ref=e661]:
+                - link "— Aménagement d'espaces de prière 0" [ref=e662] [cursor=pointer]:
+                  - /url: "?q=henne&category=prayer-space-setup"
+                  - generic [ref=e665]: — Aménagement d'espaces de prière
+                  - generic [ref=e666]: "0"
+              - listitem [ref=e667]:
+                - link "— Signalétique et calligraphie événementielles 0" [ref=e668] [cursor=pointer]:
+                  - /url: "?q=henne&category=event-signage"
+                  - generic [ref=e671]: — Signalétique et calligraphie événementielles
+                  - generic [ref=e672]: "0"
+              - listitem [ref=e673]:
+                - link "— Professeurs de Coran 0" [ref=e674] [cursor=pointer]:
+                  - /url: "?q=henne&category=quran-tutors"
+                  - generic [ref=e677]: — Professeurs de Coran
+                  - generic [ref=e678]: "0"
+              - listitem [ref=e679]:
+                - link "— Professeurs d'arabe 0" [ref=e680] [cursor=pointer]:
+                  - /url: "?q=henne&category=arabic-tutors"
+                  - generic [ref=e683]: — Professeurs d'arabe
+                  - generic [ref=e684]: "0"
+              - listitem [ref=e685]:
+                - link "— Coaching islamique 0" [ref=e686] [cursor=pointer]:
+                  - /url: "?q=henne&category=islamic-coaching"
+                  - generic [ref=e689]: — Coaching islamique
+                  - generic [ref=e690]: "0"
+              - listitem [ref=e691]:
+                - link "— Conseil prénuptial 0" [ref=e692] [cursor=pointer]:
+                  - /url: "?q=henne&category=nikah-counselling"
+                  - generic [ref=e695]: — Conseil prénuptial
+                  - generic [ref=e696]: "0"
+              - listitem [ref=e697]:
+                - link "— Transport pour événements 0" [ref=e698] [cursor=pointer]:
+                  - /url: "?q=henne&category=event-transport"
+                  - generic [ref=e701]: — Transport pour événements
+                  - generic [ref=e702]: "0"
+              - listitem [ref=e703]:
+                - link "— Hébergement des invités 0" [ref=e704] [cursor=pointer]:
+                  - /url: "?q=henne&category=accommodation-for-guests"
+                  - generic [ref=e707]: — Hébergement des invités
+                  - generic [ref=e708]: "0"
+              - listitem [ref=e709]:
+                - link "— Essentiels pour la Omra 0" [ref=e710] [cursor=pointer]:
+                  - /url: "?q=henne&category=umrah-essentials"
+                  - generic [ref=e713]: — Essentiels pour la Omra
+                  - generic [ref=e714]: "0"
+              - listitem [ref=e715]:
+                - link "— Essentiels pour le Hajj 0" [ref=e716] [cursor=pointer]:
+                  - /url: "?q=henne&category=hajj-essentials"
+                  - generic [ref=e719]: — Essentiels pour le Hajj
+                  - generic [ref=e720]: "0"
+              - listitem [ref=e721]:
+                - link "— Livres islamiques pour enfants 0" [ref=e722] [cursor=pointer]:
+                  - /url: "?q=henne&category=kids-islamic-books"
+                  - generic [ref=e725]: — Livres islamiques pour enfants
+                  - generic [ref=e726]: "0"
+              - listitem [ref=e727]:
+                - link "— Histoires du Coran 0" [ref=e728] [cursor=pointer]:
+                  - /url: "?q=henne&category=quran-stories"
+                  - generic [ref=e731]: — Histoires du Coran
+                  - generic [ref=e732]: "0"
+              - listitem [ref=e733]:
+                - link "— Histoires des Prophètes 0" [ref=e734] [cursor=pointer]:
+                  - /url: "?q=henne&category=prophet-stories"
+                  - generic [ref=e737]: — Histoires des Prophètes
+                  - generic [ref=e738]: "0"
+              - listitem [ref=e739]:
+                - link "— Cahiers d'activités Ramadan et Aïd 0" [ref=e740] [cursor=pointer]:
+                  - /url: "?q=henne&category=ramadan-activity-books"
+                  - generic [ref=e743]: — Cahiers d'activités Ramadan et Aïd
+                  - generic [ref=e744]: "0"
+              - listitem [ref=e745]:
+                - link "— Qaïda et alphabet arabe 0" [ref=e746] [cursor=pointer]:
+                  - /url: "?q=henne&category=qaida-arabic-alphabet"
+                  - generic [ref=e749]: — Qaïda et alphabet arabe
+                  - generic [ref=e750]: "0"
+              - listitem [ref=e751]:
+                - link "— Apprentissage des doua et de la salat 0" [ref=e752] [cursor=pointer]:
+                  - /url: "?q=henne&category=dua-salah-learning"
+                  - generic [ref=e755]: — Apprentissage des doua et de la salat
+                  - generic [ref=e756]: "0"
+              - listitem [ref=e757]:
+                - link "— Tapis de prière 0" [ref=e758] [cursor=pointer]:
+                  - /url: "?q=henne&category=prayer-rugs"
+                  - generic [ref=e761]: — Tapis de prière
+                  - generic [ref=e762]: "0"
+              - listitem [ref=e763]:
+                - link "— Vêtements de prière 0" [ref=e764] [cursor=pointer]:
+                  - /url: "?q=henne&category=prayer-clothes"
+                  - generic [ref=e767]: — Vêtements de prière
+                  - generic [ref=e768]: "0"
+              - listitem [ref=e769]:
+                - link "— Tasbih et grains de dhikr 0" [ref=e770] [cursor=pointer]:
+                  - /url: "?q=henne&category=tasbih-dhikr"
+                  - generic [ref=e773]: — Tasbih et grains de dhikr
+                  - generic [ref=e774]: "0"
+              - listitem [ref=e775]:
+                - link "— Porte-Coran / Rehal 0" [ref=e776] [cursor=pointer]:
+                  - /url: "?q=henne&category=quran-holders-rehal"
+                  - generic [ref=e779]: — Porte-Coran / Rehal
+                  - generic [ref=e780]: "0"
+              - listitem [ref=e781]:
+                - link "— Coffrets cadeaux islamiques 0" [ref=e782] [cursor=pointer]:
+                  - /url: "?q=henne&category=islamic-gift-sets"
+                  - generic [ref=e785]: — Coffrets cadeaux islamiques
+                  - generic [ref=e786]: "0"
+          - generic [ref=e787]:
+            - button "Ville" [ref=e788] [cursor=pointer]:
+              - heading "Ville" [level=2] [ref=e789]
+              - img [ref=e790]
+            - list
+          - link "Effacer tous les filtres" [ref=e792] [cursor=pointer]:
+            - /url: "?q=henne"
+      - generic [ref=e793]:
+        - generic [ref=e794]:
+          - img [ref=e796]
+          - heading "No results for \"henne\"" [level=2] [ref=e799]
+          - paragraph [ref=e800]: Try a different word, clear your filters, or explore one of the suggestions below.
+        - generic [ref=e801]:
+          - heading "Événements populaires" [level=3] [ref=e802]
+          - generic [ref=e803]:
+            - link "Naissance et famille 3 specific events" [ref=e804] [cursor=pointer]:
+              - /url: /events/birth-and-family/
+              - generic [ref=e805]:
+                - img [ref=e806]
+                - generic [ref=e808]:
+                  - heading "Naissance et famille" [level=3] [ref=e809]
+                  - paragraph [ref=e810]: 3 specific events
+            - link "Fiançailles 2 specific events" [ref=e811] [cursor=pointer]:
+              - /url: /events/engagement/
+              - generic [ref=e812]:
+                - img [ref=e813]
+                - generic [ref=e815]:
+                  - heading "Fiançailles" [level=3] [ref=e816]
+                  - paragraph [ref=e817]: 2 specific events
+            - link "Mariage 4 specific events" [ref=e818] [cursor=pointer]:
+              - /url: /events/wedding/
+              - generic [ref=e819]:
+                - img [ref=e820]
+                - generic [ref=e822]:
+                  - heading "Mariage" [level=3] [ref=e823]
+                  - paragraph [ref=e824]: 4 specific events
+            - link "Ramadan 5 specific events" [ref=e825] [cursor=pointer]:
+              - /url: /events/ramadan/
+              - generic [ref=e826]:
+                - img [ref=e827]
+                - generic [ref=e829]:
+                  - heading "Ramadan" [level=3] [ref=e830]
+                  - paragraph [ref=e831]: 5 specific events
+        - generic [ref=e832]:
+          - heading "Or by category" [level=3] [ref=e833]
+          - list [ref=e834]:
+            - listitem [ref=e835]:
+              - link "Alimentation et traiteur" [ref=e836] [cursor=pointer]:
+                - /url: /categories/food-and-catering/
+            - listitem [ref=e837]:
+              - link "Beauté et parure" [ref=e838] [cursor=pointer]:
+                - /url: /categories/beauty-and-adornment/
+            - listitem [ref=e839]:
+              - link "Vêtements et tenues" [ref=e840] [cursor=pointer]:
+                - /url: /categories/clothing-and-attire/
+            - listitem [ref=e841]:
+              - link "Cadeaux et souvenirs" [ref=e842] [cursor=pointer]:
+                - /url: /categories/gifts-and-keepsakes/
+            - listitem [ref=e843]:
+              - link "Maison et décoration" [ref=e844] [cursor=pointer]:
+                - /url: /categories/home-and-decor/
+            - listitem [ref=e845]:
+              - link "Événements et animation" [ref=e846] [cursor=pointer]:
+                - /url: /categories/events-and-entertainment/
+  - contentinfo [ref=e847]:
+    - generic [ref=e848]:
+      - generic [ref=e849]:
+        - generic [ref=e850]:
+          - generic [ref=e851]:
+            - img [ref=e853]
+            - generic [ref=e855]: Souk
+          - paragraph [ref=e856]: La place de marché de la communauté maghrébine et musulmane en Belgique, en France et en Italie. Partez du moment — Aqiqa, Nikah, Ramadan, Aïd — et trouvez des prestataires vérifiés près de chez vous.
+          - generic [ref=e857]:
+            - generic [ref=e858]: Langue
+            - button "fr" [ref=e861] [cursor=pointer]:
+              - img [ref=e862]
+              - generic [ref=e865]: fr
+              - img [ref=e866]
+        - navigation "Parcourir" [ref=e868]:
+          - heading "Parcourir" [level=3] [ref=e869]
+          - list [ref=e870]:
+            - listitem [ref=e871]:
+              - link "Événements" [ref=e872] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e873]:
+              - link "Catégories" [ref=e874] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e875]:
+              - link "Villes en Belgique" [ref=e876] [cursor=pointer]:
+                - /url: /belgique/
+            - listitem [ref=e877]:
+              - link "Univers maghrébins" [ref=e878] [cursor=pointer]:
+                - /url: /univers/marocain/
+        - navigation "Pour les prestataires" [ref=e879]:
+          - heading "Pour les prestataires" [level=3] [ref=e880]
+          - list [ref=e881]:
+            - listitem [ref=e882]:
+              - link "Devenir prestataire" [ref=e883] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+            - listitem [ref=e884]:
+              - link "Créer un compte" [ref=e885] [cursor=pointer]:
+                - /url: /accounts/signup/
+        - navigation "Aide & confiance" [ref=e886]:
+          - heading "Aide & confiance" [level=3] [ref=e887]
+          - list [ref=e888]:
+            - listitem [ref=e889]:
+              - link "À propos de Souk" [ref=e890] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e891]:
+              - link "Nous contacter" [ref=e892] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e893]:
+              - link "Conditions d'utilisation" [ref=e894] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e895]:
+              - link "Politique de confidentialité" [ref=e896] [cursor=pointer]:
+                - /url: "#"
+      - generic [ref=e897]:
+        - paragraph [ref=e898]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e899]: Construit avec soin pour la famille, la foi et la communauté.

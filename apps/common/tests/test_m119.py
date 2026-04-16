@@ -206,12 +206,21 @@ def test_base_template_no_longer_links_fraunces_from_google():
 
 
 def test_base_template_preloads_local_fonts():
+    """M13 — explicit font preloads were removed from base.html because the
+    browser couldn't bind the preloads to the @font-face rules in time and
+    the console filled with "preloaded but not used" warnings on every
+    visit. Fonts still ship via @font-face in the compiled tailwind.css.
+    Tests for on-disk presence + CSS reference live in
+    test_font_files_shipped + test_compiled_css_references_self_hosted_fonts.
+    Asserting the explicit absence of <link rel=preload> for fonts here
+    locks the M13 cleanup so a future change can't silently re-add them."""
     from django.template.loader import get_template
 
     rendered = get_template("base.html").template.source
-    assert "fonts/fraunces-2.woff2" in rendered
-    assert "fonts/inter-6.woff2" in rendered
-    assert 'rel="preload"' in rendered
+    # Font-specific preload links must not be present in base.html.
+    import re
+    font_preload_pattern = re.compile(r'rel="preload"[^>]*fonts/\S+\.woff2')
+    assert font_preload_pattern.search(rendered) is None
 
 
 # ---------------------------------------------------------------------------

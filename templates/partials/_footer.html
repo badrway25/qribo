@@ -1,8 +1,8 @@
 {% load i18n %}
-<footer class="mt-24 bg-primary-900 text-sand-50">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-20">
-    <div class="grid gap-10 lg:grid-cols-4">
-      <div class="lg:col-span-2 max-w-md">
+<footer class="mt-20 bg-primary-900 text-sand-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5 max-w-md">
         <div class="flex items-center gap-2.5">
           <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-accent-400 text-primary-900">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.39 5.84L20 9l-4.5 3.74L17 19l-5-3-5 3 1.5-6.26L4 9l5.61-1.16L12 2z"/></svg>
@@ -10,40 +10,43 @@
           <span class="font-display text-lg font-semibold">Souk</span>
         </div>
         <p class="mt-4 text-sm leading-relaxed text-sand-100/85">
-          {% trans "An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby." %}
+          {% trans "A marketplace for the Maghrebi and Muslim community in Belgium, France and Italy. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find vetted providers nearby." %}
         </p>
+
+        {% comment %}M13 — language switcher promoted from the bottom strip so visitors see it on first scan.{% endcomment %}
+        <div class="mt-6 inline-flex items-center gap-2 rounded-full bg-primary-800/60 px-2 py-1.5">
+          <span class="text-[0.7rem] uppercase tracking-widest text-sand-100/60 ps-2">{% trans "Language" %}</span>
+          <div class="text-sand-50">{% include "partials/_language_switcher.html" %}</div>
+        </div>
       </div>
 
-      <nav aria-label="{% trans 'Browse' %}">
+      <nav aria-label="{% trans 'Browse' %}" class="lg:col-span-2">
         <h3 class="text-xs font-semibold uppercase tracking-widest text-accent-400">{% trans "Browse" %}</h3>
         <ul class="mt-4 space-y-2 text-sm">
           <li><a href="{% url 'taxonomy:event_list' %}" class="hover:text-accent-400 transition-colors">{% trans "Events" %}</a></li>
           <li><a href="{% url 'taxonomy:category_list' %}" class="hover:text-accent-400 transition-colors">{% trans "Categories" %}</a></li>
+          <li><a href="{% url 'markets:country_home' country='belgique' %}" class="hover:text-accent-400 transition-colors">{% trans "Cities in Belgium" %}</a></li>
+          <li><a href="/univers/marocain/" class="hover:text-accent-400 transition-colors">{% trans "Maghrebi universes" %}</a></li>
         </ul>
       </nav>
 
-      <nav aria-label="{% trans 'For providers' %}">
+      <nav aria-label="{% trans 'For providers' %}" class="lg:col-span-2">
         <h3 class="text-xs font-semibold uppercase tracking-widest text-accent-400">{% trans "For providers" %}</h3>
         <ul class="mt-4 space-y-2 text-sm">
           {% if user.is_authenticated and user.provider_profile %}
             <li><a href="{% url 'providers:dashboard' %}" class="hover:text-accent-400 transition-colors">{% trans "Provider dashboard" %}</a></li>
+            <li><a href="{% url 'listings:dashboard_list' %}" class="hover:text-accent-400 transition-colors">{% trans "My listings" %}</a></li>
           {% else %}
             <li><a href="{% url 'providers:onboarding' %}" class="hover:text-accent-400 transition-colors">{% trans "Become a provider" %}</a></li>
+            <li><a href="{% url 'account_signup' %}" class="hover:text-accent-400 transition-colors">{% trans "Create account" %}</a></li>
           {% endif %}
         </ul>
       </nav>
+
     </div>
 
     <div class="mt-12 pt-6 border-t border-primary-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-sand-100/70">
-      <div class="flex items-center gap-4">
-        <p>&copy; {% now "Y" %} Souk. {% trans "All rights reserved." %}</p>
-        {% comment %}
-          M11.6 — language switcher lives in the footer for anonymous
-          visitors. Authenticated users also get it inside the account
-          menu in the navbar.
-        {% endcomment %}
-        <div class="text-sand-100">{% include "partials/_language_switcher.html" %}</div>
-      </div>
+      <p>&copy; {% now "Y" %} Souk. {% trans "All rights reserved." %}</p>
       <p class="italic">{% trans "Built with care for family, faith, and community." %}</p>
     </div>
   </div>

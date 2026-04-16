@@ -1,0 +1,425 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - link "M MarketWeb" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: M
+        - text: MarketWeb
+      - generic [ref=e7]:
+        - link "Home" [ref=e8] [cursor=pointer]:
+          - /url: /
+        - link "Template" [ref=e9] [cursor=pointer]:
+          - /url: /templates/
+        - link "Categorie" [ref=e10] [cursor=pointer]:
+          - /url: /templates/categories/
+      - generic [ref=e11]:
+        - link " Accedi" [ref=e12] [cursor=pointer]:
+          - /url: /account/login/
+          - generic [ref=e13]: 
+          - text: Accedi
+        - link " Inizia Gratis" [ref=e14] [cursor=pointer]:
+          - /url: /account/signup/
+          - generic [ref=e15]: 
+          - text: Inizia Gratis
+      - text: 
+    - text:   
+  - main [ref=e16]:
+    - generic [ref=e20]:
+      - text: Marketplace Template Web
+      - heading "Il tuo sito web professionale, pronto in pochi minuti." [level=1] [ref=e21]
+      - paragraph [ref=e22]: Scegli tra template premium progettati per ogni settore, personalizzali con il nostro editor visuale e lancia la tua presenza online senza scrivere codice.
+      - generic [ref=e23]:
+        - link "Esplora i Template " [ref=e24] [cursor=pointer]:
+          - /url: /templates/
+          - text: Esplora i Template
+          - generic [ref=e25]: 
+        - link " Come Funziona" [ref=e26] [cursor=pointer]:
+          - /url: "#"
+          - generic [ref=e27]: 
+          - text: Come Funziona
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e37]: 150+
+        - generic [ref=e38]: Template Premium
+      - generic [ref=e39]:
+        - generic [ref=e40]: "8"
+        - generic [ref=e41]: Categorie Professionali
+      - generic [ref=e42]:
+        - generic [ref=e43]: 2.500+
+        - generic [ref=e44]: Clienti Soddisfatti
+      - generic [ref=e45]:
+        - generic [ref=e46]: 99%
+        - generic [ref=e47]: Valutazione Positiva
+    - generic [ref=e49]:
+      - generic [ref=e50]:
+        - generic [ref=e51]: Categorie
+        - heading "Un template per ogni settore" [level=2] [ref=e52]
+        - paragraph [ref=e53]: Dai professionisti alle attività commerciali, ogni categoria offre design curati nei minimi dettagli.
+      - generic [ref=e54]:
+        - link " Agency 2 template" [ref=e55] [cursor=pointer]:
+          - /url: /templates/agency/
+          - generic [ref=e57]: 
+          - generic [ref=e58]: Agency
+          - generic [ref=e59]: 2 template
+        - link " Business 2 template" [ref=e60] [cursor=pointer]:
+          - /url: /templates/business/
+          - generic [ref=e62]: 
+          - generic [ref=e63]: Business
+          - generic [ref=e64]: 2 template
+        - link " Ristorante 3 template" [ref=e65] [cursor=pointer]:
+          - /url: /templates/restaurant/
+          - generic [ref=e67]: 
+          - generic [ref=e68]: Ristorante
+          - generic [ref=e69]: 3 template
+        - link " Medico 5 template" [ref=e70] [cursor=pointer]:
+          - /url: /templates/medical/
+          - generic [ref=e72]: 
+          - generic [ref=e73]: Medico
+          - generic [ref=e74]: 5 template
+        - link " Avvocato 2 template" [ref=e75] [cursor=pointer]:
+          - /url: /templates/lawyer/
+          - generic [ref=e77]: 
+          - generic [ref=e78]: Avvocato
+          - generic [ref=e79]: 2 template
+        - link " Immobiliare 2 template" [ref=e80] [cursor=pointer]:
+          - /url: /templates/real-estate/
+          - generic [ref=e82]: 
+          - generic [ref=e83]: Immobiliare
+          - generic [ref=e84]: 2 template
+        - link " Portfolio 2 template" [ref=e85] [cursor=pointer]:
+          - /url: /templates/portfolio/
+          - generic [ref=e87]: 
+          - generic [ref=e88]: Portfolio
+          - generic [ref=e89]: 2 template
+        - link " eCommerce 2 template" [ref=e90] [cursor=pointer]:
+          - /url: /templates/ecommerce/
+          - generic [ref=e92]: 
+          - generic [ref=e93]: eCommerce
+          - generic [ref=e94]: 2 template
+    - generic [ref=e96]:
+      - generic [ref=e97]:
+        - generic [ref=e98]: In Evidenza
+        - heading "Collezione curata" [level=2] [ref=e99]
+        - paragraph [ref=e100]: Ogni template pubblicato è un sito completo e navigabile. Rilasciamo solo ciò che supera il nostro standard.
+      - generic [ref=e101]:
+        - article [ref=e102]:
+          - generic [ref=e103]:
+            - img "Anteprima del template Chiara — Portfolio Creativo" [ref=e104]
+            - generic [ref=e105]: Portfolio
+            - generic [ref=e106]:
+              - link "" [ref=e107] [cursor=pointer]:
+                - /url: /templates/portfolio/chiara-portfolio-creativo/preview/
+                - generic [ref=e108]: 
+              - link "" [ref=e109] [cursor=pointer]:
+                - /url: /projects/start/?template=chiara-portfolio-creativo
+                - generic [ref=e110]: 
+          - generic [ref=e111]:
+            - generic [ref=e112]: Chiara Studio
+            - heading "Chiara — Portfolio Creativo" [level=3] [ref=e113]:
+              - link "Chiara — Portfolio Creativo" [ref=e114] [cursor=pointer]:
+                - /url: /templates/portfolio/chiara-portfolio-creativo/
+            - paragraph [ref=e115]: Design minimale e raffinato per freelancer e creativi. Galleria filtrata, bio animata e integrazione social.
+            - generic [ref=e116]:
+              - generic [ref=e118]: Gratis
+              - generic [ref=e119]:
+                - link "Scopri" [ref=e120] [cursor=pointer]:
+                  - /url: /templates/portfolio/chiara-portfolio-creativo/
+                - link " Personalizza" [ref=e121] [cursor=pointer]:
+                  - /url: /projects/start/?template=chiara-portfolio-creativo
+                  - generic [ref=e122]: 
+                  - text: Personalizza
+        - article [ref=e123]:
+          - generic [ref=e124]:
+            - img "Anteprima del template Lex — Studio Legale" [ref=e125]
+            - generic [ref=e126]: Avvocato
+            - generic [ref=e127]:
+              - link "" [ref=e128] [cursor=pointer]:
+                - /url: /templates/lawyer/lex-studio-legale/preview/
+                - generic [ref=e129]: 
+              - link "" [ref=e130] [cursor=pointer]:
+                - /url: /projects/start/?template=lex-studio-legale
+                - generic [ref=e131]: 
+          - generic [ref=e132]:
+            - generic [ref=e133]: Studio Legale Ferri
+            - heading "Lex — Studio Legale" [level=3] [ref=e134]:
+              - link "Lex — Studio Legale" [ref=e135] [cursor=pointer]:
+                - /url: /templates/lawyer/lex-studio-legale/
+            - paragraph [ref=e136]: Autorevole e rassicurante per studi legali. Aree di pratica, profili avvocati, consulenza online e blog giuridico.
+            - generic [ref=e137]:
+              - generic [ref=e138]: €69
+              - generic [ref=e139]:
+                - link "Scopri" [ref=e140] [cursor=pointer]:
+                  - /url: /templates/lawyer/lex-studio-legale/
+                - link " Personalizza" [ref=e141] [cursor=pointer]:
+                  - /url: /projects/start/?template=lex-studio-legale
+                  - generic [ref=e142]: 
+                  - text: Personalizza
+        - article [ref=e143]:
+          - generic [ref=e144]:
+            - img "Anteprima del template Salute — Studio Medico" [ref=e145]
+            - generic [ref=e146]: Medico
+            - generic [ref=e147]:
+              - link "" [ref=e148] [cursor=pointer]:
+                - /url: /templates/medical/salute-studio-medico/preview/
+                - generic [ref=e149]: 
+              - link "" [ref=e150] [cursor=pointer]:
+                - /url: /projects/start/?template=salute-studio-medico
+                - generic [ref=e151]: 
+          - generic [ref=e152]:
+            - generic [ref=e153]: SaluteVita Clinic
+            - heading "Salute — Studio Medico" [level=3] [ref=e154]:
+              - link "Salute — Studio Medico" [ref=e155] [cursor=pointer]:
+                - /url: /templates/medical/salute-studio-medico/
+            - paragraph [ref=e156]: Rassicurante e professionale per studi medici. Prenotazione online, profili dottori e area paziente dedicata.
+            - generic [ref=e157]:
+              - generic [ref=e158]: €69
+              - generic [ref=e159]:
+                - link "Scopri" [ref=e160] [cursor=pointer]:
+                  - /url: /templates/medical/salute-studio-medico/
+                - link " Personalizza" [ref=e161] [cursor=pointer]:
+                  - /url: /projects/start/?template=salute-studio-medico
+                  - generic [ref=e162]: 
+                  - text: Personalizza
+        - article [ref=e163]:
+          - generic [ref=e164]:
+            - img "Anteprima del template Gusto — Fine Dining" [ref=e165]
+            - generic [ref=e166]: Ristorante
+            - generic [ref=e167]:
+              - link "" [ref=e168] [cursor=pointer]:
+                - /url: /templates/restaurant/gusto-fine-dining/preview/
+                - generic [ref=e169]: 
+              - link "" [ref=e170] [cursor=pointer]:
+                - /url: /projects/start/?template=gusto-fine-dining
+                - generic [ref=e171]: 
+          - generic [ref=e172]:
+            - generic [ref=e173]: Osteria Moderna
+            - heading "Gusto — Fine Dining" [level=3] [ref=e174]:
+              - link "Gusto — Fine Dining" [ref=e175] [cursor=pointer]:
+                - /url: /templates/restaurant/gusto-fine-dining/
+            - paragraph [ref=e176]: Eleganza e calore per ristoranti raffinati. Menu digitale, prenotazione tavoli e galleria fotografica immersiva.
+            - generic [ref=e177]:
+              - generic [ref=e178]: €59
+              - generic [ref=e179]:
+                - link "Scopri" [ref=e180] [cursor=pointer]:
+                  - /url: /templates/restaurant/gusto-fine-dining/
+                - link " Personalizza" [ref=e181] [cursor=pointer]:
+                  - /url: /projects/start/?template=gusto-fine-dining
+                  - generic [ref=e182]: 
+                  - text: Personalizza
+        - article [ref=e183]:
+          - generic [ref=e184]:
+            - img "Anteprima del template Pragma — Corporate Suite" [ref=e185]
+            - generic [ref=e186]: Business
+            - generic [ref=e187]:
+              - link "" [ref=e188] [cursor=pointer]:
+                - /url: /templates/business/pragma-corporate-suite/preview/
+                - generic [ref=e189]: 
+              - link "" [ref=e190] [cursor=pointer]:
+                - /url: /projects/start/?template=pragma-corporate-suite
+                - generic [ref=e191]: 
+          - generic [ref=e192]:
+            - generic [ref=e193]: Pragma Corp
+            - heading "Pragma — Corporate Suite" [level=3] [ref=e194]:
+              - link "Pragma — Corporate Suite" [ref=e195] [cursor=pointer]:
+                - /url: /templates/business/pragma-corporate-suite/
+            - paragraph [ref=e196]: Autorevolezza e solidità per aziende e consulenti. Sezione servizi, team, partnership e modulo contatto avanzato.
+            - generic [ref=e197]:
+              - generic [ref=e198]: €89
+              - generic [ref=e199]:
+                - link "Scopri" [ref=e200] [cursor=pointer]:
+                  - /url: /templates/business/pragma-corporate-suite/
+                - link " Personalizza" [ref=e201] [cursor=pointer]:
+                  - /url: /projects/start/?template=pragma-corporate-suite
+                  - generic [ref=e202]: 
+                  - text: Personalizza
+        - article [ref=e203]:
+          - generic [ref=e204]:
+            - img "Anteprima del template Vertex — Creative Agency" [ref=e205]
+            - generic [ref=e206]: Agency
+            - generic [ref=e207]:
+              - link "" [ref=e208] [cursor=pointer]:
+                - /url: /templates/agency/vertex-creative-agency/preview/
+                - generic [ref=e209]: 
+              - link "" [ref=e210] [cursor=pointer]:
+                - /url: /projects/start/?template=vertex-creative-agency
+                - generic [ref=e211]: 
+          - generic [ref=e212]:
+            - generic [ref=e213]: Vertex Studio
+            - heading "Vertex — Creative Agency" [level=3] [ref=e214]:
+              - link "Vertex — Creative Agency" [ref=e215] [cursor=pointer]:
+                - /url: /templates/agency/vertex-creative-agency/
+            - paragraph [ref=e216]: Template audace e moderno per agenzie creative. Layout dinamico con portfolio interattivo e sezione case study.
+            - generic [ref=e217]:
+              - generic [ref=e218]: €79
+              - generic [ref=e219]:
+                - link "Scopri" [ref=e220] [cursor=pointer]:
+                  - /url: /templates/agency/vertex-creative-agency/
+                - link " Personalizza" [ref=e221] [cursor=pointer]:
+                  - /url: /projects/start/?template=vertex-creative-agency
+                  - generic [ref=e222]: 
+                  - text: Personalizza
+      - link "Vedi Tutti i Template " [ref=e224] [cursor=pointer]:
+        - /url: /templates/
+        - text: Vedi Tutti i Template
+        - generic [ref=e225]: 
+    - generic [ref=e227]:
+      - generic [ref=e228]:
+        - generic [ref=e229]: Come Funziona
+        - heading "Da zero al tuo sito in 3 passi" [level=2] [ref=e230]
+        - paragraph [ref=e231]: Nessuna competenza tecnica richiesta. Il nostro editor visuale rende tutto semplice e veloce.
+      - generic [ref=e232]:
+        - generic [ref=e233]:
+          - generic [ref=e234]: "1"
+          - heading "Scegli il Template" [level=4] [ref=e235]
+          - paragraph [ref=e236]: Naviga tra centinaia di design professionali organizzati per settore. Ogni template è stato progettato da designer esperti.
+        - generic [ref=e237]:
+          - generic [ref=e238]: "2"
+          - heading "Personalizza i Contenuti" [level=4] [ref=e239]
+          - paragraph [ref=e240]: Usa il nostro editor visuale per modificare testi, immagini, colori e layout. Vedi le modifiche in tempo reale, senza codice.
+        - generic [ref=e241]:
+          - generic [ref=e242]: "3"
+          - heading "Pubblica e Cresci" [level=4] [ref=e243]
+          - paragraph [ref=e244]: Scarica il tuo sito oppure attiva l'hosting integrato. Aggiorna i contenuti quando vuoi, il tuo sito è sempre sotto il tuo controllo.
+    - generic [ref=e246]:
+      - generic [ref=e247]:
+        - generic [ref=e248]: Testimonianze
+        - heading "Cosa dicono i nostri clienti" [level=2] [ref=e249]
+      - generic [ref=e250]:
+        - generic [ref=e252]:
+          - paragraph [ref=e253]: Ho lanciato il sito del mio ristorante in un pomeriggio. I clienti pensano che l'abbia fatto un'agenzia da migliaia di euro.
+          - generic [ref=e254]:
+            - generic [ref=e255]: MR
+            - generic [ref=e256]:
+              - generic [ref=e257]: Marco Rossi
+              - generic [ref=e258]: Ristorante La Pergola, Roma
+        - generic [ref=e260]:
+          - paragraph [ref=e261]: Come avvocato avevo bisogno di un sito autorevole ma non avevo budget per un'agenzia. MarketWeb ha risolto il problema perfettamente.
+          - generic [ref=e262]:
+            - generic [ref=e263]: GB
+            - generic [ref=e264]:
+              - generic [ref=e265]: Giulia Bianchi
+              - generic [ref=e266]: Avv. Bianchi & Associati, Milano
+        - generic [ref=e268]:
+          - paragraph [ref=e269]: L'editor visuale è incredibilmente intuitivo. Ho personalizzato il mio portfolio in meno di un'ora e ora ricevo richieste ogni settimana.
+          - generic [ref=e270]:
+            - generic [ref=e271]: LV
+            - generic [ref=e272]:
+              - generic [ref=e273]: Luca Verdi
+              - generic [ref=e274]: Fotografo freelance, Firenze
+    - generic [ref=e276]:
+      - text: Pronto a Iniziare?
+      - heading "Crea il tuo sito professionale oggi" [level=2] [ref=e277]
+      - paragraph [ref=e278]: Unisciti a migliaia di professionisti che hanno scelto MarketWeb per lanciare la propria presenza online.
+      - generic [ref=e279]:
+        - link "Inizia Gratis " [ref=e280] [cursor=pointer]:
+          - /url: "#"
+          - text: Inizia Gratis
+          - generic [ref=e281]: 
+        - link "Vedi i Prezzi" [ref=e282] [cursor=pointer]:
+          - /url: "#"
+  - contentinfo [ref=e283]:
+    - generic [ref=e284]:
+      - generic [ref=e285]:
+        - generic [ref=e286]:
+          - link "M MarketWeb" [ref=e287] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e288]: M
+            - text: MarketWeb
+          - paragraph [ref=e289]: Il marketplace italiano di template web professionali. Scegli, personalizza e lancia il tuo sito in pochi minuti.
+          - generic [ref=e290]:
+            - link "Instagram" [ref=e291] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e292]: 
+            - link "LinkedIn" [ref=e293] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e294]: 
+            - link "Twitter" [ref=e295] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e296]: 
+            - link "YouTube" [ref=e297] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e298]: 
+        - generic [ref=e299]:
+          - heading "Marketplace" [level=6] [ref=e300]
+          - list [ref=e301]:
+            - listitem [ref=e302]:
+              - link "Tutti i Template" [ref=e303] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e304]:
+              - link "Categorie" [ref=e305] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e306]:
+              - link "Template Gratuiti" [ref=e307] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e308]:
+              - link "Novità" [ref=e309] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e310]:
+              - link "Più Venduti" [ref=e311] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=e312]:
+          - heading "Categorie" [level=6] [ref=e313]
+          - list [ref=e314]:
+            - listitem [ref=e315]:
+              - link "Agency" [ref=e316] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e317]:
+              - link "Business" [ref=e318] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e319]:
+              - link "Ristorante" [ref=e320] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e321]:
+              - link "Medico" [ref=e322] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e323]:
+              - link "Avvocato" [ref=e324] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e325]:
+              - link "Immobiliare" [ref=e326] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e327]:
+              - link "Portfolio" [ref=e328] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e329]:
+              - link "eCommerce" [ref=e330] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=e331]:
+          - heading "Supporto" [level=6] [ref=e332]
+          - list [ref=e333]:
+            - listitem [ref=e334]:
+              - link "Centro Assistenza" [ref=e335] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e336]:
+              - link "Guida Rapida" [ref=e337] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e338]:
+              - link "Contattaci" [ref=e339] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e340]:
+              - link "Stato Servizio" [ref=e341] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=e342]:
+          - heading "Azienda" [level=6] [ref=e343]
+          - list [ref=e344]:
+            - listitem [ref=e345]:
+              - link "Chi Siamo" [ref=e346] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e347]:
+              - link "Blog" [ref=e348] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e349]:
+              - link "Privacy Policy" [ref=e350] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e351]:
+              - link "Termini di Servizio" [ref=e352] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e353]:
+              - link "Cookie Policy" [ref=e354] [cursor=pointer]:
+                - /url: "#"
+      - generic [ref=e355]:
+        - paragraph [ref=e356]: © 2026 MarketWeb. Tutti i diritti riservati.
+        - paragraph [ref=e357]:
+          - text: Fatto con
+          - generic [ref=e358]: 
+          - text: in Italia

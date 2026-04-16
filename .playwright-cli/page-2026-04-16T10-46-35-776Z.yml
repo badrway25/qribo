@@ -1,0 +1,370 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+          - img [ref=e7]
+        - button "Bruxelles" [ref=e11] [cursor=pointer]:
+          - generic [ref=e12]:
+            - img [ref=e13]
+            - generic [ref=e16]: Bruxelles
+          - img [ref=e17]
+        - button "Toggle menu" [ref=e19] [cursor=pointer]:
+          - generic [ref=e20]: Toggle menu
+          - img [ref=e21]
+      - search [ref=e22]:
+        - generic [ref=e23]:
+          - generic [ref=e24]: Rechercher
+          - searchbox "Rechercher Rechercher" [ref=e25]
+          - img [ref=e26]
+          - button "Rechercher" [ref=e29] [cursor=pointer]
+  - generic [ref=e31]:
+    - paragraph [ref=e32]:
+      - img [ref=e33]
+      - generic [ref=e36]:
+        - text: Showing results around
+        - strong [ref=e37]: Bruxelles
+    - button "Change city" [ref=e40] [cursor=pointer]
+  - main [ref=e41]:
+    - generic [ref=e42]:
+      - img [ref=e44]
+      - generic [ref=e48]:
+        - generic [ref=e49]: Local marketplace · Maghrebi & Muslim
+        - heading "Find your providers, near you." [level=1] [ref=e51]
+        - paragraph [ref=e52]: Catering, henna, modest fashion, sweets, gifts — vetted Moroccan, Algerian, Tunisian and Oriental providers across Belgium, France and Italy.
+        - search [ref=e53]:
+          - generic [ref=e54]:
+            - generic [ref=e55]:
+              - generic [ref=e56]: What are you looking for?
+              - searchbox "What are you looking for?" [ref=e57]
+              - img [ref=e58]
+            - generic [ref=e61]:
+              - generic [ref=e62]: City
+              - img
+              - combobox "City" [ref=e63]:
+                - option "Bruxelles" [selected]
+                - option "Bruxelles"
+                - option "Anvers"
+                - option "Gand"
+                - option "Liège"
+                - option "Charleroi"
+                - option "Bruges"
+              - img
+            - button "Rechercher" [ref=e64] [cursor=pointer]
+        - paragraph [ref=e65]:
+          - generic [ref=e66]: "Popular:"
+          - link "All events" [ref=e67] [cursor=pointer]:
+            - /url: /events/
+          - generic [ref=e68]: ·
+          - link "All categories" [ref=e69] [cursor=pointer]:
+            - /url: /categories/
+          - generic [ref=e70]: ·
+          - link "Belgian cities" [ref=e71] [cursor=pointer]:
+            - /url: /belgique/
+    - generic [ref=e72]:
+      - generic [ref=e74]:
+        - generic [ref=e75]: Event-first discovery
+        - heading "Every moment, handled with care." [level=2] [ref=e76]
+      - generic [ref=e77]:
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - heading "By event" [level=3] [ref=e80]
+            - link "See all" [ref=e81] [cursor=pointer]:
+              - /url: /events/
+              - text: See all
+              - img [ref=e82]
+          - generic [ref=e84]:
+            - link "Naissance et famille 3 specific events" [ref=e85] [cursor=pointer]:
+              - /url: /events/birth-and-family/
+              - generic [ref=e86]:
+                - img [ref=e87]
+                - generic [ref=e89]:
+                  - heading "Naissance et famille" [level=3] [ref=e90]
+                  - paragraph [ref=e91]: 3 specific events
+            - link "Fiançailles 2 specific events" [ref=e92] [cursor=pointer]:
+              - /url: /events/engagement/
+              - generic [ref=e93]:
+                - img [ref=e94]
+                - generic [ref=e96]:
+                  - heading "Fiançailles" [level=3] [ref=e97]
+                  - paragraph [ref=e98]: 2 specific events
+            - link "Mariage 4 specific events" [ref=e99] [cursor=pointer]:
+              - /url: /events/wedding/
+              - generic [ref=e100]:
+                - img [ref=e101]
+                - generic [ref=e103]:
+                  - heading "Mariage" [level=3] [ref=e104]
+                  - paragraph [ref=e105]: 4 specific events
+            - link "Ramadan 5 specific events" [ref=e106] [cursor=pointer]:
+              - /url: /events/ramadan/
+              - generic [ref=e107]:
+                - img [ref=e108]
+                - generic [ref=e110]:
+                  - heading "Ramadan" [level=3] [ref=e111]
+                  - paragraph [ref=e112]: 5 specific events
+        - generic [ref=e113]:
+          - generic [ref=e114]:
+            - heading "By category" [level=3] [ref=e115]
+            - link "See all" [ref=e116] [cursor=pointer]:
+              - /url: /categories/
+              - text: See all
+              - img [ref=e117]
+          - generic [ref=e119]:
+            - link "Alimentation et traiteur 6 sub-categories" [ref=e120] [cursor=pointer]:
+              - /url: /categories/food-and-catering/
+              - generic [ref=e121]:
+                - img [ref=e122]
+                - generic [ref=e124]:
+                  - heading "Alimentation et traiteur" [level=3] [ref=e125]
+                  - paragraph [ref=e126]: 6 sub-categories
+            - link "Beauté et parure 5 sub-categories" [ref=e127] [cursor=pointer]:
+              - /url: /categories/beauty-and-adornment/
+              - generic [ref=e128]:
+                - img [ref=e129]
+                - generic [ref=e131]:
+                  - heading "Beauté et parure" [level=3] [ref=e132]
+                  - paragraph [ref=e133]: 5 sub-categories
+            - link "Vêtements et tenues 7 sub-categories" [ref=e134] [cursor=pointer]:
+              - /url: /categories/clothing-and-attire/
+              - generic [ref=e135]:
+                - img [ref=e136]
+                - generic [ref=e138]:
+                  - heading "Vêtements et tenues" [level=3] [ref=e139]
+                  - paragraph [ref=e140]: 7 sub-categories
+            - link "Cadeaux et souvenirs 6 sub-categories" [ref=e141] [cursor=pointer]:
+              - /url: /categories/gifts-and-keepsakes/
+              - generic [ref=e142]:
+                - img [ref=e143]
+                - generic [ref=e145]:
+                  - heading "Cadeaux et souvenirs" [level=3] [ref=e146]
+                  - paragraph [ref=e147]: 6 sub-categories
+            - link "Maison et décoration 4 sub-categories" [ref=e148] [cursor=pointer]:
+              - /url: /categories/home-and-decor/
+              - generic [ref=e149]:
+                - img [ref=e150]
+                - generic [ref=e152]:
+                  - heading "Maison et décoration" [level=3] [ref=e153]
+                  - paragraph [ref=e154]: 4 sub-categories
+            - link "Événements et animation 10 sub-categories" [ref=e155] [cursor=pointer]:
+              - /url: /categories/events-and-entertainment/
+              - generic [ref=e156]:
+                - img [ref=e157]
+                - generic [ref=e159]:
+                  - heading "Événements et animation" [level=3] [ref=e160]
+                  - paragraph [ref=e161]: 10 sub-categories
+    - generic [ref=e163]:
+      - generic [ref=e164]:
+        - generic [ref=e165]: Find your universe
+        - heading "The Arab and Maghrebi world, curated." [level=2] [ref=e166]
+      - generic [ref=e167]:
+        - link "Moroccan world Mint tea, tagines, Moroccan sweets, and traditional attire." [ref=e168] [cursor=pointer]:
+          - /url: /univers/marocain/
+          - img [ref=e169]
+          - generic [ref=e171]:
+            - generic [ref=e172]: MA
+            - heading "Moroccan world" [level=3] [ref=e173]
+            - paragraph [ref=e174]: Mint tea, tagines, Moroccan sweets, and traditional attire.
+        - link "Algerian world Couscous, wedding catering, and family celebration traditions." [ref=e175] [cursor=pointer]:
+          - /url: /univers/algerien/
+          - img [ref=e176]
+          - generic [ref=e178]:
+            - generic [ref=e179]: DZ
+            - heading "Algerian world" [level=3] [ref=e180]
+            - paragraph [ref=e181]: Couscous, wedding catering, and family celebration traditions.
+        - link "Tunisian world Pâtisseries, baklava, and refined hosting traditions." [ref=e182] [cursor=pointer]:
+          - /url: /univers/tunisien/
+          - img [ref=e183]
+          - generic [ref=e185]:
+            - generic [ref=e186]: TN
+            - heading "Tunisian world" [level=3] [ref=e187]
+            - paragraph [ref=e188]: Pâtisseries, baklava, and refined hosting traditions.
+        - link "Oriental world Spices, dates, Khaleeji attire, and ceremonial gifting." [ref=e189] [cursor=pointer]:
+          - /url: /univers/oriental/
+          - img [ref=e190]
+          - generic [ref=e192]:
+            - generic [ref=e193]: OR
+            - heading "Oriental world" [level=3] [ref=e194]
+            - paragraph [ref=e195]: Spices, dates, Khaleeji attire, and ceremonial gifting.
+    - generic [ref=e196]:
+      - generic [ref=e197]:
+        - generic [ref=e198]:
+          - generic [ref=e199]: Browse by city
+          - heading "Wherever you're based in Belgium." [level=2] [ref=e200]
+        - link "All Belgian cities" [ref=e201] [cursor=pointer]:
+          - /url: /belgique/
+          - text: All Belgian cities
+          - img [ref=e202]
+      - generic [ref=e204]:
+        - link "Bruxelles Belgium" [ref=e205] [cursor=pointer]:
+          - /url: /belgique/brussels/
+          - img [ref=e207]
+          - generic [ref=e210]:
+            - generic [ref=e211]: Bruxelles
+            - generic [ref=e212]: Belgium
+        - link "Anvers Belgium" [ref=e213] [cursor=pointer]:
+          - /url: /belgique/antwerp/
+          - img [ref=e215]
+          - generic [ref=e218]:
+            - generic [ref=e219]: Anvers
+            - generic [ref=e220]: Belgium
+        - link "Gand Belgium" [ref=e221] [cursor=pointer]:
+          - /url: /belgique/ghent/
+          - img [ref=e223]
+          - generic [ref=e226]:
+            - generic [ref=e227]: Gand
+            - generic [ref=e228]: Belgium
+        - link "Liège Belgium" [ref=e229] [cursor=pointer]:
+          - /url: /belgique/liege/
+          - img [ref=e231]
+          - generic [ref=e234]:
+            - generic [ref=e235]: Liège
+            - generic [ref=e236]: Belgium
+        - link "Charleroi Belgium" [ref=e237] [cursor=pointer]:
+          - /url: /belgique/charleroi/
+          - img [ref=e239]
+          - generic [ref=e242]:
+            - generic [ref=e243]: Charleroi
+            - generic [ref=e244]: Belgium
+        - link "Bruges Belgium" [ref=e245] [cursor=pointer]:
+          - /url: /belgique/bruges/
+          - img [ref=e247]
+          - generic [ref=e250]:
+            - generic [ref=e251]: Bruges
+            - generic [ref=e252]: Belgium
+      - generic [ref=e253]:
+        - generic [ref=e254]:
+          - heading "Fresh picks around Bruxelles." [level=3] [ref=e255]
+          - link "More near you" [ref=e256] [cursor=pointer]:
+            - /url: /belgique/
+            - text: More near you
+            - img [ref=e257]
+        - generic [ref=e259]:
+          - link "Ramadan Family Hamper Panier familial Ramadan €95 Anvers · product Bayt al-Iftar Gifting" [ref=e260] [cursor=pointer]:
+            - /url: /listings/demo-ramadan-family-hamper/
+            - generic [ref=e261]:
+              - img "Ramadan Family Hamper" [ref=e262]
+              - generic "Moroccan universe" [ref=e263]:
+                - generic [ref=e264]: 🇲🇦
+            - generic [ref=e265]:
+              - generic [ref=e266]:
+                - heading "Panier familial Ramadan" [level=3] [ref=e267]
+                - paragraph [ref=e268]: €95
+              - paragraph [ref=e269]: Anvers · product
+              - paragraph [ref=e270]: Bayt al-Iftar Gifting
+          - link "Curated Iftar Gift Boxes Coffrets cadeaux iftar €58 Anvers · product Bayt al-Iftar Gifting" [ref=e271] [cursor=pointer]:
+            - /url: /listings/demo-iftar-gift-boxes/
+            - generic [ref=e272]:
+              - img "Curated Iftar Gift Boxes" [ref=e273]
+              - generic "Oriental universe" [ref=e274]:
+                - generic [ref=e275]: ✧
+            - generic [ref=e276]:
+              - generic [ref=e277]:
+                - heading "Coffrets cadeaux iftar" [level=3] [ref=e278]
+                - paragraph [ref=e279]: €58
+              - paragraph [ref=e280]: Anvers · product
+              - paragraph [ref=e281]: Bayt al-Iftar Gifting
+          - link "Pre-Wedding Couple Shoot Shooting pré-mariage €450 Anvers · service Nour Wedding Photography" [ref=e282] [cursor=pointer]:
+            - /url: /listings/demo-pre-wedding-shoot/
+            - img "Pre-Wedding Couple Shoot" [ref=e284]
+            - generic [ref=e285]:
+              - generic [ref=e286]:
+                - heading "Shooting pré-mariage" [level=3] [ref=e287]
+                - paragraph [ref=e288]: €450
+              - paragraph [ref=e289]: Anvers · service
+              - paragraph [ref=e290]: Nour Wedding Photography
+          - link "Nikah Day Photography Photographie du jour du nikah €2400 Anvers · service Nour Wedding Photography" [ref=e291] [cursor=pointer]:
+            - /url: /listings/demo-nikah-day-photography/
+            - img "Nikah Day Photography" [ref=e293]
+            - generic [ref=e294]:
+              - generic [ref=e295]:
+                - heading "Photographie du jour du nikah" [level=3] [ref=e296]
+                - paragraph [ref=e297]: €2400
+              - paragraph [ref=e298]: Anvers · service
+              - paragraph [ref=e299]: Nour Wedding Photography
+    - generic [ref=e302]:
+      - generic [ref=e303]:
+        - generic [ref=e304]: Why Souk
+        - heading "Quality and cultural fluency, by design." [level=2] [ref=e305]
+        - paragraph [ref=e306]: We manually review every provider. No generic marketplace noise — just people who understand the moments you're building toward.
+        - list [ref=e307]:
+          - listitem [ref=e308]:
+            - img [ref=e310]
+            - heading "Vetted providers" [level=3] [ref=e312]
+            - paragraph [ref=e313]: Every provider is manually approved before they appear.
+          - listitem [ref=e314]:
+            - img [ref=e316]
+            - heading "Built around your moments" [level=3] [ref=e318]
+            - paragraph [ref=e319]: Discovery starts with the event — Nikah, Eid, Ramadan.
+          - listitem [ref=e320]:
+            - img [ref=e322]
+            - heading "Local and trusted" [level=3] [ref=e324]
+            - paragraph [ref=e325]: Providers who serve your area surface first.
+      - generic [ref=e327]:
+        - img [ref=e329]
+        - generic [ref=e331]:
+          - generic [ref=e332]: For providers
+          - heading "Reach families ready to book — at the right moment." [level=3] [ref=e333]
+          - paragraph [ref=e334]: List once, get found for every event that fits your craft.
+          - generic [ref=e335]:
+            - link "Become a provider" [ref=e336] [cursor=pointer]:
+              - /url: /dashboard/onboarding/
+            - link "Create account" [ref=e337] [cursor=pointer]:
+              - /url: /accounts/signup/
+  - contentinfo [ref=e338]:
+    - generic [ref=e339]:
+      - generic [ref=e340]:
+        - generic [ref=e341]:
+          - generic [ref=e342]:
+            - img [ref=e344]
+            - generic [ref=e346]: Souk
+          - paragraph [ref=e347]: A marketplace for the Maghrebi and Muslim community in Belgium, France and Italy. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find vetted providers nearby.
+          - generic [ref=e348]:
+            - generic [ref=e349]: Language
+            - button "fr" [ref=e352] [cursor=pointer]:
+              - img [ref=e353]
+              - generic [ref=e356]: fr
+              - img [ref=e357]
+        - navigation "Browse" [ref=e359]:
+          - heading "Browse" [level=3] [ref=e360]
+          - list [ref=e361]:
+            - listitem [ref=e362]:
+              - link "Events" [ref=e363] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e364]:
+              - link "Categories" [ref=e365] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e366]:
+              - link "Cities in Belgium" [ref=e367] [cursor=pointer]:
+                - /url: /belgique/
+            - listitem [ref=e368]:
+              - link "Maghrebi universes" [ref=e369] [cursor=pointer]:
+                - /url: /univers/marocain/
+        - navigation "For providers" [ref=e370]:
+          - heading "For providers" [level=3] [ref=e371]
+          - list [ref=e372]:
+            - listitem [ref=e373]:
+              - link "Become a provider" [ref=e374] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+            - listitem [ref=e375]:
+              - link "Create account" [ref=e376] [cursor=pointer]:
+                - /url: /accounts/signup/
+        - navigation "Help & trust" [ref=e377]:
+          - heading "Help & trust" [level=3] [ref=e378]
+          - list [ref=e379]:
+            - listitem [ref=e380]:
+              - link "About Souk" [ref=e381] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e382]:
+              - link "Contact us" [ref=e383] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e384]:
+              - link "Terms of use" [ref=e385] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e386]:
+              - link "Privacy policy" [ref=e387] [cursor=pointer]:
+                - /url: "#"
+      - generic [ref=e388]:
+        - paragraph [ref=e389]: © 2026 Souk. All rights reserved.
+        - paragraph [ref=e390]: Built with care for family, faith, and community.
