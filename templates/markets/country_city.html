@@ -11,7 +11,7 @@
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-ink-900/20 to-transparent"></div>
   </div>
   <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10 pt-16 pb-12 lg:pt-24 lg:pb-16 text-sand-50">
-    <nav aria-label="Breadcrumb" class="text-sm text-sand-100/80">
+    <nav aria-label="{% trans 'Breadcrumb' %}" class="text-sm text-sand-100/80">
       <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
         <li><a href="{% url 'markets:country_home' country=country_slug %}" class="hover:text-accent-400 transition-colors">{{ country_label }}</a></li>
         <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-sand-100/60"><polyline points="9 18 15 12 9 6"/></svg></li>
