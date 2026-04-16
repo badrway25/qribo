@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n dict_utils %}
 
 {% block title %}{% trans "Categories" %} — Souk{% endblock %}
 
@@ -13,46 +13,78 @@
     {% trans "Browse providers and products by the kind of need — from full catering to bridal henna, each family surfaces the specialists." %}
   </p>
   <div class="mt-6">{% include "partials/_universe_flag_row.html" %}</div>
+
+  {% comment %}
+    M13 — single-line cross-axis bridge. Makes the other taxonomy a
+    deliberate choice from the first fold instead of a hidden footer
+    link. One row, no second hero.
+  {% endcomment %}
+  <div class="mt-6 flex flex-wrap items-center gap-3">
+    <span class="text-[0.72rem] uppercase tracking-[0.18em] text-ink-400">{% trans "Prefer a moment?" %}</span>
+    <a href="{% url 'taxonomy:event_list' %}"
+       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-50 text-primary-800 ring-1 ring-inset ring-primary-100 text-[0.82rem] font-semibold hover:bg-primary-100 transition-colors">
+      {% trans "Browse by event" %}
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
 </section>
 
 <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
   {% if top_levels %}
     {% comment %}
-      M13 — dense index. 3/4-col grid of short hero cards (image + title
-      baked in), followed by a grouped chip list per top-level family so
-      sub-categories are one click away from the same page.
+      Above-fold marketplace scan — 3/4-col tile grid. Listing counts
+      come from the prefetched ``listing_counts`` dict so each tile gets
+      a real "N listings" pill without N extra queries.
     {% endcomment %}
     <div class="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {% for top in top_levels %}
-        {% include "partials/_category_tile.html" with category=top %}
+        {% include "partials/_category_tile.html" with category=top listing_count=listing_counts|get_item:top.pk %}
       {% endfor %}
     </div>
 
-    <div class="mt-12 space-y-8">
-      {% for top in top_levels %}
-        {% with children=top.children.all %}
-          {% if children %}
-            <section class="pt-5 border-t border-ink-100">
-              <div class="flex items-baseline justify-between gap-4 flex-wrap">
-                <h2 class="font-display text-lg lg:text-xl font-semibold text-ink-900">
-                  <a href="{{ top.get_absolute_url }}" class="hover:text-primary-800 transition-colors">{{ top.name }}</a>
-                </h2>
-                <a href="{{ top.get_absolute_url }}" class="text-[0.82rem] font-semibold text-primary-700 inline-flex items-center gap-1 hover:gap-1.5 transition-all">
-                  {% trans "View all" %}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-              </div>
-              <ul class="mt-3 flex flex-wrap gap-1.5">
-                {% for child in children %}
-                  {% if child.is_active %}
-                    <li><a href="{{ child.get_absolute_url }}" class="inline-flex items-center px-2.5 py-1 rounded-full bg-sand-100 text-[0.82rem] text-ink-700 hover:bg-primary-50 hover:text-primary-800 transition-colors">{{ child.name }}</a></li>
-                  {% endif %}
-                {% endfor %}
-              </ul>
-            </section>
-          {% endif %}
-        {% endwith %}
-      {% endfor %}
+    {% comment %}
+      Mid-page family browse — denser 2-column layout on desktop so the
+      10 top-level families fit in ~5 rows instead of 10 vertical ones.
+      Each family shows up to 6 child chips with a "+N more" tail when
+      truncated.
+    {% endcomment %}
+    <div class="mt-14">
+      <div class="grid gap-x-10 gap-y-8 md:grid-cols-2">
+        {% for top in top_levels %}
+          {% with children=top.children.all %}
+            {% if children %}
+              <section class="pt-5 border-t border-ink-100">
+                <div class="flex items-baseline justify-between gap-4 flex-wrap">
+                  <h2 class="font-display text-lg lg:text-xl font-semibold text-ink-900">
+                    <a href="{{ top.get_absolute_url }}" class="hover:text-primary-800 transition-colors">{{ top.name }}</a>
+                  </h2>
+                  <a href="{{ top.get_absolute_url }}" class="text-[0.82rem] font-semibold text-primary-700 inline-flex items-center gap-1 hover:gap-1.5 transition-all">
+                    {% trans "View all" %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
+                </div>
+                <ul class="mt-3 flex flex-wrap gap-1.5">
+                  {% for child in children|slice:":6" %}
+                    {% if child.is_active %}
+                      <li><a href="{{ child.get_absolute_url }}" class="inline-flex items-center px-2.5 py-1 rounded-full bg-sand-100 text-[0.82rem] text-ink-700 hover:bg-primary-50 hover:text-primary-800 transition-colors">{{ child.name }}</a></li>
+                    {% endif %}
+                  {% endfor %}
+                  {% with more=children|length|add:"-6" %}
+                    {% if more > 0 %}
+                      <li>
+                        <a href="{{ top.get_absolute_url }}"
+                           class="inline-flex items-center px-2.5 py-1 rounded-full bg-sand-50 text-[0.82rem] text-ink-500 ring-1 ring-inset ring-ink-100 hover:text-primary-800 hover:ring-primary-100 transition-colors">
+                          {% blocktrans count counter=more %}+{{ counter }} more{% plural %}+{{ counter }} more{% endblocktrans %}
+                        </a>
+                      </li>
+                    {% endif %}
+                  {% endwith %}
+                </ul>
+              </section>
+            {% endif %}
+          {% endwith %}
+        {% endfor %}
+      </div>
     </div>
   {% else %}
     {% trans "No categories yet." as empty_title %}

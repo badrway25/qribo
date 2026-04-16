@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-16 10:31+0200\n"
+"POT-Creation-Date: 2026-04-16 15:24+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -179,8 +179,7 @@ msgstr ""
 msgid "What are you looking for today?"
 msgstr ""
 
-msgid ""
-"Direct shortcuts to the most-searched categories — tap, scroll, decide."
+msgid "Direct shortcuts to the most-searched categories — tap, scroll, decide."
 msgstr ""
 
 msgid "Browse by city"
@@ -311,24 +310,24 @@ msgid "Vetted providers"
 msgstr ""
 
 msgid ""
-"Every provider is manually approved before they appear. We prioritise craft,"
-" responsiveness, and community fit."
+"Every provider is manually approved before they appear. We prioritise craft, "
+"responsiveness, and community fit."
 msgstr ""
 
 msgid "Built around your moments"
 msgstr ""
 
 msgid ""
-"Discovery starts with the event — Nikah, Eid, Ramadan — so you see providers"
-" ready for what you actually need."
+"Discovery starts with the event — Nikah, Eid, Ramadan — so you see providers "
+"ready for what you actually need."
 msgstr ""
 
 msgid "Arabic, English, French"
 msgstr ""
 
 msgid ""
-"Providers and browsers meet in their own language. The site is right-to-left"
-" ready from day one."
+"Providers and browsers meet in their own language. The site is right-to-left "
+"ready from day one."
 msgstr ""
 
 msgid "Local and trusted"
@@ -373,13 +372,12 @@ msgstr ""
 
 msgid ""
 "Anything that helps the provider give you an accurate estimate — venue, "
-"dietary needs, style references, delivery vs pick-up, anything else "
-"relevant."
+"dietary needs, style references, delivery vs pick-up, anything else relevant."
 msgstr ""
 
 msgid ""
-"Your reply. Include the estimate range, any options, what you need from them"
-" next, and any constraints."
+"Your reply. Include the estimate range, any options, what you need from them "
+"next, and any constraints."
 msgstr ""
 
 msgid "How are you replying?"
@@ -787,8 +785,8 @@ msgid "The Moroccan universe — from mint tea to walima."
 msgstr ""
 
 msgid ""
-"Pâtisseries marocaines, traiteurs, caftans, henné et décor inspirés du Maroc"
-" — choisis chez des prestataires qui vivent la tradition."
+"Pâtisseries marocaines, traiteurs, caftans, henné et décor inspirés du Maroc "
+"— choisis chez des prestataires qui vivent la tradition."
 msgstr ""
 
 msgid ""
@@ -828,8 +826,8 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Tunisian celebrations turn sweetness into an art form: baklava nests, samsa,"
-" kaak warka, orange-blossom everything. This universe gathers pastry "
+"Tunisian celebrations turn sweetness into an art form: baklava nests, samsa, "
+"kaak warka, orange-blossom everything. This universe gathers pastry "
 "specialists, gift-box curators, caterers and decorators whose craft carries "
 "the Tunisian eye for detail."
 msgstr ""
@@ -1002,8 +1000,7 @@ msgstr ""
 msgid "Currency"
 msgstr ""
 
-msgid ""
-"Pick at least one event or category so customers can find this listing."
+msgid "Pick at least one event or category so customers can find this listing."
 msgstr ""
 
 msgid "Belgium"
@@ -1150,8 +1147,8 @@ msgstr ""
 
 #, python-format
 msgid ""
-"Current step in the provider onboarding wizard. 0 means not started; reaches"
-" %(complete)d when the wizard has been submitted."
+"Current step in the provider onboarding wizard. 0 means not started; reaches "
+"%(complete)d when the wizard has been submitted."
 msgstr ""
 
 msgid "verification state"
@@ -1167,8 +1164,8 @@ msgid "company number"
 msgstr ""
 
 msgid ""
-"Belgian BCE/KBO number (10 digits, usually displayed as 0xxx.xxx.xxx). Leave"
-" blank outside Belgium for now."
+"Belgian BCE/KBO number (10 digits, usually displayed as 0xxx.xxx.xxx). Leave "
+"blank outside Belgium for now."
 msgstr ""
 
 msgid "VAT number"
@@ -1268,8 +1265,8 @@ msgid "women-only service"
 msgstr ""
 
 msgid ""
-"Switch on if your service is offered exclusively to women (common for bridal"
-" henna, spa, certain coaching services)."
+"Switch on if your service is offered exclusively to women (common for bridal "
+"henna, spa, certain coaching services)."
 msgstr ""
 
 msgid "provider profile"
@@ -1382,8 +1379,7 @@ msgstr ""
 msgid "Business basics"
 msgstr ""
 
-msgid ""
-"Tell us the name customers will see and a short story about your craft."
+msgid "Tell us the name customers will see and a short story about your craft."
 msgstr ""
 
 msgid "Step 2 of 5"
@@ -1485,8 +1481,7 @@ msgid "You've already reviewed this. See it from your reviews page."
 msgstr ""
 
 msgid ""
-"Thanks for your review — it'll appear publicly once our team has reviewed "
-"it."
+"Thanks for your review — it'll appear publicly once our team has reviewed it."
 msgstr ""
 
 msgid "name (EN)"
@@ -1568,8 +1563,7 @@ msgstr ""
 msgid "Confirm my email"
 msgstr ""
 
-msgid ""
-"If the button doesn't work, copy and paste this link into your browser:"
+msgid "If the button doesn't work, copy and paste this link into your browser:"
 msgstr ""
 
 msgid ""
@@ -1722,8 +1716,8 @@ msgid "Quote requests and reviews will appear here as the marketplace grows."
 msgstr ""
 
 msgid ""
-"Your display name and language preference. This appears when you favorite or"
-" review listings."
+"Your display name and language preference. This appears when you favorite or "
+"review listings."
 msgstr ""
 
 msgid "Save changes"
@@ -1890,12 +1884,18 @@ msgstr ""
 msgid "Adjust the filters above or clear them to see the full queue."
 msgstr ""
 
-msgid "The event-first marketplace for the Muslim & Arab community"
+msgid "The marketplace for Maghrebi and Muslim providers near you"
 msgstr ""
 
 msgid ""
-"Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right "
-"providers, nearby."
+"Find vetted Moroccan, Algerian, Tunisian and Oriental providers for every "
+"Muslim event — catering, henna, modest fashion, gifts and more."
+msgstr ""
+
+msgid "Souk — Maghrebi and Muslim marketplace"
+msgstr ""
+
+msgid "Vetted providers for every Muslim and Maghrebi event, near you."
 msgstr ""
 
 msgid "A note from Souk"
@@ -1961,8 +1961,8 @@ msgid ""
 msgstr ""
 
 msgid ""
-"This is reversible. A Souk team member will be in touch shortly — or you can"
-" reply to this email to reach us directly."
+"This is reversible. A Souk team member will be in touch shortly — or you can "
+"reply to this email to reach us directly."
 msgstr ""
 
 msgid "Open my dashboard"
@@ -2013,67 +2013,80 @@ msgstr ""
 msgid "Browse events"
 msgstr ""
 
-msgid "Local marketplace for Islamic events and the Arab-Maghrebi world"
+msgid "Local marketplace · Maghrebi & Muslim"
 msgstr ""
 
-msgid "Local marketplace · Islamic events · Arab & Maghrebi world"
-msgstr ""
-
-msgid "Find what you need for your Islamic celebrations, near you."
+msgid "Find your providers, near you."
 msgstr ""
 
 msgid ""
-"Caterers, henna artists, modest fashion, sweets, gifts and prayer essentials"
-" — from trusted Moroccan, Algerian, Tunisian and Oriental providers across "
-"Belgium, France and Italy."
+"Catering, henna, modest fashion, sweets, gifts — vetted Moroccan, Algerian, "
+"Tunisian and Oriental providers across Belgium, France and Italy."
 msgstr ""
 
 msgid "What are you looking for?"
 msgstr ""
 
-msgid "Search caterers, henna, sweets…"
+msgid "Caterers, henna, sweets, gifts…"
+msgstr ""
+
+msgid "All cities"
 msgstr ""
 
 msgid "Search"
 msgstr ""
 
-#, python-format
+msgid "Popular:"
+msgstr ""
+
+msgid "All events"
+msgstr ""
+
+msgid "All categories"
+msgstr ""
+
+msgid "Belgian cities"
+msgstr ""
+
+msgid "By event"
+msgstr ""
+
+msgid "See all"
+msgstr ""
+
+msgid "By category"
+msgstr ""
+
+msgid "All Belgian cities"
+msgstr ""
+
+msgid "More near you"
+msgstr ""
+
+msgid "Quality and cultural fluency, by design."
+msgstr ""
+
 msgid ""
-"Showing what's around <strong class=\"font-semibold text-"
-"sand-50\">%(city)s</strong>"
+"We manually review every provider. No generic marketplace noise — just "
+"people who understand the moments you're building toward."
 msgstr ""
 
-msgid "Browse all categories"
+msgid "Every provider is manually approved before they appear."
 msgstr ""
 
-msgid "Browse all events"
+msgid "Discovery starts with the event — Nikah, Eid, Ramadan."
 msgstr ""
 
-msgid "Popular now"
-msgstr ""
-
-msgid "See all events"
-msgstr ""
-
-msgid "See all categories"
-msgstr ""
-
-msgid "Universe"
-msgstr ""
-
-msgid "See all in Belgium"
+msgid "Providers who serve your area surface first."
 msgstr ""
 
 msgid "For providers"
 msgstr ""
 
-msgid "Reach families who are ready to book — at the right moment."
+msgid "Reach families ready to book — at the right moment."
 msgstr ""
 
-msgid ""
-"Souk is built for providers who serve the community: caterers, henna "
-"artists, photographers, tailors, calligraphers, and more. List once, get "
-"found for every event that fits."
+msgid "List once, get found for every event that fits your craft."
 msgstr ""
 
 msgid "No inquiries yet"
@@ -2289,8 +2302,8 @@ msgid "New listing — awaiting approval"
 msgstr ""
 
 msgid ""
-"Your provider profile is awaiting approval. You can prepare drafts here, but"
-" creating and publishing new listings unlocks once you're approved."
+"Your provider profile is awaiting approval. You can prepare drafts here, but "
+"creating and publishing new listings unlocks once you're approved."
 msgstr ""
 
 msgid ""
@@ -2402,8 +2415,7 @@ msgstr ""
 msgid "No reviews of this listing yet"
 msgstr ""
 
-msgid ""
-"Be the first to share your experience after working with this provider."
+msgid "Be the first to share your experience after working with this provider."
 msgstr ""
 
 msgid "Same provider"
@@ -2482,8 +2494,8 @@ msgstr ""
 
 #, python-format
 msgid ""
-"We're building our provider roster in %(name)s. Check back shortly, or widen"
-" your search."
+"We're building our provider roster in %(name)s. Check back shortly, or widen "
+"your search."
 msgstr ""
 
 msgid "Other cities"
@@ -2532,9 +2544,6 @@ msgstr ""
 
 #, python-format
 msgid "Listings in %(c)s"
-msgstr ""
-
-msgid "See all"
 msgstr ""
 
 msgid "Our first providers are preparing their listings now. Come back soon."
@@ -2610,6 +2619,12 @@ msgid "The other universes"
 msgstr ""
 
 #, python-format
+msgid "%(counter)s listing"
+msgid_plural "%(counter)s listings"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
 msgid "%(counter)s sub-category"
 msgid_plural "%(counter)s sub-categories"
 msgstr[0] ""
@@ -2622,12 +2637,21 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid ""
-"An event-driven marketplace for the Muslim and Arab community. Start from "
-"the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it,"
-" nearby."
+"A marketplace for the Maghrebi and Muslim community in Belgium, France and "
+"Italy. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find vetted "
+"providers nearby."
+msgstr ""
+
+msgid "Language"
 msgstr ""
 
 msgid "Browse"
+msgstr ""
+
+msgid "Cities in Belgium"
+msgstr ""
+
+msgid "Maghrebi universes"
 msgstr ""
 
 msgid "All rights reserved."
@@ -2639,19 +2663,23 @@ msgstr ""
 msgid "Main"
 msgstr ""
 
-msgid "By event"
+msgid "Shortcuts"
 msgstr ""
 
-msgid "All events"
+#, python-format
+msgid "Near you · %(city)s"
 msgstr ""
 
-msgid "By category"
+msgid "All providers"
 msgstr ""
 
-msgid "All categories"
+msgid "List your service"
 msgstr ""
 
-msgid "Search Souk"
+msgid "Search caterers, henna, sweets, gifts…"
+msgstr ""
+
+msgid "Dashboard"
 msgstr ""
 
 msgid "Log out"
@@ -2663,10 +2691,13 @@ msgstr ""
 msgid "Toggle menu"
 msgstr ""
 
-msgid "Browse categories"
+msgid "Search caterers, henna, sweets…"
 msgstr ""
 
-msgid "Offer a service"
+msgid "Universes"
+msgstr ""
+
+msgid "Browse categories"
 msgstr ""
 
 msgid "Mark read"
@@ -2690,6 +2721,9 @@ msgstr ""
 msgid "Or pick a city"
 msgstr ""
 
+msgid "See all Belgian cities"
+msgstr ""
+
 msgid "Clear my location"
 msgstr ""
 
@@ -2700,7 +2734,8 @@ msgid ""
 msgstr ""
 
 #, python-format
-msgid "Showing results around <strong class=\"font-semibold\">%(city)s</strong>"
+msgid ""
+"Showing results around <strong class=\"font-semibold\">%(city)s</strong>"
 msgstr ""
 
 #, python-format
@@ -2718,9 +2753,6 @@ msgstr ""
 
 #, python-format
 msgid "%(rating)s out of 5"
-msgstr ""
-
-msgid "Universes"
 msgstr ""
 
 msgid "Moroccan"
@@ -2850,8 +2882,8 @@ msgid "flex"
 msgstr ""
 
 msgid ""
-"No structured quote requests yet. Customers can send them from any published"
-" listing page."
+"No structured quote requests yet. Customers can send them from any published "
+"listing page."
 msgstr ""
 
 msgid "Latest reviews"
@@ -2865,8 +2897,8 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Five short steps. You can leave and come back — we'll pick up where you left"
-" off."
+"Five short steps. You can leave and come back — we'll pick up where you left "
+"off."
 msgstr ""
 
 #, python-format
@@ -2892,8 +2924,7 @@ msgid "Optional. Include country code, e.g. +32…"
 msgstr ""
 
 msgid ""
-"Without the @. Strongly recommended — visual proof matters in our "
-"categories."
+"Without the @. Strongly recommended — visual proof matters in our categories."
 msgstr ""
 
 msgid "Business verification"
@@ -2965,12 +2996,6 @@ msgstr ""
 
 msgid "Storefront"
 msgstr ""
-
-#, python-format
-msgid "%(counter)s listing"
-msgid_plural "%(counter)s listings"
-msgstr[0] ""
-msgstr[1] ""
 
 #, python-format
 msgid "On Souk since %(year)s"
@@ -3066,8 +3091,8 @@ msgid "Up to 2000 characters. What worked, what didn't, who would benefit."
 msgstr ""
 
 msgid ""
-"Reviews are pre-moderated. Yours will appear publicly once our team approves"
-" it."
+"Reviews are pre-moderated. Yours will appear publicly once our team approves "
+"it."
 msgstr ""
 
 msgid "Reviews you've written about providers and listings."
@@ -3089,8 +3114,8 @@ msgid "Reviews about you"
 msgstr ""
 
 msgid ""
-"Read-only. Souk staff handle moderation; please contact us if a review needs"
-" review."
+"Read-only. Souk staff handle moderation; please contact us if a review needs "
+"review."
 msgstr ""
 
 msgid ""
@@ -3133,6 +3158,9 @@ msgstr ""
 msgid "Search query"
 msgstr ""
 
+msgid "Universe"
+msgstr ""
+
 msgid "Type"
 msgstr ""
 
@@ -3173,6 +3201,10 @@ msgstr ""
 msgid "Sub-categories"
 msgstr ""
 
+#, python-format
+msgid "Inside %(name)s"
+msgstr ""
+
 msgid "Providers and listings"
 msgstr ""
 
@@ -3184,8 +3216,21 @@ msgid "Listings are on the way."
 msgstr ""
 
 msgid ""
-"Providers will publish listings in this category soon. Browse events or "
-"related categories in the meantime."
+"Providers will publish listings in this category soon. In the meantime, keep "
+"exploring below."
+msgstr ""
+
+msgid "Sibling categories"
+msgstr ""
+
+msgid "Cross-browse"
+msgstr ""
+
+msgid "Also a moment"
+msgstr ""
+
+#, python-format
+msgid "Moments that call for %(name)s."
 msgstr ""
 
 msgid "Browse by need"
@@ -3196,8 +3241,20 @@ msgid ""
 "bridal henna, each family surfaces the specialists."
 msgstr ""
 
+msgid "Prefer a moment?"
+msgstr ""
+
+msgid "Browse by event"
+msgstr ""
+
 msgid "View all"
 msgstr ""
+
+#, python-format
+msgid "+%(counter)s more"
+msgid_plural "+%(counter)s more"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "No categories yet."
 msgstr ""
@@ -3216,12 +3273,28 @@ msgstr ""
 
 msgid ""
 "Providers will start publishing listings for this event soon. In the "
-"meantime, explore related events or categories."
+"meantime, keep exploring below."
+msgstr ""
+
+msgid "Other moments in this hub"
+msgstr ""
+
+msgid "Common categories for this moment"
+msgstr ""
+
+#, python-format
+msgid "Kinds of providers families call for %(name)s."
 msgstr ""
 
 msgid ""
 "Start from a life or faith event — each hub opens into specific moments you "
 "can filter by."
+msgstr ""
+
+msgid "Prefer a need?"
+msgstr ""
+
+msgid "Browse by category"
 msgstr ""
 
 msgid "No events yet."

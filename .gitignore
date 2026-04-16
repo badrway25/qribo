@@ -54,3 +54,8 @@ Thumbs.db
 
 # --- Node (placeholder for future Tailwind pipeline) ---
 node_modules/
+
+# --- Audit artifacts (never commit) ---
+.playwright-cli/
+/audit-*.png
+/messages.mo

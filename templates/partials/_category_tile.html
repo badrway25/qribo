@@ -2,27 +2,45 @@
 {% comment %}
   M13 — dense category tile.
 
-  The old tile had a 4:3 hero image + verbose body that took ~280px tall;
-  on the index page this meant 6 visible tiles needed two scroll pages.
-  The new tile is wider+shorter (3:2 image, slim title row), so the
-  index reads as a real marketplace browse, not a brochure.
+  Layout: 3:2 hero image with a gradient scrim carrying title + count +
+  (optionally) an inline child preview. A top-left "N listings" pill
+  shows real marketplace scale when the family has published listings.
+
+  Callers pass ``listing_count`` when they can (index views decorate
+  each tile from a prefetched dict). When the count is 0 or missing the
+  pill is simply skipped, so this partial stays compatible with
+  home.html / markets / search consumers.
 {% endcomment %}
+{% with child_count=category.children.count lc=listing_count|default:0 %}
 <a href="{{ category.get_absolute_url }}"
    class="group flex flex-col h-full rounded-xl bg-white border border-ink-100 overflow-hidden transition-shadow duration-200 hover:shadow-raised hover:border-ink-200">
   <div class="relative aspect-[3/2] overflow-hidden bg-ink-100">
     <img src="{% topic_image category.slug %}"
          alt="" aria-hidden="true" loading="lazy"
          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
-    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/55 via-ink-900/0 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/75 via-ink-900/15 to-transparent"></div>
+
+    {% if lc %}
+      <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sand-50/95 text-ink-900 text-[0.7rem] font-semibold ring-1 ring-inset ring-ink-900/5 backdrop-blur-sm">
+        {% blocktrans count counter=lc %}{{ counter }} listing{% plural %}{{ counter }} listings{% endblocktrans %}
+      </span>
+    {% endif %}
+
     <div class="absolute inset-x-0 bottom-0 px-4 py-3 text-sand-50">
       <h3 class="font-display text-base lg:text-lg font-semibold leading-tight">{{ category.name }}</h3>
-      {% with child_count=category.children.count %}
-        {% if category.is_top_level and child_count %}
-          <p class="mt-0.5 text-[0.72rem] uppercase tracking-widest text-sand-100/80">
-            {% blocktrans count counter=child_count %}{{ counter }} sub-category{% plural %}{{ counter }} sub-categories{% endblocktrans %}
-          </p>
-        {% endif %}
-      {% endwith %}
+      {% if category.is_top_level and child_count %}
+        <p class="mt-1 text-[0.72rem] uppercase tracking-widest text-sand-100/85">
+          {% blocktrans count counter=child_count %}{{ counter }} sub-category{% plural %}{{ counter }} sub-categories{% endblocktrans %}
+        </p>
+        {% with preview=category.children.all|slice:":3" %}
+          {% if preview %}
+            <p class="mt-0.5 text-[0.78rem] text-sand-100/85 leading-snug truncate">
+              {% for child in preview %}{{ child.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if child_count > 3 %} …{% endif %}
+            </p>
+          {% endif %}
+        {% endwith %}
+      {% endif %}
     </div>
   </div>
 </a>
+{% endwith %}
