@@ -206,7 +206,7 @@
     {# ---- Results grid ---- #}
     <div class="lg:col-span-3">
       {% if results %}
-        <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div class="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {% for listing in results %}
             {% include "partials/_listing_tile.html" with listing=listing %}
           {% endfor %}

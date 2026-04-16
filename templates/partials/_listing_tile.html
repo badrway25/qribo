@@ -1,74 +1,77 @@
 {% load i18n static %}
 {% comment %}
-  M11.6 — calm marketplace tile.
+  M13 — dense marketplace tile.
 
-  Old card stacked four chips (type + universe + city + delivery) and the
-  result felt like a sticker collection. The reset:
-  * No chip on the image at all by default. The cover does the work.
-  * Title in Fraunces sits next to the price — both readable at a glance.
-  * Single meta line under the title: city · universe · type — separated
-    by middots, one weight, one colour. No background pills.
-  * Provider name fades back into the secondary palette, since the
-    storefront link sits one click away on hover.
-  * Hover treatment: subtle scale on image + primary-700 title accent.
+  Goals (Facebook Marketplace / 2ememain energy, but premium):
+  * Smaller image (4/3) so 4 fit per desktop row without feeling cramped.
+  * Title + price share the same baseline — buyers scan vertically by price.
+  * One-line meta: city · type — universe + offers move out of the card.
+  * Provider name is supporting only (truncated, ink-400).
+  * Hover lifts subtly; image zooms.
 
   Inputs: ``listing`` (Listing). Optional ``show_provider`` (default True).
 {% endcomment %}
 <a href="{{ listing.get_absolute_url }}"
-   class="group flex flex-col h-full rounded-2xl bg-white border border-ink-100 overflow-hidden transition-shadow duration-200 hover:shadow-raised">
-  <div class="relative aspect-[5/4] overflow-hidden bg-ink-100">
+   class="group flex flex-col h-full rounded-xl bg-white border border-ink-100 overflow-hidden transition-shadow duration-200 hover:shadow-raised hover:border-ink-200">
+  <div class="relative aspect-[4/3] overflow-hidden bg-ink-100">
     {% with cover=listing.cover_image %}
       {% if cover %}
         <img src="{{ cover.image.url }}" alt="{{ cover.alt_text|default:listing.title }}" loading="lazy"
-             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
       {% else %}
         {% load imagery %}
         {% with primary_cat=listing.categories.first primary_ev=listing.events.first %}
           <img src="{% if primary_cat %}{% topic_image primary_cat.slug %}{% elif primary_ev %}{% topic_image primary_ev.slug %}{% else %}{% static 'img/placeholders/tile-sand.svg' %}{% endif %}"
                alt="" aria-hidden="true" loading="lazy"
-               class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+               class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
         {% endwith %}
       {% endif %}
     {% endwith %}
+
     {% comment %}
-      M11.9 — subtle dark wash that blooms on hover adds tactile depth
-      without introducing another chip on the image.
+      M13 — small flag-only universe pill in the top-right (no text). Reads
+      as a cultural marker without taking real estate or competing with
+      the title. Only the first universe shows.
     {% endcomment %}
-    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/0 via-transparent to-transparent transition-colors duration-300 group-hover:from-ink-900/10"></div>
+    {% with ulabels=listing.universe_labels %}
+      {% if ulabels %}
+        <span class="absolute top-2 right-2 inline-flex items-center justify-center w-7 h-7 rounded-full bg-sand-50/95 backdrop-blur ring-1 ring-inset ring-ink-900/10 shadow-soft text-base"
+              title="{{ ulabels.0.1 }}">
+          <span aria-hidden="true">{{ ulabels.0.2 }}</span>
+        </span>
+      {% endif %}
+    {% endwith %}
   </div>
-  <div class="flex-1 flex flex-col p-4 lg:p-5">
-    <div class="flex items-baseline justify-between gap-3">
-      <h3 class="font-display text-[1.05rem] font-semibold text-ink-900 leading-snug group-hover:text-primary-800 transition-colors line-clamp-2">
+
+  <div class="flex-1 flex flex-col px-3 pt-2.5 pb-3">
+    {% comment %}
+      M13 — title + price share a single line; price is right-aligned and
+      tabular so the eye scrolls a clean column down the grid.
+    {% endcomment %}
+    <div class="flex items-start justify-between gap-2">
+      <h3 class="font-display text-[0.95rem] font-semibold text-ink-900 leading-snug group-hover:text-primary-800 transition-colors line-clamp-2 min-w-0">
         {{ listing.title }}
       </h3>
       {% if listing.has_price %}
-        <p class="font-display text-[0.95rem] font-semibold text-ink-900 tabular-nums whitespace-nowrap"><bdi>{{ listing.display_price }}</bdi></p>
+        <p class="font-display text-[0.95rem] font-semibold text-ink-900 tabular-nums whitespace-nowrap pt-[1px]"><bdi>{{ listing.display_price }}</bdi></p>
       {% endif %}
     </div>
 
-    {% comment %}
-      One quiet meta line: city · universe · type. Each segment renders
-      only when the underlying signal exists, so empty data does not
-      leave dangling middots.
-    {% endcomment %}
-    {% with area=listing.provider.primary_service_area ulabels=listing.universe_labels %}
-      {% if area or ulabels or listing.listing_type %}
-        <p class="mt-1.5 text-[0.82rem] text-ink-500 leading-snug truncate">
-          {% if area %}{{ area.localised_name }}{% endif %}
-          {% if area and ulabels %} · {% endif %}
-          {% if ulabels %}<span aria-hidden="true">{{ ulabels.0.2 }}</span>&nbsp;{{ ulabels.0.1 }}{% endif %}
-          {% if listing.listing_type and area or listing.listing_type and ulabels %} · {% endif %}
-          {% if listing.listing_type %}<span class="text-ink-400">{{ listing.get_listing_type_display|lower }}</span>{% endif %}
-        </p>
-      {% endif %}
+    {# Single quiet meta line: city · type. No background pills, no bg. #}
+    {% with area=listing.provider.primary_service_area %}
+      <p class="mt-1 text-[0.78rem] text-ink-500 leading-snug truncate">
+        {% if area %}{{ area.localised_name }}{% endif %}
+        {% if area and listing.listing_type %} · {% endif %}
+        {% if listing.listing_type %}<span class="text-ink-400">{{ listing.get_listing_type_display|lower }}</span>{% endif %}
+      </p>
     {% endwith %}
 
     {% if show_provider|default_if_none:True %}
-      <p class="mt-3 text-[0.78rem] text-ink-400 truncate">{{ listing.provider.business_name }}</p>
+      <p class="mt-1.5 text-[0.72rem] text-ink-400 truncate">{{ listing.provider.business_name }}</p>
     {% endif %}
 
     {% if not listing.has_price %}
-      <p class="mt-2 text-[0.82rem] text-ink-500">{% trans "Contact for quote" %}</p>
+      <p class="mt-1.5 text-[0.78rem] text-ink-500">{% trans "Contact for quote" %}</p>
     {% endif %}
   </div>
 </a>

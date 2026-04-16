@@ -1592,6 +1592,51 @@ T: dict[str, dict[str, str]] = {
         "ar": "سنراجع ملفك الشخصي ونُعلمك بمجرد الموافقة — عادة خلال يوم إلى يومين عمل. في الأثناء يمكنك متابعة تحسين إعلانك من لوحة المزود.",
         "es": "Revisaremos tu perfil y te avisaremos cuando sea aprobado — normalmente en 1–2 días laborables. Mientras tanto puedes seguir puliendo tu anuncio desde el panel de proveedor.",
     },
+
+    # ---------------------------------------------------------------------
+    # M13 — full marketplace redesign: navbar mega-menu, new homepage hero,
+    # category/event index restructure.
+    # ---------------------------------------------------------------------
+    "Browse": {"fr": "Parcourir", "it": "Sfoglia", "ar": "تصفح", "es": "Explorar"},
+    "By event": {"fr": "Par événement", "it": "Per evento", "ar": "حسب المناسبة", "es": "Por evento"},
+    "By category": {"fr": "Par catégorie", "it": "Per categoria", "ar": "حسب الفئة", "es": "Por categoría"},
+    "All events": {"fr": "Tous les événements", "it": "Tutti gli eventi", "ar": "جميع المناسبات", "es": "Todos los eventos"},
+    "All categories": {"fr": "Toutes les catégories", "it": "Tutte le categorie", "ar": "جميع الفئات", "es": "Todas las categorías"},
+    "Browse events": {"fr": "Parcourir les événements", "it": "Sfoglia gli eventi", "ar": "تصفح المناسبات", "es": "Explorar eventos"},
+    "Browse categories": {"fr": "Parcourir les catégories", "it": "Sfoglia le categorie", "ar": "تصفح الفئات", "es": "Explorar categorías"},
+    "View all": {"fr": "Tout voir", "it": "Vedi tutto", "ar": "عرض الكل", "es": "Ver todo"},
+    "Find what you need for your Islamic celebrations, near you.": {
+        "fr": "Trouvez tout ce qu'il vous faut pour vos célébrations islamiques, près de chez vous.",
+        "it": "Trova tutto ciò che serve per le tue celebrazioni islamiche, vicino a te.",
+        "ar": "اعثر على كل ما تحتاجه لاحتفالاتك الإسلامية، بالقرب منك.",
+        "es": "Encuentra todo lo que necesitas para tus celebraciones islámicas, cerca de ti.",
+    },
+    "Caterers, henna artists, modest fashion, sweets, gifts and prayer essentials — from trusted Moroccan, Algerian, Tunisian and Oriental providers across Belgium, France and Italy.": {
+        "fr": "Traiteurs, artistes henné, mode pudique, pâtisseries, cadeaux et essentiels de prière — auprès de prestataires marocains, algériens, tunisiens et orientaux de confiance en Belgique, en France et en Italie.",
+        "it": "Catering, artisti henné, moda modesta, dolci, regali ed essenziali per la preghiera — da fornitori marocchini, algerini, tunisini e orientali fidati in Belgio, Francia e Italia.",
+        "ar": "تموين، فنانو حناء، أزياء محتشمة، حلويات، هدايا ومستلزمات الصلاة — من مزودين موثوقين مغاربة وجزائريين وتونسيين ومشرقيين عبر بلجيكا وفرنسا وإيطاليا.",
+        "es": "Catering, artistas de henna, moda modesta, dulces, regalos y esenciales de oración — de proveedores marroquíes, argelinos, tunecinos y orientales de confianza en Bélgica, Francia e Italia.",
+    },
+    "What are you looking for?": {
+        "fr": "Que cherchez-vous ?",
+        "it": "Cosa stai cercando?",
+        "ar": "عمّ تبحث؟",
+        "es": "¿Qué estás buscando?",
+    },
+    "Search caterers, henna, sweets…": {
+        "fr": "Traiteurs, henné, pâtisseries…",
+        "it": "Catering, henné, dolci…",
+        "ar": "تموين، حناء، حلويات…",
+        "es": "Catering, henna, dulces…",
+    },
+    "Showing what's around <strong class=\"font-semibold text-sand-50\">%(city)s</strong>": {
+        "fr": "On vous montre ce qu'il y a autour de <strong class=\"font-semibold text-sand-50\">%(city)s</strong>",
+        "it": "Stiamo mostrando ciò che c'è intorno a <strong class=\"font-semibold text-sand-50\">%(city)s</strong>",
+        "ar": "نعرض ما هو حول <strong class=\"font-semibold text-sand-50\">%(city)s</strong>",
+        "es": "Te mostramos lo que hay alrededor de <strong class=\"font-semibold text-sand-50\">%(city)s</strong>",
+    },
+    "Browse all categories": {"fr": "Parcourir toutes les catégories", "it": "Sfoglia tutte le categorie", "ar": "تصفح جميع الفئات", "es": "Explorar todas las categorías"},
+    "Browse all events": {"fr": "Parcourir tous les événements", "it": "Sfoglia tutti gli eventi", "ar": "تصفح جميع المناسبات", "es": "Explorar todos los eventos"},
 }
 
 

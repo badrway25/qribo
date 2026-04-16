@@ -5,7 +5,7 @@
 
 {% block content %}
 {# ---- Hero ---- #}
-<section class="relative overflow-hidden min-h-[24rem] lg:min-h-[30rem] flex items-end">
+<section class="relative overflow-hidden min-h-[18rem] lg:min-h-[22rem] flex items-end">
   <div class="absolute inset-0 -z-10">
     <img src="{% static universe.hero_image %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-r from-ink-900/85 via-ink-900/65 to-ink-900/35"></div>
@@ -185,7 +185,7 @@
         {% trans "Explore the Belgium market" %}
       </a>
     </div>
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {% for listing in near_listings %}
         {% include "partials/_listing_tile.html" with listing=listing %}
       {% endfor %}

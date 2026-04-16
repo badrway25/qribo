@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-16 08:35+0200\n"
+"POT-Creation-Date: 2026-04-16 10:31+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2019,22 +2019,34 @@ msgstr ""
 msgid "Local marketplace · Islamic events · Arab & Maghrebi world"
 msgstr ""
 
-msgid "Find nearby products and services for your Islamic events."
+msgid "Find what you need for your Islamic celebrations, near you."
 msgstr ""
 
 msgid ""
-"From Moroccan sweets to nikah catering, henna artists to Eid gifting — "
-"discover the Moroccan, Algerian, Tunisian and Oriental universes, close to "
-"home."
+"Caterers, henna artists, modest fashion, sweets, gifts and prayer essentials"
+" — from trusted Moroccan, Algerian, Tunisian and Oriental providers across "
+"Belgium, France and Italy."
 msgstr ""
 
-msgid "Browse categories"
+msgid "What are you looking for?"
 msgstr ""
 
-msgid "Near you"
+msgid "Search caterers, henna, sweets…"
 msgstr ""
 
-msgid "Offer a product or service"
+msgid "Search"
+msgstr ""
+
+#, python-format
+msgid ""
+"Showing what's around <strong class=\"font-semibold text-"
+"sand-50\">%(city)s</strong>"
+msgstr ""
+
+msgid "Browse all categories"
+msgstr ""
+
+msgid "Browse all events"
 msgstr ""
 
 msgid "Popular now"
@@ -2427,6 +2439,9 @@ msgstr ""
 msgid "All providers for this event"
 msgstr ""
 
+msgid "Near you"
+msgstr ""
+
 msgid "Same area"
 msgstr ""
 
@@ -2600,12 +2615,6 @@ msgid_plural "%(counter)s sub-categories"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Browse"
-msgstr ""
-
-msgid "Event hub"
-msgstr ""
-
 #, python-format
 msgid "%(counter)s specific event"
 msgid_plural "%(counter)s specific events"
@@ -2616,6 +2625,9 @@ msgid ""
 "An event-driven marketplace for the Muslim and Arab community. Start from "
 "the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it,"
 " nearby."
+msgstr ""
+
+msgid "Browse"
 msgstr ""
 
 msgid "All rights reserved."
@@ -2630,10 +2642,13 @@ msgstr ""
 msgid "By event"
 msgstr ""
 
+msgid "All events"
+msgstr ""
+
 msgid "By category"
 msgstr ""
 
-msgid "Search"
+msgid "All categories"
 msgstr ""
 
 msgid "Search Souk"
@@ -2646,6 +2661,9 @@ msgid "Log in"
 msgstr ""
 
 msgid "Toggle menu"
+msgstr ""
+
+msgid "Browse categories"
 msgstr ""
 
 msgid "Offer a service"
@@ -3178,13 +3196,16 @@ msgid ""
 "bridal henna, each family surfaces the specialists."
 msgstr ""
 
-msgid "View category"
+msgid "View all"
 msgstr ""
 
 msgid "No categories yet."
 msgstr ""
 
 msgid "Seed the taxonomy to get started."
+msgstr ""
+
+msgid "Event hub"
 msgstr ""
 
 msgid "Specific event"
@@ -3201,9 +3222,6 @@ msgstr ""
 msgid ""
 "Start from a life or faith event — each hub opens into specific moments you "
 "can filter by."
-msgstr ""
-
-msgid "View event hub"
 msgstr ""
 
 msgid "No events yet."

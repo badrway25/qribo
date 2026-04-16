@@ -1,38 +1,24 @@
 {% load i18n static imagery %}
 {% comment %}
-  Renders an event (group or specific) as a polished tile.
-  Expects: event (Event instance). Optional: tone in {"emerald","sand"} (default sand).
-  The cover image is auto-selected from `static/img/curated/*` based on
-  the event slug via the `topic_image` tag (falls back to sand gradient).
+  M13 — dense event tile. Same visual grammar as _category_tile.html so
+  the two index pages read as part of the same browsing system.
 {% endcomment %}
 <a href="{{ event.get_absolute_url }}"
-   class="tile card group relative overflow-hidden flex flex-col h-full">
-  <div class="relative aspect-[4/3] overflow-hidden rounded-t-2xl">
+   class="group flex flex-col h-full rounded-xl bg-white border border-ink-100 overflow-hidden transition-shadow duration-200 hover:shadow-raised hover:border-ink-200">
+  <div class="relative aspect-[3/2] overflow-hidden bg-ink-100">
     <img src="{% topic_image event.slug %}"
          alt="" aria-hidden="true" loading="lazy"
-         class="absolute inset-0 w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/30 via-transparent to-transparent"></div>
-    {% if event.is_group %}
-      <span class="absolute top-3 left-3 chip chip-accent">{% trans "Event hub" %}</span>
-    {% endif %}
-  </div>
-  <div class="flex-1 flex flex-col p-5 lg:p-6">
-    <h3 class="font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors">
-      {{ event.name }}
-    </h3>
-    {% if event.description %}
-      <p class="mt-2 text-sm leading-relaxed text-ink-500 line-clamp-2">{{ event.description }}</p>
-    {% endif %}
-    {% with child_count=event.children.count %}
-      {% if event.is_group and child_count %}
-        <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-ink-400">
-          {% blocktrans count counter=child_count %}{{ counter }} specific event{% plural %}{{ counter }} specific events{% endblocktrans %}
-        </p>
-      {% endif %}
-    {% endwith %}
-    <span class="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">
-      {% trans "Browse" %}
-      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </span>
+         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/55 via-ink-900/0 to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 px-4 py-3 text-sand-50">
+      <h3 class="font-display text-base lg:text-lg font-semibold leading-tight">{{ event.name }}</h3>
+      {% with child_count=event.children.count %}
+        {% if event.is_group and child_count %}
+          <p class="mt-0.5 text-[0.72rem] uppercase tracking-widest text-sand-100/80">
+            {% blocktrans count counter=child_count %}{{ counter }} specific event{% plural %}{{ counter }} specific events{% endblocktrans %}
+          </p>
+        {% endif %}
+      {% endwith %}
+    </div>
   </div>
 </a>

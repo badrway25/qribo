@@ -5,7 +5,7 @@
 
 {% block content %}
 {# ---- Thematic hero, per-event imagery via topic_image ---- #}
-<section class="relative overflow-hidden min-h-[22rem] lg:min-h-[28rem] flex items-end">
+<section class="relative overflow-hidden min-h-[16rem] lg:min-h-[20rem] flex items-end">
   <div class="absolute inset-0 -z-10">
     <img src="{% topic_image event.slug %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
     {# Two-layer scrim for reliable text contrast on any photo (left-weighted + bottom-weighted). #}
@@ -72,7 +72,7 @@
   </div>
   <div class="mt-6">
     {% if listings %}
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {% for listing in listings %}
           {% include "partials/_listing_tile.html" with listing=listing %}
         {% endfor %}

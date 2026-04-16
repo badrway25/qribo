@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-16 08:35+0200\n"
+"POT-Creation-Date: 2026-04-16 10:31+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2155,28 +2155,42 @@ msgstr ""
 msgid "Local marketplace · Islamic events · Arab & Maghrebi world"
 msgstr "Marketplace locale · Événements islamiques · Monde arabo-maghrébin"
 
-msgid "Find nearby products and services for your Islamic events."
+msgid "Find what you need for your Islamic celebrations, near you."
 msgstr ""
-"Trouvez près de chez vous les produits et services pour vos événements "
-"islamiques."
+"Trouvez tout ce qu'il vous faut pour vos célébrations islamiques, près de "
+"chez vous."
 
 msgid ""
-"From Moroccan sweets to nikah catering, henna artists to Eid gifting — "
-"discover the Moroccan, Algerian, Tunisian and Oriental universes, close to "
-"home."
+"Caterers, henna artists, modest fashion, sweets, gifts and prayer essentials"
+" — from trusted Moroccan, Algerian, Tunisian and Oriental providers across "
+"Belgium, France and Italy."
 msgstr ""
-"Des pâtisseries marocaines aux traiteurs de nikah, des artistes du henné aux"
-" coffrets d'Eid — découvrez les univers marocain, algérien, tunisien et "
-"oriental, à deux pas de chez vous."
+"Traiteurs, artistes henné, mode pudique, pâtisseries, cadeaux et essentiels "
+"de prière — auprès de prestataires marocains, algériens, tunisiens et "
+"orientaux de confiance en Belgique, en France et en Italie."
 
-msgid "Browse categories"
+msgid "What are you looking for?"
+msgstr "Ce que vous cherchez"
+
+msgid "Search caterers, henna, sweets…"
+msgstr "Traiteurs, henné, pâtisseries…"
+
+msgid "Search"
+msgstr "Rechercher"
+
+#, python-format
+msgid ""
+"Showing what's around <strong class=\"font-semibold text-"
+"sand-50\">%(city)s</strong>"
+msgstr ""
+"On vous montre ce qu'il y a autour de <strong class=\"font-semibold text-"
+"sand-50\">%(city)s</strong>"
+
+msgid "Browse all categories"
 msgstr "Parcourir les catégories"
 
-msgid "Near you"
-msgstr "Près de chez vous"
-
-msgid "Offer a product or service"
-msgstr "Produits et services"
+msgid "Browse all events"
+msgstr "Parcourir les événements"
 
 msgid "Popular now"
 msgstr "Populaires"
@@ -2582,6 +2596,9 @@ msgstr "Autres prestataires pour %(name)s"
 msgid "All providers for this event"
 msgstr "Tous les prestataires pour cet événement"
 
+msgid "Near you"
+msgstr "Près de chez vous"
+
 msgid "Same area"
 msgstr "Même zone"
 
@@ -2764,12 +2781,6 @@ msgid_plural "%(counter)s sub-categories"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Browse"
-msgstr "Découvrir"
-
-msgid "Event hub"
-msgstr "Famille d'événements"
-
 #, python-format
 msgid "%(counter)s specific event"
 msgid_plural "%(counter)s specific events"
@@ -2785,6 +2796,9 @@ msgstr ""
 "musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et "
 "trouvez les bonnes personnes à proximité."
 
+msgid "Browse"
+msgstr "Parcourir"
+
 msgid "All rights reserved."
 msgstr "Tous droits réservés."
 
@@ -2797,11 +2811,14 @@ msgstr ""
 msgid "By event"
 msgstr "Parcourir les événements"
 
+msgid "All events"
+msgstr "Voir tous les événements"
+
 msgid "By category"
 msgstr "Catégorie"
 
-msgid "Search"
-msgstr "Rechercher"
+msgid "All categories"
+msgstr "Voir toutes les catégories"
 
 msgid "Search Souk"
 msgstr "Rechercher"
@@ -2814,6 +2831,9 @@ msgstr ""
 
 msgid "Toggle menu"
 msgstr ""
+
+msgid "Browse categories"
+msgstr "Parcourir les catégories"
 
 msgid "Offer a service"
 msgstr "Service sur place"
@@ -3378,14 +3398,17 @@ msgid ""
 "bridal henna, each family surfaces the specialists."
 msgstr ""
 
-msgid "View category"
-msgstr ""
+msgid "View all"
+msgstr "Tout voir"
 
 msgid "No categories yet."
 msgstr ""
 
 msgid "Seed the taxonomy to get started."
 msgstr ""
+
+msgid "Event hub"
+msgstr "Famille d'événements"
 
 msgid "Specific event"
 msgstr "Événement spécifique"
@@ -3405,11 +3428,20 @@ msgid ""
 "can filter by."
 msgstr ""
 
-msgid "View event hub"
-msgstr ""
-
 msgid "No events yet."
 msgstr "Aucun événement pour l'instant."
+
+#~ msgid ""
+#~ "From Moroccan sweets to nikah catering, henna artists to Eid gifting — "
+#~ "discover the Moroccan, Algerian, Tunisian and Oriental universes, close to "
+#~ "home."
+#~ msgstr ""
+#~ "Des pâtisseries marocaines aux traiteurs de nikah, des artistes du henné aux"
+#~ " coffrets d'Eid — découvrez les univers marocain, algérien, tunisien et "
+#~ "oriental, à deux pas de chez vous."
+
+#~ msgid "Offer a product or service"
+#~ msgstr "Produits et services"
 
 #~ msgid "  • Share your public page with customers."
 #~ msgstr "Langues parlées avec les clients"

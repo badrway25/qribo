@@ -1,0 +1,837 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+        - button "Parcourir" [ref=e9] [cursor=pointer]:
+          - text: Parcourir
+          - img [ref=e10]
+        - search [ref=e12]:
+          - generic [ref=e13]:
+            - generic [ref=e14]: Rechercher
+            - searchbox "Rechercher" [ref=e15]
+            - img [ref=e16]
+          - button "Définissez votre position" [ref=e20] [cursor=pointer]:
+            - generic [ref=e21]:
+              - img [ref=e22]
+              - generic [ref=e25]: Définissez votre position
+            - img [ref=e26]
+        - generic [ref=e29]:
+          - link "Connexion" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Créer un compte" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - main [ref=e32]:
+    - generic [ref=e33]:
+      - generic [ref=e34]: Rechercher
+      - heading "Toutes les annonces" [level=1] [ref=e35]
+      - paragraph [ref=e36]: 13 résultats
+      - generic [ref=e38]:
+        - searchbox "Search query" [ref=e39]
+        - button "Rechercher" [ref=e40] [cursor=pointer]
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]: Univers
+          - link "Univers marocain" [ref=e44] [cursor=pointer]:
+            - /url: "?universe=marocain"
+            - generic [ref=e45]: 🇲🇦
+            - generic [ref=e46]: Univers marocain
+          - link "Univers algérien" [ref=e47] [cursor=pointer]:
+            - /url: "?universe=algerien"
+            - generic [ref=e48]: 🇩🇿
+            - generic [ref=e49]: Univers algérien
+          - link "Univers tunisien" [ref=e50] [cursor=pointer]:
+            - /url: "?universe=tunisien"
+            - generic [ref=e51]: 🇹🇳
+            - generic [ref=e52]: Univers tunisien
+          - link "Univers oriental" [ref=e53] [cursor=pointer]:
+            - /url: "?universe=oriental"
+            - generic [ref=e54]: ✧
+            - generic [ref=e55]: Univers oriental
+        - generic [ref=e56]:
+          - generic [ref=e57]: Près de chez vous
+          - link "Bruxelles" [ref=e58] [cursor=pointer]:
+            - /url: "?city=brussels"
+            - img [ref=e59]
+            - text: Bruxelles
+          - link "Anvers" [ref=e62] [cursor=pointer]:
+            - /url: "?city=antwerp"
+            - img [ref=e63]
+            - text: Anvers
+          - link "Gand" [ref=e66] [cursor=pointer]:
+            - /url: "?city=ghent"
+            - img [ref=e67]
+            - text: Gand
+          - link "Liège" [ref=e70] [cursor=pointer]:
+            - /url: "?city=liege"
+            - img [ref=e71]
+            - text: Liège
+          - link "Charleroi" [ref=e74] [cursor=pointer]:
+            - /url: "?city=charleroi"
+            - img [ref=e75]
+            - text: Charleroi
+          - link "Bruges" [ref=e78] [cursor=pointer]:
+            - /url: "?city=bruges"
+            - img [ref=e79]
+            - text: Bruges
+    - generic [ref=e83]:
+      - complementary [ref=e84]:
+        - generic [ref=e85]:
+          - generic [ref=e86]:
+            - button "Type" [ref=e87] [cursor=pointer]:
+              - heading "Type" [level=2] [ref=e88]
+              - img [ref=e89]
+            - list [ref=e91]:
+              - listitem [ref=e92]:
+                - link "Produit 1" [ref=e93] [cursor=pointer]:
+                  - /url: "?type=product"
+                  - generic [ref=e94]: Produit
+                  - generic [ref=e96]: "1"
+              - listitem [ref=e97]:
+                - link "Service 1" [ref=e98] [cursor=pointer]:
+                  - /url: "?type=service"
+                  - generic [ref=e99]: Service
+                  - generic [ref=e101]: "1"
+              - listitem [ref=e102]:
+                - link "Hybride 0" [ref=e103] [cursor=pointer]:
+                  - /url: "?type=hybrid"
+                  - generic [ref=e104]: Hybride
+                  - generic [ref=e106]: "0"
+          - generic [ref=e107]:
+            - button "Événements" [ref=e108] [cursor=pointer]:
+              - heading "Événements" [level=2] [ref=e109]
+              - img [ref=e110]
+            - list [ref=e112]:
+              - listitem [ref=e113]:
+                - link "Naissance et famille 0" [ref=e114] [cursor=pointer]:
+                  - /url: "?event=birth-and-family"
+                  - generic [ref=e117]: Naissance et famille
+                  - generic [ref=e118]: "0"
+              - listitem [ref=e119]:
+                - link "Fiançailles 1" [ref=e120] [cursor=pointer]:
+                  - /url: "?event=engagement"
+                  - generic [ref=e123]: Fiançailles
+                  - generic [ref=e124]: "1"
+              - listitem [ref=e125]:
+                - link "Mariage 1" [ref=e126] [cursor=pointer]:
+                  - /url: "?event=wedding"
+                  - generic [ref=e129]: Mariage
+                  - generic [ref=e130]: "1"
+              - listitem [ref=e131]:
+                - link "Ramadan 1" [ref=e132] [cursor=pointer]:
+                  - /url: "?event=ramadan"
+                  - generic [ref=e135]: Ramadan
+                  - generic [ref=e136]: "1"
+              - listitem [ref=e137]:
+                - link "Aïd el-Fitr 1" [ref=e138] [cursor=pointer]:
+                  - /url: "?event=eid-al-fitr"
+                  - generic [ref=e141]: Aïd el-Fitr
+                  - generic [ref=e142]: "1"
+              - listitem [ref=e143]:
+                - link "Aïd el-Adha 0" [ref=e144] [cursor=pointer]:
+                  - /url: "?event=eid-al-adha"
+                  - generic [ref=e147]: Aïd el-Adha
+                  - generic [ref=e148]: "0"
+              - listitem [ref=e149]:
+                - link "Communauté et invités 0" [ref=e150] [cursor=pointer]:
+                  - /url: "?event=community-and-guests"
+                  - generic [ref=e153]: Communauté et invités
+                  - generic [ref=e154]: "0"
+              - listitem [ref=e155]:
+                - link "Hajj et Omra 0" [ref=e156] [cursor=pointer]:
+                  - /url: "?event=hajj-and-umrah"
+                  - generic [ref=e159]: Hajj et Omra
+                  - generic [ref=e160]: "0"
+              - listitem [ref=e161]:
+                - link "Étapes du Coran 0" [ref=e162] [cursor=pointer]:
+                  - /url: "?event=quran-milestones"
+                  - generic [ref=e165]: Étapes du Coran
+                  - generic [ref=e166]: "0"
+              - listitem [ref=e167]:
+                - link "— Accueil du nouveau-né 0" [ref=e168] [cursor=pointer]:
+                  - /url: "?event=newborn-welcome"
+                  - generic [ref=e171]: — Accueil du nouveau-né
+                  - generic [ref=e172]: "0"
+              - listitem [ref=e173]:
+                - link "— Aqiqah 0" [ref=e174] [cursor=pointer]:
+                  - /url: "?event=aqiqah"
+                  - generic [ref=e177]: — Aqiqah
+                  - generic [ref=e178]: "0"
+              - listitem [ref=e179]:
+                - link "— Cadeaux de Tahneek 0" [ref=e180] [cursor=pointer]:
+                  - /url: "?event=tahneek-gifts"
+                  - generic [ref=e183]: — Cadeaux de Tahneek
+                  - generic [ref=e184]: "0"
+              - listitem [ref=e185]:
+                - link "— Khitbah 0" [ref=e186] [cursor=pointer]:
+                  - /url: "?event=khitbah"
+                  - generic [ref=e189]: — Khitbah
+                  - generic [ref=e190]: "0"
+              - listitem [ref=e191]:
+                - link "— Soirée du henné (Fiançailles) 0" [ref=e192] [cursor=pointer]:
+                  - /url: "?event=henna-night-engagement"
+                  - generic [ref=e195]: — Soirée du henné (Fiançailles)
+                  - generic [ref=e196]: "0"
+              - listitem [ref=e197]:
+                - link "— Nikah 1" [ref=e198] [cursor=pointer]:
+                  - /url: "?event=nikah"
+                  - generic [ref=e201]: — Nikah
+                  - generic [ref=e202]: "1"
+              - listitem [ref=e203]:
+                - link "— Walima 1" [ref=e204] [cursor=pointer]:
+                  - /url: "?event=walima"
+                  - generic [ref=e207]: — Walima
+                  - generic [ref=e208]: "1"
+              - listitem [ref=e209]:
+                - link "— Soirée du henné (Mariage) 1" [ref=e210] [cursor=pointer]:
+                  - /url: "?event=henna-night-wedding"
+                  - generic [ref=e213]: — Soirée du henné (Mariage)
+                  - generic [ref=e214]: "1"
+              - listitem [ref=e215]:
+                - link "— Cadeaux de pré-mariage 0" [ref=e216] [cursor=pointer]:
+                  - /url: "?event=pre-wedding-gifts"
+                  - generic [ref=e219]: — Cadeaux de pré-mariage
+                  - generic [ref=e220]: "0"
+              - listitem [ref=e221]:
+                - link "— Suhoor 1" [ref=e222] [cursor=pointer]:
+                  - /url: "?event=suhoor"
+                  - generic [ref=e225]: — Suhoor
+                  - generic [ref=e226]: "1"
+              - listitem [ref=e227]:
+                - link "— Iftar 1" [ref=e228] [cursor=pointer]:
+                  - /url: "?event=iftar"
+                  - generic [ref=e231]: — Iftar
+                  - generic [ref=e232]: "1"
+              - listitem [ref=e233]:
+                - link "— Décoration du Ramadan 0" [ref=e234] [cursor=pointer]:
+                  - /url: "?event=ramadan-decor"
+                  - generic [ref=e237]: — Décoration du Ramadan
+                  - generic [ref=e238]: "0"
+              - listitem [ref=e239]:
+                - link "— Cadeaux du Ramadan 0" [ref=e240] [cursor=pointer]:
+                  - /url: "?event=ramadan-gifting"
+                  - generic [ref=e243]: — Cadeaux du Ramadan
+                  - generic [ref=e244]: "0"
+              - listitem [ref=e245]:
+                - link "— Essentiels du Tarawih 0" [ref=e246] [cursor=pointer]:
+                  - /url: "?event=taraweeh-essentials"
+                  - generic [ref=e249]: — Essentiels du Tarawih
+                  - generic [ref=e250]: "0"
+              - listitem [ref=e251]:
+                - link "— Cadeaux de l'Aïd (Fitr) 0" [ref=e252] [cursor=pointer]:
+                  - /url: "?event=eid-gifts-fitr"
+                  - generic [ref=e255]: — Cadeaux de l'Aïd (Fitr)
+                  - generic [ref=e256]: "0"
+              - listitem [ref=e257]:
+                - link "— Tenues de l'Aïd (Fitr) 0" [ref=e258] [cursor=pointer]:
+                  - /url: "?event=eid-outfits-fitr"
+                  - generic [ref=e261]: — Tenues de l'Aïd (Fitr)
+                  - generic [ref=e262]: "0"
+              - listitem [ref=e263]:
+                - link "— Pâtisseries de l'Aïd 0" [ref=e264] [cursor=pointer]:
+                  - /url: "?event=eid-sweets"
+                  - generic [ref=e267]: — Pâtisseries de l'Aïd
+                  - generic [ref=e268]: "0"
+              - listitem [ref=e269]:
+                - link "— Décoration de l'Aïd (Fitr) 0" [ref=e270] [cursor=pointer]:
+                  - /url: "?event=eid-decor-fitr"
+                  - generic [ref=e273]: — Décoration de l'Aïd (Fitr)
+                  - generic [ref=e274]: "0"
+              - listitem [ref=e275]:
+                - link "— Qurbani / Udhiya 0" [ref=e276] [cursor=pointer]:
+                  - /url: "?event=qurbani-udhiya"
+                  - generic [ref=e279]: — Qurbani / Udhiya
+                  - generic [ref=e280]: "0"
+              - listitem [ref=e281]:
+                - link "— Cadeaux de l'Aïd (Adha) 0" [ref=e282] [cursor=pointer]:
+                  - /url: "?event=eid-gifts-adha"
+                  - generic [ref=e285]: — Cadeaux de l'Aïd (Adha)
+                  - generic [ref=e286]: "0"
+              - listitem [ref=e287]:
+                - link "— Tenues de l'Aïd (Adha) 0" [ref=e288] [cursor=pointer]:
+                  - /url: "?event=eid-outfits-adha"
+                  - generic [ref=e291]: — Tenues de l'Aïd (Adha)
+                  - generic [ref=e292]: "0"
+              - listitem [ref=e293]:
+                - link "— Traiteur pour réunions familiales 0" [ref=e294] [cursor=pointer]:
+                  - /url: "?event=family-gathering-catering"
+                  - generic [ref=e297]: — Traiteur pour réunions familiales
+                  - generic [ref=e298]: "0"
+              - listitem [ref=e299]:
+                - link "— Majlis / réception 0" [ref=e300] [cursor=pointer]:
+                  - /url: "?event=majlis-hosting"
+                  - generic [ref=e303]: — Majlis / réception
+                  - generic [ref=e304]: "0"
+              - listitem [ref=e305]:
+                - link "— Dîners en groupe 0" [ref=e306] [cursor=pointer]:
+                  - /url: "?event=dinner-gatherings"
+                  - generic [ref=e309]: — Dîners en groupe
+                  - generic [ref=e310]: "0"
+              - listitem [ref=e311]:
+                - link "— Accueil des invités 0" [ref=e312] [cursor=pointer]:
+                  - /url: "?event=welcoming-guests"
+                  - generic [ref=e315]: — Accueil des invités
+                  - generic [ref=e316]: "0"
+              - listitem [ref=e317]:
+                - link "— Préparation du Hajj 0" [ref=e318] [cursor=pointer]:
+                  - /url: "?event=hajj-preparation"
+                  - generic [ref=e321]: — Préparation du Hajj
+                  - generic [ref=e322]: "0"
+              - listitem [ref=e323]:
+                - link "— Préparation de la Omra 0" [ref=e324] [cursor=pointer]:
+                  - /url: "?event=umrah-preparation"
+                  - generic [ref=e327]: — Préparation de la Omra
+                  - generic [ref=e328]: "0"
+              - listitem [ref=e329]:
+                - link "— Célébration du retour 0" [ref=e330] [cursor=pointer]:
+                  - /url: "?event=homecoming-celebration"
+                  - generic [ref=e333]: — Célébration du retour
+                  - generic [ref=e334]: "0"
+              - listitem [ref=e335]:
+                - link "— Célébration du Khatm 0" [ref=e336] [cursor=pointer]:
+                  - /url: "?event=khatm-celebration"
+                  - generic [ref=e339]: — Célébration du Khatm
+                  - generic [ref=e340]: "0"
+              - listitem [ref=e341]:
+                - link "— Célébration du Hifz 0" [ref=e342] [cursor=pointer]:
+                  - /url: "?event=hifz-celebration"
+                  - generic [ref=e345]: — Célébration du Hifz
+                  - generic [ref=e346]: "0"
+              - listitem [ref=e347]:
+                - link "— Célébration de l'Ijaza 0" [ref=e348] [cursor=pointer]:
+                  - /url: "?event=ijazah-celebration"
+                  - generic [ref=e351]: — Célébration de l'Ijaza
+                  - generic [ref=e352]: "0"
+          - generic [ref=e353]:
+            - button "Catégories" [ref=e354] [cursor=pointer]:
+              - heading "Catégories" [level=2] [ref=e355]
+              - img [ref=e356]
+            - list [ref=e358]:
+              - listitem [ref=e359]:
+                - link "Alimentation et traiteur 1" [ref=e360] [cursor=pointer]:
+                  - /url: "?category=food-and-catering"
+                  - generic [ref=e363]: Alimentation et traiteur
+                  - generic [ref=e364]: "1"
+              - listitem [ref=e365]:
+                - link "Beauté et parure 1" [ref=e366] [cursor=pointer]:
+                  - /url: "?category=beauty-and-adornment"
+                  - generic [ref=e369]: Beauté et parure
+                  - generic [ref=e370]: "1"
+              - listitem [ref=e371]:
+                - link "Vêtements et tenues 1" [ref=e372] [cursor=pointer]:
+                  - /url: "?category=clothing-and-attire"
+                  - generic [ref=e375]: Vêtements et tenues
+                  - generic [ref=e376]: "1"
+              - listitem [ref=e377]:
+                - link "Cadeaux et souvenirs 1" [ref=e378] [cursor=pointer]:
+                  - /url: "?category=gifts-and-keepsakes"
+                  - generic [ref=e381]: Cadeaux et souvenirs
+                  - generic [ref=e382]: "1"
+              - listitem [ref=e383]:
+                - link "Maison et décoration 0" [ref=e384] [cursor=pointer]:
+                  - /url: "?category=home-and-decor"
+                  - generic [ref=e387]: Maison et décoration
+                  - generic [ref=e388]: "0"
+              - listitem [ref=e389]:
+                - link "Événements et animation 1" [ref=e390] [cursor=pointer]:
+                  - /url: "?category=events-and-entertainment"
+                  - generic [ref=e393]: Événements et animation
+                  - generic [ref=e394]: "1"
+              - listitem [ref=e395]:
+                - link "Éducation et foi 0" [ref=e396] [cursor=pointer]:
+                  - /url: "?category=education-and-faith"
+                  - generic [ref=e399]: Éducation et foi
+                  - generic [ref=e400]: "0"
+              - listitem [ref=e401]:
+                - link "Voyage et logistique 0" [ref=e402] [cursor=pointer]:
+                  - /url: "?category=travel-and-logistics"
+                  - generic [ref=e405]: Voyage et logistique
+                  - generic [ref=e406]: "0"
+              - listitem [ref=e407]:
+                - link "Livres islamiques 0" [ref=e408] [cursor=pointer]:
+                  - /url: "?category=islamic-books"
+                  - generic [ref=e411]: Livres islamiques
+                  - generic [ref=e412]: "0"
+              - listitem [ref=e413]:
+                - link "Essentiels de la prière 0" [ref=e414] [cursor=pointer]:
+                  - /url: "?category=prayer-essentials-cat"
+                  - generic [ref=e417]: Essentiels de la prière
+                  - generic [ref=e418]: "0"
+              - listitem [ref=e419]:
+                - link "— Sucreries et desserts 1" [ref=e420] [cursor=pointer]:
+                  - /url: "?category=sweets-and-desserts"
+                  - generic [ref=e423]: — Sucreries et desserts
+                  - generic [ref=e424]: "1"
+              - listitem [ref=e425]:
+                - link "— Traiteur complet 1" [ref=e426] [cursor=pointer]:
+                  - /url: "?category=full-catering"
+                  - generic [ref=e429]: — Traiteur complet
+                  - generic [ref=e430]: "1"
+              - listitem [ref=e431]:
+                - link "— Boucherie / viande Qurbani 0" [ref=e432] [cursor=pointer]:
+                  - /url: "?category=butchery-qurbani-meat"
+                  - generic [ref=e435]: — Boucherie / viande Qurbani
+                  - generic [ref=e436]: "0"
+              - listitem [ref=e437]:
+                - link "— Box d'Iftar 0" [ref=e438] [cursor=pointer]:
+                  - /url: "?category=iftar-boxes"
+                  - generic [ref=e441]: — Box d'Iftar
+                  - generic [ref=e442]: "0"
+              - listitem [ref=e443]:
+                - link "— Dattes et garde-manger Ramadan 0" [ref=e444] [cursor=pointer]:
+                  - /url: "?category=dates-and-ramadan-pantry"
+                  - generic [ref=e447]: — Dattes et garde-manger Ramadan
+                  - generic [ref=e448]: "0"
+              - listitem [ref=e449]:
+                - link "— Spécialistes des tables de desserts 0" [ref=e450] [cursor=pointer]:
+                  - /url: "?category=dessert-table-specialists"
+                  - generic [ref=e453]: — Spécialistes des tables de desserts
+                  - generic [ref=e454]: "0"
+              - listitem [ref=e455]:
+                - link "— Artistes du henné 1" [ref=e456] [cursor=pointer]:
+                  - /url: "?category=henna-artists"
+                  - generic [ref=e459]: — Artistes du henné
+                  - generic [ref=e460]: "1"
+              - listitem [ref=e461]:
+                - link "— Maquillage de mariée 0" [ref=e462] [cursor=pointer]:
+                  - /url: "?category=bridal-makeup"
+                  - generic [ref=e465]: — Maquillage de mariée
+                  - generic [ref=e466]: "0"
+              - listitem [ref=e467]:
+                - link "— Coiffure 0" [ref=e468] [cursor=pointer]:
+                  - /url: "?category=hair-styling"
+                  - generic [ref=e471]: — Coiffure
+                  - generic [ref=e472]: "0"
+              - listitem [ref=e473]:
+                - link "— Soins de la peau et parfums 0" [ref=e474] [cursor=pointer]:
+                  - /url: "?category=skincare-and-perfumes"
+                  - generic [ref=e477]: — Soins de la peau et parfums
+                  - generic [ref=e478]: "0"
+              - listitem [ref=e479]:
+                - link "— Spa réservé aux femmes 0" [ref=e480] [cursor=pointer]:
+                  - /url: "?category=women-only-spa"
+                  - generic [ref=e483]: — Spa réservé aux femmes
+                  - generic [ref=e484]: "0"
+              - listitem [ref=e485]:
+                - link "— Mode pudique 0" [ref=e486] [cursor=pointer]:
+                  - /url: "?category=modest-fashion"
+                  - generic [ref=e489]: — Mode pudique
+                  - generic [ref=e490]: "0"
+              - listitem [ref=e491]:
+                - link "— Abayas et djilbabs 0" [ref=e492] [cursor=pointer]:
+                  - /url: "?category=abayas-and-jilbabs"
+                  - generic [ref=e495]: — Abayas et djilbabs
+                  - generic [ref=e496]: "0"
+              - listitem [ref=e497]:
+                - link "— Thobes 0" [ref=e498] [cursor=pointer]:
+                  - /url: "?category=thobes"
+                  - generic [ref=e501]: — Thobes
+                  - generic [ref=e502]: "0"
+              - listitem [ref=e503]:
+                - link "— Tenues d'Aïd pour enfants 0" [ref=e504] [cursor=pointer]:
+                  - /url: "?category=kids-eid-outfits"
+                  - generic [ref=e507]: — Tenues d'Aïd pour enfants
+                  - generic [ref=e508]: "0"
+              - listitem [ref=e509]:
+                - link "— Tenues de mariée 0" [ref=e510] [cursor=pointer]:
+                  - /url: "?category=bridal-wear"
+                  - generic [ref=e513]: — Tenues de mariée
+                  - generic [ref=e514]: "0"
+              - listitem [ref=e515]:
+                - link "— Accessoires et hijabs 0" [ref=e516] [cursor=pointer]:
+                  - /url: "?category=accessories-and-hijabs"
+                  - generic [ref=e519]: — Accessoires et hijabs
+                  - generic [ref=e520]: "0"
+              - listitem [ref=e521]:
+                - link "— Mode pudique pour enfants 0" [ref=e522] [cursor=pointer]:
+                  - /url: "?category=kids-modest-wear"
+                  - generic [ref=e525]: — Mode pudique pour enfants
+                  - generic [ref=e526]: "0"
+              - listitem [ref=e527]:
+                - link "— Calligraphie islamique 0" [ref=e528] [cursor=pointer]:
+                  - /url: "?category=islamic-calligraphy"
+                  - generic [ref=e531]: — Calligraphie islamique
+                  - generic [ref=e532]: "0"
+              - listitem [ref=e533]:
+                - link "— Cadeaux personnalisés 0" [ref=e534] [cursor=pointer]:
+                  - /url: "?category=personalised-gifts"
+                  - generic [ref=e537]: — Cadeaux personnalisés
+                  - generic [ref=e538]: "0"
+              - listitem [ref=e539]:
+                - link "— Coffrets cadeaux 0" [ref=e540] [cursor=pointer]:
+                  - /url: "?category=gift-boxes"
+                  - generic [ref=e543]: — Coffrets cadeaux
+                  - generic [ref=e544]: "0"
+              - listitem [ref=e545]:
+                - link "— Essentiels de la prière 0" [ref=e546] [cursor=pointer]:
+                  - /url: "?category=prayer-essentials"
+                  - generic [ref=e549]: — Essentiels de la prière
+                  - generic [ref=e550]: "0"
+              - listitem [ref=e551]:
+                - link "— Cadeaux d'invités (mariage) 0" [ref=e552] [cursor=pointer]:
+                  - /url: "?category=wedding-favors"
+                  - generic [ref=e555]: — Cadeaux d'invités (mariage)
+                  - generic [ref=e556]: "0"
+              - listitem [ref=e557]:
+                - link "— Emballage événementiel 0" [ref=e558] [cursor=pointer]:
+                  - /url: "?category=event-packaging"
+                  - generic [ref=e561]: — Emballage événementiel
+                  - generic [ref=e562]: "0"
+              - listitem [ref=e563]:
+                - link "— Décoration du Ramadan 0" [ref=e564] [cursor=pointer]:
+                  - /url: "?category=home-ramadan-decor"
+                  - generic [ref=e567]: — Décoration du Ramadan
+                  - generic [ref=e568]: "0"
+              - listitem [ref=e569]:
+                - link "— Décoration de l'Aïd 0" [ref=e570] [cursor=pointer]:
+                  - /url: "?category=home-eid-decor"
+                  - generic [ref=e573]: — Décoration de l'Aïd
+                  - generic [ref=e574]: "0"
+              - listitem [ref=e575]:
+                - link "— Décoration de mariage 0" [ref=e576] [cursor=pointer]:
+                  - /url: "?category=wedding-decor"
+                  - generic [ref=e579]: — Décoration de mariage
+                  - generic [ref=e580]: "0"
+              - listitem [ref=e581]:
+                - link "— Aménagement du Majlis 0" [ref=e582] [cursor=pointer]:
+                  - /url: "?category=majlis-setup"
+                  - generic [ref=e585]: — Aménagement du Majlis
+                  - generic [ref=e586]: "0"
+              - listitem [ref=e587]:
+                - link "— Officiants et récitateurs 0" [ref=e588] [cursor=pointer]:
+                  - /url: "?category=officiants-and-reciters"
+                  - generic [ref=e591]: — Officiants et récitateurs
+                  - generic [ref=e592]: "0"
+              - listitem [ref=e593]:
+                - link "— Photographie et vidéographie 0" [ref=e594] [cursor=pointer]:
+                  - /url: "?category=photography-and-videography"
+                  - generic [ref=e597]: — Photographie et vidéographie
+                  - generic [ref=e598]: "0"
+              - listitem [ref=e599]:
+                - link "— Organisation d'événements 0" [ref=e600] [cursor=pointer]:
+                  - /url: "?category=event-planning"
+                  - generic [ref=e603]: — Organisation d'événements
+                  - generic [ref=e604]: "0"
+              - listitem [ref=e605]:
+                - link "— DJ / interprètes de nasheed 0" [ref=e606] [cursor=pointer]:
+                  - /url: "?category=djs-nasheed-performers"
+                  - generic [ref=e609]: — DJ / interprètes de nasheed
+                  - generic [ref=e610]: "0"
+              - listitem [ref=e611]:
+                - link "— Animation pour enfants 0" [ref=e612] [cursor=pointer]:
+                  - /url: "?category=kids-entertainment"
+                  - generic [ref=e615]: — Animation pour enfants
+                  - generic [ref=e616]: "0"
+              - listitem [ref=e617]:
+                - link "— Création de faire-part 0" [ref=e618] [cursor=pointer]:
+                  - /url: "?category=invitation-design"
+                  - generic [ref=e621]: — Création de faire-part
+                  - generic [ref=e622]: "0"
+              - listitem [ref=e623]:
+                - link "— Coordinateurs d'événements 0" [ref=e624] [cursor=pointer]:
+                  - /url: "?category=event-coordinators"
+                  - generic [ref=e627]: — Coordinateurs d'événements
+                  - generic [ref=e628]: "0"
+              - listitem [ref=e629]:
+                - link "— Signalétique et calligraphie événementielles 0" [ref=e630] [cursor=pointer]:
+                  - /url: "?category=event-signage"
+                  - generic [ref=e633]: — Signalétique et calligraphie événementielles
+                  - generic [ref=e634]: "0"
+              - listitem [ref=e635]:
+                - link "— Services d'imam et d'officiant 0" [ref=e636] [cursor=pointer]:
+                  - /url: "?category=imam-officiant-services"
+                  - generic [ref=e639]: — Services d'imam et d'officiant
+                  - generic [ref=e640]: "0"
+              - listitem [ref=e641]:
+                - link "— Aménagement d'espaces de prière 0" [ref=e642] [cursor=pointer]:
+                  - /url: "?category=prayer-space-setup"
+                  - generic [ref=e645]: — Aménagement d'espaces de prière
+                  - generic [ref=e646]: "0"
+              - listitem [ref=e647]:
+                - link "— Professeurs de Coran 0" [ref=e648] [cursor=pointer]:
+                  - /url: "?category=quran-tutors"
+                  - generic [ref=e651]: — Professeurs de Coran
+                  - generic [ref=e652]: "0"
+              - listitem [ref=e653]:
+                - link "— Professeurs d'arabe 0" [ref=e654] [cursor=pointer]:
+                  - /url: "?category=arabic-tutors"
+                  - generic [ref=e657]: — Professeurs d'arabe
+                  - generic [ref=e658]: "0"
+              - listitem [ref=e659]:
+                - link "— Coaching islamique 0" [ref=e660] [cursor=pointer]:
+                  - /url: "?category=islamic-coaching"
+                  - generic [ref=e663]: — Coaching islamique
+                  - generic [ref=e664]: "0"
+              - listitem [ref=e665]:
+                - link "— Conseil prénuptial 0" [ref=e666] [cursor=pointer]:
+                  - /url: "?category=nikah-counselling"
+                  - generic [ref=e669]: — Conseil prénuptial
+                  - generic [ref=e670]: "0"
+              - listitem [ref=e671]:
+                - link "— Transport pour événements 0" [ref=e672] [cursor=pointer]:
+                  - /url: "?category=event-transport"
+                  - generic [ref=e675]: — Transport pour événements
+                  - generic [ref=e676]: "0"
+              - listitem [ref=e677]:
+                - link "— Hébergement des invités 0" [ref=e678] [cursor=pointer]:
+                  - /url: "?category=accommodation-for-guests"
+                  - generic [ref=e681]: — Hébergement des invités
+                  - generic [ref=e682]: "0"
+              - listitem [ref=e683]:
+                - link "— Essentiels pour la Omra 0" [ref=e684] [cursor=pointer]:
+                  - /url: "?category=umrah-essentials"
+                  - generic [ref=e687]: — Essentiels pour la Omra
+                  - generic [ref=e688]: "0"
+              - listitem [ref=e689]:
+                - link "— Essentiels pour le Hajj 0" [ref=e690] [cursor=pointer]:
+                  - /url: "?category=hajj-essentials"
+                  - generic [ref=e693]: — Essentiels pour le Hajj
+                  - generic [ref=e694]: "0"
+              - listitem [ref=e695]:
+                - link "— Livres islamiques pour enfants 0" [ref=e696] [cursor=pointer]:
+                  - /url: "?category=kids-islamic-books"
+                  - generic [ref=e699]: — Livres islamiques pour enfants
+                  - generic [ref=e700]: "0"
+              - listitem [ref=e701]:
+                - link "— Histoires du Coran 0" [ref=e702] [cursor=pointer]:
+                  - /url: "?category=quran-stories"
+                  - generic [ref=e705]: — Histoires du Coran
+                  - generic [ref=e706]: "0"
+              - listitem [ref=e707]:
+                - link "— Histoires des Prophètes 0" [ref=e708] [cursor=pointer]:
+                  - /url: "?category=prophet-stories"
+                  - generic [ref=e711]: — Histoires des Prophètes
+                  - generic [ref=e712]: "0"
+              - listitem [ref=e713]:
+                - link "— Cahiers d'activités Ramadan et Aïd 0" [ref=e714] [cursor=pointer]:
+                  - /url: "?category=ramadan-activity-books"
+                  - generic [ref=e717]: — Cahiers d'activités Ramadan et Aïd
+                  - generic [ref=e718]: "0"
+              - listitem [ref=e719]:
+                - link "— Qaïda et alphabet arabe 0" [ref=e720] [cursor=pointer]:
+                  - /url: "?category=qaida-arabic-alphabet"
+                  - generic [ref=e723]: — Qaïda et alphabet arabe
+                  - generic [ref=e724]: "0"
+              - listitem [ref=e725]:
+                - link "— Apprentissage des doua et de la salat 0" [ref=e726] [cursor=pointer]:
+                  - /url: "?category=dua-salah-learning"
+                  - generic [ref=e729]: — Apprentissage des doua et de la salat
+                  - generic [ref=e730]: "0"
+              - listitem [ref=e731]:
+                - link "— Tapis de prière 0" [ref=e732] [cursor=pointer]:
+                  - /url: "?category=prayer-rugs"
+                  - generic [ref=e735]: — Tapis de prière
+                  - generic [ref=e736]: "0"
+              - listitem [ref=e737]:
+                - link "— Vêtements de prière 0" [ref=e738] [cursor=pointer]:
+                  - /url: "?category=prayer-clothes"
+                  - generic [ref=e741]: — Vêtements de prière
+                  - generic [ref=e742]: "0"
+              - listitem [ref=e743]:
+                - link "— Tasbih et grains de dhikr 0" [ref=e744] [cursor=pointer]:
+                  - /url: "?category=tasbih-dhikr"
+                  - generic [ref=e747]: — Tasbih et grains de dhikr
+                  - generic [ref=e748]: "0"
+              - listitem [ref=e749]:
+                - link "— Porte-Coran / Rehal 0" [ref=e750] [cursor=pointer]:
+                  - /url: "?category=quran-holders-rehal"
+                  - generic [ref=e753]: — Porte-Coran / Rehal
+                  - generic [ref=e754]: "0"
+              - listitem [ref=e755]:
+                - link "— Coffrets cadeaux islamiques 0" [ref=e756] [cursor=pointer]:
+                  - /url: "?category=islamic-gift-sets"
+                  - generic [ref=e759]: — Coffrets cadeaux islamiques
+                  - generic [ref=e760]: "0"
+          - generic [ref=e761]:
+            - button "Ville" [ref=e762] [cursor=pointer]:
+              - heading "Ville" [level=2] [ref=e763]
+              - img [ref=e764]
+            - list
+      - generic [ref=e767]:
+        - 'link "Ramadan Family Hamper {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Panier familial Ramadan €95 Anvers · produit Bayt al-Iftar Gifting" [ref=e768] [cursor=pointer]':
+          - /url: /listings/demo-ramadan-family-hamper/
+          - generic [ref=e769]:
+            - img "Ramadan Family Hamper" [ref=e770]
+            - generic "Univers marocain" [ref=e771]:
+              - generic [ref=e772]: 🇲🇦
+          - generic [ref=e773]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e774]:
+              - heading "Panier familial Ramadan" [level=3] [ref=e775]
+              - paragraph [ref=e776]: €95
+            - paragraph [ref=e777]: Anvers · produit
+            - paragraph [ref=e778]: Bayt al-Iftar Gifting
+        - 'link "Curated Iftar Gift Boxes {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Coffrets cadeaux iftar €58 Anvers · produit Bayt al-Iftar Gifting" [ref=e779] [cursor=pointer]':
+          - /url: /listings/demo-iftar-gift-boxes/
+          - generic [ref=e780]:
+            - img "Curated Iftar Gift Boxes" [ref=e781]
+            - generic "Univers oriental" [ref=e782]:
+              - generic [ref=e783]: ✧
+          - generic [ref=e784]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e785]:
+              - heading "Coffrets cadeaux iftar" [level=3] [ref=e786]
+              - paragraph [ref=e787]: €58
+            - paragraph [ref=e788]: Anvers · produit
+            - paragraph [ref=e789]: Bayt al-Iftar Gifting
+        - 'link "Pre-Wedding Couple Shoot {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Shooting pré-mariage €450 Anvers · service Nour Wedding Photography" [ref=e790] [cursor=pointer]':
+          - /url: /listings/demo-pre-wedding-shoot/
+          - img "Pre-Wedding Couple Shoot" [ref=e792]
+          - generic [ref=e793]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e794]:
+              - heading "Shooting pré-mariage" [level=3] [ref=e795]
+              - paragraph [ref=e796]: €450
+            - paragraph [ref=e797]: Anvers · service
+            - paragraph [ref=e798]: Nour Wedding Photography
+        - 'link "Nikah Day Photography {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Photographie du jour du nikah €2400 Anvers · service Nour Wedding Photography" [ref=e799] [cursor=pointer]':
+          - /url: /listings/demo-nikah-day-photography/
+          - img "Nikah Day Photography" [ref=e801]
+          - generic [ref=e802]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e803]:
+              - heading "Photographie du jour du nikah" [level=3] [ref=e804]
+              - paragraph [ref=e805]: €2400
+            - paragraph [ref=e806]: Anvers · service
+            - paragraph [ref=e807]: Nour Wedding Photography
+        - 'link "Hand-Printed Silk Scarves {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Foulards en soie imprimés à la main €120 Bruxelles · produit Layla Couture Modest" [ref=e808] [cursor=pointer]':
+          - /url: /listings/demo-modest-silk-scarves/
+          - generic [ref=e809]:
+            - img "Hand-Printed Silk Scarves" [ref=e810]
+            - generic "Univers oriental" [ref=e811]:
+              - generic [ref=e812]: ✧
+          - generic [ref=e813]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e814]:
+              - heading "Foulards en soie imprimés à la main" [level=3] [ref=e815]
+              - paragraph [ref=e816]: €120
+            - paragraph [ref=e817]: Bruxelles · produit
+            - paragraph [ref=e818]: Layla Couture Modest
+        - 'link "Walima Abaya Collection {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Collection d''abayas walima €900 Bruxelles · produit Layla Couture Modest" [ref=e819] [cursor=pointer]':
+          - /url: /listings/demo-walima-abaya-collection/
+          - generic [ref=e820]:
+            - img "Walima Abaya Collection" [ref=e821]
+            - generic "Univers oriental" [ref=e822]:
+              - generic [ref=e823]: ✧
+          - generic [ref=e824]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e825]:
+              - heading "Collection d'abayas walima" [level=3] [ref=e826]
+              - paragraph [ref=e827]: €900
+            - paragraph [ref=e828]: Bruxelles · produit
+            - paragraph [ref=e829]: Layla Couture Modest
+        - 'link "Eid Party Henna {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Henné de fête de l''Eid €350 Anvers · service Zahra Henna Atelier" [ref=e830] [cursor=pointer]':
+          - /url: /listings/demo-eid-party-henna/
+          - generic [ref=e831]:
+            - img "Eid Party Henna" [ref=e832]
+            - generic "Univers oriental" [ref=e833]:
+              - generic [ref=e834]: ✧
+          - generic [ref=e835]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e836]:
+              - heading "Henné de fête de l'Eid" [level=3] [ref=e837]
+              - paragraph [ref=e838]: €350
+            - paragraph [ref=e839]: Anvers · service
+            - paragraph [ref=e840]: Zahra Henna Atelier
+        - 'link "Bridal Henna Session {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Séance de henné de mariée €220 Anvers · service Zahra Henna Atelier" [ref=e841] [cursor=pointer]':
+          - /url: /listings/demo-bridal-henna-session/
+          - generic [ref=e842]:
+            - img "Bridal Henna Session" [ref=e843]
+            - generic "Univers marocain" [ref=e844]:
+              - generic [ref=e845]: 🇲🇦
+          - generic [ref=e846]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e847]:
+              - heading "Séance de henné de mariée" [level=3] [ref=e848]
+              - paragraph [ref=e849]: €220
+            - paragraph [ref=e850]: Anvers · service
+            - paragraph [ref=e851]: Zahra Henna Atelier
+        - 'link "Eid Dessert Table {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Table de desserts Eid €180 Anderlecht · produit Dar al-Walima Catering" [ref=e852] [cursor=pointer]':
+          - /url: /listings/demo-eid-dessert-table/
+          - generic [ref=e853]:
+            - img "Eid Dessert Table" [ref=e854]
+            - generic "Univers oriental" [ref=e855]:
+              - generic [ref=e856]: ✧
+          - generic [ref=e857]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e858]:
+              - heading "Table de desserts Eid" [level=3] [ref=e859]
+              - paragraph [ref=e860]: €180
+            - paragraph [ref=e861]: Anderlecht · produit
+            - paragraph [ref=e862]: Dar al-Walima Catering
+        - 'link "Signature Walima Catering {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Traiteur walima signature €45 Anderlecht · service Dar al-Walima Catering" [ref=e863] [cursor=pointer]':
+          - /url: /listings/demo-walima-signature/
+          - generic [ref=e864]:
+            - img "Signature Walima Catering" [ref=e865]
+            - generic "Univers marocain" [ref=e866]:
+              - generic [ref=e867]: 🇲🇦
+          - generic [ref=e868]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e869]:
+              - heading "Traiteur walima signature" [level=3] [ref=e870]
+              - paragraph [ref=e871]: €45
+            - paragraph [ref=e872]: Anderlecht · service
+            - paragraph [ref=e873]: Dar al-Walima Catering
+        - 'link "Bridal Henna Artistry image 1 {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Bridal Henna Artistry £250 service Henna Atelier Noor" [ref=e874] [cursor=pointer]':
+          - /url: /listings/qa-bridal-henna/
+          - img "Bridal Henna Artistry image 1" [ref=e876]
+          - generic [ref=e877]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e878]:
+              - heading "Bridal Henna Artistry" [level=3] [ref=e879]
+              - paragraph [ref=e880]: £250
+            - paragraph [ref=e881]: service
+            - paragraph [ref=e882]: Henna Atelier Noor
+        - 'link "Ramadan Iftar Boxes image 1 {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Ramadan Iftar Boxes £18 service Dar al-Walima Catering" [ref=e883] [cursor=pointer]':
+          - /url: /listings/qa-iftar-boxes/
+          - img "Ramadan Iftar Boxes image 1" [ref=e885]
+          - generic [ref=e886]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e887]:
+              - heading "Ramadan Iftar Boxes" [level=3] [ref=e888]
+              - paragraph [ref=e889]: £18
+            - paragraph [ref=e890]: service
+            - paragraph [ref=e891]: Dar al-Walima Catering
+        - 'link "Signature Walima Catering image 1 {# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #} Signature Walima Catering £1250 service Dar al-Walima Catering" [ref=e892] [cursor=pointer]':
+          - /url: /listings/qa-walima-premium/
+          - img "Signature Walima Catering image 1" [ref=e894]
+          - generic [ref=e895]:
+            - text: "{# M13 — title + price share a single line; price is right-aligned and tabular so the eye scrolls a clean column down the grid. #}"
+            - generic [ref=e896]:
+              - heading "Signature Walima Catering" [level=3] [ref=e897]
+              - paragraph [ref=e898]: £1250
+            - paragraph [ref=e899]: service
+            - paragraph [ref=e900]: Dar al-Walima Catering
+  - contentinfo [ref=e901]:
+    - generic [ref=e902]:
+      - generic [ref=e903]:
+        - generic [ref=e904]:
+          - generic [ref=e905]:
+            - img [ref=e907]
+            - generic [ref=e909]: Souk
+          - paragraph [ref=e910]: Une place de marché pensée autour des événements, pour la communauté musulmane et arabe. Partez du moment — Aqiqah, Nikah, Ramadan, Eid — et trouvez les bonnes personnes à proximité.
+        - navigation "Parcourir" [ref=e911]:
+          - heading "Parcourir" [level=3] [ref=e912]
+          - list [ref=e913]:
+            - listitem [ref=e914]:
+              - link "Événements" [ref=e915] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e916]:
+              - link "Catégories" [ref=e917] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "Pour les prestataires" [ref=e918]:
+          - heading "Pour les prestataires" [level=3] [ref=e919]
+          - list [ref=e920]:
+            - listitem [ref=e921]:
+              - link "Devenir prestataire" [ref=e922] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e923]:
+        - generic [ref=e924]:
+          - paragraph [ref=e925]: © 2026 Souk. Tous droits réservés.
+          - button "fr" [ref=e928] [cursor=pointer]:
+            - img [ref=e929]
+            - generic [ref=e932]: fr
+            - img [ref=e933]
+        - paragraph [ref=e935]: Construit avec soin pour la famille, la foi et la communauté.

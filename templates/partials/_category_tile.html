@@ -1,33 +1,28 @@
 {% load i18n static imagery %}
 {% comment %}
-  Renders a category (top-level or sub) as a polished tile.
-  Cover image auto-resolved from the category slug via `topic_image`.
+  M13 — dense category tile.
+
+  The old tile had a 4:3 hero image + verbose body that took ~280px tall;
+  on the index page this meant 6 visible tiles needed two scroll pages.
+  The new tile is wider+shorter (3:2 image, slim title row), so the
+  index reads as a real marketplace browse, not a brochure.
 {% endcomment %}
 <a href="{{ category.get_absolute_url }}"
-   class="tile card group relative overflow-hidden flex flex-col h-full">
-  <div class="relative aspect-[4/3] overflow-hidden rounded-t-2xl">
+   class="group flex flex-col h-full rounded-xl bg-white border border-ink-100 overflow-hidden transition-shadow duration-200 hover:shadow-raised hover:border-ink-200">
+  <div class="relative aspect-[3/2] overflow-hidden bg-ink-100">
     <img src="{% topic_image category.slug %}"
          alt="" aria-hidden="true" loading="lazy"
-         class="absolute inset-0 w-full h-full object-cover" />
-    <span class="absolute top-3 left-3 chip">{{ category.get_applies_to_display }}</span>
-  </div>
-  <div class="flex-1 flex flex-col p-5 lg:p-6">
-    <h3 class="font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors">
-      {{ category.name }}
-    </h3>
-    {% if category.description %}
-      <p class="mt-2 text-sm leading-relaxed text-ink-500 line-clamp-2">{{ category.description }}</p>
-    {% endif %}
-    {% with child_count=category.children.count %}
-      {% if category.is_top_level and child_count %}
-        <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-ink-400">
-          {% blocktrans count counter=child_count %}{{ counter }} sub-category{% plural %}{{ counter }} sub-categories{% endblocktrans %}
-        </p>
-      {% endif %}
-    {% endwith %}
-    <span class="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">
-      {% trans "Browse" %}
-      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform group-hover:translate-x-0.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </span>
+         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/55 via-ink-900/0 to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 px-4 py-3 text-sand-50">
+      <h3 class="font-display text-base lg:text-lg font-semibold leading-tight">{{ category.name }}</h3>
+      {% with child_count=category.children.count %}
+        {% if category.is_top_level and child_count %}
+          <p class="mt-0.5 text-[0.72rem] uppercase tracking-widest text-sand-100/80">
+            {% blocktrans count counter=child_count %}{{ counter }} sub-category{% plural %}{{ counter }} sub-categories{% endblocktrans %}
+          </p>
+        {% endif %}
+      {% endwith %}
+    </div>
   </div>
 </a>

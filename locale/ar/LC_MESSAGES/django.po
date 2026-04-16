@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-16 08:35+0200\n"
+"POT-Creation-Date: 2026-04-16 10:31+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2088,25 +2088,39 @@ msgstr "السوق المحلي لفعاليات المسلمين والعالم
 msgid "Local marketplace · Islamic events · Arab & Maghrebi world"
 msgstr "سوق محلي · فعاليات إسلامية · العالم العربي والمغاربي"
 
-msgid "Find nearby products and services for your Islamic events."
-msgstr "اعثر قريبًا منك على المنتجات والخدمات لمناسباتك الإسلامية."
+msgid "Find what you need for your Islamic celebrations, near you."
+msgstr "اعثر على كل ما تحتاجه لاحتفالاتك الإسلامية، بالقرب منك."
 
 msgid ""
-"From Moroccan sweets to nikah catering, henna artists to Eid gifting — "
-"discover the Moroccan, Algerian, Tunisian and Oriental universes, close to "
-"home."
+"Caterers, henna artists, modest fashion, sweets, gifts and prayer essentials"
+" — from trusted Moroccan, Algerian, Tunisian and Oriental providers across "
+"Belgium, France and Italy."
 msgstr ""
-"من الحلويات المغربية إلى ضيافة النكاح، ومن فنانات الحناء إلى هدايا العيد — "
-"اكتشف العوالم المغربية والجزائرية والتونسية والمشرقية قريبًا منك."
+"تموين، فنانو حناء، أزياء محتشمة، حلويات، هدايا ومستلزمات الصلاة — من مزودين "
+"موثوقين مغاربة وجزائريين وتونسيين ومشرقيين عبر بلجيكا وفرنسا وإيطاليا."
 
-msgid "Browse categories"
+msgid "What are you looking for?"
+msgstr "ما تبحث عنه"
+
+msgid "Search caterers, henna, sweets…"
+msgstr "تموين، حناء، حلويات…"
+
+msgid "Search"
+msgstr "بحث"
+
+#, python-format
+msgid ""
+"Showing what's around <strong class=\"font-semibold text-"
+"sand-50\">%(city)s</strong>"
+msgstr ""
+"نعرض ما هو حول <strong class=\"font-semibold text-"
+"sand-50\">%(city)s</strong>"
+
+msgid "Browse all categories"
 msgstr "تصفح الفئات"
 
-msgid "Near you"
-msgstr "قريبًا منك"
-
-msgid "Offer a product or service"
-msgstr "منتجات وخدمات"
+msgid "Browse all events"
+msgstr "تصفح الأحداث"
 
 msgid "Popular now"
 msgstr "الأكثر رواجًا"
@@ -2503,6 +2517,9 @@ msgstr "مزودون آخرون لـ %(name)s"
 msgid "All providers for this event"
 msgstr "جميع المزودين لهذه المناسبة"
 
+msgid "Near you"
+msgstr "قريبًا منك"
+
 msgid "Same area"
 msgstr "المنطقة ذاتها"
 
@@ -2685,12 +2702,6 @@ msgid_plural "%(counter)s sub-categories"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Browse"
-msgstr "تصفح"
-
-msgid "Event hub"
-msgstr "مجموعة أحداث"
-
 #, python-format
 msgid "%(counter)s specific event"
 msgid_plural "%(counter)s specific events"
@@ -2705,6 +2716,9 @@ msgstr ""
 "سوق مبني حول المناسبات، لخدمة المجتمع المسلم والعربي. ابدأ من اللحظة — "
 "عقيقة، نكاح، رمضان، عيد — واعثر على الأشخاص المناسبين قريبًا منك."
 
+msgid "Browse"
+msgstr "تصفح"
+
 msgid "All rights reserved."
 msgstr "جميع الحقوق محفوظة."
 
@@ -2717,11 +2731,14 @@ msgstr ""
 msgid "By event"
 msgstr "تصفح الأحداث"
 
+msgid "All events"
+msgstr "عرض كل الأحداث"
+
 msgid "By category"
 msgstr "فئة"
 
-msgid "Search"
-msgstr "بحث"
+msgid "All categories"
+msgstr "عرض كل الفئات"
 
 msgid "Search Souk"
 msgstr "بحث"
@@ -2734,6 +2751,9 @@ msgstr ""
 
 msgid "Toggle menu"
 msgstr ""
+
+msgid "Browse categories"
+msgstr "تصفح الفئات"
 
 msgid "Offer a service"
 msgstr "خدمة في الموقع"
@@ -3300,14 +3320,17 @@ msgid ""
 "bridal henna, each family surfaces the specialists."
 msgstr ""
 
-msgid "View category"
-msgstr ""
+msgid "View all"
+msgstr "عرض الكل"
 
 msgid "No categories yet."
 msgstr ""
 
 msgid "Seed the taxonomy to get started."
 msgstr ""
+
+msgid "Event hub"
+msgstr "مجموعة أحداث"
 
 msgid "Specific event"
 msgstr "حدث محدد"
@@ -3327,11 +3350,19 @@ msgid ""
 "can filter by."
 msgstr ""
 
-msgid "View event hub"
-msgstr ""
-
 msgid "No events yet."
 msgstr "لا توجد أحداث بعد."
+
+#~ msgid ""
+#~ "From Moroccan sweets to nikah catering, henna artists to Eid gifting — "
+#~ "discover the Moroccan, Algerian, Tunisian and Oriental universes, close to "
+#~ "home."
+#~ msgstr ""
+#~ "من الحلويات المغربية إلى ضيافة النكاح، ومن فنانات الحناء إلى هدايا العيد — "
+#~ "اكتشف العوالم المغربية والجزائرية والتونسية والمشرقية قريبًا منك."
+
+#~ msgid "Offer a product or service"
+#~ msgstr "منتجات وخدمات"
 
 #~ msgid "  • Share your public page with customers."
 #~ msgstr "اللغات التي تتحدثها مع العملاء"

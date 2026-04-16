@@ -63,11 +63,22 @@ def test_home_renders_universe_images(client):
 # ---------------------------------------------------------------------------
 # C — Navigation carries the new marketplace cues
 # ---------------------------------------------------------------------------
-def test_nav_shows_near_you_link(client):
+def test_nav_shows_locality_entry_point(client):
+    """M13 reworked the navbar — the explicit "Near you" link was replaced
+    by an inline location chip dropdown ("Set your location" /
+    "<remembered city>"). Either wording is acceptable; what matters is
+    that locality is reachable from the chrome and that the Belgium
+    market page is still linked from somewhere on the home page (the
+    location chip dropdown lists it as a manual fallback)."""
     resp = client.get("/")
     body = resp.content.decode()
-    assert "Near you" in body
-    # Desktop nav link points at the Belgium market landing.
+    # Location chip text — same on both states.
+    assert (
+        "Near you" in body
+        or "Set your location" in body
+        or "Définissez votre position" in body
+        or "Use my current location" in body
+    )
     assert "/belgique/" in body
 
 

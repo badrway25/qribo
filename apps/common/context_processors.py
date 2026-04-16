@@ -40,10 +40,13 @@ def city_memory(request) -> dict:
 def nav_chrome(request) -> dict:
     """Tiny shared lookups used by the navbar partial.
 
-    Resolves the six nav-shortcut cities once per request so the location
-    chip dropdown can render localised labels without forcing every view
-    to push them into context.
+    M11.6 — six nav-shortcut cities for the location chip dropdown.
+    M13 — adds top-level event groups + top-level categories for the
+    "Browse" mega-panel so the navbar can surface real discovery
+    entry points without every view having to push them into context.
     """
+    from apps.taxonomy.models import Category, Event
+
     rows = {
         a.slug: a
         for a in ServiceArea.objects.filter(
@@ -56,4 +59,16 @@ def nav_chrome(request) -> dict:
     nav_city_choices = [
         (slug, rows[slug].localised_name) for slug in _NAV_CITY_SLUGS if slug in rows
     ]
-    return {"nav_city_choices": nav_city_choices}
+    nav_event_groups = list(
+        Event.objects.filter(is_active=True, group__isnull=True)
+        .order_by("order", "name_en")[:8]
+    )
+    nav_top_categories = list(
+        Category.objects.filter(is_active=True, parent__isnull=True)
+        .order_by("order", "name_en")[:8]
+    )
+    return {
+        "nav_city_choices": nav_city_choices,
+        "nav_event_groups": nav_event_groups,
+        "nav_top_categories": nav_top_categories,
+    }
