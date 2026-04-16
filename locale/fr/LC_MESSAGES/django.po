@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-16 12:58+0200\n"
+"POT-Creation-Date: 2026-04-16 16:43+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -838,7 +838,7 @@ msgstr ""
 
 #: .\apps\listings\forms.py:29 .\templates\listings\public_detail.html:14
 #: .\templates\partials\_footer.html:27 .\templates\search\results.html:137
-#: .\templates\taxonomy\event_detail.html:20
+#: .\templates\taxonomy\event_detail.html:18
 #: .\templates\taxonomy\event_list.html:4
 #: .\templates\taxonomy\event_list.html:10
 msgid "Events"
@@ -2692,7 +2692,8 @@ msgstr ""
 
 #: .\templates\base.html:7 .\templates\home.html:4
 msgid "The marketplace for Maghrebi and Muslim providers near you"
-msgstr "La place de marché des prestataires maghrébins et musulmans près de chez vous"
+msgstr ""
+"La place de marché des prestataires maghrébins et musulmans près de chez vous"
 
 #: .\templates\base.html:8
 msgid ""
@@ -2918,10 +2919,12 @@ msgid "Popular:"
 msgstr "Populaire :"
 
 #: .\templates\home.html:75 .\templates\partials\_header.html:61
+#: .\templates\taxonomy\category_detail.html:138
 msgid "All events"
 msgstr "Voir tous les événements"
 
 #: .\templates\home.html:77 .\templates\partials\_header.html:86
+#: .\templates\taxonomy\event_detail.html:139
 msgid "All categories"
 msgstr "Voir toutes les catégories"
 
@@ -3744,14 +3747,25 @@ msgstr "Continuez à explorer"
 msgid "The other universes"
 msgstr "Les autres univers"
 
-#: .\templates\partials\_category_tile.html:22
+#: .\templates\partials\_category_tile.html:25
+#: .\templates\partials\_event_tile.html:22
+#: .\templates\providers\public_detail.html:82
+#, python-format
+msgid "%(counter)s listing"
+msgid_plural "%(counter)s listings"
+msgstr[0] "%(counter)s annonce"
+msgstr[1] "%(counter)s annonces"
+
+#: .\templates\partials\_category_tile.html:33
+#: .\templates\taxonomy\category_detail.html:54
 #, python-format
 msgid "%(counter)s sub-category"
 msgid_plural "%(counter)s sub-categories"
 msgstr[0] "%(counter)s sous-catégorie"
 msgstr[1] "%(counter)s sous-catégories"
 
-#: .\templates\partials\_event_tile.html:18
+#: .\templates\partials\_event_tile.html:30
+#: .\templates\taxonomy\event_detail.html:57
 #, python-format
 msgid "%(counter)s specific event"
 msgid_plural "%(counter)s specific events"
@@ -3785,31 +3799,11 @@ msgstr "Villes en Belgique"
 msgid "Maghrebi universes"
 msgstr "Univers maghrébins"
 
-#: .\templates\partials\_footer.html:49 .\templates\partials\_footer.html:50
-msgid "Help & trust"
-msgstr "Aide & confiance"
-
-#: .\templates\partials\_footer.html:53
-msgid "About Souk"
-msgstr "À propos de Souk"
-
-#: .\templates\partials\_footer.html:55
-msgid "Contact us"
-msgstr "Nous contacter"
-
-#: .\templates\partials\_footer.html:57
-msgid "Terms of use"
-msgstr "Conditions d'utilisation"
-
-#: .\templates\partials\_footer.html:59
-msgid "Privacy policy"
-msgstr "Politique de confidentialité"
-
-#: .\templates\partials\_footer.html:65
+#: .\templates\partials\_footer.html:50
 msgid "All rights reserved."
 msgstr "Tous droits réservés."
 
-#: .\templates\partials\_footer.html:66
+#: .\templates\partials\_footer.html:51
 msgid "Built with care for family, faith, and community."
 msgstr "Construit avec soin pour la famille, la foi et la communauté."
 
@@ -3916,8 +3910,7 @@ msgstr ""
 #, python-format
 msgid ""
 "Showing results around <strong class=\"font-semibold\">%(city)s</strong>"
-msgstr ""
-"Résultats autour de <strong class=\"font-semibold\">%(city)s</strong>"
+msgstr "Résultats autour de <strong class=\"font-semibold\">%(city)s</strong>"
 
 #: .\templates\partials\_remembered_city_strip.html:30
 #, python-format
@@ -4295,13 +4288,6 @@ msgstr "Soumettre à validation"
 msgid "Storefront"
 msgstr "Boutique"
 
-#: .\templates\providers\public_detail.html:82
-#, python-format
-msgid "%(counter)s listing"
-msgid_plural "%(counter)s listings"
-msgstr[0] ""
-msgstr[1] ""
-
 #: .\templates\providers\public_detail.html:85
 #, python-format
 msgid "On Souk since %(year)s"
@@ -4563,35 +4549,59 @@ msgstr "Événements populaires"
 
 #: .\templates\search\results.html:262
 msgid "Or by category"
-msgstr ""
+msgstr "Ou par catégorie"
 
-#: .\templates\taxonomy\category_detail.html:41
+#: .\templates\taxonomy\category_detail.html:48
 msgid "Sub-categories"
 msgstr "Sous-catégories"
 
-#: .\templates\taxonomy\category_detail.html:53
-#: .\templates\taxonomy\event_detail.html:59
+#: .\templates\taxonomy\category_detail.html:50
+#: .\templates\taxonomy\event_detail.html:53
+#, python-format
+msgid "Inside %(name)s"
+msgstr "Dans %(name)s"
+
+#: .\templates\taxonomy\category_detail.html:68
+#: .\templates\taxonomy\event_detail.html:71
 msgid "Providers and listings"
 msgstr "Prestataires et annonces"
 
-#: .\templates\taxonomy\category_detail.html:58
-#: .\templates\taxonomy\event_detail.html:70
+#: .\templates\taxonomy\category_detail.html:73
+#: .\templates\taxonomy\event_detail.html:76
 #, python-format
 msgid "Only in %(city)s"
 msgstr "Uniquement à %(city)s"
 
-#: .\templates\taxonomy\category_detail.html:70
-#: .\templates\taxonomy\event_detail.html:82
+#: .\templates\taxonomy\category_detail.html:98
+#: .\templates\taxonomy\event_detail.html:100
 msgid "Listings are on the way."
 msgstr "Des annonces arrivent."
 
-#: .\templates\taxonomy\category_detail.html:71
+#: .\templates\taxonomy\category_detail.html:99
 msgid ""
-"Providers will publish listings in this category soon. Browse events or "
-"related categories in the meantime."
+"Providers will publish listings in this category soon. In the meantime, keep "
+"exploring below."
 msgstr ""
-"Les prestataires publieront bientôt dans cette catégorie. Parcourez les "
-"événements ou catégories liées en attendant."
+"Les prestataires publieront bientôt des annonces dans cette catégorie. En "
+"attendant, continuez à explorer ci-dessous."
+
+#: .\templates\taxonomy\category_detail.html:105
+msgid "Sibling categories"
+msgstr "Catégories voisines"
+
+#: .\templates\taxonomy\category_detail.html:129
+#: .\templates\taxonomy\event_detail.html:130
+msgid "Cross-browse"
+msgstr "Passerelle"
+
+#: .\templates\taxonomy\category_detail.html:131
+msgid "Also a moment"
+msgstr "C'est aussi un moment"
+
+#: .\templates\taxonomy\category_detail.html:134
+#, python-format
+msgid "Moments that call for %(name)s."
+msgstr "Des moments qui appellent %(name)s."
 
 #: .\templates\taxonomy\category_list.html:8
 msgid "Browse by need"
@@ -4602,50 +4612,107 @@ msgid ""
 "Browse providers and products by the kind of need — from full catering to "
 "bridal henna, each family surfaces the specialists."
 msgstr ""
+"Parcourez les prestataires et les produits selon le type de besoin — du "
+"traiteur complet au henné de mariée, chaque famille met en avant ses "
+"spécialistes."
 
-#: .\templates\taxonomy\category_list.html:42
-#: .\templates\taxonomy\event_list.html:36
+#: .\templates\taxonomy\category_list.html:24
+msgid "Prefer a moment?"
+msgstr "Plutôt un moment ?"
+
+#: .\templates\taxonomy\category_list.html:27
+msgid "Browse by event"
+msgstr "Parcourir par événement"
+
+#: .\templates\taxonomy\category_list.html:65
+#: .\templates\taxonomy\event_list.html:50
 msgid "View all"
 msgstr "Tout voir"
 
-#: .\templates\taxonomy\category_list.html:59
+#: .\templates\taxonomy\category_list.html:80
+#: .\templates\taxonomy\event_list.html:65
+#, python-format
+msgid "+%(counter)s more"
+msgid_plural "+%(counter)s more"
+msgstr[0] "+%(counter)s de plus"
+msgstr[1] "+%(counter)s de plus"
+
+#: .\templates\taxonomy\category_list.html:93
 msgid "No categories yet."
-msgstr ""
+msgstr "Aucune catégorie pour l'instant."
 
-#: .\templates\taxonomy\category_list.html:60
-#: .\templates\taxonomy\event_list.html:54
+#: .\templates\taxonomy\category_list.html:94
+#: .\templates\taxonomy\event_list.html:79
 msgid "Seed the taxonomy to get started."
-msgstr ""
+msgstr "Amorcez la taxonomie pour commencer."
 
-#: .\templates\taxonomy\event_detail.html:33
+#: .\templates\taxonomy\event_detail.html:31
 msgid "Event hub"
 msgstr "Famille d'événements"
 
-#: .\templates\taxonomy\event_detail.html:35
+#: .\templates\taxonomy\event_detail.html:33
 msgid "Specific event"
 msgstr "Événement spécifique"
 
-#: .\templates\taxonomy\event_detail.html:47
+#: .\templates\taxonomy\event_detail.html:51
 msgid "Specific events in this hub"
 msgstr "Événements spécifiques de cette famille"
 
-#: .\templates\taxonomy\event_detail.html:83
+#: .\templates\taxonomy\event_detail.html:101
 msgid ""
 "Providers will start publishing listings for this event soon. In the "
-"meantime, explore related events or categories."
+"meantime, keep exploring below."
 msgstr ""
-"Les prestataires commenceront bientôt à publier pour cet événement. En "
-"attendant, explorez les événements ou catégories proches."
+"Les prestataires publieront bientôt des annonces pour cet événement. En "
+"attendant, continuez à explorer ci-dessous."
+
+#: .\templates\taxonomy\event_detail.html:107
+msgid "Other moments in this hub"
+msgstr "Autres moments de ce hub"
+
+#: .\templates\taxonomy\event_detail.html:132
+msgid "Common categories for this moment"
+msgstr "Catégories fréquentes pour ce moment"
+
+#: .\templates\taxonomy\event_detail.html:135
+#, python-format
+msgid "Kinds of providers families call for %(name)s."
+msgstr "Le genre de prestataires qu'on cherche pour %(name)s."
 
 #: .\templates\taxonomy\event_list.html:13
 msgid ""
 "Start from a life or faith event — each hub opens into specific moments you "
 "can filter by."
 msgstr ""
+"Partez d'un événement de vie ou de foi — chaque hub s'ouvre sur des moments "
+"précis à filtrer."
 
-#: .\templates\taxonomy\event_list.html:53
+#: .\templates\taxonomy\event_list.html:22
+msgid "Prefer a need?"
+msgstr "Plutôt un besoin ?"
+
+#: .\templates\taxonomy\event_list.html:25
+msgid "Browse by category"
+msgstr "Parcourir par catégorie"
+
+#: .\templates\taxonomy\event_list.html:78
 msgid "No events yet."
 msgstr "Aucun événement pour l'instant."
+
+#~ msgid "Help & trust"
+#~ msgstr "Aide & confiance"
+
+#~ msgid "About Souk"
+#~ msgstr "À propos de Souk"
+
+#~ msgid "Contact us"
+#~ msgstr "Nous contacter"
+
+#~ msgid "Terms of use"
+#~ msgstr "Conditions d'utilisation"
+
+#~ msgid "Privacy policy"
+#~ msgstr "Politique de confidentialité"
 
 #~ msgid "Local marketplace for Islamic events and the Arab-Maghrebi world"
 #~ msgstr ""

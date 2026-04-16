@@ -4,11 +4,9 @@
 {% block title %}{{ event.name }} — Souk{% endblock %}
 
 {% block content %}
-{# ---- Thematic hero, per-event imagery via topic_image ---- #}
 <section class="relative overflow-hidden min-h-[16rem] lg:min-h-[20rem] flex items-end">
   <div class="absolute inset-0 -z-10">
     <img src="{% topic_image event.slug %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
-    {# Two-layer scrim for reliable text contrast on any photo (left-weighted + bottom-weighted). #}
     <div class="absolute inset-0 bg-gradient-to-r from-ink-900/80 via-ink-900/60 to-ink-900/30"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-ink-900/20 to-transparent"></div>
     {% include "partials/_hero_identity.html" %}
@@ -42,26 +40,35 @@
   </div>
 </section>
 
+{% comment %}
+  M13 — specific events as a TILE grid. No jump-to chip row: every
+  hub has ≤5 children, so the tile grid itself is the scan surface.
+{% endcomment %}
 {% if event.is_group and children %}
-  <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-6">
-    {% trans "Specific events in this hub" as sh_title %}
-    {% include "partials/_section_header.html" with title=sh_title %}
-    <ul class="mt-6 flex flex-wrap gap-2">
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-4">
+    <div class="flex items-end justify-between gap-4 flex-wrap">
+      <div>
+        <span class="eyebrow">{% trans "Specific events in this hub" %}</span>
+        <h2 class="mt-2 font-display text-2xl lg:text-3xl font-semibold tracking-tight text-ink-900">
+          {% blocktrans with name=event.name %}Inside {{ name }}{% endblocktrans %}
+        </h2>
+      </div>
+      <span class="text-[0.82rem] text-ink-500">
+        {% blocktrans count counter=children|length %}{{ counter }} specific event{% plural %}{{ counter }} specific events{% endblocktrans %}
+      </span>
+    </div>
+
+    <div class="mt-6 grid gap-3 sm:gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {% for child in children %}
-        <li><a href="{{ child.get_absolute_url }}" class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors">{{ child.name }}</a></li>
+        {% include "partials/_event_tile.html" with event=child %}
       {% endfor %}
-    </ul>
+    </div>
   </section>
 {% endif %}
 
-<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-24">
+<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-10">
   <div class="flex items-end justify-between flex-wrap gap-4">
     <h2 class="font-display text-2xl lg:text-3xl font-semibold text-ink-900">{% trans "Providers and listings" %}</h2>
-    {% comment %}
-      M11 — when the user has a remembered city, offer a one-tap "near
-      me" filter that funnels them straight into search with both the
-      event and city pre-applied.
-    {% endcomment %}
     {% if remembered_city %}
       <a href="{% url 'search:search' %}?event={{ event.slug }}&amp;city={{ remembered_city.slug }}"
          class="btn btn-secondary btn-sm inline-flex items-center gap-1.5">
@@ -78,10 +85,66 @@
         {% endfor %}
       </div>
     {% else %}
-      {% trans "Listings are on the way." as elt %}
-      {% trans "Providers will start publishing listings for this event soon. In the meantime, explore related events or categories." as elm %}
-      {% include "partials/_empty_state.html" with title=elt message=elm %}
+      {% comment %}
+        M13 — "Meanwhile, browse" fallback instead of a dead-end empty
+        state. Siblings are the other specific events under the same
+        hub; cross-axis related categories render below.
+      {% endcomment %}
+      <div class="dotted-border px-6 py-8 lg:py-10 bg-gradient-to-b from-sand-50/60 to-sand-50/20 rounded-2xl">
+        <div class="flex items-start gap-4 flex-wrap">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary-50 text-primary-700 ring-4 ring-primary-50/40 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <div class="flex-1 min-w-[12rem]">
+            <h3 class="font-display text-lg lg:text-xl font-semibold text-ink-900 tracking-tight">{% trans "Listings are on the way." %}</h3>
+            <p class="mt-1 text-sm lg:text-base text-ink-500 leading-relaxed">{% trans "Providers will start publishing listings for this event soon. In the meantime, keep exploring below." %}</p>
+          </div>
+        </div>
+
+        {% if siblings %}
+          <div class="mt-6">
+            <span class="text-[0.72rem] uppercase tracking-[0.18em] text-ink-400">{% trans "Other moments in this hub" %}</span>
+            <ul class="mt-2 flex flex-wrap gap-1.5">
+              {% for sibling in siblings %}
+                <li><a href="{{ sibling.get_absolute_url }}" class="inline-flex items-center px-2.5 py-1 rounded-full bg-white text-[0.82rem] text-ink-700 ring-1 ring-inset ring-ink-100 hover:text-primary-800 hover:ring-primary-100 transition-colors">{{ sibling.name }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
     {% endif %}
   </div>
 </section>
+
+{% comment %}
+  M13 — cross-axis bridge. "Common categories for this moment" surfaces
+  the categories that co-occur on listings for this event. Never
+  renders empty thanks to the view-side top-level fallback.
+{% endcomment %}
+{% if related_categories %}
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+    <div class="pt-10 border-t border-ink-100">
+      <div class="flex items-end justify-between gap-4 flex-wrap">
+        <div>
+          <span class="eyebrow">{% trans "Cross-browse" %}</span>
+          <h2 class="mt-2 font-display text-2xl lg:text-3xl font-semibold tracking-tight text-ink-900">
+            {% trans "Common categories for this moment" %}
+          </h2>
+          <p class="mt-2 max-w-xl text-sm lg:text-base text-ink-500 leading-relaxed">
+            {% blocktrans with name=event.name %}Kinds of providers families call for {{ name }}.{% endblocktrans %}
+          </p>
+        </div>
+        <a href="{% url 'taxonomy:category_list' %}" class="text-[0.82rem] font-semibold text-primary-700 inline-flex items-center gap-1 hover:gap-1.5 transition-all">
+          {% trans "All categories" %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="mt-6 grid gap-3 sm:gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {% for category in related_categories %}
+          {% include "partials/_category_tile.html" with category=category %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
 {% endblock %}
