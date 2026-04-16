@@ -4,8 +4,19 @@
     "context7@claude-plugins-official": true,
     "github@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
-    "autofix-bot@claude-plugins-official": true,
-    "stripe@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/bin/souk-guardrail.sh"
+          }
+        ]
+      }
+    ]
   }
 }
