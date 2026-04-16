@@ -1,18 +1,18 @@
 {% load i18n static %}
 {% comment %}
-  M13 — dense marketplace tile.
+  M13 — dense marketplace tile (search feed polish pass).
 
-  Goals (Facebook Marketplace / 2ememain energy, but premium):
-  * Smaller image (4/3) so 4 fit per desktop row without feeling cramped.
-  * Title + price share the same baseline — buyers scan vertically by price.
-  * One-line meta: city · type — universe + offers move out of the card.
-  * Provider name is supporting only (truncated, ink-400).
-  * Hover lifts subtly; image zooms.
+  Goals (Facebook Marketplace / 2ememain energy, premium & Maghrebi):
+  * Compact 4/3 image so 4 fit per desktop row.
+  * Title + price share the same baseline — buyers scan the price column.
+  * City floats on a glass pill over the image bottom; meta line stays clean.
+  * Universe pill is a small flag roundel; name exposed via aria-label/title.
+  * Provider name is slightly bumped so it reads, not whispers.
 
   Inputs: ``listing`` (Listing). Optional ``show_provider`` (default True).
 {% endcomment %}
 <a href="{{ listing.get_absolute_url }}"
-   class="group flex flex-col h-full rounded-xl bg-white border border-ink-100 overflow-hidden transition-shadow duration-200 hover:shadow-raised hover:border-ink-200">
+   class="group flex flex-col h-full rounded-xl bg-white border border-ink-100 overflow-hidden transition-all duration-200 hover:shadow-raised hover:border-ink-200">
   <div class="relative aspect-[4/3] overflow-hidden bg-ink-100">
     {% with cover=listing.cover_image %}
       {% if cover %}
@@ -28,15 +28,28 @@
       {% endif %}
     {% endwith %}
 
+    {# Subtle bottom gradient so the city pill keeps contrast on any cover. #}
+    {% with area=listing.provider.primary_service_area %}
+      {% if area %}
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink-900/55 via-ink-900/15 to-transparent"></div>
+        <span class="absolute bottom-2 start-2 inline-flex items-center gap-1 ps-1.5 pe-2 py-0.5 rounded-full bg-sand-50/95 backdrop-blur ring-1 ring-inset ring-ink-900/10 text-[0.7rem] font-medium text-ink-800 max-w-[8rem]">
+          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-primary-700"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="truncate">{{ area.localised_name }}</span>
+        </span>
+      {% endif %}
+    {% endwith %}
+
     {% comment %}
-      M13 — small flag-only universe pill in the top-right (no text). Reads
-      as a cultural marker without taking real estate or competing with
-      the title. Only the first universe shows.
+      M13 — quiet flag roundel in the top-right. Intentionally small (w-7) so
+      it reads as an identity marker, not a label. The universe name is
+      exposed via aria-label + title for screen readers and hover — platforms
+      that drop flag emojis still get the full name on focus.
     {% endcomment %}
     {% with ulabels=listing.universe_labels %}
       {% if ulabels %}
-        <span class="absolute top-2 right-2 inline-flex items-center justify-center w-7 h-7 rounded-full bg-sand-50/95 backdrop-blur ring-1 ring-inset ring-ink-900/10 shadow-soft text-base"
-              title="{{ ulabels.0.1 }}">
+        <span class="absolute top-2 end-2 inline-flex items-center justify-center w-7 h-7 rounded-full bg-sand-50/95 backdrop-blur ring-1 ring-inset ring-ink-900/10 shadow-soft text-[0.72rem] font-semibold text-ink-800"
+              title="{{ ulabels.0.1 }}"
+              aria-label="{{ ulabels.0.1 }}">
           <span aria-hidden="true">{{ ulabels.0.2 }}</span>
         </span>
       {% endif %}
@@ -57,21 +70,22 @@
       {% endif %}
     </div>
 
-    {# Single quiet meta line: city · type. No background pills, no bg. #}
-    {% with area=listing.provider.primary_service_area %}
-      <p class="mt-1 text-[0.78rem] text-ink-500 leading-snug truncate">
-        {% if area %}{{ area.localised_name }}{% endif %}
-        {% if area and listing.listing_type %} · {% endif %}
-        {% if listing.listing_type %}<span class="text-ink-400">{{ listing.get_listing_type_display|lower }}</span>{% endif %}
+    {# Meta line: the listing type only — city moved onto the image. #}
+    {% if listing.listing_type %}
+      <p class="mt-1 text-[0.75rem] text-ink-500 leading-snug truncate">
+        {% if listing.listing_type == 'product' %}{% trans "Product" %}
+        {% elif listing.listing_type == 'service' %}{% trans "Service" %}
+        {% elif listing.listing_type == 'hybrid' %}{% trans "Hybrid" %}
+        {% endif %}
       </p>
-    {% endwith %}
+    {% endif %}
 
     {% if show_provider|default_if_none:True %}
-      <p class="mt-1.5 text-[0.72rem] text-ink-400 truncate">{{ listing.provider.business_name }}</p>
+      <p class="mt-1.5 text-[0.78rem] text-ink-600 truncate">{{ listing.provider.business_name }}</p>
     {% endif %}
 
     {% if not listing.has_price %}
-      <p class="mt-1.5 text-[0.78rem] text-ink-500">{% trans "Contact for quote" %}</p>
+      <p class="mt-1.5 text-[0.75rem] text-primary-700 font-medium">{% trans "Contact for quote" %}</p>
     {% endif %}
   </div>
 </a>

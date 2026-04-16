@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-16 16:43+0200\n"
+"POT-Creation-Date: 2026-04-16 17:52+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -837,7 +837,7 @@ msgid "Quote request was already %(state)s."
 msgstr ""
 
 #: .\apps\listings\forms.py:29 .\templates\listings\public_detail.html:14
-#: .\templates\partials\_footer.html:27 .\templates\search\results.html:137
+#: .\templates\partials\_footer.html:27 .\templates\search\_filter_rail.html:41
 #: .\templates\taxonomy\event_detail.html:18
 #: .\templates\taxonomy\event_list.html:4
 #: .\templates\taxonomy\event_list.html:10
@@ -849,7 +849,7 @@ msgid "Select every event this listing is relevant for."
 msgstr "Sélectionnez chaque événement pertinent pour cette annonce."
 
 #: .\apps\listings\forms.py:36 .\templates\partials\_footer.html:28
-#: .\templates\search\results.html:159
+#: .\templates\search\_filter_rail.html:67
 #: .\templates\taxonomy\category_detail.html:18
 #: .\templates\taxonomy\category_list.html:4
 #: .\templates\taxonomy\category_list.html:10
@@ -890,15 +890,15 @@ msgstr ""
 "explorent les univers marocain, algérien, tunisien ou oriental la verront "
 "apparaître. Laissez vide pour utiliser le réglage de votre activité."
 
-#: .\apps\listings\models.py:28
+#: .\apps\listings\models.py:28 .\templates\partials\_listing_tile.html:78
 msgid "Product"
 msgstr "Produit"
 
-#: .\apps\listings\models.py:29
+#: .\apps\listings\models.py:29 .\templates\partials\_listing_tile.html:79
 msgid "Service"
 msgstr "Service"
 
-#: .\apps\listings\models.py:30
+#: .\apps\listings\models.py:30 .\templates\partials\_listing_tile.html:80
 msgid "Hybrid"
 msgstr "Hybride"
 
@@ -1525,7 +1525,7 @@ msgstr ""
 
 #: .\apps\providers\models.py:84 .\templates\home.html:56
 #: .\templates\partials\_location_chip.html:28
-#: .\templates\search\results.html:181
+#: .\templates\search\_filter_rail.html:93
 msgid "City"
 msgstr "Ville"
 
@@ -2910,7 +2910,7 @@ msgstr "Toutes les villes"
 #: .\templates\home.html:68 .\templates\partials\_header.html:137
 #: .\templates\partials\_header.html:145 .\templates\partials\_header.html:219
 #: .\templates\partials\_header.html:227 .\templates\search\results.html:6
-#: .\templates\search\results.html:11 .\templates\search\results.html:74
+#: .\templates\search\results.html:14 .\templates\search\results.html:45
 msgid "Search"
 msgstr "Rechercher"
 
@@ -3379,7 +3379,7 @@ msgid "Pricing"
 msgstr "Tarif"
 
 #: .\templates\listings\public_detail.html:137
-#: .\templates\partials\_listing_tile.html:76
+#: .\templates\partials\_listing_tile.html:90
 msgid "Contact for quote"
 msgstr "Nous contacter"
 
@@ -3524,7 +3524,6 @@ msgstr "Tous les prestataires pour cet événement"
 
 #: .\templates\listings\public_detail.html:363
 #: .\templates\partials\_header.html:106 .\templates\partials\_header.html:239
-#: .\templates\search\results.html:93
 msgid "Near you"
 msgstr "Près de chez vous"
 
@@ -3811,7 +3810,7 @@ msgstr "Construit avec soin pour la famille, la foi et la communauté."
 msgid "Main"
 msgstr "Principal"
 
-#: .\templates\partials\_header.html:93
+#: .\templates\partials\_header.html:93 .\templates\search\results.html:79
 msgid "Shortcuts"
 msgstr "Raccourcis"
 
@@ -4454,100 +4453,118 @@ msgid ""
 "arriving."
 msgstr ""
 
-#: .\templates\search\results.html:5
-#, python-format
-msgid "Search: %(q)s"
-msgstr ""
-
-#: .\templates\search\results.html:14
-#, python-format
-msgid "Results for \"%(q)s\""
-msgstr ""
-
-#: .\templates\search\results.html:16
-msgid "Browse all listings"
-msgstr "Toutes les annonces"
-
-#: .\templates\search\results.html:20
-#, python-format
-msgid "%(counter)s result"
-msgid_plural "%(counter)s results"
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\templates\search\results.html:25
-msgid "Filters:"
-msgstr "Filtres :"
-
-#: .\templates\search\results.html:37
-msgid "Remove this remembered filter just for this search"
-msgstr "Retirer ce filtre mémorisé uniquement pour cette recherche"
-
-#: .\templates\search\results.html:40
-msgid "remembered"
-msgstr "mémorisée"
-
-#: .\templates\search\results.html:46
-msgid "Remove filter"
-msgstr ""
-
-#: .\templates\search\results.html:72
-msgid "Search providers, listings, events…"
-msgstr ""
-
-#: .\templates\search\results.html:73
-msgid "Search query"
-msgstr ""
-
-#: .\templates\search\results.html:81
-msgid "Universe"
-msgstr "Univers"
-
-#: .\templates\search\results.html:115
+#: .\templates\search\_filter_rail.html:15
 msgid "Type"
 msgstr "Type"
 
-#: .\templates\search\results.html:202
+#: .\templates\search\_filter_rail.html:116
 msgid "Clear all filters"
 msgstr "Effacer tous les filtres"
 
-#: .\templates\search\results.html:218
-msgid "Pagination"
-msgstr ""
+#: .\templates\search\results.html:5
+#, python-format
+msgid "Search: %(q)s"
+msgstr "Recherche : %(q)s"
 
-#: .\templates\search\results.html:220
+#: .\templates\search\results.html:17
+#, python-format
+msgid "Results for \"%(q)s\""
+msgstr "Résultats pour « %(q)s »"
+
+#: .\templates\search\results.html:19
+msgid "Browse all listings"
+msgstr "Toutes les annonces"
+
+#: .\templates\search\results.html:23 .\templates\search\results.html:120
+#, python-format
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)s résultat"
+msgstr[1] "%(counter)s résultats"
+
+#: .\templates\search\results.html:41 .\templates\search\results.html:44
+msgid "Search query"
+msgstr "Requête de recherche"
+
+#: .\templates\search\results.html:43
+msgid "Search providers, listings, events…"
+msgstr "Rechercher des prestataires, des annonces, des événements…"
+
+#: .\templates\search\results.html:53
+msgid "Filters:"
+msgstr "Filtres :"
+
+#: .\templates\search\results.html:58
+msgid "Remove this remembered filter just for this search"
+msgstr "Retirer ce filtre mémorisé uniquement pour cette recherche"
+
+#: .\templates\search\results.html:61
+msgid "remembered"
+msgstr "mémorisée"
+
+#: .\templates\search\results.html:67
+msgid "Remove filter"
+msgstr "Retirer le filtre"
+
+#: .\templates\search\results.html:112
+msgid "Open filters"
+msgstr "Ouvrir les filtres"
+
+#: .\templates\search\results.html:114 .\templates\search\results.html:137
+#: .\templates\search\results.html:149
+msgid "Filters"
+msgstr "Filtres"
+
+#: .\templates\search\results.html:153
+msgid "Close filters"
+msgstr "Fermer les filtres"
+
+#: .\templates\search\results.html:163
+#, python-format
+msgid "Show %(counter)s result"
+msgid_plural "Show %(counter)s results"
+msgstr[0] "Afficher %(counter)s résultat"
+msgstr[1] "Afficher %(counter)s résultats"
+
+#: .\templates\search\results.html:179
+msgid "Pagination"
+msgstr "Pagination"
+
+#: .\templates\search\results.html:181
 #, python-format
 msgid "Page %(current)s of %(total)s"
-msgstr ""
+msgstr "Page %(current)s sur %(total)s"
 
-#: .\templates\search\results.html:224
+#: .\templates\search\results.html:185
 msgid "Previous"
-msgstr ""
+msgstr "Précédent"
 
-#: .\templates\search\results.html:227
+#: .\templates\search\results.html:188
 msgid "Next"
-msgstr ""
+msgstr "Suivant"
 
-#: .\templates\search\results.html:241
+#: .\templates\search\results.html:202
 #, python-format
 msgid "No results for \"%(q)s\""
-msgstr ""
+msgstr "Aucun résultat pour « %(q)s »"
 
-#: .\templates\search\results.html:243
+#: .\templates\search\results.html:204
 msgid "No results"
-msgstr ""
+msgstr "Aucun résultat"
 
-#: .\templates\search\results.html:247
+#: .\templates\search\results.html:208
 msgid ""
 "Try a different word, clear your filters, or explore one of the suggestions "
 "below."
 msgstr ""
+"Essayez un autre mot, effacez vos filtres, ou explorez l'une des "
+"suggestions ci-dessous."
 
-#: .\templates\search\results.html:253
+#: .\templates\search\results.html:214
 msgid "Browse popular events"
 msgstr "Événements populaires"
 
-#: .\templates\search\results.html:262
+#: .\templates\search\results.html:223
 msgid "Or by category"
 msgstr "Ou par catégorie"
 
@@ -4698,6 +4715,9 @@ msgstr "Parcourir par catégorie"
 #: .\templates\taxonomy\event_list.html:78
 msgid "No events yet."
 msgstr "Aucun événement pour l'instant."
+
+#~ msgid "Universe"
+#~ msgstr "Univers"
 
 #~ msgid "Help & trust"
 #~ msgstr "Aide & confiance"
