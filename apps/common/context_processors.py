@@ -27,10 +27,15 @@ def city_memory(request) -> dict:
 
     detected = request.COOKIES.get(CITY_NOTE_COOKIE)
     # The slug is already readable (e.g. "namur") — capitalise for display.
-    # If we ever localise these, swap this for a ServiceArea lookup.
+    # M13: ``str.title()`` mangles apostrophes ("braine-l'alleud" →
+    # "Braine-L'Alleud" turning the 'A' odd, "saint-gilles" is fine but
+    # edge cases break). Capitalise each hyphen-part by hand so words
+    # like "saint-gilles" → "Saint-Gilles" and "braine-l'alleud" stays
+    # clean. If we ever localise these, swap this for a ServiceArea lookup.
     pretty_note = None
     if detected:
-        pretty_note = detected.replace("-", " ").title()
+        parts = [p[:1].upper() + p[1:] if p else "" for p in detected.split("-")]
+        pretty_note = "-".join(parts)
     return {
         "remembered_city": get_remembered_city(request),
         "detected_city_note": pretty_note,
@@ -44,7 +49,10 @@ def nav_chrome(request) -> dict:
     M13 — adds top-level event groups + top-level categories for the
     "Browse" mega-panel so the navbar can surface real discovery
     entry points without every view having to push them into context.
+    Also derives ``nav_country_*`` keys so the location chip stops
+    hardcoding "Belgium" when a future FR/IT market is seeded.
     """
+    from django.utils.translation import gettext_lazy as _
     from apps.taxonomy.models import Category, Event
 
     rows = {
@@ -67,8 +75,36 @@ def nav_chrome(request) -> dict:
         Category.objects.filter(is_active=True, parent__isnull=True)
         .order_by("order", "name_en")[:8]
     )
+
+    # M13 — country label derived from the remembered city when present.
+    # Only BE is actively seeded, so BE is the default. When the
+    # remembered country is not in our slug map we omit the "all cities"
+    # link target rather than lie about coverage.
+    remembered = get_remembered_city(request)
+    country_code = remembered.country if remembered else "be"
+    _country_slug_by_code = {"be": "belgique"}  # extend with fr/it when seeded
+    _country_label_by_code = {
+        "be": _("Belgium"),
+        "fr": _("France"),
+        "it": _("Italy"),
+    }
+    _country_all_cities_label = {
+        "be": _("All Belgian cities"),
+        "fr": _("All French cities"),
+        "it": _("All Italian cities"),
+    }
+    nav_country_slug = _country_slug_by_code.get(country_code)
+    nav_country_label = _country_label_by_code.get(country_code, _("Belgium"))
+    nav_country_all_cities_label = _country_all_cities_label.get(
+        country_code, _("All Belgian cities")
+    )
+
     return {
         "nav_city_choices": nav_city_choices,
         "nav_event_groups": nav_event_groups,
         "nav_top_categories": nav_top_categories,
+        "nav_country_code": country_code,
+        "nav_country_slug": nav_country_slug,
+        "nav_country_label": nav_country_label,
+        "nav_country_all_cities_label": nav_country_all_cities_label,
     }

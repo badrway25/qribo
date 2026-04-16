@@ -26,7 +26,7 @@
       <p class="mt-3 text-sand-100/85 text-sm">{% blocktrans with pc=area.postcode %}Postcode {{ pc }}{% endblocktrans %}</p>
     {% endif %}
     <p class="mt-5 max-w-2xl text-base lg:text-lg text-sand-100/85 leading-relaxed">
-      {% blocktrans with count=provider_count name=area.localised_name %}{{ count }} approved providers who serve {{ name }} or cover it from a nearby base.{% endblocktrans %}
+      {% blocktrans count counter=provider_count with count=provider_count name=area.localised_name %}{{ count }} approved provider serves {{ name }} or covers it from a nearby base.{% plural %}{{ count }} approved providers serve {{ name }} or cover it from a nearby base.{% endblocktrans %}
     </p>
   </div>
 </section>
@@ -36,7 +36,7 @@
     <div>
       <span class="eyebrow">{% trans "Listings" %}</span>
       <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold text-ink-900 tracking-tight">
-        {% blocktrans with count=listing_count name=area.localised_name %}{{ count }} listings for {{ name }}{% endblocktrans %}
+        {% blocktrans count counter=listing_count with count=listing_count name=area.localised_name %}{{ count }} listing for {{ name }}{% plural %}{{ count }} listings for {{ name }}{% endblocktrans %}
       </h2>
     </div>
     <a href="{% url 'search:search' %}?city={{ area.slug }}" class="btn btn-secondary btn-sm">
@@ -63,7 +63,7 @@
       {% for city in sibling_cities %}
         <a href="{% url 'markets:country_city' country=country_slug slug=city.slug %}"
            class="chip chip-ink hover:bg-primary-50 hover:text-primary-700 transition-colors">
-          {{ city.name }}
+          {{ city.localised_name }}
         </a>
       {% endfor %}
     </div>

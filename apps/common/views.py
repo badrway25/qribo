@@ -111,16 +111,24 @@ class HomeView(TemplateView):
             "Tap a city to see providers who cover it — from Brussels and Antwerp "
             "to Liège, Ghent and Charleroi."
         )
-        ctx["eyebrow_near_you"] = _("Popular near you")
         if remembered is not None:
+            ctx["eyebrow_near_you"] = _("Popular near you")
             ctx["near_you_title"] = _("Fresh picks around %(city)s.") % {
                 "city": remembered.localised_name
             }
+            ctx["near_you_description"] = _(
+                "A fast peek at what buyers nearby are browsing this week."
+            )
         else:
-            ctx["near_you_title"] = _("Fresh picks around Brussels.")
-        ctx["near_you_description"] = _(
-            "A fast peek at what buyers nearby are browsing this week."
-        )
+            # M13 — no remembered city. Do NOT imply we know where the
+            # visitor is. The grid still renders (with the Brussels-triad
+            # fallback inside _popular_near_city) but the heading above
+            # must stay location-neutral and honest.
+            ctx["eyebrow_near_you"] = _("Popular right now")
+            ctx["near_you_title"] = _("Selected right now on Souk.")
+            ctx["near_you_description"] = _(
+                "Pick a city to see what's trending near you."
+            )
 
         return ctx
 
@@ -157,13 +165,14 @@ def _belgium_city_shortcuts() -> list[dict]:
 
 def _popular_near_city(remembered=None) -> list[Listing]:
     """Six most-recent published listings whose provider serves the
-    remembered city — or, when nothing is remembered, Brussels-area as a
-    sensible first-visit seed.
+    remembered city, or — when nothing is remembered — a technical
+    content fallback so the grid isn't empty.
 
     M11: first honoured a remembered_city cookie.
-    M11.9: renamed from ``_popular_near_brussels`` so the function name
-    matches the behaviour. The Brussels-triad is now explicitly labeled
-    as the *anonymous-visitor fallback*, not a silent default.
+    M11.9: renamed from ``_popular_near_brussels``.
+    M13: the Brussels-triad stays as a *content* fallback but the UI
+    above no longer claims "around Brussels" when we don't know the
+    visitor's city — see ``HomeView`` where the title goes generic.
     """
     if remembered is not None:
         target_slugs = [remembered.slug]
@@ -171,6 +180,8 @@ def _popular_near_city(remembered=None) -> list[Listing]:
         # "Brussels" still surfaces Ixelles/Schaerbeek listings.
         target_slugs += list(remembered.children.values_list("slug", flat=True))
     else:
+        # Technical fallback — purely to keep the grid populated on a
+        # first-visit. The visible heading stays location-neutral.
         target_slugs = ["brussels", "ixelles", "schaerbeek"]
     return list(
         Listing.objects.filter(
@@ -393,6 +404,9 @@ def snap_city_view(request):
         ).exists()
         if exists_active:
             resolved_slug = detected_slug
+            # M13 — detected city IS a seeded market, do NOT stamp the
+            # note cookie: there's nothing to "request", the user is
+            # already in a city we cover.
         else:
             # M12 — try a known-name alias before we fall back. Handles
             # Italian FR spellings (milano→milan) and FR-Dutch swaps in BE.
@@ -402,6 +416,8 @@ def snap_city_view(request):
             if alias_slug and ServiceArea.objects.filter(
                 slug=alias_slug, is_active=True, kind=ServiceArea.Kind.CITY
             ).exists():
+                # Alias resolved to a seeded market — also no note: the
+                # visitor's city *is* covered, just under a different slug.
                 resolved_slug = alias_slug
             else:
                 # Not a seeded market. Snap to the nearest seeded centroid
