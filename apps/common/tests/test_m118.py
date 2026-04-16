@@ -102,8 +102,8 @@ def test_imagery_family_rules_still_match_compound_slugs():
     # Compound slugs that contain a family keyword still resolve.
     assert _resolve_path("some-nikah-variant").endswith(".jpg")
     assert _resolve_path("my-iftar-boxes").endswith(".jpg")
-    # Totally unrelated slug falls through to the neutral placeholder.
-    assert _resolve_path("entirely-unknown-slug") == "img/placeholders/tile-sand.svg"
+    # Totally unrelated slug falls through to the curated neutral hero.
+    assert _resolve_path("entirely-unknown-slug") == "img/curated/hero/moroccan-tea.jpg"
 
 
 # ---------------------------------------------------------------------------

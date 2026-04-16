@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% load i18n static imagery %}
+{% load i18n static %}
 
 {% block title %}{{ area.localised_name }} — Souk{% endblock %}
 
 {% block content %}
 <section class="relative overflow-hidden min-h-[18rem] lg:min-h-[22rem] flex items-end">
   <div class="absolute inset-0 -z-10">
-    <img src="{% topic_image area.slug %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
+    <img src="{% static 'img/curated/hero/moroccan-tea.jpg' %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-r from-ink-900/80 via-ink-900/60 to-ink-900/30"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-ink-900/20 to-transparent"></div>
   </div>
