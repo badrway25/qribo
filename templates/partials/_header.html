@@ -134,7 +134,7 @@
       <form action="{% url 'search:search' %}" method="get" role="search"
             class="hidden lg:flex flex-1 max-w-xl mx-auto">
         <label class="relative block w-full">
-          <span class="sr-only">{% trans "Search" %}</span>
+          <span class="sr-only">{% trans "Search query" %}</span>
           <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
                  placeholder="{% trans 'Search caterers, henna, sweets, gifts…' %}"
                  class="w-full ps-10 pe-24 py-2.5 rounded-full border border-ink-200 bg-white text-[0.92rem] text-ink-900 placeholder:text-ink-400 focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-700/15" />
@@ -216,7 +216,7 @@
     {# ====================================================== MOBILE SEARCH ROW (always visible) #}
     <form action="{% url 'search:search' %}" method="get" class="lg:hidden pb-3" role="search">
       <label class="relative block">
-        <span class="sr-only">{% trans "Search" %}</span>
+        <span class="sr-only">{% trans "Search query" %}</span>
         <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
                placeholder="{% trans 'Search caterers, henna, sweets…' %}"
                class="ps-9 pe-20 py-2.5 w-full rounded-full border border-ink-200 bg-white text-[0.95rem] text-ink-900 placeholder:text-ink-400 focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-700/15" />

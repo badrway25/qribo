@@ -1,11 +1,17 @@
 {% load i18n %}
 {% get_current_language as LANGUAGE_CODE %}
-{% get_available_languages as LANGUAGES %}
 {% comment %}
   POSTs to django.conf.urls.i18n's `set_language` view. The view stores the
   chosen code in the LANGUAGE_COOKIE; LocaleMiddleware reads that cookie
   on subsequent requests. The `next` hidden field preserves the current
   page when the user switches.
+
+  Language names are intentionally hardcoded in their NATIVE spelling so the
+  switcher reads as a culturally consistent list ("Français · Italiano ·
+  العربية · English · Español"), regardless of the current UI language.
+  Going through gettext would localise them (e.g. "English" -> "Anglais"
+  under fr), which is correct for the provider spoken-languages taxonomy
+  but wrong for a language picker.
 {% endcomment %}
 <form method="post" action="{% url 'set_language' %}" class="relative" x-data="{ open: false }">
   {% csrf_token %}
@@ -17,7 +23,7 @@
           aria-haspopup="listbox"
           :aria-expanded="open.toString()">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-    <span class="uppercase tracking-wider text-xs">{{ LANGUAGE_CODE }}</span>
+    <span class="text-xs">{% if LANGUAGE_CODE == 'fr' %}Français{% elif LANGUAGE_CODE == 'it' %}Italiano{% elif LANGUAGE_CODE == 'ar' %}العربية{% elif LANGUAGE_CODE == 'es' %}Español{% else %}English{% endif %}</span>
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
 
@@ -25,14 +31,40 @@
       @click.outside="open = false"
       class="absolute end-0 mt-2 w-44 rounded-xl bg-white border border-ink-100 shadow-raised py-2 z-50"
       role="listbox">
-    {% for code, name in LANGUAGES %}
-      <li>
-        <button type="submit" name="language" value="{{ code }}"
-                class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if code == LANGUAGE_CODE %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
-          <span>{{ name }}</span>
-          <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">{{ code }}</span>
-        </button>
-      </li>
-    {% endfor %}
+    <li>
+      <button type="submit" name="language" value="fr"
+              class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if LANGUAGE_CODE == 'fr' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
+        <span>Français</span>
+        <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">fr</span>
+      </button>
+    </li>
+    <li>
+      <button type="submit" name="language" value="it"
+              class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if LANGUAGE_CODE == 'it' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
+        <span>Italiano</span>
+        <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">it</span>
+      </button>
+    </li>
+    <li>
+      <button type="submit" name="language" value="ar"
+              class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if LANGUAGE_CODE == 'ar' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
+        <span>العربية</span>
+        <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">ar</span>
+      </button>
+    </li>
+    <li>
+      <button type="submit" name="language" value="en"
+              class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if LANGUAGE_CODE == 'en' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
+        <span>English</span>
+        <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">en</span>
+      </button>
+    </li>
+    <li>
+      <button type="submit" name="language" value="es"
+              class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if LANGUAGE_CODE == 'es' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
+        <span>Español</span>
+        <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">es</span>
+      </button>
+    </li>
   </ul>
 </form>
