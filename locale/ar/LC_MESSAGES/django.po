@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-16 16:43+0200\n"
+"POT-Creation-Date: 2026-04-16 17:52+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -825,7 +825,7 @@ msgid "Quote request was already %(state)s."
 msgstr ""
 
 #: .\apps\listings\forms.py:29 .\templates\listings\public_detail.html:14
-#: .\templates\partials\_footer.html:27 .\templates\search\results.html:137
+#: .\templates\partials\_footer.html:27 .\templates\search\_filter_rail.html:41
 #: .\templates\taxonomy\event_detail.html:18
 #: .\templates\taxonomy\event_list.html:4
 #: .\templates\taxonomy\event_list.html:10
@@ -837,7 +837,7 @@ msgid "Select every event this listing is relevant for."
 msgstr "اختر كل حدث ذي صلة بهذه القائمة."
 
 #: .\apps\listings\forms.py:36 .\templates\partials\_footer.html:28
-#: .\templates\search\results.html:159
+#: .\templates\search\_filter_rail.html:67
 #: .\templates\taxonomy\category_detail.html:18
 #: .\templates\taxonomy\category_list.html:4
 #: .\templates\taxonomy\category_list.html:10
@@ -878,15 +878,15 @@ msgstr ""
 "يتصفحون العوالم المغربية، الجزائرية، التونسية أو المشرقية. اتركه فارغًا "
 "لاستخدام إعداد نشاطك."
 
-#: .\apps\listings\models.py:28
+#: .\apps\listings\models.py:28 .\templates\partials\_listing_tile.html:78
 msgid "Product"
 msgstr "منتج"
 
-#: .\apps\listings\models.py:29
+#: .\apps\listings\models.py:29 .\templates\partials\_listing_tile.html:79
 msgid "Service"
 msgstr "خدمة"
 
-#: .\apps\listings\models.py:30
+#: .\apps\listings\models.py:30 .\templates\partials\_listing_tile.html:80
 msgid "Hybrid"
 msgstr "هجين"
 
@@ -1492,7 +1492,7 @@ msgstr ""
 
 #: .\apps\providers\models.py:84 .\templates\home.html:56
 #: .\templates\partials\_location_chip.html:28
-#: .\templates\search\results.html:181
+#: .\templates\search\_filter_rail.html:93
 msgid "City"
 msgstr "المدينة"
 
@@ -2842,7 +2842,7 @@ msgstr "كل المدن"
 #: .\templates\home.html:68 .\templates\partials\_header.html:137
 #: .\templates\partials\_header.html:145 .\templates\partials\_header.html:219
 #: .\templates\partials\_header.html:227 .\templates\search\results.html:6
-#: .\templates\search\results.html:11 .\templates\search\results.html:74
+#: .\templates\search\results.html:14 .\templates\search\results.html:45
 msgid "Search"
 msgstr "بحث"
 
@@ -3305,7 +3305,7 @@ msgid "Pricing"
 msgstr "السعر"
 
 #: .\templates\listings\public_detail.html:137
-#: .\templates\partials\_listing_tile.html:76
+#: .\templates\partials\_listing_tile.html:90
 msgid "Contact for quote"
 msgstr "اتصل للحصول على عرض"
 
@@ -3445,7 +3445,6 @@ msgstr "جميع المزودين لهذه المناسبة"
 
 #: .\templates\listings\public_detail.html:363
 #: .\templates\partials\_header.html:106 .\templates\partials\_header.html:239
-#: .\templates\search\results.html:93
 msgid "Near you"
 msgstr "قريبًا منك"
 
@@ -3739,7 +3738,7 @@ msgstr "مصنوع بعناية للعائلة والإيمان والمجتمع
 msgid "Main"
 msgstr "الرئيسية"
 
-#: .\templates\partials\_header.html:93
+#: .\templates\partials\_header.html:93 .\templates\search\results.html:79
 msgid "Shortcuts"
 msgstr "اختصارات"
 
@@ -4384,100 +4383,120 @@ msgid ""
 "arriving."
 msgstr ""
 
+#: .\templates\search\_filter_rail.html:15
+msgid "Type"
+msgstr "النوع"
+
+#: .\templates\search\_filter_rail.html:116
+msgid "Clear all filters"
+msgstr "مسح كل المرشحات"
+
 #: .\templates\search\results.html:5
 #, python-format
 msgid "Search: %(q)s"
 msgstr ""
 
-#: .\templates\search\results.html:14
+#: .\templates\search\results.html:17
 #, python-format
 msgid "Results for \"%(q)s\""
 msgstr ""
 
-#: .\templates\search\results.html:16
+#: .\templates\search\results.html:19
 msgid "Browse all listings"
 msgstr "كل القوائم"
 
-#: .\templates\search\results.html:20
+#: .\templates\search\results.html:23 .\templates\search\results.html:120
 #, python-format
 msgid "%(counter)s result"
 msgid_plural "%(counter)s results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: .\templates\search\results.html:25
-msgid "Filters:"
-msgstr "المرشحات:"
-
-#: .\templates\search\results.html:37
-msgid "Remove this remembered filter just for this search"
-msgstr "إزالة هذا الفلتر المحفوظ لهذا البحث فقط"
-
-#: .\templates\search\results.html:40
-msgid "remembered"
-msgstr "محفوظة"
-
-#: .\templates\search\results.html:46
-msgid "Remove filter"
-msgstr ""
-
-#: .\templates\search\results.html:72
-msgid "Search providers, listings, events…"
-msgstr ""
-
-#: .\templates\search\results.html:73
+#: .\templates\search\results.html:41 .\templates\search\results.html:44
 msgid "Search query"
 msgstr ""
 
-#: .\templates\search\results.html:81
-msgid "Universe"
-msgstr "عالم"
+#: .\templates\search\results.html:43
+msgid "Search providers, listings, events…"
+msgstr ""
 
-#: .\templates\search\results.html:115
-msgid "Type"
-msgstr "النوع"
+#: .\templates\search\results.html:53
+msgid "Filters:"
+msgstr "المرشحات:"
 
-#: .\templates\search\results.html:202
-msgid "Clear all filters"
-msgstr "مسح كل المرشحات"
+#: .\templates\search\results.html:58
+msgid "Remove this remembered filter just for this search"
+msgstr "إزالة هذا الفلتر المحفوظ لهذا البحث فقط"
 
-#: .\templates\search\results.html:218
+#: .\templates\search\results.html:61
+msgid "remembered"
+msgstr "محفوظة"
+
+#: .\templates\search\results.html:67
+msgid "Remove filter"
+msgstr "إزالة الفلتر"
+
+#: .\templates\search\results.html:112
+msgid "Open filters"
+msgstr "فتح المرشحات"
+
+#: .\templates\search\results.html:114 .\templates\search\results.html:137
+#: .\templates\search\results.html:149
+msgid "Filters"
+msgstr "المرشحات"
+
+#: .\templates\search\results.html:153
+msgid "Close filters"
+msgstr "إغلاق المرشحات"
+
+#: .\templates\search\results.html:163
+#, python-format
+msgid "Show %(counter)s result"
+msgid_plural "Show %(counter)s results"
+msgstr[0] "عرض %(counter)s نتيجة"
+msgstr[1] "عرض نتيجة واحدة"
+msgstr[2] "عرض نتيجتين"
+msgstr[3] "عرض %(counter)s نتائج"
+msgstr[4] "عرض %(counter)s نتيجة"
+msgstr[5] "عرض %(counter)s نتيجة"
+
+#: .\templates\search\results.html:179
 msgid "Pagination"
 msgstr ""
 
-#: .\templates\search\results.html:220
+#: .\templates\search\results.html:181
 #, python-format
 msgid "Page %(current)s of %(total)s"
 msgstr ""
 
-#: .\templates\search\results.html:224
+#: .\templates\search\results.html:185
 msgid "Previous"
 msgstr ""
 
-#: .\templates\search\results.html:227
+#: .\templates\search\results.html:188
 msgid "Next"
 msgstr ""
 
-#: .\templates\search\results.html:241
+#: .\templates\search\results.html:202
 #, python-format
 msgid "No results for \"%(q)s\""
 msgstr ""
 
-#: .\templates\search\results.html:243
+#: .\templates\search\results.html:204
 msgid "No results"
 msgstr ""
 
-#: .\templates\search\results.html:247
+#: .\templates\search\results.html:208
 msgid ""
 "Try a different word, clear your filters, or explore one of the suggestions "
 "below."
 msgstr ""
 
-#: .\templates\search\results.html:253
+#: .\templates\search\results.html:214
 msgid "Browse popular events"
 msgstr "الأحداث الشائعة"
 
-#: .\templates\search\results.html:262
+#: .\templates\search\results.html:223
 msgid "Or by category"
 msgstr ""
 
@@ -4623,6 +4642,9 @@ msgstr ""
 #: .\templates\taxonomy\event_list.html:78
 msgid "No events yet."
 msgstr "لا توجد أحداث بعد."
+
+#~ msgid "Universe"
+#~ msgstr "عالم"
 
 #~ msgid "Help & trust"
 #~ msgstr "المساعدة والثقة"

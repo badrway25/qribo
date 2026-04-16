@@ -7,32 +7,53 @@
 {% endblock %}
 
 {% block content %}
-<section class="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
-  <span class="eyebrow">{% trans "Search" %}</span>
-  <h1 class="mt-3 font-display text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900">
-    {% if params.q %}
-      {% blocktrans with q=params.q %}Results for "{{ q }}"{% endblocktrans %}
-    {% else %}
-      {% trans "Browse all listings" %}
-    {% endif %}
-  </h1>
-  <p class="mt-2 text-ink-500">
-    {% blocktrans count counter=result_count %}{{ counter }} result{% plural %}{{ counter }} results{% endblocktrans %}
-  </p>
+{# ---- Hero: tight header + search bar, one compact quick-filter strip ---- #}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-8 lg:pt-12 pb-4">
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div class="min-w-0">
+      <span class="eyebrow">{% trans "Search" %}</span>
+      <h1 class="mt-2 font-display text-2xl lg:text-3xl font-semibold tracking-tight text-ink-900">
+        {% if params.q %}
+          {% blocktrans with q=params.q %}Results for "{{ q }}"{% endblocktrans %}
+        {% else %}
+          {% trans "Browse all listings" %}
+        {% endif %}
+      </h1>
+      <p class="mt-1 text-sm text-ink-500">
+        {% blocktrans count counter=result_count %}{{ counter }} result{% plural %}{{ counter }} results{% endblocktrans %}
+      </p>
+    </div>
 
+    {# Search box — sized for the header row, stays reachable on mobile. #}
+    <form action="{% url 'search:search' %}" method="get" class="w-full lg:w-[420px] shrink-0">
+      {% for slug in params.event_slugs %}<input type="hidden" name="event" value="{{ slug }}" />{% endfor %}
+      {% for slug in params.category_slugs %}<input type="hidden" name="category" value="{{ slug }}" />{% endfor %}
+      {% for t in params.types %}<input type="hidden" name="type" value="{{ t }}" />{% endfor %}
+      {% comment %}
+        M11.5: skip the cookie-driven implicit city in the form re-submit —
+        the cookie re-attaches it on the next request, and echoing it here
+        would silently convert "remembered" into "explicit".
+      {% endcomment %}
+      {% for slug in params.city_slugs %}{% if not implicit_city or implicit_city.slug != slug %}<input type="hidden" name="city" value="{{ slug }}" />{% endif %}{% endfor %}
+      {% for slug in params.universe_slugs %}<input type="hidden" name="universe" value="{{ slug }}" />{% endfor %}
+      <div class="flex gap-2">
+        <label class="sr-only" for="search-q">{% trans "Search query" %}</label>
+        <input id="search-q" type="search" name="q" value="{{ query_for_form }}" class="input flex-1"
+               placeholder="{% trans 'Search providers, listings, events…' %}"
+               aria-label="{% trans 'Search query' %}" />
+        <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
+      </div>
+    </form>
+  </div>
+
+  {# Active filter chips — quiet row, unchanged behaviour. #}
   {% if active_filters %}
-    <div class="mt-5 flex flex-wrap items-center gap-2">
-      <span class="text-xs uppercase tracking-widest text-ink-400">{% trans "Filters:" %}</span>
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <span class="text-[0.7rem] uppercase tracking-widest text-ink-400">{% trans "Filters:" %}</span>
       {% for f in active_filters %}
-        {% comment %}
-          M11.5 — when the chip came from the souk_city cookie rather than
-          an explicit URL choice, render it differently and route the
-          dismiss link through the empty-sentinel helper so the user can
-          clear it for *this query* without forgetting their preferred city.
-        {% endcomment %}
         {% if f.from_memory %}
           <a href="{% dismiss_implicit_city_url request %}"
-             class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-primary-50 text-primary-800 ring-1 ring-inset ring-primary-200 hover:bg-primary-100 transition-colors text-sm font-medium"
+             class="inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full bg-primary-50 text-primary-800 ring-1 ring-inset ring-primary-200 hover:bg-primary-100 transition-colors text-xs font-medium"
              title="{% trans 'Remove this remembered filter just for this search' %}">
             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <span>{{ f.label }}</span>
@@ -51,160 +72,101 @@
     </div>
   {% endif %}
 
-  {# Search box (mirrors header form for big-screen relevance) #}
-  <form action="{% url 'search:search' %}" method="get" class="mt-6 max-w-2xl">
-    {# Preserve facets across re-queries by re-emitting them as hidden fields. #}
-    {% for slug in params.event_slugs %}<input type="hidden" name="event" value="{{ slug }}" />{% endfor %}
-    {% for slug in params.category_slugs %}<input type="hidden" name="category" value="{{ slug }}" />{% endfor %}
-    {% for t in params.types %}<input type="hidden" name="type" value="{{ t }}" />{% endfor %}
-    {% comment %}
-      M11.5: skip the cookie-driven implicit city in the form re-submit —
-      the cookie will re-attach it on the next request anyway, and echoing
-      it as a hidden field would convert it from "remembered" to
-      "explicit" silently.
-    {% endcomment %}
-    {% for slug in params.city_slugs %}{% if not implicit_city or implicit_city.slug != slug %}<input type="hidden" name="city" value="{{ slug }}" />{% endif %}{% endfor %}
-    {% for slug in params.universe_slugs %}<input type="hidden" name="universe" value="{{ slug }}" />{% endfor %}
-    <div class="flex gap-2">
-      <input type="search" name="q" value="{{ query_for_form }}" class="input flex-1"
-             placeholder="{% trans 'Search providers, listings, events…' %}"
-             aria-label="{% trans 'Search query' %}" />
-      <button type="submit" class="btn btn-primary">{% trans "Search" %}</button>
-    </div>
-  </form>
-
-  {# M10.5 — quick-filter strips: universes + Belgium cities one-tap away. #}
-  <div class="mt-8 space-y-4">
-    <div class="flex flex-wrap items-center gap-2">
-      <span class="text-xs uppercase tracking-widest text-ink-400 me-1">{% trans "Universe" %}</span>
+  {# M13 — quick-filter strip: one compact horizontal-scroll row, no fold burn. #}
+  <div class="mt-5 -mx-4 sm:mx-0 overflow-x-auto scroll-x-clean">
+    <div class="flex items-center gap-2 px-4 sm:px-0 pb-1 whitespace-nowrap">
+      <span class="text-[0.7rem] uppercase tracking-widest text-ink-400 me-1 shrink-0">{% trans "Shortcuts" %}</span>
       {% for u in universes_for_chips %}
         <a href="{% facet_toggle_url request 'universe' u.slug %}"
-           class="inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-sm font-medium ring-1 ring-inset transition-colors
+           class="inline-flex items-center gap-1.5 ps-2 pe-3 py-1.5 rounded-full text-xs font-medium ring-1 ring-inset transition-colors shrink-0
                   {% if u.slug in selected.universes %}bg-primary-700 text-sand-50 ring-primary-700{% else %}bg-sand-50 text-ink-800 ring-ink-200 hover:bg-primary-50 hover:text-primary-700 hover:ring-primary-200{% endif %}">
           <span aria-hidden="true">{{ u.country_chip }}</span>
           <span>{{ u.label }}</span>
         </a>
       {% endfor %}
-    </div>
-    {% if belgium_city_chips %}
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs uppercase tracking-widest text-ink-400 me-1">{% trans "Near you" %}</span>
+      {% if belgium_city_chips %}
+        <span class="w-px h-5 bg-ink-200 mx-1 shrink-0" aria-hidden="true"></span>
         {% for city in belgium_city_chips %}
           <a href="{% facet_toggle_url request 'city' city.slug %}"
-             class="inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-sm font-medium ring-1 ring-inset transition-colors
+             class="inline-flex items-center gap-1.5 ps-2 pe-3 py-1.5 rounded-full text-xs font-medium ring-1 ring-inset transition-colors shrink-0
                     {% if city.slug in selected.cities %}bg-accent-500 text-ink-900 ring-accent-500{% else %}bg-sand-50 text-ink-800 ring-ink-200 hover:bg-accent-50 hover:text-accent-800 hover:ring-accent-200{% endif %}">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             {{ city.localised_name }}
           </a>
         {% endfor %}
-      </div>
-    {% endif %}
+      {% endif %}
+    </div>
   </div>
 </section>
 
-<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
-  <div class="grid gap-8 lg:grid-cols-4 items-start">
-    {# ---- Filter sidebar ---- #}
-    <aside class="lg:col-span-1" x-data="{ openEvents: true, openCats: true, openTypes: true, openCities: true }">
-      <div class="space-y-5">
-        {# Type facet #}
-        <div class="card p-5">
-          <button type="button" @click="openTypes = !openTypes" class="w-full flex items-center justify-between text-left">
-            <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Type" %}</h2>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="openTypes ? '' : '-rotate-90'" class="transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <ul x-show="openTypes" class="mt-3 space-y-1.5 text-sm">
-            {% for code, label, count in facets.types %}
-              <li>
-                <a href="{% facet_toggle_url request 'type' code %}"
-                   class="flex items-center justify-between px-2 py-1 rounded-lg {% if code in selected.types %}bg-primary-50 text-primary-700 font-semibold{% else %}text-ink-700 hover:bg-sand-100{% endif %}">
-                  <span class="flex items-center gap-2">
-                    <span class="inline-block w-3.5 h-3.5 rounded border {% if code in selected.types %}bg-primary-700 border-primary-700{% else %}border-ink-300{% endif %}"></span>
-                    {{ label }}
-                  </span>
-                  <span class="text-xs text-ink-400">{{ count }}</span>
-                </a>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
+{# ---- Results grid + sidebar rail ---- #}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pb-24 overflow-x-clip"
+         x-data="{ drawer: false }">
 
-        {# Event facet #}
-        <div class="card p-5">
-          <button type="button" @click="openEvents = !openEvents" class="w-full flex items-center justify-between text-left">
-            <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Events" %}</h2>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="openEvents ? '' : '-rotate-90'" class="transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <ul x-show="openEvents" class="mt-3 space-y-1.5 text-sm max-h-80 overflow-y-auto scroll-x-clean pe-1">
-            {% for event, count in facets.events %}
-              <li>
-                <a href="{% facet_toggle_url request 'event' event.slug %}"
-                   class="flex items-center justify-between px-2 py-1 rounded-lg {% if event.slug in selected.events %}bg-primary-50 text-primary-700 font-semibold{% else %}text-ink-700 hover:bg-sand-100{% endif %}">
-                  <span class="flex items-center gap-2 min-w-0">
-                    <span class="inline-block w-3.5 h-3.5 rounded border shrink-0 {% if event.slug in selected.events %}bg-primary-700 border-primary-700{% else %}border-ink-300{% endif %}"></span>
-                    <span class="truncate">{% if event.group_id %}— {% endif %}{{ event.name }}</span>
-                  </span>
-                  <span class="text-xs text-ink-400 shrink-0 ms-2">{{ count }}</span>
-                </a>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
+  {# Mobile filter bar — sticky CTA that opens the drawer. #}
+  <div class="lg:hidden sticky top-14 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 flex items-center justify-between gap-3 py-3 bg-sand-50/95 backdrop-blur border-b border-ink-100 mb-4">
+    <button type="button"
+            @click="drawer = true"
+            class="inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-inset ring-ink-200 px-4 py-2 text-sm font-medium text-ink-800 hover:ring-primary-700 hover:text-primary-700 transition-colors shadow-soft"
+            aria-label="{% trans 'Open filters' %}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+      <span>{% trans "Filters" %}</span>
+      {% if active_filters %}
+        <span class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-primary-700 text-sand-50 text-[0.7rem] font-semibold">{{ active_filters|length }}</span>
+      {% endif %}
+    </button>
+    <p class="text-xs text-ink-500">
+      {% blocktrans count counter=result_count %}{{ counter }} result{% plural %}{{ counter }} results{% endblocktrans %}
+    </p>
+  </div>
 
-        {# Category facet #}
-        <div class="card p-5">
-          <button type="button" @click="openCats = !openCats" class="w-full flex items-center justify-between text-left">
-            <h2 class="font-display text-base font-semibold text-ink-900">{% trans "Categories" %}</h2>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="openCats ? '' : '-rotate-90'" class="transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <ul x-show="openCats" class="mt-3 space-y-1.5 text-sm max-h-80 overflow-y-auto scroll-x-clean pe-1">
-            {% for category, count in facets.categories %}
-              <li>
-                <a href="{% facet_toggle_url request 'category' category.slug %}"
-                   class="flex items-center justify-between px-2 py-1 rounded-lg {% if category.slug in selected.categories %}bg-primary-50 text-primary-700 font-semibold{% else %}text-ink-700 hover:bg-sand-100{% endif %}">
-                  <span class="flex items-center gap-2 min-w-0">
-                    <span class="inline-block w-3.5 h-3.5 rounded border shrink-0 {% if category.slug in selected.categories %}bg-primary-700 border-primary-700{% else %}border-ink-300{% endif %}"></span>
-                    <span class="truncate">{% if category.parent_id %}— {% endif %}{{ category.name }}</span>
-                  </span>
-                  <span class="text-xs text-ink-400 shrink-0 ms-2">{{ count }}</span>
-                </a>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-
-        {# City facet — Belgium-first: shows active cities + Brussels communes. #}
-        <div class="card p-5">
-          <button type="button" @click="openCities = !openCities" class="w-full flex items-center justify-between text-left">
-            <h2 class="font-display text-base font-semibold text-ink-900">{% trans "City" %}</h2>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="openCities ? '' : '-rotate-90'" class="transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <ul x-show="openCities" class="mt-3 space-y-1.5 text-sm max-h-72 overflow-y-auto scroll-x-clean pe-1">
-            {% for city in facets.cities %}
-              <li>
-                <a href="{% facet_toggle_url request 'city' city.slug %}"
-                   class="flex items-center justify-between px-2 py-1 rounded-lg {% if city.slug in selected.cities %}bg-primary-50 text-primary-700 font-semibold{% else %}text-ink-700 hover:bg-sand-100{% endif %}">
-                  <span class="flex items-center gap-2 min-w-0">
-                    <span class="inline-block w-3.5 h-3.5 rounded border shrink-0 {% if city.slug in selected.cities %}bg-primary-700 border-primary-700{% else %}border-ink-300{% endif %}"></span>
-                    <span class="truncate">{{ city.localised_name }}</span>
-                  </span>
-                  <span class="text-xs text-ink-400 shrink-0 ms-2">{{ city.get_country_display }}</span>
-                </a>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-
-        {% if params.has_facets %}
-          <a href="?{% if params.q %}q={{ params.q|urlencode }}{% endif %}" class="btn btn-ghost btn-sm">
-            {% trans "Clear all filters" %}
-          </a>
-        {% endif %}
-      </div>
+  <div class="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
+    {# ---- Filter rail (desktop inline / mobile drawer) ---- #}
+    <aside class="hidden lg:block w-[220px] shrink-0"
+           x-data="{ openEvents: true, openCats: true, openTypes: true, openCities: true }">
+      {% include "search/_filter_rail.html" %}
     </aside>
 
+    {# Mobile drawer: slide-over that hosts the same rail. #}
+    <div x-show="drawer"
+         x-cloak
+         class="lg:hidden fixed inset-0 z-50"
+         role="dialog"
+         aria-modal="true"
+         aria-label="{% trans 'Filters' %}">
+      <div class="absolute inset-0 bg-ink-900/40"
+           @click="drawer = false"
+           x-transition.opacity></div>
+      <div class="absolute inset-y-0 end-0 w-[88%] max-w-sm bg-sand-50 shadow-raised flex flex-col"
+           x-transition:enter="transition ease-out duration-200"
+           x-transition:enter-start="translate-x-full"
+           x-transition:enter-end="translate-x-0"
+           x-transition:leave="transition ease-in duration-150"
+           x-transition:leave-start="translate-x-0"
+           x-transition:leave-end="translate-x-full">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-ink-100">
+          <h2 class="font-display text-lg font-semibold text-ink-900">{% trans "Filters" %}</h2>
+          <button type="button"
+                  @click="drawer = false"
+                  class="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-ink-100 transition-colors"
+                  aria-label="{% trans 'Close filters' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="flex-1 overflow-y-auto px-5 py-5"
+             x-data="{ openEvents: true, openCats: true, openTypes: true, openCities: true }">
+          {% include "search/_filter_rail.html" %}
+        </div>
+        <div class="px-5 py-4 border-t border-ink-100 bg-white">
+          <button type="button" @click="drawer = false" class="btn btn-primary w-full">
+            {% blocktrans count counter=result_count %}Show {{ counter }} result{% plural %}Show {{ counter }} results{% endblocktrans %}
+          </button>
+        </div>
+      </div>
+    </div>
+
     {# ---- Results grid ---- #}
-    <div class="lg:col-span-3">
+    <div class="min-w-0 flex-1 w-full">
       {% if results %}
         <div class="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {% for listing in results %}
@@ -229,12 +191,12 @@
         {% endif %}
 
       {% else %}
-        {# Empty state: no results — but we have suggestions. #}
-        <div class="card p-8 lg:p-12 text-center">
+        {# Empty state: no results — suggestions breathe across the full width. #}
+        <div class="dotted-border px-6 py-12 lg:py-14 text-center bg-gradient-to-b from-sand-50/60 to-sand-50/20">
           <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-sand-100 text-accent-600">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <h2 class="mt-4 font-display text-2xl font-semibold text-ink-900">
+          <h2 class="mt-4 font-display text-xl lg:text-2xl font-semibold text-ink-900">
             {% if params.q %}
               {% blocktrans with q=params.q %}No results for "{{ q }}"{% endblocktrans %}
             {% else %}
