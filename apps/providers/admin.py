@@ -1,7 +1,18 @@
 from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
 
-from .models import ProviderProfile
+from .models import ProviderProfile, ServiceArea
+
+
+@admin.register(ServiceArea)
+class ServiceAreaAdmin(admin.ModelAdmin):
+    """M12.5 — registered so the CityRequest admin helper can redirect
+    staff into the ServiceArea add form with pre-filled query params."""
+    list_display = ("name", "slug", "country", "kind", "postcode", "is_active")
+    list_filter = ("country", "kind", "is_active")
+    search_fields = ("name", "slug", "postcode")
+    prepopulated_fields = {"slug": ("name",)}
+    list_per_page = 50
 
 
 @admin.register(ProviderProfile)

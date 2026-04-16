@@ -3,6 +3,7 @@ from django.forms import inlineformset_factory
 from django.utils.translation import gettext_lazy as _
 
 from apps.markets.universes import all_universes
+from apps.providers.models import ServiceArea
 from apps.taxonomy.models import Category, Event
 
 from .models import Listing, ListingImage
@@ -35,6 +36,24 @@ class ListingForm(forms.ModelForm):
         label=_("Categories"),
         help_text=_("At least one category is required to publish."),
     )
+    # M12.5 — per-listing city override. Blank = inherit the provider's
+    # storefront service_areas. Uses the remote Tom Select picker so
+    # providers can type any BE/FR/IT city without waiting on a render
+    # of 1500 <option> rows.
+    service_areas = forms.ModelMultipleChoiceField(
+        queryset=ServiceArea.objects.filter(is_active=True),
+        required=False,
+        widget=forms.SelectMultiple(attrs={
+            "class": "tom-select tom-select-cities",
+            "data-placeholder": _("Type a city name…"),
+        }),
+        label=_("Cities this listing serves"),
+        help_text=_(
+            "Optional. Leave blank to inherit your storefront's service areas. "
+            "Set to narrow where THIS listing is offered (e.g. delivery only in Brussels)."
+        ),
+    )
+
     # M11.5 — listing-level universes. Empty by default — we want providers
     # to opt in deliberately. Falls back to the provider-level tagging when
     # blank, which is what the discovery query already prefers.
@@ -68,6 +87,7 @@ class ListingForm(forms.ModelForm):
             "currency_code",
             "events",
             "categories",
+            "service_areas",
         )
         widgets = {
             "description_fr": forms.Textarea(attrs={"rows": 5}),
@@ -83,6 +103,18 @@ class ListingForm(forms.ModelForm):
         # M11.5 — pre-tick universe checkboxes when editing.
         if instance and instance.pk and instance.universes:
             self.fields["universes"].initial = instance.universe_slugs
+
+        # M12.5 — keep the city <select> small on load. On POST we need
+        # the full active queryset so any submitted PK validates; on GET
+        # we narrow to just the user's current selection so the browser
+        # doesn't render 1500+ option rows. The remote Tom Select fetches
+        # more via /api/cities/ as the user types.
+        if self.is_bound:
+            self.fields["service_areas"].queryset = ServiceArea.objects.filter(is_active=True)
+        elif instance and instance.pk:
+            self.fields["service_areas"].queryset = instance.service_areas.filter(is_active=True)
+        else:
+            self.fields["service_areas"].queryset = ServiceArea.objects.none()
 
     def save(self, commit: bool = True):
         instance: Listing = super().save(commit=False)

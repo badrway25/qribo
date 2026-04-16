@@ -180,17 +180,16 @@ class StepFocusForm(forms.ModelForm):
             self.fields["universes"].initial = instance.universe_slugs
 
         # M12 — the city picker's <select> would otherwise render 1500+
-        # <option> rows every time the wizard loads. Narrow the queryset
-        # to just the user's current selection; the browser Tom Select
-        # fetches more via /api/cities/ on demand. On POST we restore the
-        # full queryset so submitted PKs validate.
-        if instance and instance.pk:
-            self.fields["service_areas"].queryset = instance.service_areas.filter(is_active=True)
-        elif not self.is_bound:
-            self.fields["service_areas"].queryset = ServiceArea.objects.none()
-        else:
-            # Bound POST — validate against the full active set.
+        # <option> rows every time the wizard loads. On POST we need the
+        # full active queryset so any submitted PK validates; on GET we
+        # narrow to the user's current selection. The remote Tom Select
+        # fetches more via /api/cities/ as the user types.
+        if self.is_bound:
             self.fields["service_areas"].queryset = ServiceArea.objects.filter(is_active=True)
+        elif instance and instance.pk:
+            self.fields["service_areas"].queryset = instance.service_areas.filter(is_active=True)
+        else:
+            self.fields["service_areas"].queryset = ServiceArea.objects.none()
 
     def clean(self):
         cleaned = super().clean()

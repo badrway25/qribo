@@ -11,8 +11,14 @@
     Fonts (M11.9: Fraunces + Inter self-hosted in static/fonts/;
     Amiri still streams from Google — RTL-only, small surface.)
   {% endcomment %}
+  {% comment %}
+    M12.5 — preload latin AND latin-ext subsets so French/Italian
+    accented text paints without a visible font swap on cold loads.
+  {% endcomment %}
   <link rel="preload" href="{% static 'fonts/fraunces-2.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/fraunces-1.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'fonts/inter-6.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/inter-5.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">

@@ -107,6 +107,14 @@
         </div>
       </div>
 
+      {# M12.5 — per-listing city override (optional, remote Tom Select). #}
+      <div class="mt-6">
+        <p class="font-semibold text-sm text-ink-700 mb-2">{{ form.service_areas.label }}</p>
+        <p class="text-xs text-ink-500 mb-3">{{ form.service_areas.help_text }}</p>
+        {{ form.service_areas }}
+        {{ form.service_areas.errors }}
+      </div>
+
       {# M11.5 — listing-level cultural universes. #}
       <div class="mt-6">
         <p class="font-semibold text-sm text-ink-700 mb-2">{{ form.universes.label }}</p>
@@ -205,11 +213,55 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     if (!window.TomSelect) return;
-    document.querySelectorAll('select.tom-select').forEach((el) => {
+
+    // Standard multi-selects (events, categories) — local data only.
+    document.querySelectorAll('select.tom-select:not(.tom-select-cities)').forEach((el) => {
       new TomSelect(el, {
         plugins: ['remove_button'],
         maxOptions: 500,
         placeholder: el.dataset.placeholder || '—',
+      });
+    });
+
+    // M12.5 — city picker: remote autocomplete against /api/cities/.
+    // Same behaviour as the onboarding focus step so listing edit reads
+    // identical to the wizard.
+    document.querySelectorAll('select.tom-select-cities').forEach((el) => {
+      new TomSelect(el, {
+        plugins: ['remove_button'],
+        valueField: 'pk',
+        labelField: 'label',
+        searchField: 'label',
+        maxOptions: 40,
+        placeholder: el.dataset.placeholder || 'Type a city…',
+        render: {
+          option: (item, esc) =>
+            `<div class="py-1.5 px-2.5">
+              <div class="font-medium text-ink-900">${esc(item.name)}</div>
+              <div class="text-xs text-ink-400 uppercase tracking-widest">
+                ${esc((item.country || '').toUpperCase())}${item.postcode ? ' · ' + esc(item.postcode) : ''}
+              </div>
+            </div>`,
+          item: (item, esc) => `<div>${esc(item.label || item.name)}</div>`,
+        },
+        load: async function (query, callback) {
+          try {
+            const url = '/api/cities/?q=' + encodeURIComponent(query || '');
+            const r = await fetch(url, { headers: { 'Accept': 'application/json' } });
+            if (!r.ok) return callback();
+            const data = await r.json();
+            const items = (data.cities || []).map((c) => ({
+              pk: c.pk,
+              name: c.name,
+              country: c.country,
+              postcode: c.postcode,
+              label: c.postcode ? `${c.name} · ${c.postcode}` : c.name,
+            }));
+            callback(items);
+          } catch (e) {
+            callback();
+          }
+        },
       });
     });
   });

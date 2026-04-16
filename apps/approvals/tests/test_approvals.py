@@ -145,7 +145,13 @@ def test_suspend_transitions_state_and_emails_provider(client):
     )
     p.refresh_from_db()
     assert p.verification_state == ProviderProfile.VerificationState.SUSPENDED
-    assert any("suspended" in m.subject.lower() for m in mail.outbox)
+    # M12.5 intentionally softened the suspension email subject from the
+    # legal "suspended" to the more human "paused". Either wording is
+    # acceptable — the email fired is what matters.
+    assert any(
+        ("suspended" in m.subject.lower()) or ("paused" in m.subject.lower())
+        for m in mail.outbox
+    )
 
 
 def test_invalid_transition_target_does_not_change_state(client):

@@ -1,0 +1,25 @@
+{% extends "emails/_base.html" %}
+{% load i18n %}
+
+{% block subject %}{% trans "Your Souk storefront is paused" %}{% endblock %}
+{% block eyebrow %}{% trans "Storefront paused" %}{% endblock %}
+
+{% block body %}
+<h1 style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:600;color:#1C1711;letter-spacing:-0.01em;">
+  {% blocktrans with name=profile.business_name %}Hi {{ name }},{% endblocktrans %}
+</h1>
+<p style="margin:0 0 18px 0;">
+  {% trans "Your provider storefront has been paused. It no longer appears on Souk, and your published listings are temporarily hidden." %}
+</p>
+<p style="margin:0 0 18px 0;">
+  {% trans "This is reversible. A Souk team member will be in touch shortly — or you can reply to this email to reach us directly." %}
+</p>
+<p style="margin:0 0 22px 0;">
+  <a href="{{ dashboard_url }}" style="display:inline-block;background:#1C3E2D;color:#FDFAF3;font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:10px;">
+    {% trans "Open my dashboard" %}
+  </a>
+</p>
+<p style="margin:0;font-size:13px;color:#6D6457;">
+  {% trans "Your listings and data are safe. Nothing has been deleted." %}
+</p>
+{% endblock %}

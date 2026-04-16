@@ -1,16 +1,18 @@
 """Email notifications for moderation actions.
 
-Mirrors the structure of ``apps/inquiries/signals.py``: ``send_mail`` with
-``fail_silently=True`` so a flaky SMTP backend never blocks the staff
-moderation flow. Body copy is structured (key facts, next steps) rather
-than a raw status flip.
+M12.5 upgrade: provider-state transitions now ship branded HTML via
+``EmailMultiAlternatives`` so the approved/suspended notifications match
+the email system introduced in M12. A plaintext fallback is kept so
+no-HTML mail clients (and test harnesses) still receive a readable body.
 """
 from __future__ import annotations
 
 from django.conf import settings
 from django.contrib.sites.models import Site
-from django.core.mail import send_mail
+from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
 from django.urls import reverse
+from django.utils.html import strip_tags
 from django.utils.translation import gettext as _
 
 from apps.providers.models import ProviderProfile
@@ -28,64 +30,62 @@ def _absolute_url(path: str) -> str:
 
 
 def notify_provider_state_change(profile: ProviderProfile, new_state: str) -> None:
-    """Send a structured email to the provider about an approval-state change.
+    """Send a structured, branded email to the provider about a state change.
 
     Caller is expected to have already applied the transition; we don't
     re-validate the state here — we just describe what happened.
     """
     if new_state == ProviderProfile.VerificationState.APPROVED:
-        subject = _("Your Souk profile is approved")
-        body_lines = [
-            _("Hi %(name)s,") % {"name": profile.business_name},
-            "",
-            _(
-                "Great news — your provider profile has just been approved by our team. "
-                "Your business is now visible on Souk."
-            ),
-            "",
-            _("What you can do now:"),
-            _("  • Polish your listings and add more photos."),
-            _("  • Reply to inquiries and quote requests directly from your dashboard."),
-            _("  • Share your public page with customers."),
-            "",
-            _("Public page: %(url)s") % {"url": _absolute_url(profile.get_absolute_url())},
-            _("Dashboard: %(url)s") % {"url": _absolute_url(reverse("providers:dashboard"))},
-            "",
-            _("— The Souk team"),
-        ]
+        subject = _("Your Souk storefront is approved")
+        template_name = "emails/provider_approved.html"
     elif new_state == ProviderProfile.VerificationState.SUSPENDED:
-        subject = _("Your Souk profile has been suspended")
-        body_lines = [
-            _("Hi %(name)s,") % {"name": profile.business_name},
-            "",
-            _(
-                "Your provider profile has been suspended and is no longer visible "
-                "to customers. This is reversible — please reply to this email so "
-                "we can help you sort it out."
-            ),
-            "",
-            _("Dashboard: %(url)s") % {"url": _absolute_url(reverse("providers:dashboard"))},
-            "",
-            _("— The Souk team"),
-        ]
+        subject = _("Your Souk storefront is paused")
+        template_name = "emails/provider_suspended.html"
     elif new_state == ProviderProfile.VerificationState.PENDING:
         # Not currently reachable through the state machine, but kept for
         # completeness if the lifecycle is ever extended.
         subject = _("Your Souk profile is back under review")
-        body_lines = [
-            _("Hi %(name)s,") % {"name": profile.business_name},
-            "",
-            _("Your provider profile has been moved back into the review queue."),
-            "",
-            _("— The Souk team"),
-        ]
+        # Fall through with a plaintext-only message — no HTML template
+        # needed for this rare transition.
+        _send_plaintext_state_message(profile, subject, _(
+            "Your provider profile has been moved back into the review queue."
+        ))
+        return
     else:
-        # Unknown state — don't send anything.
         return
 
+    context = {
+        "profile": profile,
+        "public_url": _absolute_url(profile.get_absolute_url()),
+        "dashboard_url": _absolute_url(reverse("providers:dashboard")),
+    }
+    html_body = render_to_string(template_name, context)
+    text_body = strip_tags(html_body)
+
+    msg = EmailMultiAlternatives(
+        subject=str(subject),
+        body=text_body,
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        to=[profile.user.email],
+    )
+    msg.attach_alternative(html_body, "text/html")
+    msg.send(fail_silently=True)
+
+
+def _send_plaintext_state_message(profile: ProviderProfile, subject, line: str) -> None:
+    """Minimal plaintext fallback used for rarely-reached transitions."""
+    from django.core.mail import send_mail
+
+    body_lines = [
+        _("Hi %(name)s,") % {"name": profile.business_name},
+        "",
+        str(line),
+        "",
+        _("— The Souk team"),
+    ]
     send_mail(
         str(subject),
-        "\n".join(str(line) for line in body_lines),
+        "\n".join(str(l) for l in body_lines),
         from_email=settings.DEFAULT_FROM_EMAIL,
         recipient_list=[profile.user.email],
         fail_silently=True,

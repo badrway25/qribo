@@ -1,9 +1,18 @@
+"""Inquiry + quote-request transactional email senders.
+
+M12.5: upgraded to branded HTML via ``EmailMultiAlternatives`` so the
+provider/customer notifications match the email visual system introduced
+in M12 (premium base template + serif wordmark + accent-gold eyebrow).
+Plaintext fallback is preserved — we strip tags from the rendered HTML.
+"""
 from django.conf import settings
 from django.contrib.sites.models import Site
-from django.core.mail import send_mail
+from django.core.mail import EmailMultiAlternatives
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from django.template.loader import render_to_string
 from django.urls import reverse
+from django.utils.html import strip_tags
 from django.utils.translation import gettext as _
 
 from .models import Inquiry, QuoteRequest
@@ -25,108 +34,90 @@ def _absolute_url(path: str) -> str:
     return f"{scheme}://{domain}{path}"
 
 
+def _send_branded(
+    *,
+    subject: str,
+    template: str,
+    context: dict,
+    to: list[str],
+) -> None:
+    """Render ``template`` as HTML, strip it to text for fallback, send."""
+    html_body = render_to_string(template, context)
+    text_body = strip_tags(html_body)
+    msg = EmailMultiAlternatives(
+        subject=str(subject),
+        body=text_body,
+        from_email=settings.DEFAULT_FROM_EMAIL,
+        to=to,
+    )
+    msg.attach_alternative(html_body, "text/html")
+    msg.send(fail_silently=True)
+
+
 @receiver(post_save, sender=Inquiry)
 def email_provider_on_new_inquiry(sender, instance: Inquiry, created: bool, **kwargs):
-    """Notify the recipient provider when a new inquiry lands.
-
-    Uses Django's `send_mail`, which falls through to whatever EMAIL_BACKEND
-    is configured (console in dev, real SMTP later). Failures are silenced
-    so a flaky email backend never blocks the user-facing inquiry-create
-    flow — visibility for delivery issues is the email infrastructure's job.
-    """
+    """Notify the recipient provider when a new inquiry lands."""
     if not created:
         return
     listing = instance.listing
     provider = instance.provider
     subject = _("New inquiry on your listing: %(title)s") % {"title": listing.title_en}
-    body_lines = [
-        _("Hi %(name)s,") % {"name": provider.business_name},
-        "",
-        _("You have a new inquiry from %(email)s on your listing:") % {
-            "email": instance.customer.email
+    _send_branded(
+        subject=subject,
+        template="emails/inquiry_new.html",
+        context={
+            "inquiry": instance,
+            "listing": listing,
+            "provider": provider,
+            "inbox_url": _absolute_url(reverse("inquiries:provider_inbox")),
         },
-        f"  {listing.title_en}",
-        "",
-        _("Message:"),
-        instance.message,
-        "",
-        _("Manage all inquiries: %(url)s") % {
-            "url": _absolute_url(reverse("inquiries:provider_inbox"))
-        },
-        "",
-        _("— Souk"),
-    ]
-    send_mail(
-        subject,
-        "\n".join(body_lines),
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[provider.user.email],
-        fail_silently=True,
+        to=[provider.user.email],
     )
 
 
 @receiver(post_save, sender=QuoteRequest)
 def email_provider_on_new_quote_request(sender, instance: QuoteRequest, created: bool, **kwargs):
-    """Notify the provider when a new structured quote request lands.
-
-    Body is more structured than the inquiry email — providers should be
-    able to skim the key facts (event, date, headcount, budget, contact
-    preference) without opening the dashboard.
-    """
+    """Notify the provider when a new structured quote request lands."""
     if not created:
         return
     listing = instance.listing
     provider = instance.provider
 
-    subject = _("New quote request: %(title)s") % {"title": listing.title_en}
-
-    # Build the structured body. Only include fields the customer filled in.
-    rows: list[str] = []
+    # Key-facts rows: only include what the customer filled in.
+    key_facts: list[tuple[str, str]] = []
     if instance.event_id:
-        rows.append(f"  Event: {instance.event.name_en}")
+        key_facts.append((str(_("Event")), instance.event.name_en))
     if instance.category_id:
-        rows.append(f"  Category: {instance.category.name_en}")
+        key_facts.append((str(_("Category")), instance.category.name_en))
     if instance.event_date:
         date_str = instance.event_date.isoformat()
-        flex = " (flexible)" if instance.flexible_date else ""
-        rows.append(f"  Date: {date_str}{flex}")
+        if instance.flexible_date:
+            date_str = f"{date_str} ({_('flexible')})"
+        key_facts.append((str(_("Date")), date_str))
     elif instance.flexible_date:
-        rows.append("  Date: flexible")
+        key_facts.append((str(_("Date")), str(_("flexible"))))
     if instance.guest_count:
-        rows.append(f"  Guests: {instance.guest_count}")
+        key_facts.append((str(_("Guests")), str(instance.guest_count)))
     if instance.has_budget:
-        rows.append(f"  Budget: {instance.budget_summary}")
-    rows.append(
-        f"  Preferred contact: {instance.get_preferred_contact_method_display()} "
-        f"({_contact_value(instance)})"
-    )
+        key_facts.append((str(_("Budget")), instance.budget_summary))
+    key_facts.append((
+        str(_("Preferred contact")),
+        f"{instance.get_preferred_contact_method_display()} ({_contact_value(instance)})",
+    ))
 
-    body_lines = [
-        _("Hi %(name)s,") % {"name": provider.business_name},
-        "",
-        _("You have a new quote request from %(name)s on your listing:") % {
-            "name": instance.customer_name or instance.customer.email,
+    subject = _("New quote request: %(title)s") % {"title": listing.title_en}
+    _send_branded(
+        subject=subject,
+        template="emails/quote_new.html",
+        context={
+            "quote_request": instance,
+            "listing": listing,
+            "provider": provider,
+            "display_name": instance.customer_name or instance.customer.email,
+            "key_facts": key_facts,
+            "inbox_url": _absolute_url(reverse("inquiries:provider_quote_inbox")),
         },
-        f"  {listing.title_en}",
-        "",
-        _("Key facts:"),
-        *rows,
-        "",
-        _("Message:"),
-        instance.message,
-        "",
-        _("Open in your inbox: %(url)s") % {
-            "url": _absolute_url(reverse("inquiries:provider_quote_inbox"))
-        },
-        "",
-        _("— Souk"),
-    ]
-    send_mail(
-        subject,
-        "\n".join(body_lines),
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[provider.user.email],
-        fail_silently=True,
+        to=[provider.user.email],
     )
 
 
@@ -151,34 +142,19 @@ def email_customer_on_quote_response(qr: QuoteRequest) -> None:
     listing = qr.listing
     provider = qr.provider
     subject = _("Reply from %(name)s on your quote request") % {"name": provider.business_name}
-
     response_label = qr.get_response_type_display() or _("Sent a reply")
-    body_lines = [
-        _("Hi %(name)s,") % {"name": qr.customer_name or qr.customer.email},
-        "",
-        _("%(name)s replied to your quote request on:") % {"name": provider.business_name},
-        f"  {listing.title_en}",
-        "",
-        _("Reply type:") + f" {response_label}",
-        "",
-        _("Their message:"),
-        qr.response_message,
-        "",
-    ]
-    if qr.follow_up_date:
-        body_lines.append(_("They plan to follow up by: %(date)s") % {"date": qr.follow_up_date.isoformat()})
-        body_lines.append("")
-    body_lines.extend([
-        _("View it on Souk: %(url)s") % {
-            "url": _absolute_url(reverse("inquiries:my_quote_requests"))
+
+    _send_branded(
+        subject=subject,
+        template="emails/quote_replied.html",
+        context={
+            "quote_request": qr,
+            "listing": listing,
+            "provider": provider,
+            "customer_display": qr.customer_name or qr.customer.email,
+            "response_label": response_label,
+            "follow_up_date": qr.follow_up_date.isoformat() if qr.follow_up_date else None,
+            "url": _absolute_url(reverse("inquiries:my_quote_requests")),
         },
-        "",
-        _("— Souk"),
-    ])
-    send_mail(
-        str(subject),
-        "\n".join(str(line) for line in body_lines),
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[qr.customer.email],
-        fail_silently=True,
+        to=[qr.customer.email],
     )

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-15 23:28+0200\n"
+"POT-Creation-Date: 2026-04-16 08:35+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -56,56 +56,24 @@ msgstr ""
 msgid "user profiles"
 msgstr ""
 
-msgid "Your Souk profile is approved"
+msgid "Your Souk storefront is approved"
 msgstr "متاح بمجرد اعتماد ملفك كمزود."
 
-#, python-format
-msgid "Hi %(name)s,"
-msgstr ""
-
-msgid ""
-"Great news — your provider profile has just been approved by our team. Your "
-"business is now visible on Souk."
-msgstr ""
-
-msgid "What you can do now:"
-msgstr ""
-
-msgid "  • Polish your listings and add more photos."
-msgstr ""
-
-msgid ""
-"  • Reply to inquiries and quote requests directly from your dashboard."
-msgstr ""
-
-msgid "  • Share your public page with customers."
-msgstr "اللغات التي تتحدثها مع العملاء"
-
-#, python-format
-msgid "Public page: %(url)s"
-msgstr ""
-
-#, python-format
-msgid "Dashboard: %(url)s"
-msgstr ""
-
-msgid "— The Souk team"
-msgstr ""
-
-msgid "Your Souk profile has been suspended"
-msgstr ""
-
-msgid ""
-"Your provider profile has been suspended and is no longer visible to "
-"customers. This is reversible — please reply to this email so we can help "
-"you sort it out."
-msgstr "ملفك كمزود موقوف حاليًا. يُرجى التواصل مع الدعم لمساعدتك في استعادته."
+msgid "Your Souk storefront is paused"
+msgstr "متجرك متوقف مؤقتًا."
 
 msgid "Your Souk profile is back under review"
 msgstr ""
 
 msgid "Your provider profile has been moved back into the review queue."
 msgstr "يجب اعتماد ملفك كمزود قبل أن تتمكن من فعل ذلك."
+
+#, python-format
+msgid "Hi %(name)s,"
+msgstr "مرحبًا %(name)s،"
+
+msgid "— The Souk team"
+msgstr ""
 
 msgid "Unknown target state."
 msgstr ""
@@ -412,7 +380,7 @@ msgid ""
 msgstr ""
 
 msgid "Event"
-msgstr ""
+msgstr "المناسبة"
 
 msgid "Which moment is this for?"
 msgstr ""
@@ -574,33 +542,23 @@ msgstr ""
 msgid "New inquiry on your listing: %(title)s"
 msgstr ""
 
-#, python-format
-msgid "You have a new inquiry from %(email)s on your listing:"
-msgstr ""
+msgid "flexible"
+msgstr "مرن"
 
-msgid "Message:"
-msgstr ""
+msgid "Date"
+msgstr "التاريخ"
 
-#, python-format
-msgid "Manage all inquiries: %(url)s"
-msgstr ""
+msgid "Guests"
+msgstr "عدد الضيوف"
 
-msgid "— Souk"
-msgstr ""
+msgid "Budget"
+msgstr "الميزانية"
+
+msgid "Preferred contact"
+msgstr "طريقة التواصل المفضّلة"
 
 #, python-format
 msgid "New quote request: %(title)s"
-msgstr ""
-
-#, python-format
-msgid "You have a new quote request from %(name)s on your listing:"
-msgstr ""
-
-msgid "Key facts:"
-msgstr ""
-
-#, python-format
-msgid "Open in your inbox: %(url)s"
 msgstr ""
 
 #, python-format
@@ -608,24 +566,6 @@ msgid "Reply from %(name)s on your quote request"
 msgstr ""
 
 msgid "Sent a reply"
-msgstr ""
-
-#, python-format
-msgid "%(name)s replied to your quote request on:"
-msgstr ""
-
-msgid "Reply type:"
-msgstr ""
-
-msgid "Their message:"
-msgstr ""
-
-#, python-format
-msgid "They plan to follow up by: %(date)s"
-msgstr ""
-
-#, python-format
-msgid "View it on Souk: %(url)s"
 msgstr ""
 
 msgid "Please write a message before sending."
@@ -676,6 +616,19 @@ msgstr "الفئات"
 
 msgid "At least one category is required to publish."
 msgstr "يلزم فئة واحدة على الأقل للنشر."
+
+msgid "Type a city name…"
+msgstr "اكتب اسم مدينة…"
+
+msgid "Cities this listing serves"
+msgstr "مراجعات هذه القائمة"
+
+msgid ""
+"Optional. Leave blank to inherit your storefront's service areas. Set to "
+"narrow where THIS listing is offered (e.g. delivery only in Brussels)."
+msgstr ""
+"اختياري. اتركه فارغًا لاستخدام مناطق متجرك. املأه لتضييق نطاق هذا الإعلان "
+"تحديدًا."
 
 msgid "Cultural universes"
 msgstr "العالم المشرقي"
@@ -750,6 +703,12 @@ msgid "type"
 msgstr ""
 
 msgid "state"
+msgstr ""
+
+msgid "listing service areas"
+msgstr "أضف صورة واحدة على الأقل."
+
+msgid "Optional. Leave blank to inherit your storefront's service areas."
 msgstr ""
 
 msgid "universes"
@@ -986,9 +945,6 @@ msgid ""
 msgstr ""
 "ابدأ بكتابة اسم مدينة. بلجيكا وفرنسا وإيطاليا مدعومة — يصفّي العملاء "
 "الإعلانات حسب المنطقة."
-
-msgid "Type a city name…"
-msgstr "اكتب اسم مدينة…"
 
 msgid "Languages you speak with customers"
 msgstr "اللغات التي تتحدثها مع العملاء"
@@ -2019,6 +1975,98 @@ msgstr ""
 msgid "You received this email because you have an account on Souk."
 msgstr "تلقّيت هذه الرسالة لأن لديك حسابًا على سوق."
 
+msgid "New inquiry"
+msgstr "إرسال استفسار"
+
+#, python-format
+msgid "You have a new inquiry from <strong>%(email)s</strong> on:"
+msgstr "لديك استفسار جديد من <strong>%(email)s</strong> على:"
+
+msgid "Their message"
+msgstr "معالج"
+
+msgid "Reply from my inbox"
+msgstr "الرد من صندوق الوارد"
+
+msgid "Storefront approved"
+msgstr "المتجر"
+
+#, python-format
+msgid "Welcome aboard, %(name)s."
+msgstr "مرحبًا، %(name)s."
+
+msgid ""
+"Our team has finished reviewing your storefront — it's live on Souk right "
+"now."
+msgstr "أنهى فريقنا مراجعة متجرك — هو نشط الآن على سوق."
+
+msgid "What changes for you"
+msgstr "ما الذي يتغيّر لك"
+
+msgid "Listings you publish go public immediately."
+msgstr "الإعلانات التي تنشرها تصبح عامة فورًا. تبقى المسودات خاصة حتى تنشرها."
+
+msgid "Buyers can send inquiries and quote requests."
+msgstr "يمكن للمشترين إرسال الاستفسارات وطلبات عروض الأسعار."
+
+msgid ""
+"Your storefront page, cover photo and universe tags are visible to everyone."
+msgstr "صفحة متجرك وصورة الغلاف وعلامات العوالم مرئية للجميع."
+
+msgid "View my public storefront"
+msgstr "زيارة المتجر"
+
+msgid "Manage your listings and inquiries from the provider dashboard:"
+msgstr "أدِر إعلاناتك واستفساراتك من لوحة تحكم المزود:"
+
+msgid "Storefront paused"
+msgstr "متجرك متوقف مؤقتًا."
+
+msgid ""
+"Your provider storefront has been paused. It no longer appears on Souk, and "
+"your published listings are temporarily hidden."
+msgstr "تم تعليق متجرك. لم يعد يظهر على سوق، وإعلاناتك المنشورة مخفية مؤقتًا."
+
+msgid ""
+"This is reversible. A Souk team member will be in touch shortly — or you can"
+" reply to this email to reach us directly."
+msgstr ""
+"هذا قابل للرجوع. سيتواصل معك أحد أعضاء فريق سوق قريبًا — أو رُدّ على هذه "
+"الرسالة للوصول إلينا مباشرة."
+
+msgid "Open my dashboard"
+msgstr "لوحة تحكم المزود"
+
+msgid "Your listings and data are safe. Nothing has been deleted."
+msgstr "إعلاناتك وبياناتك آمنة. لم يُحذف شيء."
+
+msgid "New quote request"
+msgstr "طلبات الأسعار"
+
+#, python-format
+msgid "You have a new quote request from <strong>%(name)s</strong> on:"
+msgstr "لديك طلب عرض سعر جديد من <strong>%(name)s</strong> على:"
+
+msgid "Key facts"
+msgstr "أبرز المعطيات"
+
+msgid "Open in my quote inbox"
+msgstr "فتح طلبات الأسعار"
+
+msgid "Quote reply"
+msgstr "تم التحديث"
+
+#, python-format
+msgid "<strong>%(name)s</strong> replied to your quote request on:"
+msgstr "ردّ <strong>%(name)s</strong> على طلب عرض السعر على:"
+
+#, python-format
+msgid "They plan to follow up by <strong>%(date)s</strong>."
+msgstr "يخطّطون للمتابعة بحلول <strong>%(date)s</strong>."
+
+msgid "Open on Souk"
+msgstr "فتح البريد"
+
 msgid "Search listings"
 msgstr ""
 
@@ -2103,20 +2151,8 @@ msgstr ""
 msgid "To"
 msgstr "إلى"
 
-msgid "Date"
-msgstr ""
-
-msgid "flexible"
-msgstr ""
-
 msgid "Flexible"
 msgstr ""
-
-msgid "Guests"
-msgstr ""
-
-msgid "Budget"
-msgstr "الميزانية"
 
 #, python-format
 msgid "%(name)s replied — %(type)s"
@@ -2158,9 +2194,6 @@ msgstr ""
 
 msgid "From"
 msgstr "من"
-
-msgid "Preferred contact"
-msgstr ""
 
 msgid "Your reply"
 msgstr ""
@@ -3008,9 +3041,9 @@ msgid "Ready to submit"
 msgstr "جاهز للإرسال"
 
 msgid ""
-"We'll review your profile and notify you once approved — usually within a "
-"business day. You'll land on the provider dashboard where you can keep "
-"polishing your listing."
+"We'll review your profile and notify you once approved — usually within 1–2 "
+"business days. Meanwhile you can keep polishing your listing from the "
+"provider dashboard."
 msgstr ""
 "سنراجع ملفك ونُعلمك حال اعتماده — عادةً خلال يوم عمل. ستصل إلى لوحة التحكم "
 "لمتابعة تحسين قائمتك."
@@ -3299,6 +3332,15 @@ msgstr ""
 
 msgid "No events yet."
 msgstr "لا توجد أحداث بعد."
+
+#~ msgid "  • Share your public page with customers."
+#~ msgstr "اللغات التي تتحدثها مع العملاء"
+
+#~ msgid ""
+#~ "Your provider profile has been suspended and is no longer visible to "
+#~ "customers. This is reversible — please reply to this email so we can help "
+#~ "you sort it out."
+#~ msgstr "ملفك كمزود موقوف حاليًا. يُرجى التواصل مع الدعم لمساعدتك في استعادته."
 
 #~ msgid ""
 #~ "Pick every city or Brussels commune you can travel to. Customers filter by "

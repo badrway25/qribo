@@ -1,0 +1,38 @@
+{% extends "emails/_base.html" %}
+{% load i18n %}
+
+{% block subject %}{% blocktrans with title=listing.title_en %}New quote request: {{ title }}{% endblocktrans %}{% endblock %}
+{% block eyebrow %}{% trans "New quote request" %}{% endblock %}
+
+{% block body %}
+<h1 style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;color:#1C1711;letter-spacing:-0.01em;">
+  {% blocktrans with name=provider.business_name %}Hi {{ name }},{% endblocktrans %}
+</h1>
+<p style="margin:0 0 16px 0;">
+  {% blocktrans with name=display_name %}You have a new quote request from <strong>{{ name }}</strong> on:{% endblocktrans %}
+</p>
+<p style="margin:0 0 20px 0;padding:12px 14px;background:#F3F8F5;border-left:3px solid #26513A;border-radius:0 8px 8px 0;font-weight:600;color:#1C3E2D;">
+  {{ listing.title_en }}
+</p>
+
+{% if key_facts %}
+  <p style="margin:0 0 10px 0;font-weight:600;color:#1C3E2D;">{% trans "Key facts" %}</p>
+  <table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 20px 0;font-size:14px;">
+    {% for label, value in key_facts %}
+      <tr>
+        <td style="padding:6px 10px 6px 0;color:#6D6457;width:40%;vertical-align:top;">{{ label }}</td>
+        <td style="padding:6px 0;color:#1C1711;vertical-align:top;">{{ value }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endif %}
+
+<p style="margin:0 0 10px 0;font-weight:600;color:#1C3E2D;">{% trans "Their message" %}</p>
+<p style="margin:0 0 22px 0;padding:14px 16px;background:#FDFAF3;border:1px solid #ECE6D9;border-radius:10px;white-space:pre-line;color:#3B332B;">{{ quote_request.message }}</p>
+
+<p style="margin:0 0 4px 0;">
+  <a href="{{ inbox_url }}" style="display:inline-block;background:#1C3E2D;color:#FDFAF3;font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:10px;">
+    {% trans "Open in my quote inbox" %}
+  </a>
+</p>
+{% endblock %}

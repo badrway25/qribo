@@ -82,6 +82,22 @@ class Listing(TimeStampedModel):
         _("state"), max_length=16, choices=State.choices, default=State.DRAFT
     )
 
+    # M12.5 — optional per-listing service areas. Blank by default: the
+    # listing inherits its provider's service_areas. Set to override —
+    # e.g. a Brussels-based caterer who only delivers hot food within
+    # Brussels but ships gift boxes everywhere can narrow one listing
+    # without shrinking their whole storefront.
+    service_areas = models.ManyToManyField(
+        "providers.ServiceArea",
+        blank=True,
+        related_name="listings",
+        verbose_name=_("listing service areas"),
+        limit_choices_to={"is_active": True},
+        help_text=_(
+            "Optional. Leave blank to inherit your storefront's service areas."
+        ),
+    )
+
     # M10.5 — explicit universe tagging (comma-separated registry slugs,
     # e.g. "marocain,oriental"). The in-code registry in
     # ``apps/markets/universes.py`` stays the source of truth for the
@@ -173,6 +189,19 @@ class Listing(TimeStampedModel):
     def cover_image_url(self) -> str | None:
         img = self.cover_image
         return img.image.url if img else None
+
+    # -- Service-area resolution (M12.5) -----------------------------------
+    @property
+    def effective_service_areas(self):
+        """Return the areas this listing actually covers.
+
+        Prefer the per-listing override when set; fall back to the
+        provider's storefront-level areas otherwise. Both return querysets
+        so callers can chain further filters.
+        """
+        if self.pk and self.service_areas.exists():
+            return self.service_areas.all()
+        return self.provider.service_areas.all()
 
     # -- Universe tagging (M10.5) -------------------------------------------
     @property

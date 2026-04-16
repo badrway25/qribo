@@ -117,47 +117,53 @@ class ProviderDashboardView(LoginRequiredMixin, TemplateView):
         return ctx
 
     # M12 — build a structured "approval status" payload the dashboard
-    # template turns into the clear status card. Includes who reviews,
-    # turnaround, and an honest checklist of what still blocks publication.
+    # template turns into the clear status card. Kept as a method for
+    # back-compat; delegates to the module-level helper (M12.5).
     def _build_approval_status(self, profile):
-        from apps.listings.models import Listing
+        return build_approval_status(profile)
 
-        state = profile.verification_state
-        # Checklist: each item is (label, done: bool). Order matches the
-        # onboarding wizard so the provider reads it as "what I still need
-        # to add, in the same order I already saw".
-        checklist = [
-            (_("Business name and bio"), bool(profile.business_name and profile.bio)),
-            (_("At least one event or category"),
-             profile.events_served.exists() or profile.categories_served.exists()),
-            (_("At least one service area"), profile.service_areas.exists()),
-            (_("Public email and phone"),
-             bool(profile.public_email and profile.public_phone)),
-            (_("At least one published listing"),
-             Listing.objects.filter(
-                 provider=profile, state=Listing.State.PUBLISHED
-             ).exists()),
-        ]
-        # Status labels + short narrative — picked up in the template.
-        if state == profile.VerificationState.APPROVED:
-            headline = _("You're approved — your storefront is live.")
-            helper = _("Listings you publish go public immediately. Drafts stay private until you publish them.")
-        elif state == profile.VerificationState.SUSPENDED:
-            headline = _("Your storefront is paused.")
-            helper = _("A Souk team member will be in touch. New listings will not appear publicly until you're restored.")
-        else:
-            headline = _("Your storefront is under review.")
-            helper = _(
-                "Our team manually reviews every new provider within 1–2 business days. "
-                "You'll receive an email as soon as you're approved, and your published "
-                "listings will go live automatically."
-            )
-        return {
-            "state": state,
-            "headline": headline,
-            "helper": helper,
-            "checklist": checklist,
-        }
+
+def build_approval_status(profile) -> dict:
+    """Structured payload for the "your storefront status" card.
+
+    M12 shipped this on the provider dashboard; M12.5 lifts it out of the
+    view so the onboarding review step can render the exact same
+    checklist + copy before the user hits Submit.
+    """
+    from apps.listings.models import Listing
+
+    state = profile.verification_state
+    checklist = [
+        (_("Business name and bio"), bool(profile.business_name and profile.bio)),
+        (_("At least one event or category"),
+         profile.events_served.exists() or profile.categories_served.exists()),
+        (_("At least one service area"), profile.service_areas.exists()),
+        (_("Public email and phone"),
+         bool(profile.public_email and profile.public_phone)),
+        (_("At least one published listing"),
+         Listing.objects.filter(
+             provider=profile, state=Listing.State.PUBLISHED
+         ).exists()),
+    ]
+    if state == profile.VerificationState.APPROVED:
+        headline = _("You're approved — your storefront is live.")
+        helper = _("Listings you publish go public immediately. Drafts stay private until you publish them.")
+    elif state == profile.VerificationState.SUSPENDED:
+        headline = _("Your storefront is paused.")
+        helper = _("A Souk team member will be in touch. New listings will not appear publicly until you're restored.")
+    else:
+        headline = _("Your storefront is under review.")
+        helper = _(
+            "Our team manually reviews every new provider within 1–2 business days. "
+            "You'll receive an email as soon as you're approved, and your published "
+            "listings will go live automatically."
+        )
+    return {
+        "state": state,
+        "headline": headline,
+        "helper": helper,
+        "checklist": checklist,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -436,6 +442,9 @@ class StepReviewView(_StepViewMixin, View):
             "latest_listing": profile.listings.order_by("-created_at").first(),
             "events_served": profile.events_served.all(),
             "categories_served": profile.categories_served.all(),
+            # M12.5 — reuse the dashboard approval-status payload so the
+            # review step ends with the same checklist + turnaround copy.
+            "approval_status": build_approval_status(profile),
         }
         return TemplateResponse(
             request, self.template_name, self.get_context(extra=extra)
