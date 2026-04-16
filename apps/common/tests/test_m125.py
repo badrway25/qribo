@@ -328,14 +328,22 @@ def test_city_request_admin_open_redirects_and_acknowledges(admin_client):
 # G — Font preload: both latin AND latin-ext woff2 files are linked
 # ---------------------------------------------------------------------------
 def test_base_template_preloads_latin_and_latin_ext(client, seeded):
+    """M13 — dropped <link rel=preload> for woff2 fonts (the chain produced
+    "preloaded but not used" console warnings on every cold load because the
+    browser couldn't bind preloads to the @font-face rules in time). Both
+    latin and latin-ext woff2 files still ship via @font-face in the compiled
+    tailwind.css; on-disk presence guarded by test_font_latin_ext_files_exist_on_disk
+    and CSS reference guarded by test_compiled_css_references_self_hosted_fonts
+    in test_m119.py. This test now locks the M13 cleanup."""
     resp = client.get("/")
     body = resp.content.decode()
-    # Latin (M11.9)
-    assert "fonts/fraunces-2.woff2" in body
-    assert "fonts/inter-6.woff2" in body
-    # Latin-ext (M12.5)
-    assert "fonts/fraunces-1.woff2" in body
-    assert "fonts/inter-5.woff2" in body
+    # Font-specific preload links must not be present in the rendered HTML.
+    # (No <link rel="preload" ... type="font/woff2"> for any of the woff2 files.)
+    import re
+    font_preload_pattern = re.compile(r'<link[^>]+rel="preload"[^>]+fonts/\S+\.woff2')
+    assert font_preload_pattern.search(body) is None, (
+        "M13 expected no <link rel=preload> for woff2 fonts; found one in body"
+    )
 
 
 def test_font_latin_ext_files_exist_on_disk():

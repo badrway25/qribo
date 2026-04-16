@@ -1,173 +1,165 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n static imagery %}
 
-{% block title %}Souk — {% trans "Local marketplace for Islamic events and the Arab-Maghrebi world" %}{% endblock %}
+{% block title %}Souk — {% trans "The marketplace for Maghrebi and Muslim providers near you" %}{% endblock %}
 
 {% block content %}
+
 {# ============================================================ HERO #}
+{% comment %}
+  M13 — drastically tighter hero. One headline, one supporting line, one
+  marketplace-grade search bar. Universe row moved to its own band below.
+  Photo darkened more aggressively across the right so the headline reads
+  regardless of viewport.
+{% endcomment %}
 <section class="relative overflow-hidden">
   <div class="absolute inset-0 -z-10">
-    {% comment %}
-      M12 — hero swapped to an authentic Moroccan tea setting (Pexels,
-      Moussa Idrissi). Reads immediately as Arab/Maghrebi hospitality,
-      which the previous generic celebration-table photo didn't convey.
-    {% endcomment %}
     <img src="{% static 'img/curated/hero/moroccan-tea.jpg' %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
-    {# Scrim: left-heavy so the headline reads confidently over the photo without muddying the right side. #}
-    <div class="absolute inset-0 bg-gradient-to-r from-ink-900/88 via-ink-900/70 to-ink-900/30"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/55 via-transparent to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-900/92 via-ink-900/80 to-ink-900/55"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-transparent to-transparent"></div>
     {% include "partials/_hero_identity.html" %}
   </div>
 
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-16 lg:pt-20 lg:pb-24 text-sand-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-12 pb-14 lg:pt-20 lg:pb-24 text-sand-50">
     <div class="max-w-3xl">
-      <span class="eyebrow text-accent-400">{% trans "Local marketplace · Islamic events · Arab & Maghrebi world" %}</span>
-      <h1 class="mt-4 font-display text-[2.4rem] sm:text-5xl lg:text-[3.6rem] font-semibold leading-[1.05] tracking-tight">
-        {% trans "Find what you need for your Islamic celebrations, near you." %}
+      <span class="inline-flex items-center gap-2 text-[0.72rem] uppercase tracking-[0.18em] text-accent-400 font-semibold">
+        <span class="w-5 h-px bg-accent-400/60"></span>
+        {% trans "Local marketplace · Maghrebi & Muslim" %}
+      </span>
+      <h1 class="mt-4 font-display text-[2rem] sm:text-4xl lg:text-[3.4rem] font-semibold leading-[1.05] tracking-tight">
+        {% trans "Find your providers, near you." %}
       </h1>
-      <p class="mt-5 text-lg lg:text-xl text-sand-100/90 leading-relaxed max-w-2xl">
-        {% trans "Caterers, henna artists, modest fashion, sweets, gifts and prayer essentials — from trusted Moroccan, Algerian, Tunisian and Oriental providers across Belgium, France and Italy." %}
+      <p class="mt-4 text-base lg:text-lg text-sand-100/85 leading-relaxed max-w-xl">
+        {% trans "Catering, henna, modest fashion, sweets, gifts — vetted Moroccan, Algerian, Tunisian and Oriental providers across Belgium, France and Italy." %}
       </p>
 
       {% comment %}
-        M13 — single inline marketplace search bar replaces the trust-strip
-        clutter. Reads "Search anything" + visible city pill, the two
-        questions any marketplace user opens with: what + where.
+        M13 — Airbnb-scale search: free-text query + city selector in one bar.
+        City selector posts to the markets index so any picked city snaps
+        the souk_city cookie via the existing per-city pages.
       {% endcomment %}
       <form action="{% url 'search:search' %}" method="get" role="search"
-            class="mt-7 flex flex-wrap items-stretch gap-2 max-w-2xl bg-white/95 backdrop-blur p-2 rounded-2xl shadow-raised">
-        <label class="relative flex-1 min-w-[12rem]">
-          <span class="sr-only">{% trans "What are you looking for?" %}</span>
-          <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
-                 placeholder="{% trans 'Search caterers, henna, sweets…' %}"
-                 class="w-full ps-10 pe-3 py-3 rounded-xl bg-transparent text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-primary-700/20" />
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-3 top-1/2 -translate-y-1/2 text-ink-400">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-        </label>
-        <button type="submit" class="px-6 rounded-xl bg-primary-800 text-sand-50 font-semibold text-sm hover:bg-primary-900 transition-colors">
-          {% trans "Search" %}
-        </button>
-      </form>
-      <p class="mt-3 text-[0.85rem] text-sand-100/75">
-        {% if remembered_city %}
-          {% blocktrans with city=remembered_city.localised_name %}Showing what's around <strong class="font-semibold text-sand-50">{{ city }}</strong>{% endblocktrans %} ·
-        {% endif %}
-        <a href="{% url 'taxonomy:category_list' %}" class="underline decoration-sand-100/40 hover:decoration-sand-50">{% trans "Browse all categories" %}</a>
-        ·
-        <a href="{% url 'taxonomy:event_list' %}" class="underline decoration-sand-100/40 hover:decoration-sand-50">{% trans "Browse all events" %}</a>
-      </p>
-
-      {% comment %}
-        M11.8 — flag row underneath the search so cultural identity reads
-        immediately as part of the hero. Kept here because it works.
-      {% endcomment %}
-      <div class="mt-7">
-        {% include "partials/_universe_flag_row.html" with variant="dark" %}
-      </div>
-    </div>
-  </div>
-</section>
-
-{# ============================================================ THEMED QUICK-BROWSE #}
-{# M9.3: horizontal chip row right under the hero. Marketplace-feel entry #}
-{# points customers can skim without drilling into taxonomy. #}
-<section class="bg-sand-50 border-b border-ink-100">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-5 lg:py-6">
-    <div class="flex items-center gap-3 overflow-x-auto scroll-x-clean">
-      <span class="shrink-0 text-xs uppercase tracking-widest text-ink-400 font-semibold me-1">{% trans "Popular now" %}</span>
-      {% for item in themed_browse %}
-        <a href="{{ item.url }}"
-           class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-ink-100 text-sm font-medium text-ink-700 hover:bg-primary-50 hover:text-primary-800 hover:border-primary-200 transition-colors whitespace-nowrap">
-          <span aria-hidden="true" class="text-base">{{ item.icon }}</span>
-          <span>{{ item.label }}</span>
-        </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-{# ============================================================ EVENTS #}
-<section class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-  {% include "partials/_section_header.html" with eyebrow=eyebrow_events title=events_title description=events_description align="left" %}
-
-  {% if featured_events %}
-    <div class="mt-10 lg:mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {% for event in featured_events %}
-        {% include "partials/_event_tile.html" with event=event tone=event.tone %}
-      {% endfor %}
-    </div>
-    <div class="mt-10">
-      <a href="{% url 'taxonomy:event_list' %}" class="btn btn-secondary">
-        {% trans "See all events" %}
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-    </div>
-  {% else %}
-    {% include "partials/_empty_state.html" with title=empty_events_title message=empty_events_message %}
-  {% endif %}
-</section>
-
-{# ============================================================ CATEGORIES #}
-<section class="bg-sand-100/60 border-y border-ink-100">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-    {% include "partials/_section_header.html" with eyebrow=eyebrow_cats title=cats_title description=cats_description align="left" %}
-
-    {% if featured_categories %}
-      <div class="mt-10 lg:mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {% for category in featured_categories %}
-          {% include "partials/_category_tile.html" with category=category %}
-        {% endfor %}
-      </div>
-      <div class="mt-10">
-        <a href="{% url 'taxonomy:category_list' %}" class="btn btn-secondary">
-          {% trans "See all categories" %}
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-      </div>
-    {% else %}
-      {% include "partials/_empty_state.html" with title=empty_cats_title message=empty_cats_message %}
-    {% endif %}
-  </div>
-</section>
-
-{# ============================================================ MOMENTS MOSAIC #}
-<section class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-  {% include "partials/_section_header.html" with eyebrow=eyebrow_moments title=moments_title description=moments_description align="left" %}
-
-  <div class="mt-10 lg:mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {% for m in moments %}
-      <a href="{{ m.url }}" class="tile group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-soft hover:shadow-raised transition-shadow duration-300">
-        <img src="{% static m.image %}" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-ink-900/30 to-transparent"></div>
-        <div class="absolute inset-0 p-6 lg:p-7 flex flex-col justify-end text-sand-50">
-          <span class="chip chip-accent self-start shadow-soft">{{ m.eyebrow }}</span>
-          <h3 class="mt-3 font-display text-xl lg:text-2xl font-semibold tracking-tight">{{ m.title }}</h3>
-          <p class="mt-1 text-sm text-sand-100/90">{{ m.description }}</p>
+            class="mt-7 max-w-3xl bg-white/97 backdrop-blur p-2 rounded-2xl shadow-raised">
+        <div class="flex flex-col sm:flex-row sm:items-stretch gap-2">
+          <label class="relative flex-1 min-w-0">
+            <span class="sr-only">{% trans "What are you looking for?" %}</span>
+            <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
+                   placeholder="{% trans 'Caterers, henna, sweets, gifts…' %}"
+                   class="w-full ps-11 pe-3 py-3.5 rounded-xl bg-transparent text-ink-900 text-[1rem] placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-primary-700/20" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-3.5 top-1/2 -translate-y-1/2 text-ink-400">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </label>
+          <div class="hidden sm:block w-px bg-ink-100 my-2"></div>
+          <label class="relative sm:w-52">
+            <span class="sr-only">{% trans "City" %}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-3.5 top-1/2 -translate-y-1/2 text-primary-700 pointer-events-none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <select name="city"
+                    class="w-full appearance-none ps-10 pe-9 py-3.5 rounded-xl bg-transparent text-ink-900 text-[1rem] focus:outline-none focus:ring-2 focus:ring-primary-700/20">
+              <option value="">{% if remembered_city %}{{ remembered_city.localised_name }}{% else %}{% trans "All cities" %}{% endif %}</option>
+              {% for slug, label in nav_city_choices %}
+                <option value="{{ slug }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute end-3.5 top-1/2 -translate-y-1/2 text-ink-400 pointer-events-none"><polyline points="6 9 12 15 18 9"/></svg>
+          </label>
+          <button type="submit" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-primary-800 text-sand-50 font-semibold text-[0.95rem] hover:bg-primary-900 transition-colors">
+            {% trans "Search" %}
+          </button>
         </div>
-      </a>
-    {% endfor %}
+      </form>
+
+      <p class="mt-4 text-[0.85rem] text-sand-100/75 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span>{% trans "Popular:" %}</span>
+        <a href="{% url 'taxonomy:event_list' %}" class="underline decoration-sand-100/40 hover:decoration-sand-50">{% trans "All events" %}</a>
+        <span aria-hidden="true" class="text-sand-100/40">·</span>
+        <a href="{% url 'taxonomy:category_list' %}" class="underline decoration-sand-100/40 hover:decoration-sand-50">{% trans "All categories" %}</a>
+        <span aria-hidden="true" class="text-sand-100/40">·</span>
+        <a href="{% url 'markets:country_home' country='belgique' %}" class="underline decoration-sand-100/40 hover:decoration-sand-50">{% trans "Belgian cities" %}</a>
+      </p>
+    </div>
   </div>
 </section>
 
-{# ============================================================ UNIVERSES (M9.3) #}
-<section class="bg-sand-100/60 border-y border-ink-100">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-    {% include "partials/_section_header.html" with eyebrow=eyebrow_universes title=universes_title description=universes_description align="left" %}
+{# ============================================================ BROWSE — events + categories in one section #}
+{% comment %}
+  M13 — collapsed three former sections (events, categories, themed-now strip)
+  into one two-column "Browse" mosaic. The marketplace's two primary axes
+  sit side by side instead of being separated by 800px of scroll.
+{% endcomment %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+  <div class="flex items-end justify-between gap-4 flex-wrap mb-8 lg:mb-10">
+    {% include "partials/_section_header.html" with eyebrow=eyebrow_events title=events_title align="left" %}
+  </div>
 
-    <div class="mt-10 lg:mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="grid gap-10 lg:gap-12 lg:grid-cols-12">
+
+    {# Events column — 4-up on desktop within its own column #}
+    <div class="lg:col-span-7">
+      <div class="flex items-end justify-between gap-3 mb-5">
+        <h3 class="font-display text-lg font-semibold text-ink-900">{% trans "By event" %}</h3>
+        <a href="{% url 'taxonomy:event_list' %}" class="text-[0.82rem] font-semibold text-primary-700 hover:text-primary-900 inline-flex items-center gap-1.5">
+          {% trans "See all" %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      {% if featured_events %}
+        <div class="grid gap-3 grid-cols-2">
+          {% for event in featured_events %}
+            {% include "partials/_event_tile.html" with event=event tone=event.tone %}
+          {% endfor %}
+        </div>
+      {% else %}
+        {% include "partials/_empty_state.html" with title=empty_events_title message=empty_events_message %}
+      {% endif %}
+    </div>
+
+    {# Categories column #}
+    <div class="lg:col-span-5">
+      <div class="flex items-end justify-between gap-3 mb-5">
+        <h3 class="font-display text-lg font-semibold text-ink-900">{% trans "By category" %}</h3>
+        <a href="{% url 'taxonomy:category_list' %}" class="text-[0.82rem] font-semibold text-primary-700 hover:text-primary-900 inline-flex items-center gap-1.5">
+          {% trans "See all" %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      {% if featured_categories %}
+        <div class="grid gap-3 grid-cols-2">
+          {% for category in featured_categories|slice:":6" %}
+            {% include "partials/_category_tile.html" with category=category %}
+          {% endfor %}
+        </div>
+      {% else %}
+        {% include "partials/_empty_state.html" with title=empty_cats_title message=empty_cats_message %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{# ============================================================ UNIVERSES BAND #}
+{% comment %}
+  M13 — universes lifted out of the hero and given their own dense band.
+  Image-led 4-up cards, one cultural lead each, no emoji flag (the
+  OR/MA/DZ/TN chip + photo carry the cultural cue). One eyebrow, no
+  extra paragraph.
+{% endcomment %}
+<section class="bg-sand-100/70 border-y border-ink-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+    {% include "partials/_section_header.html" with eyebrow=eyebrow_universes title=universes_title align="left" %}
+
+    <div class="mt-8 lg:mt-10 grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-4">
       {% for u in universes %}
-        <a href="{{ u.url }}" class="tile group relative overflow-hidden rounded-2xl aspect-[4/5] shadow-soft hover:shadow-raised transition-shadow duration-300">
+        <a href="{{ u.url }}" class="tile group relative overflow-hidden rounded-2xl aspect-[3/4] shadow-soft hover:shadow-raised transition-shadow duration-300">
           <img src="{% static u.image %}" alt="" aria-hidden="true" loading="lazy"
                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-          <div class="absolute inset-0 bg-gradient-to-t from-ink-900/85 via-ink-900/30 to-transparent"></div>
-          <div class="absolute inset-0 p-6 flex flex-col justify-end text-sand-50">
-            <span class="self-start inline-flex items-center gap-1.5 chip chip-accent shadow-soft">
-              <span aria-hidden="true" class="text-base">{{ u.country_chip }}</span>
-              {% trans "Universe" %}
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/35 to-transparent"></div>
+          <div class="absolute inset-0 p-4 lg:p-5 flex flex-col justify-end text-sand-50">
+            {# M13 — premium 2-letter mark replaces the emoji flag. #}
+            <span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-500/95 text-primary-900 font-display text-[0.78rem] font-semibold mb-3">
+              {% if u.slug == 'maroc' %}MA{% elif u.slug == 'algerie' %}DZ{% elif u.slug == 'tunisie' %}TN{% else %}OR{% endif %}
             </span>
-            <h3 class="mt-3 font-display text-xl lg:text-2xl font-semibold tracking-tight">{{ u.label }}</h3>
-            <p class="mt-1 text-sm text-sand-100/90 leading-relaxed">{{ u.lead }}</p>
+            <h3 class="font-display text-lg lg:text-xl font-semibold tracking-tight">{{ u.label }}</h3>
+            <p class="mt-1 text-[0.82rem] lg:text-sm text-sand-100/85 leading-relaxed line-clamp-2">{{ u.lead }}</p>
           </div>
         </a>
       {% endfor %}
@@ -175,91 +167,134 @@
   </div>
 </section>
 
-{# ============================================================ BROWSE BY CITY (M10.5) #}
-{% if belgium_cities %}
-<section class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
-  {% include "partials/_section_header.html" with eyebrow=eyebrow_cities title=cities_title description=cities_description align="left" %}
-  <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-    {% for city in belgium_cities %}
-      <a href="{{ city.url }}" class="card p-5 flex items-center justify-between gap-3 hover:shadow-raised transition-shadow duration-200 group">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-widest text-ink-400">{% trans "Belgium" %}</p>
-          <p class="mt-1 font-display text-lg font-semibold text-ink-900 group-hover:text-primary-700 transition-colors">{{ city.label }}</p>
-          {% if city.postcode %}<p class="text-xs text-ink-500 mt-0.5">{{ city.postcode }}</p>{% endif %}
-        </div>
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-50 text-primary-700 group-hover:bg-primary-700 group-hover:text-sand-50 transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </span>
-      </a>
-    {% endfor %}
+{# ============================================================ LOCALITY — cities + popular near you in ONE band #}
+{% comment %}
+  M13 — city pills row sits above a 4-up listing grid in the same band.
+  Replaces the previous "Browse by city" + "Popular near you" two-section
+  bounce. Imagery on city pills uses topic_image with a city-relevant
+  slug fallback so each pill carries a small cultural cue.
+{% endcomment %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+  <div class="flex items-end justify-between gap-4 flex-wrap mb-8 lg:mb-10">
+    {% include "partials/_section_header.html" with eyebrow=eyebrow_cities title=cities_title align="left" %}
+    <a href="{% url 'markets:country_home' country='belgique' %}" class="text-[0.85rem] font-semibold text-primary-700 hover:text-primary-900 inline-flex items-center gap-1.5">
+      {% trans "All Belgian cities" %}
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
   </div>
-</section>
-{% endif %}
 
-{# ============================================================ POPULAR NEAR YOU (M10.5) #}
-{% if popular_near_you %}
-<section class="bg-sand-100/60 border-y border-ink-100">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
-    <div class="flex items-end justify-between gap-4 flex-wrap">
-      <div>
-        {% include "partials/_section_header.html" with eyebrow=eyebrow_near_you title=near_you_title description=near_you_description align="left" %}
-      </div>
-      <a href="{% url 'markets:country_home' country='belgique' %}" class="btn btn-ghost btn-sm">
-        {% trans "See all in Belgium" %}
-      </a>
-    </div>
-    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {% for listing in popular_near_you %}
-        {% include "partials/_listing_tile.html" with listing=listing %}
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-{# ============================================================ TRUST / QUALITY #}
-<section class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28 bg-sand-50">
-  <div class="grid gap-10 lg:grid-cols-5 items-center">
-    <div class="lg:col-span-2">
-      {% include "partials/_section_header.html" with eyebrow=eyebrow_trust title=trust_title description=trust_description %}
-    </div>
-    <div class="lg:col-span-3 grid gap-4 sm:grid-cols-2">
-      {% for pillar in quality_pillars %}
-        <div class="card p-6 lg:p-7">
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-primary-50 text-primary-700">
-            {{ pillar.icon|safe }}
+  {% if belgium_cities %}
+    {% comment %}
+      M13 — image-free city pills. We don't have per-city imagery and
+      topic_image has no city slug coverage, so a 6-up grid of identical
+      sand gradients reads as broken. Instead: a dense row of premium
+      pills with a small map glyph + city name + country footnote. The
+      remembered city gets a subtle accent ring so it feels personal.
+    {% endcomment %}
+    <div class="grid gap-2.5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+      {% for city in belgium_cities %}
+        <a href="{{ city.url }}" class="group relative flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white border border-ink-100 hover:border-primary-700 hover:shadow-soft transition-[border-color,box-shadow] {% if remembered_city and remembered_city.slug == city.slug %}ring-2 ring-primary-700 border-primary-700{% endif %}">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-50 text-primary-700 group-hover:bg-primary-700 group-hover:text-sand-50 transition-colors shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </span>
-          <h3 class="mt-4 font-display text-base font-semibold text-ink-900">{{ pillar.title }}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-500">{{ pillar.body }}</p>
-        </div>
+          <span class="min-w-0">
+            <span class="block font-display text-[0.95rem] font-semibold text-ink-900 group-hover:text-primary-800 transition-colors leading-tight truncate">{{ city.label }}</span>
+            <span class="block text-[0.7rem] uppercase tracking-widest text-ink-400 mt-0.5">{% trans "Belgium" %}</span>
+          </span>
+        </a>
       {% endfor %}
     </div>
-  </div>
+  {% endif %}
+
+  {% if popular_near_you %}
+    <div class="mt-12 lg:mt-14">
+      <div class="flex items-end justify-between gap-3 mb-5">
+        <h3 class="font-display text-xl lg:text-2xl font-semibold text-ink-900 tracking-tight">{{ near_you_title }}</h3>
+        <a href="{% url 'markets:country_home' country='belgique' %}" class="text-[0.82rem] font-semibold text-primary-700 hover:text-primary-900 inline-flex items-center gap-1.5">
+          {% trans "More near you" %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      {# M13 — 4-up at lg for marketplace density. Reuses the M13-clean listing tile. #}
+      <div class="grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-4">
+        {% for listing in popular_near_you|slice:":4" %}
+          {% include "partials/_listing_tile.html" with listing=listing %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
 </section>
 
-{# ============================================================ PROVIDER CTA #}
-<section class="max-w-7xl mx-auto px-6 lg:px-10 pb-24">
-  <div class="relative overflow-hidden rounded-3xl bg-primary-900 text-sand-50 p-10 lg:p-16">
-    <div class="absolute inset-0 -z-0 opacity-40">
-      <img src="{% static 'img/curated/hero/celebration.jpg' %}" alt="" aria-hidden="true" loading="lazy" class="w-full h-full object-cover" />
-    </div>
-    <div class="relative z-10 grid gap-8 lg:grid-cols-5 items-center">
-      <div class="lg:col-span-3">
-        <span class="eyebrow text-accent-400">{% trans "For providers" %}</span>
-        <h2 class="mt-3 font-display text-3xl lg:text-4xl font-semibold tracking-tight max-w-xl">
-          {% trans "Reach families who are ready to book — at the right moment." %}
+{# ============================================================ TRUST + PROVIDER CTA combined #}
+{% comment %}
+  M13 — three concise pillars on the left, provider CTA card on the right,
+  inside one section. The fourth pillar (which lied about Arabic on a French
+  page) is gone — it's already implicit via the language switcher and the
+  Arab/Maghrebi positioning.
+{% endcomment %}
+<section class="bg-sand-100/70 border-y border-ink-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+    <div class="grid gap-10 lg:gap-12 lg:grid-cols-12 items-stretch">
+
+      <div class="lg:col-span-7">
+        <span class="eyebrow text-accent-600">{{ eyebrow_trust }}</span>
+        <h2 class="mt-3 font-display text-2xl lg:text-3xl font-semibold tracking-tight text-ink-900 max-w-xl">
+          {% trans "Quality and cultural fluency, by design." %}
         </h2>
-        <p class="mt-4 text-base lg:text-lg text-sand-100/85 max-w-2xl leading-relaxed">
-          {% trans "Souk is built for providers who serve the community: caterers, henna artists, photographers, tailors, calligraphers, and more. List once, get found for every event that fits." %}
+        <p class="mt-3 text-base text-ink-500 leading-relaxed max-w-xl">
+          {% trans "We manually review every provider. No generic marketplace noise — just people who understand the moments you're building toward." %}
         </p>
+
+        <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+          <li class="card p-5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary-50 text-primary-700">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <h3 class="mt-3 font-display text-base font-semibold text-ink-900">{% trans "Vetted providers" %}</h3>
+            <p class="mt-1.5 text-[0.85rem] text-ink-500 leading-relaxed">{% trans "Every provider is manually approved before they appear." %}</p>
+          </li>
+          <li class="card p-5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary-50 text-primary-700">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67 10.94 4.6a5.5 5.5 0 0 0-7.78 7.78l1.06 1.07L12 21l7.78-7.78 1.06-1.07a5.5 5.5 0 0 0 0-7.54z"/></svg>
+            </span>
+            <h3 class="mt-3 font-display text-base font-semibold text-ink-900">{% trans "Built around your moments" %}</h3>
+            <p class="mt-1.5 text-[0.85rem] text-ink-500 leading-relaxed">{% trans "Discovery starts with the event — Nikah, Eid, Ramadan." %}</p>
+          </li>
+          <li class="card p-5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-primary-50 text-primary-700">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/></svg>
+            </span>
+            <h3 class="mt-3 font-display text-base font-semibold text-ink-900">{% trans "Local and trusted" %}</h3>
+            <p class="mt-1.5 text-[0.85rem] text-ink-500 leading-relaxed">{% trans "Providers who serve your area surface first." %}</p>
+          </li>
+        </ul>
       </div>
-      <div class="lg:col-span-2 flex flex-wrap gap-3 lg:justify-end">
-        {% if user.is_authenticated and user.provider_profile %}
-          <a href="{% url 'providers:dashboard' %}" class="btn btn-accent btn-lg">{% trans "Provider dashboard" %}</a>
-        {% else %}
-          <a href="{% url 'providers:onboarding' %}" class="btn btn-accent btn-lg">{% trans "Become a provider" %}</a>
-          <a href="{% url 'account_signup' %}" class="btn btn-lg bg-white/10 text-sand-50 border border-white/20 hover:bg-white/15">{% trans "Create account" %}</a>
-        {% endif %}
+
+      {# Provider CTA card #}
+      <div class="lg:col-span-5">
+        <div class="relative overflow-hidden rounded-2xl bg-primary-900 text-sand-50 p-7 lg:p-9 h-full flex flex-col">
+          <div class="absolute inset-0 -z-0 opacity-30">
+            <img src="{% static 'img/curated/hero/celebration.jpg' %}" alt="" aria-hidden="true" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-br from-primary-900/80 to-primary-900/40"></div>
+          </div>
+          <div class="relative z-10 flex flex-col h-full">
+            <span class="eyebrow text-accent-400">{% trans "For providers" %}</span>
+            <h3 class="mt-3 font-display text-2xl lg:text-[1.7rem] font-semibold tracking-tight">
+              {% trans "Reach families ready to book — at the right moment." %}
+            </h3>
+            <p class="mt-3 text-[0.95rem] text-sand-100/85 leading-relaxed">
+              {% trans "List once, get found for every event that fits your craft." %}
+            </p>
+            <div class="mt-auto pt-6 flex flex-wrap gap-3">
+              {% if user.is_authenticated and user.provider_profile %}
+                <a href="{% url 'providers:dashboard' %}" class="btn btn-accent">{% trans "Provider dashboard" %}</a>
+              {% else %}
+                <a href="{% url 'providers:onboarding' %}" class="btn btn-accent">{% trans "Become a provider" %}</a>
+                <a href="{% url 'account_signup' %}" class="btn bg-white/10 text-sand-50 border border-white/20 hover:bg-white/15">{% trans "Create account" %}</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

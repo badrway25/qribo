@@ -1,0 +1,755 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+        - button "Browse" [ref=e9] [cursor=pointer]:
+          - text: Browse
+          - img [ref=e10]
+        - search [ref=e12]:
+          - generic [ref=e13]:
+            - generic [ref=e14]: Rechercher
+            - searchbox "Rechercher" [ref=e15]: tagine
+            - img [ref=e16]
+          - button "Bruxelles" [ref=e20] [cursor=pointer]:
+            - generic [ref=e21]:
+              - img [ref=e22]
+              - generic [ref=e25]: Bruxelles
+            - img [ref=e26]
+        - generic [ref=e29]:
+          - link "Connexion" [ref=e30] [cursor=pointer]:
+            - /url: /accounts/login/
+          - link "Sign up" [ref=e31] [cursor=pointer]:
+            - /url: /accounts/signup/
+  - generic [ref=e33]:
+    - paragraph [ref=e34]:
+      - img [ref=e35]
+      - text: Showing results around
+      - strong [ref=e38]: Bruxelles
+    - button "Change city" [ref=e41] [cursor=pointer]
+  - main [ref=e42]:
+    - generic [ref=e43]:
+      - generic [ref=e44]: Rechercher
+      - heading "Results for \"tagine\"" [level=1] [ref=e45]
+      - paragraph [ref=e46]: 0 résultat
+      - generic [ref=e47]:
+        - generic [ref=e48]: "Filters:"
+        - link "Brussels remembered" [ref=e49] [cursor=pointer]:
+          - /url: "?q=tagine&city="
+          - img [ref=e50]
+          - generic [ref=e53]: Brussels
+          - generic [ref=e54]: remembered
+          - img [ref=e55]
+      - generic [ref=e59]:
+        - searchbox "Search query" [ref=e60]: tagine
+        - button "Rechercher" [ref=e61] [cursor=pointer]
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - generic [ref=e64]: Universe
+          - link "Moroccan universe" [ref=e65] [cursor=pointer]:
+            - /url: "?q=tagine&universe=marocain"
+            - generic [ref=e66]: 🇲🇦
+            - generic [ref=e67]: Moroccan universe
+          - link "Algerian universe" [ref=e68] [cursor=pointer]:
+            - /url: "?q=tagine&universe=algerien"
+            - generic [ref=e69]: 🇩🇿
+            - generic [ref=e70]: Algerian universe
+          - link "Tunisian universe" [ref=e71] [cursor=pointer]:
+            - /url: "?q=tagine&universe=tunisien"
+            - generic [ref=e72]: 🇹🇳
+            - generic [ref=e73]: Tunisian universe
+          - link "Oriental universe" [ref=e74] [cursor=pointer]:
+            - /url: "?q=tagine&universe=oriental"
+            - generic [ref=e75]: ✧
+            - generic [ref=e76]: Oriental universe
+        - generic [ref=e77]:
+          - generic [ref=e78]: Near you
+          - link "Bruxelles" [ref=e79] [cursor=pointer]:
+            - /url: "?q=tagine&city=brussels"
+            - img [ref=e80]
+            - text: Bruxelles
+          - link "Anvers" [ref=e83] [cursor=pointer]:
+            - /url: "?q=tagine&city=antwerp"
+            - img [ref=e84]
+            - text: Anvers
+          - link "Gand" [ref=e87] [cursor=pointer]:
+            - /url: "?q=tagine&city=ghent"
+            - img [ref=e88]
+            - text: Gand
+          - link "Liège" [ref=e91] [cursor=pointer]:
+            - /url: "?q=tagine&city=liege"
+            - img [ref=e92]
+            - text: Liège
+          - link "Charleroi" [ref=e95] [cursor=pointer]:
+            - /url: "?q=tagine&city=charleroi"
+            - img [ref=e96]
+            - text: Charleroi
+          - link "Bruges" [ref=e99] [cursor=pointer]:
+            - /url: "?q=tagine&city=bruges"
+            - img [ref=e100]
+            - text: Bruges
+    - generic [ref=e104]:
+      - complementary [ref=e105]:
+        - generic [ref=e106]:
+          - generic [ref=e107]:
+            - button "Type" [ref=e108] [cursor=pointer]:
+              - heading "Type" [level=2] [ref=e109]
+              - img [ref=e110]
+            - list [ref=e112]:
+              - listitem [ref=e113]:
+                - link "Product 0" [ref=e114] [cursor=pointer]:
+                  - /url: "?q=tagine&type=product"
+                  - generic [ref=e115]: Product
+                  - generic [ref=e117]: "0"
+              - listitem [ref=e118]:
+                - link "Service 0" [ref=e119] [cursor=pointer]:
+                  - /url: "?q=tagine&type=service"
+                  - generic [ref=e120]: Service
+                  - generic [ref=e122]: "0"
+              - listitem [ref=e123]:
+                - link "Hybrid 0" [ref=e124] [cursor=pointer]:
+                  - /url: "?q=tagine&type=hybrid"
+                  - generic [ref=e125]: Hybrid
+                  - generic [ref=e127]: "0"
+          - generic [ref=e128]:
+            - button "Events" [ref=e129] [cursor=pointer]:
+              - heading "Events" [level=2] [ref=e130]
+              - img [ref=e131]
+            - list [ref=e133]:
+              - listitem [ref=e134]:
+                - link "Naissance et famille 0" [ref=e135] [cursor=pointer]:
+                  - /url: "?q=tagine&event=birth-and-family"
+                  - generic [ref=e138]: Naissance et famille
+                  - generic [ref=e139]: "0"
+              - listitem [ref=e140]:
+                - link "Fiançailles 0" [ref=e141] [cursor=pointer]:
+                  - /url: "?q=tagine&event=engagement"
+                  - generic [ref=e144]: Fiançailles
+                  - generic [ref=e145]: "0"
+              - listitem [ref=e146]:
+                - link "Mariage 0" [ref=e147] [cursor=pointer]:
+                  - /url: "?q=tagine&event=wedding"
+                  - generic [ref=e150]: Mariage
+                  - generic [ref=e151]: "0"
+              - listitem [ref=e152]:
+                - link "Ramadan 0" [ref=e153] [cursor=pointer]:
+                  - /url: "?q=tagine&event=ramadan"
+                  - generic [ref=e156]: Ramadan
+                  - generic [ref=e157]: "0"
+              - listitem [ref=e158]:
+                - link "Aïd el-Fitr 0" [ref=e159] [cursor=pointer]:
+                  - /url: "?q=tagine&event=eid-al-fitr"
+                  - generic [ref=e162]: Aïd el-Fitr
+                  - generic [ref=e163]: "0"
+              - listitem [ref=e164]:
+                - link "Aïd el-Adha 0" [ref=e165] [cursor=pointer]:
+                  - /url: "?q=tagine&event=eid-al-adha"
+                  - generic [ref=e168]: Aïd el-Adha
+                  - generic [ref=e169]: "0"
+              - listitem [ref=e170]:
+                - link "Communauté et invités 0" [ref=e171] [cursor=pointer]:
+                  - /url: "?q=tagine&event=community-and-guests"
+                  - generic [ref=e174]: Communauté et invités
+                  - generic [ref=e175]: "0"
+              - listitem [ref=e176]:
+                - link "Hajj et Omra 0" [ref=e177] [cursor=pointer]:
+                  - /url: "?q=tagine&event=hajj-and-umrah"
+                  - generic [ref=e180]: Hajj et Omra
+                  - generic [ref=e181]: "0"
+              - listitem [ref=e182]:
+                - link "Étapes du Coran 0" [ref=e183] [cursor=pointer]:
+                  - /url: "?q=tagine&event=quran-milestones"
+                  - generic [ref=e186]: Étapes du Coran
+                  - generic [ref=e187]: "0"
+              - listitem [ref=e188]:
+                - link "— Accueil du nouveau-né 0" [ref=e189] [cursor=pointer]:
+                  - /url: "?q=tagine&event=newborn-welcome"
+                  - generic [ref=e192]: — Accueil du nouveau-né
+                  - generic [ref=e193]: "0"
+              - listitem [ref=e194]:
+                - link "— Aqiqah 0" [ref=e195] [cursor=pointer]:
+                  - /url: "?q=tagine&event=aqiqah"
+                  - generic [ref=e198]: — Aqiqah
+                  - generic [ref=e199]: "0"
+              - listitem [ref=e200]:
+                - link "— Cadeaux de Tahneek 0" [ref=e201] [cursor=pointer]:
+                  - /url: "?q=tagine&event=tahneek-gifts"
+                  - generic [ref=e204]: — Cadeaux de Tahneek
+                  - generic [ref=e205]: "0"
+              - listitem [ref=e206]:
+                - link "— Khitbah 0" [ref=e207] [cursor=pointer]:
+                  - /url: "?q=tagine&event=khitbah"
+                  - generic [ref=e210]: — Khitbah
+                  - generic [ref=e211]: "0"
+              - listitem [ref=e212]:
+                - link "— Soirée du henné (Fiançailles) 0" [ref=e213] [cursor=pointer]:
+                  - /url: "?q=tagine&event=henna-night-engagement"
+                  - generic [ref=e216]: — Soirée du henné (Fiançailles)
+                  - generic [ref=e217]: "0"
+              - listitem [ref=e218]:
+                - link "— Nikah 0" [ref=e219] [cursor=pointer]:
+                  - /url: "?q=tagine&event=nikah"
+                  - generic [ref=e222]: — Nikah
+                  - generic [ref=e223]: "0"
+              - listitem [ref=e224]:
+                - link "— Walima 0" [ref=e225] [cursor=pointer]:
+                  - /url: "?q=tagine&event=walima"
+                  - generic [ref=e228]: — Walima
+                  - generic [ref=e229]: "0"
+              - listitem [ref=e230]:
+                - link "— Soirée du henné (Mariage) 0" [ref=e231] [cursor=pointer]:
+                  - /url: "?q=tagine&event=henna-night-wedding"
+                  - generic [ref=e234]: — Soirée du henné (Mariage)
+                  - generic [ref=e235]: "0"
+              - listitem [ref=e236]:
+                - link "— Cadeaux de pré-mariage 0" [ref=e237] [cursor=pointer]:
+                  - /url: "?q=tagine&event=pre-wedding-gifts"
+                  - generic [ref=e240]: — Cadeaux de pré-mariage
+                  - generic [ref=e241]: "0"
+              - listitem [ref=e242]:
+                - link "— Suhoor 0" [ref=e243] [cursor=pointer]:
+                  - /url: "?q=tagine&event=suhoor"
+                  - generic [ref=e246]: — Suhoor
+                  - generic [ref=e247]: "0"
+              - listitem [ref=e248]:
+                - link "— Iftar 0" [ref=e249] [cursor=pointer]:
+                  - /url: "?q=tagine&event=iftar"
+                  - generic [ref=e252]: — Iftar
+                  - generic [ref=e253]: "0"
+              - listitem [ref=e254]:
+                - link "— Décoration du Ramadan 0" [ref=e255] [cursor=pointer]:
+                  - /url: "?q=tagine&event=ramadan-decor"
+                  - generic [ref=e258]: — Décoration du Ramadan
+                  - generic [ref=e259]: "0"
+              - listitem [ref=e260]:
+                - link "— Cadeaux du Ramadan 0" [ref=e261] [cursor=pointer]:
+                  - /url: "?q=tagine&event=ramadan-gifting"
+                  - generic [ref=e264]: — Cadeaux du Ramadan
+                  - generic [ref=e265]: "0"
+              - listitem [ref=e266]:
+                - link "— Essentiels du Tarawih 0" [ref=e267] [cursor=pointer]:
+                  - /url: "?q=tagine&event=taraweeh-essentials"
+                  - generic [ref=e270]: — Essentiels du Tarawih
+                  - generic [ref=e271]: "0"
+              - listitem [ref=e272]:
+                - link "— Cadeaux de l'Aïd (Fitr) 0" [ref=e273] [cursor=pointer]:
+                  - /url: "?q=tagine&event=eid-gifts-fitr"
+                  - generic [ref=e276]: — Cadeaux de l'Aïd (Fitr)
+                  - generic [ref=e277]: "0"
+              - listitem [ref=e278]:
+                - link "— Tenues de l'Aïd (Fitr) 0" [ref=e279] [cursor=pointer]:
+                  - /url: "?q=tagine&event=eid-outfits-fitr"
+                  - generic [ref=e282]: — Tenues de l'Aïd (Fitr)
+                  - generic [ref=e283]: "0"
+              - listitem [ref=e284]:
+                - link "— Pâtisseries de l'Aïd 0" [ref=e285] [cursor=pointer]:
+                  - /url: "?q=tagine&event=eid-sweets"
+                  - generic [ref=e288]: — Pâtisseries de l'Aïd
+                  - generic [ref=e289]: "0"
+              - listitem [ref=e290]:
+                - link "— Décoration de l'Aïd (Fitr) 0" [ref=e291] [cursor=pointer]:
+                  - /url: "?q=tagine&event=eid-decor-fitr"
+                  - generic [ref=e294]: — Décoration de l'Aïd (Fitr)
+                  - generic [ref=e295]: "0"
+              - listitem [ref=e296]:
+                - link "— Qurbani / Udhiya 0" [ref=e297] [cursor=pointer]:
+                  - /url: "?q=tagine&event=qurbani-udhiya"
+                  - generic [ref=e300]: — Qurbani / Udhiya
+                  - generic [ref=e301]: "0"
+              - listitem [ref=e302]:
+                - link "— Cadeaux de l'Aïd (Adha) 0" [ref=e303] [cursor=pointer]:
+                  - /url: "?q=tagine&event=eid-gifts-adha"
+                  - generic [ref=e306]: — Cadeaux de l'Aïd (Adha)
+                  - generic [ref=e307]: "0"
+              - listitem [ref=e308]:
+                - link "— Tenues de l'Aïd (Adha) 0" [ref=e309] [cursor=pointer]:
+                  - /url: "?q=tagine&event=eid-outfits-adha"
+                  - generic [ref=e312]: — Tenues de l'Aïd (Adha)
+                  - generic [ref=e313]: "0"
+              - listitem [ref=e314]:
+                - link "— Traiteur pour réunions familiales 0" [ref=e315] [cursor=pointer]:
+                  - /url: "?q=tagine&event=family-gathering-catering"
+                  - generic [ref=e318]: — Traiteur pour réunions familiales
+                  - generic [ref=e319]: "0"
+              - listitem [ref=e320]:
+                - link "— Majlis / réception 0" [ref=e321] [cursor=pointer]:
+                  - /url: "?q=tagine&event=majlis-hosting"
+                  - generic [ref=e324]: — Majlis / réception
+                  - generic [ref=e325]: "0"
+              - listitem [ref=e326]:
+                - link "— Dîners en groupe 0" [ref=e327] [cursor=pointer]:
+                  - /url: "?q=tagine&event=dinner-gatherings"
+                  - generic [ref=e330]: — Dîners en groupe
+                  - generic [ref=e331]: "0"
+              - listitem [ref=e332]:
+                - link "— Accueil des invités 0" [ref=e333] [cursor=pointer]:
+                  - /url: "?q=tagine&event=welcoming-guests"
+                  - generic [ref=e336]: — Accueil des invités
+                  - generic [ref=e337]: "0"
+              - listitem [ref=e338]:
+                - link "— Préparation du Hajj 0" [ref=e339] [cursor=pointer]:
+                  - /url: "?q=tagine&event=hajj-preparation"
+                  - generic [ref=e342]: — Préparation du Hajj
+                  - generic [ref=e343]: "0"
+              - listitem [ref=e344]:
+                - link "— Préparation de la Omra 0" [ref=e345] [cursor=pointer]:
+                  - /url: "?q=tagine&event=umrah-preparation"
+                  - generic [ref=e348]: — Préparation de la Omra
+                  - generic [ref=e349]: "0"
+              - listitem [ref=e350]:
+                - link "— Célébration du retour 0" [ref=e351] [cursor=pointer]:
+                  - /url: "?q=tagine&event=homecoming-celebration"
+                  - generic [ref=e354]: — Célébration du retour
+                  - generic [ref=e355]: "0"
+              - listitem [ref=e356]:
+                - link "— Célébration du Khatm 0" [ref=e357] [cursor=pointer]:
+                  - /url: "?q=tagine&event=khatm-celebration"
+                  - generic [ref=e360]: — Célébration du Khatm
+                  - generic [ref=e361]: "0"
+              - listitem [ref=e362]:
+                - link "— Célébration du Hifz 0" [ref=e363] [cursor=pointer]:
+                  - /url: "?q=tagine&event=hifz-celebration"
+                  - generic [ref=e366]: — Célébration du Hifz
+                  - generic [ref=e367]: "0"
+              - listitem [ref=e368]:
+                - link "— Célébration de l'Ijaza 0" [ref=e369] [cursor=pointer]:
+                  - /url: "?q=tagine&event=ijazah-celebration"
+                  - generic [ref=e372]: — Célébration de l'Ijaza
+                  - generic [ref=e373]: "0"
+          - generic [ref=e374]:
+            - button "Categories" [ref=e375] [cursor=pointer]:
+              - heading "Categories" [level=2] [ref=e376]
+              - img [ref=e377]
+            - list [ref=e379]:
+              - listitem [ref=e380]:
+                - link "Alimentation et traiteur 0" [ref=e381] [cursor=pointer]:
+                  - /url: "?q=tagine&category=food-and-catering"
+                  - generic [ref=e384]: Alimentation et traiteur
+                  - generic [ref=e385]: "0"
+              - listitem [ref=e386]:
+                - link "Beauté et parure 0" [ref=e387] [cursor=pointer]:
+                  - /url: "?q=tagine&category=beauty-and-adornment"
+                  - generic [ref=e390]: Beauté et parure
+                  - generic [ref=e391]: "0"
+              - listitem [ref=e392]:
+                - link "Vêtements et tenues 0" [ref=e393] [cursor=pointer]:
+                  - /url: "?q=tagine&category=clothing-and-attire"
+                  - generic [ref=e396]: Vêtements et tenues
+                  - generic [ref=e397]: "0"
+              - listitem [ref=e398]:
+                - link "Cadeaux et souvenirs 0" [ref=e399] [cursor=pointer]:
+                  - /url: "?q=tagine&category=gifts-and-keepsakes"
+                  - generic [ref=e402]: Cadeaux et souvenirs
+                  - generic [ref=e403]: "0"
+              - listitem [ref=e404]:
+                - link "Maison et décoration 0" [ref=e405] [cursor=pointer]:
+                  - /url: "?q=tagine&category=home-and-decor"
+                  - generic [ref=e408]: Maison et décoration
+                  - generic [ref=e409]: "0"
+              - listitem [ref=e410]:
+                - link "Événements et animation 0" [ref=e411] [cursor=pointer]:
+                  - /url: "?q=tagine&category=events-and-entertainment"
+                  - generic [ref=e414]: Événements et animation
+                  - generic [ref=e415]: "0"
+              - listitem [ref=e416]:
+                - link "Éducation et foi 0" [ref=e417] [cursor=pointer]:
+                  - /url: "?q=tagine&category=education-and-faith"
+                  - generic [ref=e420]: Éducation et foi
+                  - generic [ref=e421]: "0"
+              - listitem [ref=e422]:
+                - link "Voyage et logistique 0" [ref=e423] [cursor=pointer]:
+                  - /url: "?q=tagine&category=travel-and-logistics"
+                  - generic [ref=e426]: Voyage et logistique
+                  - generic [ref=e427]: "0"
+              - listitem [ref=e428]:
+                - link "Livres islamiques 0" [ref=e429] [cursor=pointer]:
+                  - /url: "?q=tagine&category=islamic-books"
+                  - generic [ref=e432]: Livres islamiques
+                  - generic [ref=e433]: "0"
+              - listitem [ref=e434]:
+                - link "Essentiels de la prière 0" [ref=e435] [cursor=pointer]:
+                  - /url: "?q=tagine&category=prayer-essentials-cat"
+                  - generic [ref=e438]: Essentiels de la prière
+                  - generic [ref=e439]: "0"
+              - listitem [ref=e440]:
+                - link "— Sucreries et desserts 0" [ref=e441] [cursor=pointer]:
+                  - /url: "?q=tagine&category=sweets-and-desserts"
+                  - generic [ref=e444]: — Sucreries et desserts
+                  - generic [ref=e445]: "0"
+              - listitem [ref=e446]:
+                - link "— Traiteur complet 0" [ref=e447] [cursor=pointer]:
+                  - /url: "?q=tagine&category=full-catering"
+                  - generic [ref=e450]: — Traiteur complet
+                  - generic [ref=e451]: "0"
+              - listitem [ref=e452]:
+                - link "— Boucherie / viande Qurbani 0" [ref=e453] [cursor=pointer]:
+                  - /url: "?q=tagine&category=butchery-qurbani-meat"
+                  - generic [ref=e456]: — Boucherie / viande Qurbani
+                  - generic [ref=e457]: "0"
+              - listitem [ref=e458]:
+                - link "— Box d'Iftar 0" [ref=e459] [cursor=pointer]:
+                  - /url: "?q=tagine&category=iftar-boxes"
+                  - generic [ref=e462]: — Box d'Iftar
+                  - generic [ref=e463]: "0"
+              - listitem [ref=e464]:
+                - link "— Dattes et garde-manger Ramadan 0" [ref=e465] [cursor=pointer]:
+                  - /url: "?q=tagine&category=dates-and-ramadan-pantry"
+                  - generic [ref=e468]: — Dattes et garde-manger Ramadan
+                  - generic [ref=e469]: "0"
+              - listitem [ref=e470]:
+                - link "— Spécialistes des tables de desserts 0" [ref=e471] [cursor=pointer]:
+                  - /url: "?q=tagine&category=dessert-table-specialists"
+                  - generic [ref=e474]: — Spécialistes des tables de desserts
+                  - generic [ref=e475]: "0"
+              - listitem [ref=e476]:
+                - link "— Artistes du henné 0" [ref=e477] [cursor=pointer]:
+                  - /url: "?q=tagine&category=henna-artists"
+                  - generic [ref=e480]: — Artistes du henné
+                  - generic [ref=e481]: "0"
+              - listitem [ref=e482]:
+                - link "— Maquillage de mariée 0" [ref=e483] [cursor=pointer]:
+                  - /url: "?q=tagine&category=bridal-makeup"
+                  - generic [ref=e486]: — Maquillage de mariée
+                  - generic [ref=e487]: "0"
+              - listitem [ref=e488]:
+                - link "— Coiffure 0" [ref=e489] [cursor=pointer]:
+                  - /url: "?q=tagine&category=hair-styling"
+                  - generic [ref=e492]: — Coiffure
+                  - generic [ref=e493]: "0"
+              - listitem [ref=e494]:
+                - link "— Soins de la peau et parfums 0" [ref=e495] [cursor=pointer]:
+                  - /url: "?q=tagine&category=skincare-and-perfumes"
+                  - generic [ref=e498]: — Soins de la peau et parfums
+                  - generic [ref=e499]: "0"
+              - listitem [ref=e500]:
+                - link "— Spa réservé aux femmes 0" [ref=e501] [cursor=pointer]:
+                  - /url: "?q=tagine&category=women-only-spa"
+                  - generic [ref=e504]: — Spa réservé aux femmes
+                  - generic [ref=e505]: "0"
+              - listitem [ref=e506]:
+                - link "— Mode pudique 0" [ref=e507] [cursor=pointer]:
+                  - /url: "?q=tagine&category=modest-fashion"
+                  - generic [ref=e510]: — Mode pudique
+                  - generic [ref=e511]: "0"
+              - listitem [ref=e512]:
+                - link "— Abayas et djilbabs 0" [ref=e513] [cursor=pointer]:
+                  - /url: "?q=tagine&category=abayas-and-jilbabs"
+                  - generic [ref=e516]: — Abayas et djilbabs
+                  - generic [ref=e517]: "0"
+              - listitem [ref=e518]:
+                - link "— Thobes 0" [ref=e519] [cursor=pointer]:
+                  - /url: "?q=tagine&category=thobes"
+                  - generic [ref=e522]: — Thobes
+                  - generic [ref=e523]: "0"
+              - listitem [ref=e524]:
+                - link "— Tenues d'Aïd pour enfants 0" [ref=e525] [cursor=pointer]:
+                  - /url: "?q=tagine&category=kids-eid-outfits"
+                  - generic [ref=e528]: — Tenues d'Aïd pour enfants
+                  - generic [ref=e529]: "0"
+              - listitem [ref=e530]:
+                - link "— Tenues de mariée 0" [ref=e531] [cursor=pointer]:
+                  - /url: "?q=tagine&category=bridal-wear"
+                  - generic [ref=e534]: — Tenues de mariée
+                  - generic [ref=e535]: "0"
+              - listitem [ref=e536]:
+                - link "— Accessoires et hijabs 0" [ref=e537] [cursor=pointer]:
+                  - /url: "?q=tagine&category=accessories-and-hijabs"
+                  - generic [ref=e540]: — Accessoires et hijabs
+                  - generic [ref=e541]: "0"
+              - listitem [ref=e542]:
+                - link "— Mode pudique pour enfants 0" [ref=e543] [cursor=pointer]:
+                  - /url: "?q=tagine&category=kids-modest-wear"
+                  - generic [ref=e546]: — Mode pudique pour enfants
+                  - generic [ref=e547]: "0"
+              - listitem [ref=e548]:
+                - link "— Calligraphie islamique 0" [ref=e549] [cursor=pointer]:
+                  - /url: "?q=tagine&category=islamic-calligraphy"
+                  - generic [ref=e552]: — Calligraphie islamique
+                  - generic [ref=e553]: "0"
+              - listitem [ref=e554]:
+                - link "— Cadeaux personnalisés 0" [ref=e555] [cursor=pointer]:
+                  - /url: "?q=tagine&category=personalised-gifts"
+                  - generic [ref=e558]: — Cadeaux personnalisés
+                  - generic [ref=e559]: "0"
+              - listitem [ref=e560]:
+                - link "— Coffrets cadeaux 0" [ref=e561] [cursor=pointer]:
+                  - /url: "?q=tagine&category=gift-boxes"
+                  - generic [ref=e564]: — Coffrets cadeaux
+                  - generic [ref=e565]: "0"
+              - listitem [ref=e566]:
+                - link "— Essentiels de la prière 0" [ref=e567] [cursor=pointer]:
+                  - /url: "?q=tagine&category=prayer-essentials"
+                  - generic [ref=e570]: — Essentiels de la prière
+                  - generic [ref=e571]: "0"
+              - listitem [ref=e572]:
+                - link "— Cadeaux d'invités (mariage) 0" [ref=e573] [cursor=pointer]:
+                  - /url: "?q=tagine&category=wedding-favors"
+                  - generic [ref=e576]: — Cadeaux d'invités (mariage)
+                  - generic [ref=e577]: "0"
+              - listitem [ref=e578]:
+                - link "— Emballage événementiel 0" [ref=e579] [cursor=pointer]:
+                  - /url: "?q=tagine&category=event-packaging"
+                  - generic [ref=e582]: — Emballage événementiel
+                  - generic [ref=e583]: "0"
+              - listitem [ref=e584]:
+                - link "— Décoration du Ramadan 0" [ref=e585] [cursor=pointer]:
+                  - /url: "?q=tagine&category=home-ramadan-decor"
+                  - generic [ref=e588]: — Décoration du Ramadan
+                  - generic [ref=e589]: "0"
+              - listitem [ref=e590]:
+                - link "— Décoration de l'Aïd 0" [ref=e591] [cursor=pointer]:
+                  - /url: "?q=tagine&category=home-eid-decor"
+                  - generic [ref=e594]: — Décoration de l'Aïd
+                  - generic [ref=e595]: "0"
+              - listitem [ref=e596]:
+                - link "— Décoration de mariage 0" [ref=e597] [cursor=pointer]:
+                  - /url: "?q=tagine&category=wedding-decor"
+                  - generic [ref=e600]: — Décoration de mariage
+                  - generic [ref=e601]: "0"
+              - listitem [ref=e602]:
+                - link "— Aménagement du Majlis 0" [ref=e603] [cursor=pointer]:
+                  - /url: "?q=tagine&category=majlis-setup"
+                  - generic [ref=e606]: — Aménagement du Majlis
+                  - generic [ref=e607]: "0"
+              - listitem [ref=e608]:
+                - link "— Officiants et récitateurs 0" [ref=e609] [cursor=pointer]:
+                  - /url: "?q=tagine&category=officiants-and-reciters"
+                  - generic [ref=e612]: — Officiants et récitateurs
+                  - generic [ref=e613]: "0"
+              - listitem [ref=e614]:
+                - link "— Photographie et vidéographie 0" [ref=e615] [cursor=pointer]:
+                  - /url: "?q=tagine&category=photography-and-videography"
+                  - generic [ref=e618]: — Photographie et vidéographie
+                  - generic [ref=e619]: "0"
+              - listitem [ref=e620]:
+                - link "— Organisation d'événements 0" [ref=e621] [cursor=pointer]:
+                  - /url: "?q=tagine&category=event-planning"
+                  - generic [ref=e624]: — Organisation d'événements
+                  - generic [ref=e625]: "0"
+              - listitem [ref=e626]:
+                - link "— DJ / interprètes de nasheed 0" [ref=e627] [cursor=pointer]:
+                  - /url: "?q=tagine&category=djs-nasheed-performers"
+                  - generic [ref=e630]: — DJ / interprètes de nasheed
+                  - generic [ref=e631]: "0"
+              - listitem [ref=e632]:
+                - link "— Animation pour enfants 0" [ref=e633] [cursor=pointer]:
+                  - /url: "?q=tagine&category=kids-entertainment"
+                  - generic [ref=e636]: — Animation pour enfants
+                  - generic [ref=e637]: "0"
+              - listitem [ref=e638]:
+                - link "— Création de faire-part 0" [ref=e639] [cursor=pointer]:
+                  - /url: "?q=tagine&category=invitation-design"
+                  - generic [ref=e642]: — Création de faire-part
+                  - generic [ref=e643]: "0"
+              - listitem [ref=e644]:
+                - link "— Coordinateurs d'événements 0" [ref=e645] [cursor=pointer]:
+                  - /url: "?q=tagine&category=event-coordinators"
+                  - generic [ref=e648]: — Coordinateurs d'événements
+                  - generic [ref=e649]: "0"
+              - listitem [ref=e650]:
+                - link "— Services d'imam et d'officiant 0" [ref=e651] [cursor=pointer]:
+                  - /url: "?q=tagine&category=imam-officiant-services"
+                  - generic [ref=e654]: — Services d'imam et d'officiant
+                  - generic [ref=e655]: "0"
+              - listitem [ref=e656]:
+                - link "— Aménagement d'espaces de prière 0" [ref=e657] [cursor=pointer]:
+                  - /url: "?q=tagine&category=prayer-space-setup"
+                  - generic [ref=e660]: — Aménagement d'espaces de prière
+                  - generic [ref=e661]: "0"
+              - listitem [ref=e662]:
+                - link "— Signalétique et calligraphie événementielles 0" [ref=e663] [cursor=pointer]:
+                  - /url: "?q=tagine&category=event-signage"
+                  - generic [ref=e666]: — Signalétique et calligraphie événementielles
+                  - generic [ref=e667]: "0"
+              - listitem [ref=e668]:
+                - link "— Professeurs de Coran 0" [ref=e669] [cursor=pointer]:
+                  - /url: "?q=tagine&category=quran-tutors"
+                  - generic [ref=e672]: — Professeurs de Coran
+                  - generic [ref=e673]: "0"
+              - listitem [ref=e674]:
+                - link "— Professeurs d'arabe 0" [ref=e675] [cursor=pointer]:
+                  - /url: "?q=tagine&category=arabic-tutors"
+                  - generic [ref=e678]: — Professeurs d'arabe
+                  - generic [ref=e679]: "0"
+              - listitem [ref=e680]:
+                - link "— Coaching islamique 0" [ref=e681] [cursor=pointer]:
+                  - /url: "?q=tagine&category=islamic-coaching"
+                  - generic [ref=e684]: — Coaching islamique
+                  - generic [ref=e685]: "0"
+              - listitem [ref=e686]:
+                - link "— Conseil prénuptial 0" [ref=e687] [cursor=pointer]:
+                  - /url: "?q=tagine&category=nikah-counselling"
+                  - generic [ref=e690]: — Conseil prénuptial
+                  - generic [ref=e691]: "0"
+              - listitem [ref=e692]:
+                - link "— Transport pour événements 0" [ref=e693] [cursor=pointer]:
+                  - /url: "?q=tagine&category=event-transport"
+                  - generic [ref=e696]: — Transport pour événements
+                  - generic [ref=e697]: "0"
+              - listitem [ref=e698]:
+                - link "— Hébergement des invités 0" [ref=e699] [cursor=pointer]:
+                  - /url: "?q=tagine&category=accommodation-for-guests"
+                  - generic [ref=e702]: — Hébergement des invités
+                  - generic [ref=e703]: "0"
+              - listitem [ref=e704]:
+                - link "— Essentiels pour la Omra 0" [ref=e705] [cursor=pointer]:
+                  - /url: "?q=tagine&category=umrah-essentials"
+                  - generic [ref=e708]: — Essentiels pour la Omra
+                  - generic [ref=e709]: "0"
+              - listitem [ref=e710]:
+                - link "— Essentiels pour le Hajj 0" [ref=e711] [cursor=pointer]:
+                  - /url: "?q=tagine&category=hajj-essentials"
+                  - generic [ref=e714]: — Essentiels pour le Hajj
+                  - generic [ref=e715]: "0"
+              - listitem [ref=e716]:
+                - link "— Livres islamiques pour enfants 0" [ref=e717] [cursor=pointer]:
+                  - /url: "?q=tagine&category=kids-islamic-books"
+                  - generic [ref=e720]: — Livres islamiques pour enfants
+                  - generic [ref=e721]: "0"
+              - listitem [ref=e722]:
+                - link "— Histoires du Coran 0" [ref=e723] [cursor=pointer]:
+                  - /url: "?q=tagine&category=quran-stories"
+                  - generic [ref=e726]: — Histoires du Coran
+                  - generic [ref=e727]: "0"
+              - listitem [ref=e728]:
+                - link "— Histoires des Prophètes 0" [ref=e729] [cursor=pointer]:
+                  - /url: "?q=tagine&category=prophet-stories"
+                  - generic [ref=e732]: — Histoires des Prophètes
+                  - generic [ref=e733]: "0"
+              - listitem [ref=e734]:
+                - link "— Cahiers d'activités Ramadan et Aïd 0" [ref=e735] [cursor=pointer]:
+                  - /url: "?q=tagine&category=ramadan-activity-books"
+                  - generic [ref=e738]: — Cahiers d'activités Ramadan et Aïd
+                  - generic [ref=e739]: "0"
+              - listitem [ref=e740]:
+                - link "— Qaïda et alphabet arabe 0" [ref=e741] [cursor=pointer]:
+                  - /url: "?q=tagine&category=qaida-arabic-alphabet"
+                  - generic [ref=e744]: — Qaïda et alphabet arabe
+                  - generic [ref=e745]: "0"
+              - listitem [ref=e746]:
+                - link "— Apprentissage des doua et de la salat 0" [ref=e747] [cursor=pointer]:
+                  - /url: "?q=tagine&category=dua-salah-learning"
+                  - generic [ref=e750]: — Apprentissage des doua et de la salat
+                  - generic [ref=e751]: "0"
+              - listitem [ref=e752]:
+                - link "— Tapis de prière 0" [ref=e753] [cursor=pointer]:
+                  - /url: "?q=tagine&category=prayer-rugs"
+                  - generic [ref=e756]: — Tapis de prière
+                  - generic [ref=e757]: "0"
+              - listitem [ref=e758]:
+                - link "— Vêtements de prière 0" [ref=e759] [cursor=pointer]:
+                  - /url: "?q=tagine&category=prayer-clothes"
+                  - generic [ref=e762]: — Vêtements de prière
+                  - generic [ref=e763]: "0"
+              - listitem [ref=e764]:
+                - link "— Tasbih et grains de dhikr 0" [ref=e765] [cursor=pointer]:
+                  - /url: "?q=tagine&category=tasbih-dhikr"
+                  - generic [ref=e768]: — Tasbih et grains de dhikr
+                  - generic [ref=e769]: "0"
+              - listitem [ref=e770]:
+                - link "— Porte-Coran / Rehal 0" [ref=e771] [cursor=pointer]:
+                  - /url: "?q=tagine&category=quran-holders-rehal"
+                  - generic [ref=e774]: — Porte-Coran / Rehal
+                  - generic [ref=e775]: "0"
+              - listitem [ref=e776]:
+                - link "— Coffrets cadeaux islamiques 0" [ref=e777] [cursor=pointer]:
+                  - /url: "?q=tagine&category=islamic-gift-sets"
+                  - generic [ref=e780]: — Coffrets cadeaux islamiques
+                  - generic [ref=e781]: "0"
+          - generic [ref=e782]:
+            - button "City" [ref=e783] [cursor=pointer]:
+              - heading "City" [level=2] [ref=e784]
+              - img [ref=e785]
+            - list
+          - link "Effacer tous les filtres" [ref=e787] [cursor=pointer]:
+            - /url: "?q=tagine"
+      - generic [ref=e788]:
+        - generic [ref=e789]:
+          - img [ref=e791]
+          - heading "No results for \"tagine\"" [level=2] [ref=e794]
+          - paragraph [ref=e795]: Try a different word, clear your filters, or explore one of the suggestions below.
+        - generic [ref=e796]:
+          - heading "Browse popular events" [level=3] [ref=e797]
+          - generic [ref=e798]:
+            - link "Naissance et famille 3 specific events" [ref=e799] [cursor=pointer]:
+              - /url: /events/birth-and-family/
+              - generic [ref=e800]:
+                - img [ref=e801]
+                - generic [ref=e803]:
+                  - heading "Naissance et famille" [level=3] [ref=e804]
+                  - paragraph [ref=e805]: 3 specific events
+            - link "Fiançailles 2 specific events" [ref=e806] [cursor=pointer]:
+              - /url: /events/engagement/
+              - generic [ref=e807]:
+                - img [ref=e808]
+                - generic [ref=e810]:
+                  - heading "Fiançailles" [level=3] [ref=e811]
+                  - paragraph [ref=e812]: 2 specific events
+            - link "Mariage 4 specific events" [ref=e813] [cursor=pointer]:
+              - /url: /events/wedding/
+              - generic [ref=e814]:
+                - img [ref=e815]
+                - generic [ref=e817]:
+                  - heading "Mariage" [level=3] [ref=e818]
+                  - paragraph [ref=e819]: 4 specific events
+            - link "Ramadan 5 specific events" [ref=e820] [cursor=pointer]:
+              - /url: /events/ramadan/
+              - generic [ref=e821]:
+                - img [ref=e822]
+                - generic [ref=e824]:
+                  - heading "Ramadan" [level=3] [ref=e825]
+                  - paragraph [ref=e826]: 5 specific events
+        - generic [ref=e827]:
+          - heading "Or by category" [level=3] [ref=e828]
+          - list [ref=e829]:
+            - listitem [ref=e830]:
+              - link "Alimentation et traiteur" [ref=e831] [cursor=pointer]:
+                - /url: /categories/food-and-catering/
+            - listitem [ref=e832]:
+              - link "Beauté et parure" [ref=e833] [cursor=pointer]:
+                - /url: /categories/beauty-and-adornment/
+            - listitem [ref=e834]:
+              - link "Vêtements et tenues" [ref=e835] [cursor=pointer]:
+                - /url: /categories/clothing-and-attire/
+            - listitem [ref=e836]:
+              - link "Cadeaux et souvenirs" [ref=e837] [cursor=pointer]:
+                - /url: /categories/gifts-and-keepsakes/
+            - listitem [ref=e838]:
+              - link "Maison et décoration" [ref=e839] [cursor=pointer]:
+                - /url: /categories/home-and-decor/
+            - listitem [ref=e840]:
+              - link "Événements et animation" [ref=e841] [cursor=pointer]:
+                - /url: /categories/events-and-entertainment/
+  - contentinfo [ref=e842]:
+    - generic [ref=e843]:
+      - generic [ref=e844]:
+        - generic [ref=e845]:
+          - generic [ref=e846]:
+            - img [ref=e848]
+            - generic [ref=e850]: Souk
+          - paragraph [ref=e851]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e852]:
+          - heading "Browse" [level=3] [ref=e853]
+          - list [ref=e854]:
+            - listitem [ref=e855]:
+              - link "Events" [ref=e856] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e857]:
+              - link "Categories" [ref=e858] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e859]:
+          - heading "For providers" [level=3] [ref=e860]
+          - list [ref=e861]:
+            - listitem [ref=e862]:
+              - link "Become a provider" [ref=e863] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e864]:
+        - generic [ref=e865]:
+          - paragraph [ref=e866]: © 2026 Souk. All rights reserved.
+          - button "fr" [ref=e869] [cursor=pointer]:
+            - img [ref=e870]
+            - generic [ref=e873]: fr
+            - img [ref=e874]
+        - paragraph [ref=e876]: Built with care for family, faith, and community.

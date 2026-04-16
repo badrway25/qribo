@@ -1,0 +1,740 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Main" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+        - button "Toggle menu" [ref=e7] [cursor=pointer]:
+          - generic [ref=e8]: Toggle menu
+          - img [ref=e9]
+  - generic [ref=e11]:
+    - paragraph [ref=e12]:
+      - img [ref=e13]
+      - text: Showing results around
+      - strong [ref=e16]: Bruxelles
+    - button "Change city" [ref=e19] [cursor=pointer]
+  - main [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]: Rechercher
+      - heading "Results for \"henna bruxelles\"" [level=1] [ref=e23]
+      - paragraph [ref=e24]: 0 résultat
+      - generic [ref=e25]:
+        - generic [ref=e26]: "Filters:"
+        - link "Brussels remembered" [ref=e27] [cursor=pointer]:
+          - /url: "?q=henna+bruxelles&city="
+          - img [ref=e28]
+          - generic [ref=e31]: Brussels
+          - generic [ref=e32]: remembered
+          - img [ref=e33]
+      - generic [ref=e37]:
+        - searchbox "Search query" [ref=e38]: henna bruxelles
+        - button "Rechercher" [ref=e39] [cursor=pointer]
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - generic [ref=e42]: Universe
+          - link "Moroccan universe" [ref=e43] [cursor=pointer]:
+            - /url: "?q=henna+bruxelles&universe=marocain"
+            - generic [ref=e44]: 🇲🇦
+            - generic [ref=e45]: Moroccan universe
+          - link "Algerian universe" [ref=e46] [cursor=pointer]:
+            - /url: "?q=henna+bruxelles&universe=algerien"
+            - generic [ref=e47]: 🇩🇿
+            - generic [ref=e48]: Algerian universe
+          - link "Tunisian universe" [ref=e49] [cursor=pointer]:
+            - /url: "?q=henna+bruxelles&universe=tunisien"
+            - generic [ref=e50]: 🇹🇳
+            - generic [ref=e51]: Tunisian universe
+          - link "Oriental universe" [ref=e52] [cursor=pointer]:
+            - /url: "?q=henna+bruxelles&universe=oriental"
+            - generic [ref=e53]: ✧
+            - generic [ref=e54]: Oriental universe
+        - generic [ref=e55]:
+          - generic [ref=e56]: Near you
+          - link "Bruxelles" [ref=e57] [cursor=pointer]:
+            - /url: "?q=henna+bruxelles&city=brussels"
+            - img [ref=e58]
+            - text: Bruxelles
+          - link "Anvers" [ref=e61] [cursor=pointer]:
+            - /url: "?q=henna+bruxelles&city=antwerp"
+            - img [ref=e62]
+            - text: Anvers
+          - link "Gand" [ref=e65] [cursor=pointer]:
+            - /url: "?q=henna+bruxelles&city=ghent"
+            - img [ref=e66]
+            - text: Gand
+          - link "Liège" [ref=e69] [cursor=pointer]:
+            - /url: "?q=henna+bruxelles&city=liege"
+            - img [ref=e70]
+            - text: Liège
+          - link "Charleroi" [ref=e73] [cursor=pointer]:
+            - /url: "?q=henna+bruxelles&city=charleroi"
+            - img [ref=e74]
+            - text: Charleroi
+          - link "Bruges" [ref=e77] [cursor=pointer]:
+            - /url: "?q=henna+bruxelles&city=bruges"
+            - img [ref=e78]
+            - text: Bruges
+    - generic [ref=e82]:
+      - complementary [ref=e83]:
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - button "Type" [ref=e86] [cursor=pointer]:
+              - heading "Type" [level=2] [ref=e87]
+              - img [ref=e88]
+            - list [ref=e90]:
+              - listitem [ref=e91]:
+                - link "Product 0" [ref=e92] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&type=product"
+                  - generic [ref=e93]: Product
+                  - generic [ref=e95]: "0"
+              - listitem [ref=e96]:
+                - link "Service 0" [ref=e97] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&type=service"
+                  - generic [ref=e98]: Service
+                  - generic [ref=e100]: "0"
+              - listitem [ref=e101]:
+                - link "Hybrid 0" [ref=e102] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&type=hybrid"
+                  - generic [ref=e103]: Hybrid
+                  - generic [ref=e105]: "0"
+          - generic [ref=e106]:
+            - button "Events" [ref=e107] [cursor=pointer]:
+              - heading "Events" [level=2] [ref=e108]
+              - img [ref=e109]
+            - list [ref=e111]:
+              - listitem [ref=e112]:
+                - link "Naissance et famille 0" [ref=e113] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=birth-and-family"
+                  - generic [ref=e116]: Naissance et famille
+                  - generic [ref=e117]: "0"
+              - listitem [ref=e118]:
+                - link "Fiançailles 0" [ref=e119] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=engagement"
+                  - generic [ref=e122]: Fiançailles
+                  - generic [ref=e123]: "0"
+              - listitem [ref=e124]:
+                - link "Mariage 0" [ref=e125] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=wedding"
+                  - generic [ref=e128]: Mariage
+                  - generic [ref=e129]: "0"
+              - listitem [ref=e130]:
+                - link "Ramadan 0" [ref=e131] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=ramadan"
+                  - generic [ref=e134]: Ramadan
+                  - generic [ref=e135]: "0"
+              - listitem [ref=e136]:
+                - link "Aïd el-Fitr 0" [ref=e137] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=eid-al-fitr"
+                  - generic [ref=e140]: Aïd el-Fitr
+                  - generic [ref=e141]: "0"
+              - listitem [ref=e142]:
+                - link "Aïd el-Adha 0" [ref=e143] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=eid-al-adha"
+                  - generic [ref=e146]: Aïd el-Adha
+                  - generic [ref=e147]: "0"
+              - listitem [ref=e148]:
+                - link "Communauté et invités 0" [ref=e149] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=community-and-guests"
+                  - generic [ref=e152]: Communauté et invités
+                  - generic [ref=e153]: "0"
+              - listitem [ref=e154]:
+                - link "Hajj et Omra 0" [ref=e155] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=hajj-and-umrah"
+                  - generic [ref=e158]: Hajj et Omra
+                  - generic [ref=e159]: "0"
+              - listitem [ref=e160]:
+                - link "Étapes du Coran 0" [ref=e161] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=quran-milestones"
+                  - generic [ref=e164]: Étapes du Coran
+                  - generic [ref=e165]: "0"
+              - listitem [ref=e166]:
+                - link "— Accueil du nouveau-né 0" [ref=e167] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=newborn-welcome"
+                  - generic [ref=e170]: — Accueil du nouveau-né
+                  - generic [ref=e171]: "0"
+              - listitem [ref=e172]:
+                - link "— Aqiqah 0" [ref=e173] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=aqiqah"
+                  - generic [ref=e176]: — Aqiqah
+                  - generic [ref=e177]: "0"
+              - listitem [ref=e178]:
+                - link "— Cadeaux de Tahneek 0" [ref=e179] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=tahneek-gifts"
+                  - generic [ref=e182]: — Cadeaux de Tahneek
+                  - generic [ref=e183]: "0"
+              - listitem [ref=e184]:
+                - link "— Khitbah 0" [ref=e185] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=khitbah"
+                  - generic [ref=e188]: — Khitbah
+                  - generic [ref=e189]: "0"
+              - listitem [ref=e190]:
+                - link "— Soirée du henné (Fiançailles) 0" [ref=e191] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=henna-night-engagement"
+                  - generic [ref=e194]: — Soirée du henné (Fiançailles)
+                  - generic [ref=e195]: "0"
+              - listitem [ref=e196]:
+                - link "— Nikah 0" [ref=e197] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=nikah"
+                  - generic [ref=e200]: — Nikah
+                  - generic [ref=e201]: "0"
+              - listitem [ref=e202]:
+                - link "— Walima 0" [ref=e203] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=walima"
+                  - generic [ref=e206]: — Walima
+                  - generic [ref=e207]: "0"
+              - listitem [ref=e208]:
+                - link "— Soirée du henné (Mariage) 0" [ref=e209] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=henna-night-wedding"
+                  - generic [ref=e212]: — Soirée du henné (Mariage)
+                  - generic [ref=e213]: "0"
+              - listitem [ref=e214]:
+                - link "— Cadeaux de pré-mariage 0" [ref=e215] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=pre-wedding-gifts"
+                  - generic [ref=e218]: — Cadeaux de pré-mariage
+                  - generic [ref=e219]: "0"
+              - listitem [ref=e220]:
+                - link "— Suhoor 0" [ref=e221] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=suhoor"
+                  - generic [ref=e224]: — Suhoor
+                  - generic [ref=e225]: "0"
+              - listitem [ref=e226]:
+                - link "— Iftar 0" [ref=e227] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=iftar"
+                  - generic [ref=e230]: — Iftar
+                  - generic [ref=e231]: "0"
+              - listitem [ref=e232]:
+                - link "— Décoration du Ramadan 0" [ref=e233] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=ramadan-decor"
+                  - generic [ref=e236]: — Décoration du Ramadan
+                  - generic [ref=e237]: "0"
+              - listitem [ref=e238]:
+                - link "— Cadeaux du Ramadan 0" [ref=e239] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=ramadan-gifting"
+                  - generic [ref=e242]: — Cadeaux du Ramadan
+                  - generic [ref=e243]: "0"
+              - listitem [ref=e244]:
+                - link "— Essentiels du Tarawih 0" [ref=e245] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=taraweeh-essentials"
+                  - generic [ref=e248]: — Essentiels du Tarawih
+                  - generic [ref=e249]: "0"
+              - listitem [ref=e250]:
+                - link "— Cadeaux de l'Aïd (Fitr) 0" [ref=e251] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=eid-gifts-fitr"
+                  - generic [ref=e254]: — Cadeaux de l'Aïd (Fitr)
+                  - generic [ref=e255]: "0"
+              - listitem [ref=e256]:
+                - link "— Tenues de l'Aïd (Fitr) 0" [ref=e257] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=eid-outfits-fitr"
+                  - generic [ref=e260]: — Tenues de l'Aïd (Fitr)
+                  - generic [ref=e261]: "0"
+              - listitem [ref=e262]:
+                - link "— Pâtisseries de l'Aïd 0" [ref=e263] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=eid-sweets"
+                  - generic [ref=e266]: — Pâtisseries de l'Aïd
+                  - generic [ref=e267]: "0"
+              - listitem [ref=e268]:
+                - link "— Décoration de l'Aïd (Fitr) 0" [ref=e269] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=eid-decor-fitr"
+                  - generic [ref=e272]: — Décoration de l'Aïd (Fitr)
+                  - generic [ref=e273]: "0"
+              - listitem [ref=e274]:
+                - link "— Qurbani / Udhiya 0" [ref=e275] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=qurbani-udhiya"
+                  - generic [ref=e278]: — Qurbani / Udhiya
+                  - generic [ref=e279]: "0"
+              - listitem [ref=e280]:
+                - link "— Cadeaux de l'Aïd (Adha) 0" [ref=e281] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=eid-gifts-adha"
+                  - generic [ref=e284]: — Cadeaux de l'Aïd (Adha)
+                  - generic [ref=e285]: "0"
+              - listitem [ref=e286]:
+                - link "— Tenues de l'Aïd (Adha) 0" [ref=e287] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=eid-outfits-adha"
+                  - generic [ref=e290]: — Tenues de l'Aïd (Adha)
+                  - generic [ref=e291]: "0"
+              - listitem [ref=e292]:
+                - link "— Traiteur pour réunions familiales 0" [ref=e293] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=family-gathering-catering"
+                  - generic [ref=e296]: — Traiteur pour réunions familiales
+                  - generic [ref=e297]: "0"
+              - listitem [ref=e298]:
+                - link "— Majlis / réception 0" [ref=e299] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=majlis-hosting"
+                  - generic [ref=e302]: — Majlis / réception
+                  - generic [ref=e303]: "0"
+              - listitem [ref=e304]:
+                - link "— Dîners en groupe 0" [ref=e305] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=dinner-gatherings"
+                  - generic [ref=e308]: — Dîners en groupe
+                  - generic [ref=e309]: "0"
+              - listitem [ref=e310]:
+                - link "— Accueil des invités 0" [ref=e311] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=welcoming-guests"
+                  - generic [ref=e314]: — Accueil des invités
+                  - generic [ref=e315]: "0"
+              - listitem [ref=e316]:
+                - link "— Préparation du Hajj 0" [ref=e317] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=hajj-preparation"
+                  - generic [ref=e320]: — Préparation du Hajj
+                  - generic [ref=e321]: "0"
+              - listitem [ref=e322]:
+                - link "— Préparation de la Omra 0" [ref=e323] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=umrah-preparation"
+                  - generic [ref=e326]: — Préparation de la Omra
+                  - generic [ref=e327]: "0"
+              - listitem [ref=e328]:
+                - link "— Célébration du retour 0" [ref=e329] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=homecoming-celebration"
+                  - generic [ref=e332]: — Célébration du retour
+                  - generic [ref=e333]: "0"
+              - listitem [ref=e334]:
+                - link "— Célébration du Khatm 0" [ref=e335] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=khatm-celebration"
+                  - generic [ref=e338]: — Célébration du Khatm
+                  - generic [ref=e339]: "0"
+              - listitem [ref=e340]:
+                - link "— Célébration du Hifz 0" [ref=e341] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=hifz-celebration"
+                  - generic [ref=e344]: — Célébration du Hifz
+                  - generic [ref=e345]: "0"
+              - listitem [ref=e346]:
+                - link "— Célébration de l'Ijaza 0" [ref=e347] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&event=ijazah-celebration"
+                  - generic [ref=e350]: — Célébration de l'Ijaza
+                  - generic [ref=e351]: "0"
+          - generic [ref=e352]:
+            - button "Categories" [ref=e353] [cursor=pointer]:
+              - heading "Categories" [level=2] [ref=e354]
+              - img [ref=e355]
+            - list [ref=e357]:
+              - listitem [ref=e358]:
+                - link "Alimentation et traiteur 0" [ref=e359] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=food-and-catering"
+                  - generic [ref=e362]: Alimentation et traiteur
+                  - generic [ref=e363]: "0"
+              - listitem [ref=e364]:
+                - link "Beauté et parure 0" [ref=e365] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=beauty-and-adornment"
+                  - generic [ref=e368]: Beauté et parure
+                  - generic [ref=e369]: "0"
+              - listitem [ref=e370]:
+                - link "Vêtements et tenues 0" [ref=e371] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=clothing-and-attire"
+                  - generic [ref=e374]: Vêtements et tenues
+                  - generic [ref=e375]: "0"
+              - listitem [ref=e376]:
+                - link "Cadeaux et souvenirs 0" [ref=e377] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=gifts-and-keepsakes"
+                  - generic [ref=e380]: Cadeaux et souvenirs
+                  - generic [ref=e381]: "0"
+              - listitem [ref=e382]:
+                - link "Maison et décoration 0" [ref=e383] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=home-and-decor"
+                  - generic [ref=e386]: Maison et décoration
+                  - generic [ref=e387]: "0"
+              - listitem [ref=e388]:
+                - link "Événements et animation 0" [ref=e389] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=events-and-entertainment"
+                  - generic [ref=e392]: Événements et animation
+                  - generic [ref=e393]: "0"
+              - listitem [ref=e394]:
+                - link "Éducation et foi 0" [ref=e395] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=education-and-faith"
+                  - generic [ref=e398]: Éducation et foi
+                  - generic [ref=e399]: "0"
+              - listitem [ref=e400]:
+                - link "Voyage et logistique 0" [ref=e401] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=travel-and-logistics"
+                  - generic [ref=e404]: Voyage et logistique
+                  - generic [ref=e405]: "0"
+              - listitem [ref=e406]:
+                - link "Livres islamiques 0" [ref=e407] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=islamic-books"
+                  - generic [ref=e410]: Livres islamiques
+                  - generic [ref=e411]: "0"
+              - listitem [ref=e412]:
+                - link "Essentiels de la prière 0" [ref=e413] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=prayer-essentials-cat"
+                  - generic [ref=e416]: Essentiels de la prière
+                  - generic [ref=e417]: "0"
+              - listitem [ref=e418]:
+                - link "— Sucreries et desserts 0" [ref=e419] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=sweets-and-desserts"
+                  - generic [ref=e422]: — Sucreries et desserts
+                  - generic [ref=e423]: "0"
+              - listitem [ref=e424]:
+                - link "— Traiteur complet 0" [ref=e425] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=full-catering"
+                  - generic [ref=e428]: — Traiteur complet
+                  - generic [ref=e429]: "0"
+              - listitem [ref=e430]:
+                - link "— Boucherie / viande Qurbani 0" [ref=e431] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=butchery-qurbani-meat"
+                  - generic [ref=e434]: — Boucherie / viande Qurbani
+                  - generic [ref=e435]: "0"
+              - listitem [ref=e436]:
+                - link "— Box d'Iftar 0" [ref=e437] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=iftar-boxes"
+                  - generic [ref=e440]: — Box d'Iftar
+                  - generic [ref=e441]: "0"
+              - listitem [ref=e442]:
+                - link "— Dattes et garde-manger Ramadan 0" [ref=e443] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=dates-and-ramadan-pantry"
+                  - generic [ref=e446]: — Dattes et garde-manger Ramadan
+                  - generic [ref=e447]: "0"
+              - listitem [ref=e448]:
+                - link "— Spécialistes des tables de desserts 0" [ref=e449] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=dessert-table-specialists"
+                  - generic [ref=e452]: — Spécialistes des tables de desserts
+                  - generic [ref=e453]: "0"
+              - listitem [ref=e454]:
+                - link "— Artistes du henné 0" [ref=e455] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=henna-artists"
+                  - generic [ref=e458]: — Artistes du henné
+                  - generic [ref=e459]: "0"
+              - listitem [ref=e460]:
+                - link "— Maquillage de mariée 0" [ref=e461] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=bridal-makeup"
+                  - generic [ref=e464]: — Maquillage de mariée
+                  - generic [ref=e465]: "0"
+              - listitem [ref=e466]:
+                - link "— Coiffure 0" [ref=e467] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=hair-styling"
+                  - generic [ref=e470]: — Coiffure
+                  - generic [ref=e471]: "0"
+              - listitem [ref=e472]:
+                - link "— Soins de la peau et parfums 0" [ref=e473] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=skincare-and-perfumes"
+                  - generic [ref=e476]: — Soins de la peau et parfums
+                  - generic [ref=e477]: "0"
+              - listitem [ref=e478]:
+                - link "— Spa réservé aux femmes 0" [ref=e479] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=women-only-spa"
+                  - generic [ref=e482]: — Spa réservé aux femmes
+                  - generic [ref=e483]: "0"
+              - listitem [ref=e484]:
+                - link "— Mode pudique 0" [ref=e485] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=modest-fashion"
+                  - generic [ref=e488]: — Mode pudique
+                  - generic [ref=e489]: "0"
+              - listitem [ref=e490]:
+                - link "— Abayas et djilbabs 0" [ref=e491] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=abayas-and-jilbabs"
+                  - generic [ref=e494]: — Abayas et djilbabs
+                  - generic [ref=e495]: "0"
+              - listitem [ref=e496]:
+                - link "— Thobes 0" [ref=e497] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=thobes"
+                  - generic [ref=e500]: — Thobes
+                  - generic [ref=e501]: "0"
+              - listitem [ref=e502]:
+                - link "— Tenues d'Aïd pour enfants 0" [ref=e503] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=kids-eid-outfits"
+                  - generic [ref=e506]: — Tenues d'Aïd pour enfants
+                  - generic [ref=e507]: "0"
+              - listitem [ref=e508]:
+                - link "— Tenues de mariée 0" [ref=e509] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=bridal-wear"
+                  - generic [ref=e512]: — Tenues de mariée
+                  - generic [ref=e513]: "0"
+              - listitem [ref=e514]:
+                - link "— Accessoires et hijabs 0" [ref=e515] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=accessories-and-hijabs"
+                  - generic [ref=e518]: — Accessoires et hijabs
+                  - generic [ref=e519]: "0"
+              - listitem [ref=e520]:
+                - link "— Mode pudique pour enfants 0" [ref=e521] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=kids-modest-wear"
+                  - generic [ref=e524]: — Mode pudique pour enfants
+                  - generic [ref=e525]: "0"
+              - listitem [ref=e526]:
+                - link "— Calligraphie islamique 0" [ref=e527] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=islamic-calligraphy"
+                  - generic [ref=e530]: — Calligraphie islamique
+                  - generic [ref=e531]: "0"
+              - listitem [ref=e532]:
+                - link "— Cadeaux personnalisés 0" [ref=e533] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=personalised-gifts"
+                  - generic [ref=e536]: — Cadeaux personnalisés
+                  - generic [ref=e537]: "0"
+              - listitem [ref=e538]:
+                - link "— Coffrets cadeaux 0" [ref=e539] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=gift-boxes"
+                  - generic [ref=e542]: — Coffrets cadeaux
+                  - generic [ref=e543]: "0"
+              - listitem [ref=e544]:
+                - link "— Essentiels de la prière 0" [ref=e545] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=prayer-essentials"
+                  - generic [ref=e548]: — Essentiels de la prière
+                  - generic [ref=e549]: "0"
+              - listitem [ref=e550]:
+                - link "— Cadeaux d'invités (mariage) 0" [ref=e551] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=wedding-favors"
+                  - generic [ref=e554]: — Cadeaux d'invités (mariage)
+                  - generic [ref=e555]: "0"
+              - listitem [ref=e556]:
+                - link "— Emballage événementiel 0" [ref=e557] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=event-packaging"
+                  - generic [ref=e560]: — Emballage événementiel
+                  - generic [ref=e561]: "0"
+              - listitem [ref=e562]:
+                - link "— Décoration du Ramadan 0" [ref=e563] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=home-ramadan-decor"
+                  - generic [ref=e566]: — Décoration du Ramadan
+                  - generic [ref=e567]: "0"
+              - listitem [ref=e568]:
+                - link "— Décoration de l'Aïd 0" [ref=e569] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=home-eid-decor"
+                  - generic [ref=e572]: — Décoration de l'Aïd
+                  - generic [ref=e573]: "0"
+              - listitem [ref=e574]:
+                - link "— Décoration de mariage 0" [ref=e575] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=wedding-decor"
+                  - generic [ref=e578]: — Décoration de mariage
+                  - generic [ref=e579]: "0"
+              - listitem [ref=e580]:
+                - link "— Aménagement du Majlis 0" [ref=e581] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=majlis-setup"
+                  - generic [ref=e584]: — Aménagement du Majlis
+                  - generic [ref=e585]: "0"
+              - listitem [ref=e586]:
+                - link "— Officiants et récitateurs 0" [ref=e587] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=officiants-and-reciters"
+                  - generic [ref=e590]: — Officiants et récitateurs
+                  - generic [ref=e591]: "0"
+              - listitem [ref=e592]:
+                - link "— Photographie et vidéographie 0" [ref=e593] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=photography-and-videography"
+                  - generic [ref=e596]: — Photographie et vidéographie
+                  - generic [ref=e597]: "0"
+              - listitem [ref=e598]:
+                - link "— Organisation d'événements 0" [ref=e599] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=event-planning"
+                  - generic [ref=e602]: — Organisation d'événements
+                  - generic [ref=e603]: "0"
+              - listitem [ref=e604]:
+                - link "— DJ / interprètes de nasheed 0" [ref=e605] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=djs-nasheed-performers"
+                  - generic [ref=e608]: — DJ / interprètes de nasheed
+                  - generic [ref=e609]: "0"
+              - listitem [ref=e610]:
+                - link "— Animation pour enfants 0" [ref=e611] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=kids-entertainment"
+                  - generic [ref=e614]: — Animation pour enfants
+                  - generic [ref=e615]: "0"
+              - listitem [ref=e616]:
+                - link "— Création de faire-part 0" [ref=e617] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=invitation-design"
+                  - generic [ref=e620]: — Création de faire-part
+                  - generic [ref=e621]: "0"
+              - listitem [ref=e622]:
+                - link "— Coordinateurs d'événements 0" [ref=e623] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=event-coordinators"
+                  - generic [ref=e626]: — Coordinateurs d'événements
+                  - generic [ref=e627]: "0"
+              - listitem [ref=e628]:
+                - link "— Services d'imam et d'officiant 0" [ref=e629] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=imam-officiant-services"
+                  - generic [ref=e632]: — Services d'imam et d'officiant
+                  - generic [ref=e633]: "0"
+              - listitem [ref=e634]:
+                - link "— Aménagement d'espaces de prière 0" [ref=e635] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=prayer-space-setup"
+                  - generic [ref=e638]: — Aménagement d'espaces de prière
+                  - generic [ref=e639]: "0"
+              - listitem [ref=e640]:
+                - link "— Signalétique et calligraphie événementielles 0" [ref=e641] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=event-signage"
+                  - generic [ref=e644]: — Signalétique et calligraphie événementielles
+                  - generic [ref=e645]: "0"
+              - listitem [ref=e646]:
+                - link "— Professeurs de Coran 0" [ref=e647] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=quran-tutors"
+                  - generic [ref=e650]: — Professeurs de Coran
+                  - generic [ref=e651]: "0"
+              - listitem [ref=e652]:
+                - link "— Professeurs d'arabe 0" [ref=e653] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=arabic-tutors"
+                  - generic [ref=e656]: — Professeurs d'arabe
+                  - generic [ref=e657]: "0"
+              - listitem [ref=e658]:
+                - link "— Coaching islamique 0" [ref=e659] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=islamic-coaching"
+                  - generic [ref=e662]: — Coaching islamique
+                  - generic [ref=e663]: "0"
+              - listitem [ref=e664]:
+                - link "— Conseil prénuptial 0" [ref=e665] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=nikah-counselling"
+                  - generic [ref=e668]: — Conseil prénuptial
+                  - generic [ref=e669]: "0"
+              - listitem [ref=e670]:
+                - link "— Transport pour événements 0" [ref=e671] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=event-transport"
+                  - generic [ref=e674]: — Transport pour événements
+                  - generic [ref=e675]: "0"
+              - listitem [ref=e676]:
+                - link "— Hébergement des invités 0" [ref=e677] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=accommodation-for-guests"
+                  - generic [ref=e680]: — Hébergement des invités
+                  - generic [ref=e681]: "0"
+              - listitem [ref=e682]:
+                - link "— Essentiels pour la Omra 0" [ref=e683] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=umrah-essentials"
+                  - generic [ref=e686]: — Essentiels pour la Omra
+                  - generic [ref=e687]: "0"
+              - listitem [ref=e688]:
+                - link "— Essentiels pour le Hajj 0" [ref=e689] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=hajj-essentials"
+                  - generic [ref=e692]: — Essentiels pour le Hajj
+                  - generic [ref=e693]: "0"
+              - listitem [ref=e694]:
+                - link "— Livres islamiques pour enfants 0" [ref=e695] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=kids-islamic-books"
+                  - generic [ref=e698]: — Livres islamiques pour enfants
+                  - generic [ref=e699]: "0"
+              - listitem [ref=e700]:
+                - link "— Histoires du Coran 0" [ref=e701] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=quran-stories"
+                  - generic [ref=e704]: — Histoires du Coran
+                  - generic [ref=e705]: "0"
+              - listitem [ref=e706]:
+                - link "— Histoires des Prophètes 0" [ref=e707] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=prophet-stories"
+                  - generic [ref=e710]: — Histoires des Prophètes
+                  - generic [ref=e711]: "0"
+              - listitem [ref=e712]:
+                - link "— Cahiers d'activités Ramadan et Aïd 0" [ref=e713] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=ramadan-activity-books"
+                  - generic [ref=e716]: — Cahiers d'activités Ramadan et Aïd
+                  - generic [ref=e717]: "0"
+              - listitem [ref=e718]:
+                - link "— Qaïda et alphabet arabe 0" [ref=e719] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=qaida-arabic-alphabet"
+                  - generic [ref=e722]: — Qaïda et alphabet arabe
+                  - generic [ref=e723]: "0"
+              - listitem [ref=e724]:
+                - link "— Apprentissage des doua et de la salat 0" [ref=e725] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=dua-salah-learning"
+                  - generic [ref=e728]: — Apprentissage des doua et de la salat
+                  - generic [ref=e729]: "0"
+              - listitem [ref=e730]:
+                - link "— Tapis de prière 0" [ref=e731] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=prayer-rugs"
+                  - generic [ref=e734]: — Tapis de prière
+                  - generic [ref=e735]: "0"
+              - listitem [ref=e736]:
+                - link "— Vêtements de prière 0" [ref=e737] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=prayer-clothes"
+                  - generic [ref=e740]: — Vêtements de prière
+                  - generic [ref=e741]: "0"
+              - listitem [ref=e742]:
+                - link "— Tasbih et grains de dhikr 0" [ref=e743] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=tasbih-dhikr"
+                  - generic [ref=e746]: — Tasbih et grains de dhikr
+                  - generic [ref=e747]: "0"
+              - listitem [ref=e748]:
+                - link "— Porte-Coran / Rehal 0" [ref=e749] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=quran-holders-rehal"
+                  - generic [ref=e752]: — Porte-Coran / Rehal
+                  - generic [ref=e753]: "0"
+              - listitem [ref=e754]:
+                - link "— Coffrets cadeaux islamiques 0" [ref=e755] [cursor=pointer]:
+                  - /url: "?q=henna+bruxelles&category=islamic-gift-sets"
+                  - generic [ref=e758]: — Coffrets cadeaux islamiques
+                  - generic [ref=e759]: "0"
+          - generic [ref=e760]:
+            - button "City" [ref=e761] [cursor=pointer]:
+              - heading "City" [level=2] [ref=e762]
+              - img [ref=e763]
+            - list
+          - link "Effacer tous les filtres" [ref=e765] [cursor=pointer]:
+            - /url: "?q=henna%20bruxelles"
+      - generic [ref=e766]:
+        - generic [ref=e767]:
+          - img [ref=e769]
+          - heading "No results for \"henna bruxelles\"" [level=2] [ref=e772]
+          - paragraph [ref=e773]: Try a different word, clear your filters, or explore one of the suggestions below.
+        - generic [ref=e774]:
+          - heading "Browse popular events" [level=3] [ref=e775]
+          - generic [ref=e776]:
+            - link "Naissance et famille 3 specific events" [ref=e777] [cursor=pointer]:
+              - /url: /events/birth-and-family/
+              - generic [ref=e778]:
+                - img [ref=e779]
+                - generic [ref=e781]:
+                  - heading "Naissance et famille" [level=3] [ref=e782]
+                  - paragraph [ref=e783]: 3 specific events
+            - link "Fiançailles 2 specific events" [ref=e784] [cursor=pointer]:
+              - /url: /events/engagement/
+              - generic [ref=e785]:
+                - img [ref=e786]
+                - generic [ref=e788]:
+                  - heading "Fiançailles" [level=3] [ref=e789]
+                  - paragraph [ref=e790]: 2 specific events
+            - link "Mariage 4 specific events" [ref=e791] [cursor=pointer]:
+              - /url: /events/wedding/
+              - generic [ref=e792]:
+                - img [ref=e793]
+                - generic [ref=e795]:
+                  - heading "Mariage" [level=3] [ref=e796]
+                  - paragraph [ref=e797]: 4 specific events
+            - link "Ramadan 5 specific events" [ref=e798] [cursor=pointer]:
+              - /url: /events/ramadan/
+              - generic [ref=e799]:
+                - img [ref=e800]
+                - generic [ref=e802]:
+                  - heading "Ramadan" [level=3] [ref=e803]
+                  - paragraph [ref=e804]: 5 specific events
+        - generic [ref=e805]:
+          - heading "Or by category" [level=3] [ref=e806]
+          - list [ref=e807]:
+            - listitem [ref=e808]:
+              - link "Alimentation et traiteur" [ref=e809] [cursor=pointer]:
+                - /url: /categories/food-and-catering/
+            - listitem [ref=e810]:
+              - link "Beauté et parure" [ref=e811] [cursor=pointer]:
+                - /url: /categories/beauty-and-adornment/
+            - listitem [ref=e812]:
+              - link "Vêtements et tenues" [ref=e813] [cursor=pointer]:
+                - /url: /categories/clothing-and-attire/
+            - listitem [ref=e814]:
+              - link "Cadeaux et souvenirs" [ref=e815] [cursor=pointer]:
+                - /url: /categories/gifts-and-keepsakes/
+            - listitem [ref=e816]:
+              - link "Maison et décoration" [ref=e817] [cursor=pointer]:
+                - /url: /categories/home-and-decor/
+            - listitem [ref=e818]:
+              - link "Événements et animation" [ref=e819] [cursor=pointer]:
+                - /url: /categories/events-and-entertainment/
+  - contentinfo [ref=e820]:
+    - generic [ref=e821]:
+      - generic [ref=e822]:
+        - generic [ref=e823]:
+          - generic [ref=e824]:
+            - img [ref=e826]
+            - generic [ref=e828]: Souk
+          - paragraph [ref=e829]: An event-driven marketplace for the Muslim and Arab community. Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right people for it, nearby.
+        - navigation "Browse" [ref=e830]:
+          - heading "Browse" [level=3] [ref=e831]
+          - list [ref=e832]:
+            - listitem [ref=e833]:
+              - link "Events" [ref=e834] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e835]:
+              - link "Categories" [ref=e836] [cursor=pointer]:
+                - /url: /categories/
+        - navigation "For providers" [ref=e837]:
+          - heading "For providers" [level=3] [ref=e838]
+          - list [ref=e839]:
+            - listitem [ref=e840]:
+              - link "Become a provider" [ref=e841] [cursor=pointer]:
+                - /url: /dashboard/onboarding/
+      - generic [ref=e842]:
+        - generic [ref=e843]:
+          - paragraph [ref=e844]: © 2026 Souk. All rights reserved.
+          - button "fr" [ref=e847] [cursor=pointer]:
+            - img [ref=e848]
+            - generic [ref=e851]: fr
+            - img [ref=e852]
+        - paragraph [ref=e854]: Built with care for family, faith, and community.

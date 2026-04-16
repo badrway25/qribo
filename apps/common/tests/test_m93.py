@@ -25,21 +25,23 @@ def test_home_hero_uses_local_marketplace_copy(client):
     resp = client.get("/")
     assert resp.status_code == 200
     body = resp.content.decode()
-    # Key positioning cues: local, Islamic events, Arab/Maghrebi world.
+    # M13 — hero copy reframed around "Maghrebi & Muslim" / "vetted providers".
+    # The literal "Islamic events" wording was dropped; the marketplace cue is
+    # now carried by "Local marketplace" eyebrow + Maghrebi/Muslim positioning
+    # + the explicit "Muslim event" string in the SEO description.
     assert "Local marketplace" in body or "local" in body.lower()
-    assert "Islamic events" in body or "Islamic" in body
+    assert "Muslim" in body
     assert "Arab" in body or "Maghrebi" in body
 
 
 def test_home_shows_themed_quick_browse_strip(client):
+    """M13 — the standalone themed-now strip was folded into a single Browse
+    band that puts "By event" and "By category" mosaics side by side.
+    Assertion now checks that fused band renders both axes."""
     resp = client.get("/")
     body = resp.content.decode()
-    # The 6 themed shortcuts should all render.
-    for needle in (
-        "Moroccan sweets", "Halal catering", "Henna &amp; beauty",
-        "Nikah", "Islamic books", "Prayer essentials",
-    ):
-        assert needle in body, f"missing quick-browse chip: {needle}"
+    assert "By event" in body
+    assert "By category" in body
 
 
 def test_home_shows_four_universes_section(client):
@@ -47,10 +49,11 @@ def test_home_shows_four_universes_section(client):
     body = resp.content.decode()
     for needle in ("Moroccan world", "Algerian world", "Tunisian world", "Oriental world"):
         assert needle in body, f"missing universe tile: {needle}"
-    # Flag chips appear once each in the universe cards.
-    assert body.count("🇲🇦") >= 1
-    assert body.count("🇩🇿") >= 1
-    assert body.count("🇹🇳") >= 1
+    # M13 — emoji flags replaced with circular Fraunces 2-letter marks
+    # (MA/DZ/TN/OR) on the universe cards. Reads premium and on-brand.
+    import re
+    for mark in ("MA", "DZ", "TN", "OR"):
+        assert re.search(rf">\s*{mark}\s*<", body), f"missing universe mark: {mark}"
 
 
 def test_home_renders_universe_images(client):
@@ -92,8 +95,11 @@ def test_nav_shows_by_event_by_category_language(client):
 def test_nav_shows_offer_service_cta_for_anon_visitors(client):
     resp = client.get("/")
     body = resp.content.decode()
-    # Anonymous visitors see "Offer a product or service" or "Offer a service".
-    assert "Offer a" in body
+    # M13 — the anonymous self-identify CTA reads "Become a provider" in the
+    # navbar (desktop outline link + mobile sheet) and "List your service" in
+    # the Browse mega-panel shortcut column. Either is sufficient signal that a
+    # provider self-identify path exists from the chrome.
+    assert "Become a provider" in body or "List your service" in body
 
 
 # ---------------------------------------------------------------------------

@@ -4,21 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#132D21" />
-  <title>{% block title %}Souk — {% trans "The event-first marketplace for the Muslim & Arab community" %}{% endblock %}</title>
-  <meta name="description" content="{% trans 'Start from the moment — Aqiqah, Nikah, Ramadan, Eid — and find the right providers, nearby.' %}" />
+  <title>{% block title %}Souk — {% trans "The marketplace for Maghrebi and Muslim providers near you" %}{% endblock %}</title>
+  <meta name="description" content="{% trans 'Find vetted Moroccan, Algerian, Tunisian and Oriental providers for every Muslim event — catering, henna, modest fashion, gifts and more.' %}" />
+
+  {% comment %}M13 — open-graph for social sharing; mirrors the SEO copy.{% endcomment %}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{% trans 'Souk — Maghrebi and Muslim marketplace' %}" />
+  <meta property="og:description" content="{% trans 'Vetted providers for every Muslim and Maghrebi event, near you.' %}" />
+  <meta property="og:locale" content="{{ LANGUAGE_CODE }}" />
 
   {% comment %}
-    Fonts (M11.9: Fraunces + Inter self-hosted in static/fonts/;
-    Amiri still streams from Google — RTL-only, small surface.)
+    M13 — fonts self-hosted via @font-face in tailwind.css. The previous
+    M12.5 preload chain triggered "preloaded but not used" warnings on
+    every visit because the browser couldn't bind the preloads to the
+    @font-face rules in time. Removed; CSS-driven loading is fast
+    enough now that the stylesheet ships in the same critical batch.
+    Amiri (Arabic) keeps streaming from Google — RTL-only, small surface.
   {% endcomment %}
-  {% comment %}
-    M12.5 — preload latin AND latin-ext subsets so French/Italian
-    accented text paints without a visible font swap on cold loads.
-  {% endcomment %}
-  <link rel="preload" href="{% static 'fonts/fraunces-2.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'fonts/fraunces-1.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'fonts/inter-6.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'fonts/inter-5.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
