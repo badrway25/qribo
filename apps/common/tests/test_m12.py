@@ -199,6 +199,8 @@ def test_dashboard_shows_suspended_headline(client, seeded):
 
 def test_dashboard_approval_checklist_renders_items(client, seeded):
     profile = ProviderProfile.objects.get(slug="demo-dar-al-walima")
+    profile.verification_state = ProviderProfile.VerificationState.PENDING
+    profile.save()
     client.force_login(profile.user)
     resp = client.get("/dashboard/")
     body = resp.content.decode()
@@ -206,6 +208,10 @@ def test_dashboard_approval_checklist_renders_items(client, seeded):
     assert (
         "Before your listings go public" in body
         or "Avant que vos annonces soient publiques" in body
+    )
+    assert (
+        "Business name and bio" in body
+        or "Nom et bio de l'entreprise" in body
     )
 
 
