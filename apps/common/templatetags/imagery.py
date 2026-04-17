@@ -99,6 +99,16 @@ EXACT_MAP: dict[str, str] = {
     "bridal-makeup":            "img/curated/beauty/bridal.jpg",
     "bridal-wear":               "img/curated/beauty/bridal.jpg",
 
+    # -- M15 intent-chip FR slugs (home hero shortcuts). These must resolve
+    # to images that do NOT collide with the top-level category tiles rendered
+    # in the same home section; each chip gets a distinct Maghrebi-coded shot.
+    "traiteur":                 "img/curated/food/mezze.jpg",
+    "henne":                    "img/curated/beauty/henna-hands.jpg",
+    "patisserie":               "img/curated/food/samosa.jpg",
+    "cadeaux":                  "img/curated/food/eid-dates.jpg",
+    "mode-modeste":             "img/curated/clothing/prayer-attire.jpg",
+    "decoration":               "img/curated/decor/arab-lanterns.jpg",
+
     # -- Events & entertainment sub-cats (services get distinct shots) -----
     "photographers-videographers": "img/curated/entertainment/wedding-photographer.jpg",
     "photography":              "img/curated/entertainment/wedding-photographer.jpg",

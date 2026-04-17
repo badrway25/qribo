@@ -1,12 +1,18 @@
 {% load static %}
 {% comment %}
-  M11.9 — shared Arab/Islamic identity overlay for every hero.
+  M15 — Arab/Islamic identity ornament.
 
-  Drops on top of a photo-backed hero container. The arabesque pattern
-  sits *between* the photo and the text layer at low opacity + soft-light
-  blend, so the cultural cue registers without fighting the headline.
+  Before M15 this partial rendered a full-bleed arabesque tile blended
+  over every hero photo (``mix-blend-mode: soft-light``). The pattern
+  never registered visibly on dense photos and was muddying the image.
 
-  Usage (place INSIDE the hero's `-z-10` backdrop div, AFTER any scrims):
+  M15 reset: the partial now renders a small corner ornament that sits
+  at the top-right of the hero chrome — an editorial flourish, never a
+  fabric laid over the photo. The SVG pattern file is still referenced
+  so universe / category / event detail pages keep their cultural cue.
+
+  Usage (place INSIDE the hero's ``-z-10`` backdrop div, AFTER any
+  scrims):
 
     <div class="absolute inset-0 -z-10">
       <img … class="w-full h-full object-cover" />
@@ -15,11 +21,14 @@
     </div>
 
   Params:
-    * ``opacity`` — tailwind opacity class name to override the default 20.
-    * ``tone``    — "accent" (default, gold) or "sand" (light over dark).
+    * ``variant`` — ``"corner"`` (default, top-right ornament) or
+      ``"editorial"`` (same ornament, offered for callers that want to
+      be explicit about intent).
+    * ``tone``    — ``"accent"`` (default, warm gold) or ``"sand"`` for
+      a lighter tint over a dark photo.
 {% endcomment %}
-{% with tone=tone|default:"accent" opacity=opacity|default:"20" %}
-<div class="absolute inset-0 {% if tone == 'sand' %}text-sand-100{% else %}text-accent-400{% endif %} opacity-{{ opacity }} pointer-events-none"
+{% with tone=tone|default:"accent" variant=variant|default:"corner" %}
+<div class="pointer-events-none absolute top-0 end-0 w-40 h-40 lg:w-56 lg:h-56 {% if tone == 'sand' %}text-sand-100{% else %}text-accent-400{% endif %} opacity-25"
      aria-hidden="true"
-     style="background-image: url('{% static 'img/patterns/arabesque.svg' %}'); background-size: 220px; mix-blend-mode: soft-light;"></div>
+     style="background-image: url('{% static 'img/patterns/arabesque.svg' %}'); background-size: 180px; background-repeat: no-repeat; background-position: top right; -webkit-mask-image: radial-gradient(ellipse at top right, rgba(0,0,0,0.9), rgba(0,0,0,0) 70%); mask-image: radial-gradient(ellipse at top right, rgba(0,0,0,0.9), rgba(0,0,0,0) 70%);"></div>
 {% endwith %}

@@ -51,7 +51,7 @@ def test_provider_universe_helpers_parse_csv():
     assert p.universe_slugs == ["oriental"]
     assert p.has_universe("oriental")
     labels = p.universe_labels
-    assert labels == [("oriental", labels[0][1], "✧")]
+    assert labels == [("oriental", labels[0][1], "OR")]
 
 
 # ---------------------------------------------------------------------------

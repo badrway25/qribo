@@ -73,6 +73,11 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    # M15 — enforce "French default, switched only by explicit user
+    # action". Strips Accept-Language before LocaleMiddleware sees it
+    # when no session/cookie language preference exists, so a fresh
+    # visitor whose browser advertises ``en`` still lands on FR chrome.
+    "apps.common.middleware.DefaultLocaleMiddleware",
     # LocaleMiddleware MUST sit after Session and before Common — it reads
     # the user's language from the session/cookie/Accept-Language header
     # and activates it for the request thread.

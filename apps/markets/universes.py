@@ -132,7 +132,7 @@ UNIVERSES: dict[str, Universe] = {
             "premium dates, khaleeji abayas, and gift boxes made to be passed "
             "from host to guest. Curated for the big, formal moments."
         ),
-        country_chip="✧",
+        country_chip="OR",
         hero_image="img/curated/universes/orient.jpg",
         category_slugs=(
             "gifts-and-keepsakes",

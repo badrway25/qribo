@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n static %}
 {% get_current_language as LANGUAGE_CODE %}
 {% comment %}
   POSTs to django.conf.urls.i18n's `set_language` view. The view stores the
@@ -12,57 +12,111 @@
   Going through gettext would localise them (e.g. "English" -> "Anglais"
   under fr), which is correct for the provider spoken-languages taxonomy
   but wrong for a language picker.
+
+  M15 — visible top-bar trigger (no longer buried in the account menu).
+  Uses SVG flag assets under static/img/flags/, listbox semantics, and
+  Alpine keyboard navigation (Escape closes, arrow keys roam, Enter
+  submits the focused language). French is always the first item and
+  is rendered with an explicit "default" badge so the fact that Souk
+  defaults to FR is visible even when another language is active.
 {% endcomment %}
-<form method="post" action="{% url 'set_language' %}" class="relative" x-data="{ open: false }">
+<form method="post" action="{% url 'set_language' %}" class="relative"
+      x-data="{
+        open: false,
+        focusFirstOption() {
+          this.$nextTick(() => {
+            const first = this.$refs.list && this.$refs.list.querySelector('[role=option]');
+            if (first) first.focus();
+          });
+        },
+        roam(dir) {
+          const opts = Array.from(this.$refs.list.querySelectorAll('[role=option]'));
+          if (!opts.length) return;
+          const idx = opts.indexOf(document.activeElement);
+          const next = (idx + dir + opts.length) % opts.length;
+          opts[next].focus();
+        }
+      }"
+      @keydown.escape.window="open = false">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}" />
 
   <button type="button"
-          @click="open = !open"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+          @click="open = !open; if (open) focusFirstOption()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-ink-700 hover:bg-primary-50 hover:text-primary-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1"
           aria-haspopup="listbox"
-          :aria-expanded="open.toString()">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-    <span class="text-xs">{% if LANGUAGE_CODE == 'fr' %}Français{% elif LANGUAGE_CODE == 'it' %}Italiano{% elif LANGUAGE_CODE == 'ar' %}العربية{% elif LANGUAGE_CODE == 'es' %}Español{% else %}English{% endif %}</span>
+          :aria-expanded="open.toString()"
+          aria-label="{% trans 'Change language' %}">
+    <img src="{% static 'img/flags/' %}{% if LANGUAGE_CODE == 'fr' %}fr{% elif LANGUAGE_CODE == 'it' %}it{% elif LANGUAGE_CODE == 'ar' %}ar{% elif LANGUAGE_CODE == 'es' %}es{% else %}en{% endif %}.svg"
+         alt=""
+         aria-hidden="true"
+         class="h-4 w-5 rounded-sm shadow-sm object-cover" />
+    {% comment %}
+      M15 — on the top bar the trigger stays compact (flag + chevron
+      only). The native-language label reappears on xl+ viewports where
+      there's room. The full native label also remains the source of
+      truth inside the dropdown list below, so there is no loss of
+      discoverability.
+    {% endcomment %}
+    <span class="text-xs hidden xl:inline">{% if LANGUAGE_CODE == 'fr' %}Français{% elif LANGUAGE_CODE == 'it' %}Italiano{% elif LANGUAGE_CODE == 'ar' %}العربية{% elif LANGUAGE_CODE == 'es' %}Español{% else %}English{% endif %}</span>
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
 
   <ul x-show="open" x-cloak x-transition.origin.top
+      x-ref="list"
       @click.outside="open = false"
-      class="absolute end-0 mt-2 w-44 rounded-xl bg-white border border-ink-100 shadow-raised py-2 z-50"
-      role="listbox">
-    <li>
+      @keydown.arrow-down.prevent="roam(1)"
+      @keydown.arrow-up.prevent="roam(-1)"
+      class="absolute end-0 mt-2 w-52 rounded-xl bg-white border border-ink-100 shadow-raised py-2 z-50"
+      role="listbox"
+      aria-label="{% trans 'Available languages' %}">
+    <li role="presentation">
       <button type="submit" name="language" value="fr"
-              class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if LANGUAGE_CODE == 'fr' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
-        <span>Français</span>
-        <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">fr</span>
+              role="option"
+              aria-selected="{% if LANGUAGE_CODE == 'fr' %}true{% else %}false{% endif %}"
+              class="w-full text-left flex items-center gap-2.5 px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors focus:outline-none focus:bg-primary-50 focus:text-primary-700 {% if LANGUAGE_CODE == 'fr' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
+        <img src="{% static 'img/flags/fr.svg' %}" alt="" aria-hidden="true" class="h-4 w-5 rounded-sm shadow-sm object-cover" />
+        <span class="flex-1">Français</span>
+        <span class="uppercase tracking-wider text-[0.65rem] font-semibold text-emerald-600 bg-emerald-50 rounded px-1.5 py-0.5">{% trans 'Default' %}</span>
       </button>
     </li>
-    <li>
+    <li role="presentation">
       <button type="submit" name="language" value="it"
-              class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if LANGUAGE_CODE == 'it' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
-        <span>Italiano</span>
+              role="option"
+              aria-selected="{% if LANGUAGE_CODE == 'it' %}true{% else %}false{% endif %}"
+              class="w-full text-left flex items-center gap-2.5 px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors focus:outline-none focus:bg-primary-50 focus:text-primary-700 {% if LANGUAGE_CODE == 'it' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
+        <img src="{% static 'img/flags/it.svg' %}" alt="" aria-hidden="true" class="h-4 w-5 rounded-sm shadow-sm object-cover" />
+        <span class="flex-1">Italiano</span>
         <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">it</span>
       </button>
     </li>
-    <li>
+    <li role="presentation">
       <button type="submit" name="language" value="ar"
-              class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if LANGUAGE_CODE == 'ar' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
-        <span>العربية</span>
+              role="option"
+              aria-selected="{% if LANGUAGE_CODE == 'ar' %}true{% else %}false{% endif %}"
+              class="w-full text-left flex items-center gap-2.5 px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors focus:outline-none focus:bg-primary-50 focus:text-primary-700 {% if LANGUAGE_CODE == 'ar' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
+        <img src="{% static 'img/flags/ar.svg' %}" alt="" aria-hidden="true" class="h-4 w-5 rounded-sm shadow-sm object-cover" />
+        <span class="flex-1">العربية</span>
         <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">ar</span>
       </button>
     </li>
-    <li>
+    <li role="presentation">
       <button type="submit" name="language" value="en"
-              class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if LANGUAGE_CODE == 'en' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
-        <span>English</span>
+              role="option"
+              aria-selected="{% if LANGUAGE_CODE == 'en' %}true{% else %}false{% endif %}"
+              class="w-full text-left flex items-center gap-2.5 px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors focus:outline-none focus:bg-primary-50 focus:text-primary-700 {% if LANGUAGE_CODE == 'en' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
+        <img src="{% static 'img/flags/en.svg' %}" alt="" aria-hidden="true" class="h-4 w-5 rounded-sm shadow-sm object-cover" />
+        <span class="flex-1">English</span>
         <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">en</span>
       </button>
     </li>
-    <li>
+    <li role="presentation">
       <button type="submit" name="language" value="es"
-              class="w-full text-left flex items-center justify-between px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors {% if LANGUAGE_CODE == 'es' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
-        <span>Español</span>
+              role="option"
+              aria-selected="{% if LANGUAGE_CODE == 'es' %}true{% else %}false{% endif %}"
+              class="w-full text-left flex items-center gap-2.5 px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors focus:outline-none focus:bg-primary-50 focus:text-primary-700 {% if LANGUAGE_CODE == 'es' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
+        <img src="{% static 'img/flags/es.svg' %}" alt="" aria-hidden="true" class="h-4 w-5 rounded-sm shadow-sm object-cover" />
+        <span class="flex-1">Español</span>
         <span class="uppercase tracking-wider text-[0.7rem] text-ink-400">es</span>
       </button>
     </li>

@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 from django.http import HttpResponseRedirect
 from django.urls import NoReverseMatch, reverse
 from django.utils.safestring import mark_safe
@@ -9,6 +11,118 @@ from apps.common.city_memory import forget as forget_city, get_remembered_city
 from apps.taxonomy.models import Category, Event
 from apps.listings.models import Listing
 from apps.providers.models import ProviderProfile, ServiceArea
+
+
+# ---------------------------------------------------------------------------
+# M15 — date-aware featured-event filter.
+#
+# The Event taxonomy rows don't carry a date field: they're category-like
+# hubs (Ramadan, Eid, Wedding, Birth…). But the home page would lie if it
+# told a visitor in July that "Ramadan" is the featured moment.
+#
+# The table below maps time-bound religious events to an approximate
+# Gregorian window for the next several years. Evergreen life events
+# (wedding, birth, community, hajj-prep…) aren't listed — they always
+# qualify.
+#
+# Windows come from the standard Islamic-calendar observance dates
+# (sources: Astronomical Applications Dept., HM Nautical Almanac).
+# Add new rows as the calendar advances. A missing future year just
+# means that event drops off the featured row once we roll past its last
+# known occurrence — conservative and honest.
+# ---------------------------------------------------------------------------
+_DATED_EVENT_WINDOWS: dict[str, list[tuple[date, date]]] = {
+    "ramadan": [
+        (date(2026, 2, 17), date(2026, 3, 18)),
+        (date(2027, 2, 7), date(2027, 3, 8)),
+        (date(2028, 1, 27), date(2028, 2, 25)),
+    ],
+    "eid-al-fitr": [
+        (date(2026, 3, 19), date(2026, 3, 22)),
+        (date(2027, 3, 9), date(2027, 3, 12)),
+        (date(2028, 2, 26), date(2028, 3, 1)),
+    ],
+    "eid-al-adha": [
+        (date(2026, 5, 26), date(2026, 5, 30)),
+        (date(2027, 5, 16), date(2027, 5, 20)),
+        (date(2028, 5, 5), date(2028, 5, 9)),
+    ],
+    "hajj-and-umrah": [
+        # Hajj core window. Umrah is year-round — we include it here only
+        # because the hub mixes both; Umrah-prep always surfaces via the
+        # evergreen path (no entry => never blocked).
+        (date(2026, 5, 25), date(2026, 5, 30)),
+        (date(2027, 5, 15), date(2027, 5, 20)),
+    ],
+}
+
+
+def _next_window(slug: str, today: date) -> tuple[date, date] | None:
+    """Return the next (start, end) window for a dated event, or ``None``
+    when the event has no more seeded occurrences in the future or is
+    currently ongoing."""
+    for start, end in _DATED_EVENT_WINDOWS.get(slug, []):
+        if end >= today:
+            return (start, end)
+    return None
+
+
+def _days_until(slug: str, today: date) -> int | None:
+    """Days from today to the next occurrence (0 = ongoing, negative not
+    returned). ``None`` when we don't have a future window seeded."""
+    window = _next_window(slug, today)
+    if window is None:
+        return None
+    start, end = window
+    if start <= today <= end:
+        return 0
+    return (start - today).days
+
+
+def _filter_upcoming_events(events: list[Event], *, window_days: int, today: date | None = None) -> list[Event]:
+    """Keep evergreen events + dated events whose next occurrence is within
+    ``window_days`` of ``today`` (inclusive of currently-ongoing windows).
+
+    Preserves the incoming order, so the caller can pre-sort by
+    ``order, name_en`` and we simply thin the list.
+    """
+    today = today or date.today()
+    out: list[Event] = []
+    for event in events:
+        if event.slug not in _DATED_EVENT_WINDOWS:
+            out.append(event)  # evergreen
+            continue
+        days = _days_until(event.slug, today)
+        if days is None:
+            continue  # no future window seeded — safer to drop than fake
+        if days <= window_days:
+            out.append(event)
+    return out
+
+
+def _soonest_dated_event(events: list[Event], *, window_days: int, today: date | None = None) -> Event | None:
+    """Pick the nearest time-bound event starting within ``window_days``.
+
+    Evergreen events are intentionally excluded — this is the signal the
+    navbar Browse panel uses to say "happening soon", so ongoing
+    categories like "Wedding" would dilute the message.
+    """
+    today = today or date.today()
+    scored: list[tuple[int, Event]] = []
+    for event in events:
+        days = _days_until(event.slug, today)
+        if days is None:
+            continue
+        if days <= window_days:
+            scored.append((days, event))
+    if not scored:
+        return None
+    scored.sort(key=lambda pair: pair[0])
+    best_days, best = scored[0]
+    # Attach a plain-int ``days_until`` so templates can say
+    # "ongoing" / "in N days" without recomputing.
+    best.days_until = best_days
+    return best
 
 
 class HomeView(TemplateView):
@@ -25,13 +139,24 @@ class HomeView(TemplateView):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         tones = ["sand", "emerald", "sand", "emerald"]
-        featured = list(
+        # M15 — the "featured events" strip must never push a time-bound
+        # religious event out of its actual window (e.g. surfacing Ramadan
+        # in July). Evergreen life events (wedding, birth, community)
+        # always qualify; Ramadan / Eid / Hajj only qualify when their
+        # next occurrence is within ``_FEATURED_EVENT_WINDOW_DAYS``.
+        featured_pool = list(
             Event.objects.filter(is_active=True, group__isnull=True)
-            .order_by("order", "name_en")[:4]
+            .order_by("order", "name_en")
         )
+        featured = _filter_upcoming_events(featured_pool, window_days=90)[:4]
         for i, event in enumerate(featured):
             event.tone = tones[i % len(tones)]
         ctx["featured_events"] = featured
+        # ``featured_upcoming_event`` — the soonest dated event in-window,
+        # or ``None``. Wired into the navbar Browse mega-panel by the
+        # marketplace-ui slice so the panel never advertises a moment
+        # that already passed.
+        ctx["featured_upcoming_event"] = _soonest_dated_event(featured_pool, window_days=90)
 
         ctx["featured_categories"] = (
             Category.objects.filter(is_active=True, parent__isnull=True)
@@ -242,8 +367,15 @@ def cities_api(request):
         # accent-free slug so a user typing "liege" still finds "Liège".
         # Fall back to ``icontains`` once the prefix tier runs out.
         from django.db.models import Q
+        from apps.common.geocoding import alias_for
 
+        # M15 — honour locale-specific city-name aliases (milano→milan,
+        # bruxelles→brussels, roma→rome) so visitors searching in their
+        # native spelling find the canonical row.
+        alias_slug = alias_for(q.lower())
         prefix_q = Q(name__istartswith=q) | Q(slug__istartswith=q.lower())
+        if alias_slug:
+            prefix_q = prefix_q | Q(slug=alias_slug)
         prefix = list(qs.filter(prefix_q)[:20])
         cities = prefix
         if len(cities) < 20:
@@ -503,7 +635,7 @@ def _universes() -> list[dict]:
             "label": _("Oriental world"),
             "lead": _("Spices, dates, Khaleeji attire, and ceremonial gifting."),
             "image": "img/curated/universes/orient.jpg",
-            "country_chip": "✧",
+            "country_chip": "OR",
             "url": _hub("oriental"),
         },
     ]

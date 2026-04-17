@@ -5,81 +5,76 @@
 
 {% block content %}
 
-{# ============================================================ HERO #}
+{# ============================================================ HERO — M15 #}
 {% comment %}
-  M13 — drastically tighter hero. One headline, one supporting line, one
-  marketplace-grade search bar. Universe row moved to its own band below.
-  Photo darkened more aggressively across the right so the headline reads
-  regardless of viewport.
+  M15 — premium editorial hero.
+
+  * Headline hierarchy: eyebrow, two-line display H1 with an accent
+    phrase on the second line, short lede. No more "Find your providers,
+    near you." as a flat sentence.
+  * No arabesque blend over the photo (``_hero_identity.html`` now
+    renders as a small top-right ornament only).
+  * The in-hero city selector is gone. Location is delegated to the
+    same ``_location_chip.html`` used in the navbar, so there is ONE
+    source of truth for picking a city and geolocation works here too.
+  * Bottom of the hero is flush with the intent chips band (no
+    "popular:" footnote — the chips below replace it).
 {% endcomment %}
 <section class="relative overflow-hidden">
   <div class="absolute inset-0 -z-10">
     <img src="{% static 'img/curated/hero/moroccan-tea.jpg' %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-gradient-to-r from-ink-900/92 via-ink-900/80 to-ink-900/55"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-900/95 via-ink-900/82 to-ink-900/55"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-transparent to-transparent"></div>
-    {% include "partials/_hero_identity.html" %}
+    {# M15 — corner ornament only. No arabesque blend over the photo. #}
+    {% include "partials/_hero_identity.html" with variant="corner" %}
   </div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-12 pb-14 lg:pt-20 lg:pb-24 text-sand-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-20 lg:pt-24 lg:pb-28 text-sand-50">
     <div class="max-w-3xl">
-      <span class="inline-flex items-center gap-2 text-[0.72rem] uppercase tracking-[0.18em] text-accent-400 font-semibold">
-        <span class="w-5 h-px bg-accent-400/60"></span>
-        {% trans "Local marketplace · Maghrebi & Muslim" %}
+      <span class="inline-flex items-center gap-2 text-[0.72rem] uppercase tracking-[0.2em] text-accent-400 font-semibold">
+        <span class="w-5 h-px bg-accent-400/70"></span>
+        {% trans "Maghrebi & Muslim marketplace" %}
       </span>
-      <h1 class="mt-4 font-display text-[2rem] sm:text-4xl lg:text-[3.4rem] font-semibold leading-[1.05] tracking-tight">
-        {% trans "Find your providers, near you." %}
+      <h1 class="mt-5 font-display font-semibold leading-[1.02] tracking-tight text-[2.2rem] sm:text-[2.8rem] lg:text-[3.6rem]">
+        <span class="block">{% trans "Célébrez chaque moment," %}</span>
+        <span class="block text-accent-400 italic font-normal">{% trans "près de chez vous." %}</span>
       </h1>
-      <p class="mt-4 text-base lg:text-lg text-sand-100/85 leading-relaxed max-w-xl">
-        {% trans "Catering, henna, modest fashion, sweets, gifts — vetted Moroccan, Algerian, Tunisian and Oriental providers across Belgium, France and Italy." %}
+      <p class="mt-5 text-base lg:text-lg text-sand-100/85 leading-relaxed max-w-xl">
+        {% trans "Traiteurs, henné, pâtisseries, mode modeste et décoration — des prestataires marocains, algériens, tunisiens et orientaux, soigneusement vérifiés." %}
       </p>
 
       {% comment %}
-        M13 — Airbnb-scale search: free-text query + city selector in one bar.
-        City selector posts to the markets index so any picked city snaps
-        the souk_city cookie via the existing per-city pages.
+        M15 — unified search: free-text query + the shared location
+        chip popover (same as the navbar). No native <select>, no
+        Belgium-only hardcoded list.
       {% endcomment %}
       <form action="{% url 'search:search' %}" method="get" role="search"
-            class="mt-7 max-w-3xl bg-white/97 backdrop-blur p-2 rounded-2xl shadow-raised">
-        <div class="flex flex-col sm:flex-row sm:items-stretch gap-2">
+            class="mt-8 max-w-3xl bg-white/97 backdrop-blur p-2 rounded-2xl shadow-raised">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
           <label class="relative flex-1 min-w-0">
             <span class="sr-only">{% trans "What are you looking for?" %}</span>
             <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
-                   placeholder="{% trans 'Caterers, henna, sweets, gifts…' %}"
+                   placeholder="{% trans 'Traiteurs, henné, pâtisseries, cadeaux…' %}"
                    class="w-full ps-11 pe-3 py-3.5 rounded-xl bg-transparent text-ink-900 text-[1rem] placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-primary-700/20" />
             <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-3.5 top-1/2 -translate-y-1/2 text-ink-400">
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
           </label>
-          <div class="hidden sm:block w-px bg-ink-100 my-2"></div>
-          <label class="relative sm:w-52">
-            <span class="sr-only">{% trans "City" %}</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-3.5 top-1/2 -translate-y-1/2 text-primary-700 pointer-events-none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <select name="city"
-                    class="w-full appearance-none ps-10 pe-9 py-3.5 rounded-xl bg-transparent text-ink-900 text-[1rem] focus:outline-none focus:ring-2 focus:ring-primary-700/20">
-              <option value="">{% if remembered_city %}{{ remembered_city.localised_name }}{% else %}{% trans "All cities" %}{% endif %}</option>
-              {% for slug, label in nav_city_choices %}
-                <option value="{{ slug }}">{{ label }}</option>
-              {% endfor %}
-            </select>
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute end-3.5 top-1/2 -translate-y-1/2 text-ink-400 pointer-events-none"><polyline points="6 9 12 15 18 9"/></svg>
-          </label>
+          <div class="hidden sm:block w-px bg-ink-100 self-stretch my-2"></div>
+          <div class="sm:w-56 shrink-0 px-1.5 sm:px-0">
+            {% include "partials/_location_chip.html" %}
+          </div>
           <button type="submit" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-primary-800 text-sand-50 font-semibold text-[0.95rem] hover:bg-primary-900 transition-colors">
             {% trans "Search" %}
           </button>
         </div>
       </form>
-
-      <p class="mt-4 text-[0.85rem] text-sand-100/75 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span>{% trans "Popular:" %}</span>
-        <a href="{% url 'taxonomy:event_list' %}" class="underline decoration-sand-100/40 hover:decoration-sand-50">{% trans "All events" %}</a>
-        <span aria-hidden="true" class="text-sand-100/40">·</span>
-        <a href="{% url 'taxonomy:category_list' %}" class="underline decoration-sand-100/40 hover:decoration-sand-50">{% trans "All categories" %}</a>
-        <span aria-hidden="true" class="text-sand-100/40">·</span>
-        <a href="{% url 'markets:country_home' country='belgique' %}" class="underline decoration-sand-100/40 hover:decoration-sand-50">{% trans "Belgian cities" %}</a>
-      </p>
     </div>
   </div>
 </section>
+
+{# ============================================================ INTENT CHIPS — M15 #}
+{% include "partials/_intent_chips.html" %}
 
 {# ============================================================ BROWSE — events + categories in one section #}
 {% comment %}
@@ -154,10 +149,24 @@
                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
           <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/35 to-transparent"></div>
           <div class="absolute inset-0 p-4 lg:p-5 flex flex-col justify-end text-sand-50">
-            {# M13 — premium 2-letter mark replaces the emoji flag. #}
-            <span aria-hidden="true" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-500/95 text-primary-900 font-display text-[0.78rem] font-semibold mb-3">
-              {% if u.slug == 'maroc' %}MA{% elif u.slug == 'algerie' %}DZ{% elif u.slug == 'tunisie' %}TN{% else %}OR{% endif %}
-            </span>
+            {# M15 — real national flag SVG replaces the 2-letter mark; Oriental keeps a crescent+star ornament. #}
+            {% if u.slug == 'maroc' %}
+              {% with flag_asset='img/flags/ma.svg' %}
+              <img aria-hidden="true" alt="" loading="lazy" src="{% static flag_asset %}" class="w-8 h-8 rounded-full object-cover ring-1 ring-inset ring-sand-50/40 shadow-sm mb-3" />
+              {% endwith %}
+            {% elif u.slug == 'algerie' %}
+              {% with flag_asset='img/flags/dz.svg' %}
+              <img aria-hidden="true" alt="" loading="lazy" src="{% static flag_asset %}" class="w-8 h-8 rounded-full object-cover ring-1 ring-inset ring-sand-50/40 shadow-sm mb-3" />
+              {% endwith %}
+            {% elif u.slug == 'tunisie' %}
+              {% with flag_asset='img/flags/tn.svg' %}
+              <img aria-hidden="true" alt="" loading="lazy" src="{% static flag_asset %}" class="w-8 h-8 rounded-full object-cover ring-1 ring-inset ring-sand-50/40 shadow-sm mb-3" />
+              {% endwith %}
+            {% else %}
+              {% with flag_asset='img/flags/orient.svg' %}
+              <img aria-hidden="true" alt="" loading="lazy" src="{% static flag_asset %}" class="w-8 h-8 rounded-full object-cover ring-1 ring-inset ring-sand-50/40 shadow-sm mb-3" />
+              {% endwith %}
+            {% endif %}
             <h3 class="font-display text-lg lg:text-xl font-semibold tracking-tight">{{ u.label }}</h3>
             <p class="mt-1 text-[0.82rem] lg:text-sm text-sand-100/85 leading-relaxed line-clamp-2">{{ u.lead }}</p>
           </div>

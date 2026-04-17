@@ -230,12 +230,11 @@ def test_ribbon_shows_detected_note_when_present(client, seeded):
 def test_home_renders_universe_flag_row(client, seeded):
     resp = client.get("/")
     body = resp.content.decode()
-    # M13 — emoji flags replaced with circular MA/DZ/TN/OR Fraunces marks
-    # rendered inside the universes band on the home page (no longer the
-    # _universe_flag_row.html partial, which renders on category/event lists).
-    import re
-    for mark in ("MA", "DZ", "TN"):
-        assert re.search(rf">\s*{mark}\s*<", body), f"missing universe mark: {mark}"
+    # M15 — circular text marks replaced by real national flag SVGs inside the
+    # universes band on the home page (Oriental keeps a crescent+star ornament
+    # since it is a cultural region, not a country).
+    for asset in ("img/flags/ma.svg", "img/flags/dz.svg", "img/flags/tn.svg", "img/flags/orient.svg"):
+        assert asset in body, f"missing universe flag asset: {asset}"
     # Row label.
     assert "Universes" in body or "Univers" in body or "Maghrebi" in body
 
@@ -243,16 +242,14 @@ def test_home_renders_universe_flag_row(client, seeded):
 def test_category_list_renders_universe_flag_row(client, seeded):
     resp = client.get("/categories/")
     body = resp.content.decode()
-    # M13 — text marks replace emoji on the universe row partial.
-    import re
-    for mark in ("MA", "DZ", "TN"):
-        assert re.search(rf">\s*{mark}\s*<", body), f"missing universe mark: {mark}"
+    # M15 — real flag SVGs replace the 2-letter marks on the universe row partial.
+    for asset in ("img/flags/ma.svg", "img/flags/dz.svg", "img/flags/tn.svg", "img/flags/orient.svg"):
+        assert asset in body, f"missing universe flag asset: {asset}"
 
 
 def test_event_list_renders_universe_flag_row(client, seeded):
     resp = client.get("/events/")
     body = resp.content.decode()
-    # M13 — text marks replace emoji on the universe row partial.
-    import re
-    for mark in ("MA", "DZ", "TN"):
-        assert re.search(rf">\s*{mark}\s*<", body), f"missing universe mark: {mark}"
+    # M15 — real flag SVGs replace the 2-letter marks on the universe row partial.
+    for asset in ("img/flags/ma.svg", "img/flags/dz.svg", "img/flags/tn.svg", "img/flags/orient.svg"):
+        assert asset in body, f"missing universe flag asset: {asset}"

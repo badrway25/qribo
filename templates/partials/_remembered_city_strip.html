@@ -1,12 +1,17 @@
 {% load i18n %}
 {% comment %}
-  M13 — slim ribbon under the header.
+  M13/M15 — slim ribbon under the header.
 
   * Wraps and stacks gracefully on mobile so the "Change city" link never
     pushes off-screen with longer city names.
-  * When a detected_city_note is present, the "Request X on Souk" CTA is
-    promoted to a small filled button — it carries real product signal and
-    needs to read above link-noise.
+  * When a detected_city_note is present, the geolocation snap fell back
+    to a nearest seeded city (the detected city is not seeded yet). We
+    surface BOTH names, because lying about the user's city is a bigger
+    trust hit than admitting the gap. The "Request X on Souk" CTA is
+    promoted to a small filled button — it carries real product signal.
+  * When no note is set, the remembered city is either the manually-
+    picked one OR a geolocation snap that matched a seeded market
+    exactly. Either way we can confidently say "around X".
 {% endcomment %}
 {% if remembered_city %}
   <div class="bg-primary-50 border-b border-primary-100 text-primary-900"
@@ -16,7 +21,10 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-primary-700 shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span class="truncate">
           {% if detected_city_note %}
-            {% blocktrans with detected=detected_city_note shown=remembered_city.localised_name %}Detected <strong class="font-semibold">{{ detected }}</strong> — showing <strong class="font-semibold">{{ shown }}</strong>{% endblocktrans %}
+            {# Low-confidence path: detected != shown. Say so plainly and
+               nudge the user to refine instead of leaning on the
+               detected name as if we were sure. #}
+            {% blocktrans with detected=detected_city_note shown=remembered_city.localised_name %}Detected <strong class="font-semibold">{{ detected }}</strong> — not seeded yet, showing <strong class="font-semibold">{{ shown }}</strong>. Pick your city for more precision.{% endblocktrans %}
           {% else %}
             {% blocktrans with city=remembered_city.localised_name %}Showing results around <strong class="font-semibold">{{ city }}</strong>{% endblocktrans %}
           {% endif %}

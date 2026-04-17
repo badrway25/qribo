@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" aria-hidden="true">
+  <rect width="900" height="600" fill="#006c35"/>
+  <g fill="#ffffff">
+    <rect x="160" y="400" width="580" height="14" rx="4"/>
+    <path d="M740 407 l 30 -14 l 0 28 z"/>
+    <path d="M160 407 l -12 -10 l 12 -5 z"/>
+    <text x="450" y="260" font-family="serif" font-size="112" text-anchor="middle" font-weight="700">ع</text>
+  </g>
+</svg>
