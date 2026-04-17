@@ -49,11 +49,16 @@ def test_home_shows_four_universes_section(client):
     body = resp.content.decode()
     for needle in ("Moroccan world", "Algerian world", "Tunisian world", "Oriental world"):
         assert needle in body, f"missing universe tile: {needle}"
-    # M13 — emoji flags replaced with circular Fraunces 2-letter marks
-    # (MA/DZ/TN/OR) on the universe cards. Reads premium and on-brand.
-    import re
-    for mark in ("MA", "DZ", "TN", "OR"):
-        assert re.search(rf">\s*{mark}\s*<", body), f"missing universe mark: {mark}"
+    # M15 — the circular 2-letter marks were replaced by real national flag
+    # SVGs on the home universes band (Oriental keeps an ornamental SVG since
+    # it's a cultural region, not a country). Assert on the flag asset paths.
+    for asset in (
+        "img/flags/ma.svg",
+        "img/flags/dz.svg",
+        "img/flags/tn.svg",
+        "img/flags/orient.svg",
+    ):
+        assert asset in body, f"missing universe flag asset: {asset}"
 
 
 def test_home_renders_universe_images(client):

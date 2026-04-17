@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" aria-hidden="true">
+  <rect width="450" height="600" fill="#006233"/>
+  <rect x="450" width="450" height="600" fill="#ffffff"/>
+  <g fill="#d21034">
+    <path d="M525 300 a 120 120 0 1 0 0 0.001 z M555 300 a 94 94 0 1 1 0 -0.001 z"/>
+    <path d="M585 300 l 24 32 l 38 -12 l -24 32 l 24 32 l -38 -12 l -24 32 l 0 -40 l -38 -12 l 38 -12 z"/>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+{% load i18n static imagery %}
+{% comment %}
+  M15 — intent chips under the hero search.
+
+  Six editorial shortcuts, each carrying a curated photo via
+  ``topic_image``. Slugs are intentionally FR-flavoured (``traiteur``,
+  ``henne``, ``patisserie``, ``cadeaux``, ``mode-modeste``,
+  ``decoration``) so the imagery layer can curate them without touching
+  this markup. Unknown slugs fall back to the Maghrebi tea-service hero
+  image, so the row is never broken.
+
+  Each chip links to the marketplace search pre-filtered by a French
+  query term, so the target always resolves even before the taxonomy is
+  seeded with a matching category slug. The chip label stays a short
+  editorial noun — no verbs, no marketing copy.
+{% endcomment %}
+<section aria-label="{% trans 'Popular searches' %}"
+         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 -mt-8 lg:-mt-10 relative z-10">
+  <div class="bg-white rounded-2xl shadow-soft border border-ink-100 p-3 lg:p-4">
+    <p class="sr-only">{% trans "Popular searches" %}</p>
+    <ul class="grid grid-cols-3 lg:grid-cols-6 gap-1 lg:gap-2">
+      <li>
+        <a href="{% url 'search:search' %}?q={% trans 'traiteur' %}"
+           class="group flex flex-col items-center text-center gap-2 lg:gap-2.5 px-2 py-2.5 lg:py-3 rounded-xl hover:bg-sand-100 focus:bg-sand-100 focus:outline-none focus:ring-2 focus:ring-primary-700/20 transition-colors">
+          <span class="relative inline-block w-14 h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden bg-sand-100 ring-1 ring-ink-100 group-hover:ring-primary-700/40 transition">
+            <img src="{% topic_image 'traiteur' %}" alt="" aria-hidden="true" loading="lazy"
+                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
+          </span>
+          <span class="font-display text-[0.82rem] lg:text-[0.9rem] font-semibold text-ink-800 group-hover:text-primary-800 leading-tight transition-colors">
+            {% trans "Traiteurs" %}
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'search:search' %}?q={% trans 'henne' %}"
+           class="group flex flex-col items-center text-center gap-2 lg:gap-2.5 px-2 py-2.5 lg:py-3 rounded-xl hover:bg-sand-100 focus:bg-sand-100 focus:outline-none focus:ring-2 focus:ring-primary-700/20 transition-colors">
+          <span class="relative inline-block w-14 h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden bg-sand-100 ring-1 ring-ink-100 group-hover:ring-primary-700/40 transition">
+            <img src="{% topic_image 'henne' %}" alt="" aria-hidden="true" loading="lazy"
+                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
+          </span>
+          <span class="font-display text-[0.82rem] lg:text-[0.9rem] font-semibold text-ink-800 group-hover:text-primary-800 leading-tight transition-colors">
+            {% trans "Henné" %}
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'search:search' %}?q={% trans 'patisserie' %}"
+           class="group flex flex-col items-center text-center gap-2 lg:gap-2.5 px-2 py-2.5 lg:py-3 rounded-xl hover:bg-sand-100 focus:bg-sand-100 focus:outline-none focus:ring-2 focus:ring-primary-700/20 transition-colors">
+          <span class="relative inline-block w-14 h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden bg-sand-100 ring-1 ring-ink-100 group-hover:ring-primary-700/40 transition">
+            <img src="{% topic_image 'patisserie' %}" alt="" aria-hidden="true" loading="lazy"
+                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
+          </span>
+          <span class="font-display text-[0.82rem] lg:text-[0.9rem] font-semibold text-ink-800 group-hover:text-primary-800 leading-tight transition-colors">
+            {% trans "Pâtisseries" %}
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'search:search' %}?q={% trans 'cadeaux' %}"
+           class="group flex flex-col items-center text-center gap-2 lg:gap-2.5 px-2 py-2.5 lg:py-3 rounded-xl hover:bg-sand-100 focus:bg-sand-100 focus:outline-none focus:ring-2 focus:ring-primary-700/20 transition-colors">
+          <span class="relative inline-block w-14 h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden bg-sand-100 ring-1 ring-ink-100 group-hover:ring-primary-700/40 transition">
+            <img src="{% topic_image 'cadeaux' %}" alt="" aria-hidden="true" loading="lazy"
+                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
+          </span>
+          <span class="font-display text-[0.82rem] lg:text-[0.9rem] font-semibold text-ink-800 group-hover:text-primary-800 leading-tight transition-colors">
+            {% trans "Cadeaux" %}
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'search:search' %}?q={% trans 'mode modeste' %}"
+           class="group flex flex-col items-center text-center gap-2 lg:gap-2.5 px-2 py-2.5 lg:py-3 rounded-xl hover:bg-sand-100 focus:bg-sand-100 focus:outline-none focus:ring-2 focus:ring-primary-700/20 transition-colors">
+          <span class="relative inline-block w-14 h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden bg-sand-100 ring-1 ring-ink-100 group-hover:ring-primary-700/40 transition">
+            <img src="{% topic_image 'mode-modeste' %}" alt="" aria-hidden="true" loading="lazy"
+                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
+          </span>
+          <span class="font-display text-[0.82rem] lg:text-[0.9rem] font-semibold text-ink-800 group-hover:text-primary-800 leading-tight transition-colors">
+            {% trans "Mode modeste" %}
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'search:search' %}?q={% trans 'decoration' %}"
+           class="group flex flex-col items-center text-center gap-2 lg:gap-2.5 px-2 py-2.5 lg:py-3 rounded-xl hover:bg-sand-100 focus:bg-sand-100 focus:outline-none focus:ring-2 focus:ring-primary-700/20 transition-colors">
+          <span class="relative inline-block w-14 h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden bg-sand-100 ring-1 ring-ink-100 group-hover:ring-primary-700/40 transition">
+            <img src="{% topic_image 'decoration' %}" alt="" aria-hidden="true" loading="lazy"
+                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
+          </span>
+          <span class="font-display text-[0.82rem] lg:text-[0.9rem] font-semibold text-ink-800 group-hover:text-primary-800 leading-tight transition-colors">
+            {% trans "Décoration" %}
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

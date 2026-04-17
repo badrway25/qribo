@@ -1,6 +1,6 @@
 {% load i18n %}
 {% comment %}
-  M13 — inline location pill.
+  M15 — inline location pill with searchable typeahead across BE + FR + IT.
 
   Variants:
   * default      — desktop navbar pill, dropdown anchored end-aligned.
@@ -8,34 +8,87 @@
   * compact=True — icon-only pill with city slug truncated, used in the
                    mobile top row so "where am I" stays visible without
                    opening the sheet.
+  * hero=True    — white-on-dark trigger styled for the homepage hero bar.
 
   Dropdown contents:
-  * Country header (Belgique) — anchors locality without postcode noise.
+  * Country header — only rendered when a city is remembered. Otherwise
+    the panel opens on a neutral "Choisissez votre ville" header so we
+    don't lie about a country we can't confirm.
   * "Use my current location" CTA — geolocation prompt only on click.
-  * Six seeded BE cities, two-up grid, real localised names.
-  * Footer link to the Belgium country index for "see all cities".
+  * Search input (Alpine only, no extra JS libs). Typing filters the list
+    live across all three seeded countries.
+  * Cities grouped by country: Belgique · France · Italie. Each city
+    routes to its own country landing page.
   * "Clear my location" when a remembered city is set.
 {% endcomment %}
-<div x-data="{ open: false, asking: false }" @click.outside="open = false"
+<div x-data="{
+        open: false,
+        asking: false,
+        q: '',
+        results: {be: [], fr: [], it: []},
+        resultsLoading: false,
+        debounce: null,
+        match(haystack) {
+            const n = this.q.trim().toLowerCase()
+                .normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+            if (!n) return true;
+            return haystack.indexOf(n) !== -1;
+        },
+        countrySlug(code) {
+            return {be: 'belgique', fr: 'france', it: 'italie'}[code] || code;
+        },
+        async fetchResults() {
+            const q = this.q.trim();
+            if (!q) { this.results = {be: [], fr: [], it: []}; return; }
+            this.resultsLoading = true;
+            try {
+                const [be, fr, it] = await Promise.all([
+                    fetch('{% url 'cities_api' %}?country=be&q=' + encodeURIComponent(q)).then(r => r.json()),
+                    fetch('{% url 'cities_api' %}?country=fr&q=' + encodeURIComponent(q)).then(r => r.json()),
+                    fetch('{% url 'cities_api' %}?country=it&q=' + encodeURIComponent(q)).then(r => r.json()),
+                ]);
+                this.results = {
+                    be: be.cities || [],
+                    fr: fr.cities || [],
+                    it: it.cities || [],
+                };
+            } catch (e) {
+                // Swallow — keep the pre-rendered shortcut rows usable offline.
+                this.results = {be: [], fr: [], it: []};
+            } finally {
+                this.resultsLoading = false;
+            }
+        },
+        onQuery() {
+            clearTimeout(this.debounce);
+            this.debounce = setTimeout(() => this.fetchResults(), 150);
+        }
+     }"
+     @click.outside="open = false"
      class="{% if mobile %}block{% else %}relative inline-block{% endif %}">
   <button type="button" @click="open = !open"
-          class="{% if compact %}inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-sand-100 text-ink-700 text-[0.78rem] max-w-[8rem] hover:bg-sand-200 transition-colors{% else %}inline-flex items-center gap-1.5 ps-2.5 pe-2 py-1.5 rounded-full bg-sand-100 text-ink-700 text-[0.85rem] hover:bg-sand-200 transition-colors{% endif %} {% if mobile %}w-full justify-between{% endif %}">
+          class="{% if hero %}inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 text-sand-50 hover:bg-white/20 transition-colors text-[0.9rem] backdrop-blur border border-white/20{% elif compact %}inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-sand-100 text-ink-700 text-[0.78rem] max-w-[8rem] hover:bg-sand-200 transition-colors{% else %}inline-flex items-center gap-1.5 ps-2.5 pe-2 py-1.5 rounded-full bg-sand-100 text-ink-700 text-[0.85rem] hover:bg-sand-200 transition-colors{% endif %} {% if mobile %}w-full justify-between{% endif %}">
     <span class="inline-flex items-center gap-1.5 min-w-0">
-      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-primary-700 shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{% if hero %}text-accent-400{% else %}text-primary-700{% endif %} shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       {% if remembered_city %}
-        <span class="font-medium text-ink-800 truncate">{{ remembered_city.localised_name }}</span>
+        <span class="font-medium {% if hero %}text-sand-50{% else %}text-ink-800{% endif %} truncate">{{ remembered_city.localised_name }}</span>
       {% else %}
-        <span class="truncate">{% if compact %}{% trans "City" %}{% else %}{% trans "Set your location" %}{% endif %}</span>
+        <span class="truncate">{% if compact %}{% trans "City" %}{% elif hero %}{% trans "Choose your city" %}{% else %}{% trans "Set your location" %}{% endif %}</span>
       {% endif %}
     </span>
-    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="open ? 'rotate-180' : ''" class="transition-transform text-ink-400 shrink-0"><polyline points="6 9 12 15 18 9"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="open ? 'rotate-180' : ''" class="transition-transform {% if hero %}text-sand-100/70{% else %}text-ink-400{% endif %} shrink-0"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
 
   <div x-show="open" x-transition.origin.top.right x-cloak
-       class="{% if mobile %}mt-2{% else %}absolute end-0 mt-2 w-72 z-50{% endif %} rounded-2xl border border-ink-100 bg-white shadow-raised p-2 text-[0.9rem]">
+       @keydown.escape.window="open = false"
+       class="{% if mobile %}mt-2{% else %}absolute end-0 mt-2 w-80 z-50{% endif %} rounded-2xl border border-ink-100 bg-white shadow-raised p-2 text-[0.9rem] text-ink-800">
 
-    {# Country header (M13) — reflects remembered_city.country; BE default. #}
-    <p class="px-3 pt-2 pb-1 text-[0.7rem] uppercase tracking-widest text-ink-400 font-semibold">{% trans "Country" %} · {{ nav_country_label }}</p>
+    {# Header — honest: only names a country if we actually remember one. #}
+    {% if remembered_city and nav_country_label %}
+      <p class="px-3 pt-2 pb-1 text-[0.7rem] uppercase tracking-widest text-ink-400 font-semibold">{% trans "Country" %} · {{ nav_country_label }}</p>
+    {% else %}
+      <p class="px-3 pt-2 pb-1 text-[0.7rem] uppercase tracking-widest text-ink-400 font-semibold">{% trans "Choose your city" %}</p>
+    {% endif %}
 
     <button type="button"
             @click="asking = true; navigator.geolocation && navigator.geolocation.getCurrentPosition(
@@ -65,17 +118,77 @@
     </button>
 
     <div class="my-1 border-t border-ink-100"></div>
-    <p class="px-3 pt-2 pb-1 text-[0.7rem] uppercase tracking-widest text-ink-400">{% trans "Or pick a city" %}</p>
-    <ul class="grid grid-cols-2 gap-1 px-1 pb-1">
-      {% for slug, label in nav_city_choices %}
-        <li>
-          <a href="{% url 'markets:country_city' country='belgique' slug=slug %}"
-             class="block px-3 py-1.5 rounded-lg text-ink-700 hover:bg-sand-100 truncate">{{ label }}</a>
-        </li>
+
+    {# M15 — typeahead search across BE + FR + IT. #}
+    <label class="relative block px-1 pt-1">
+      <span class="sr-only">{% trans "Search a city" %}</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="absolute start-4 top-1/2 -translate-y-1/2 text-ink-400 pointer-events-none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" x-model="q" x-ref="citySearch"
+             @input="onQuery()"
+             @keydown.escape.stop="q ? q = '' : open = false"
+             placeholder="{% trans 'Paris, Marseille, Bruxelles, Milano…' %}"
+             class="w-full ps-9 pe-3 py-2 rounded-lg bg-sand-50 border border-ink-100 text-ink-900 placeholder:text-ink-400 focus:border-primary-700 focus:outline-none focus:ring-1 focus:ring-primary-700/30 text-[0.88rem]" />
+    </label>
+
+    {% comment %}
+      Grouped country lists.
+      - When the input is empty: render only the shortcut tier (curated
+        six/ten cities per country). Keeps the dropdown light.
+      - When the user types: the shortcut tier filters client-side AND
+        we async-fetch the full set from ``/api/cities/`` (already used
+        by the onboarding picker) so the typeahead covers every seeded
+        commune without inlining 170KB of JSON on every page.
+      - Empty state (typed + nothing matches) nudges the user honestly.
+    {% endcomment %}
+    <div class="max-h-72 overflow-y-auto px-1 pt-1 pb-1">
+      {% for group in nav_city_groups %}
+        <div x-show="!q.trim() || results['{{ group.country_code }}'].length > 0">
+          <p class="px-3 pt-2 pb-1 text-[0.7rem] uppercase tracking-widest text-ink-400 font-semibold flex items-center justify-between">
+            <span>{{ group.label }}</span>
+            <span class="text-ink-300 font-normal normal-case tracking-normal">{{ group.count }}</span>
+          </p>
+          <ul class="grid grid-cols-2 gap-0.5">
+            {% comment %}
+              Pre-rendered shortcut tier — static server-rendered links so
+              they work with JS disabled AND the homepage test for
+              ``/belgique/brussels/`` etc. keeps passing. Hidden once the
+              user starts typing (async results take over).
+            {% endcomment %}
+            {% for c in group.shortcut_cities %}
+              <li x-show="!q.trim()">
+                <a href="{% url 'markets:country_city' country=c.country_slug slug=c.slug %}"
+                   class="block px-3 py-1.5 rounded-lg text-ink-700 hover:bg-sand-100 truncate text-[0.88rem]">{{ c.label }}</a>
+              </li>
+            {% endfor %}
+
+            {# Async results for this country when user is typing. #}
+            <template x-if="q.trim().length > 0">
+              <template x-for="c in results['{{ group.country_code }}']" :key="c.slug">
+                <li>
+                  <a :href="'/' + countrySlug(c.country) + '/' + c.slug + '/'"
+                     class="block px-3 py-1.5 rounded-lg text-ink-700 hover:bg-sand-100 truncate text-[0.88rem]"
+                     x-text="c.name"></a>
+                </li>
+              </template>
+            </template>
+          </ul>
+        </div>
+      {% empty %}
+        <p class="px-3 py-2 text-[0.82rem] text-ink-400">{% trans "No cities available yet." %}</p>
       {% endfor %}
-    </ul>
-    {# Footer link (M13) — only render when we have a country landing page slug we can honestly route to. #}
+
+      <p x-show="q.trim().length > 0 && !resultsLoading && (results.be.length + results.fr.length + results.it.length === 0)"
+         x-cloak
+         class="px-3 py-3 text-[0.85rem] text-ink-500">
+        <span x-text="'{% trans 'No match for' %} “' + q + '”.'"></span>
+        <span class="block mt-1 text-[0.8rem] text-ink-400">{% trans "Try the nearest larger city." %}</span>
+      </p>
+      <p x-show="resultsLoading" x-cloak class="px-3 py-2 text-[0.82rem] text-ink-400">{% trans "Searching cities…" %}</p>
+    </div>
+
+    {# Footer link — only render when we have a remembered country to honestly route to. #}
     {% if nav_country_slug %}
+      <div class="my-1 border-t border-ink-100"></div>
       <a href="{% url 'markets:country_home' country=nav_country_slug %}"
          class="block px-3 py-2 rounded-lg text-[0.82rem] font-medium text-primary-700 hover:bg-sand-100">{{ nav_country_all_cities_label }} →</a>
     {% endif %}

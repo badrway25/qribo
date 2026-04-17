@@ -123,9 +123,14 @@ def country_home(request, country: str):
     ctx["featured_categories"] = list(
         Category.objects.filter(is_active=True, parent__isnull=True).order_by("order", "name_en")[:6]
     )
-    ctx["featured_events"] = list(
-        Event.objects.filter(is_active=True, group__isnull=True).order_by("order", "name_en")[:4]
+    # M15 — date-aware filter: no fake Ramadan-in-July on country landings.
+    from apps.common.views import _filter_upcoming_events, _soonest_dated_event
+
+    _event_pool = list(
+        Event.objects.filter(is_active=True, group__isnull=True).order_by("order", "name_en")
     )
+    ctx["featured_events"] = _filter_upcoming_events(_event_pool, window_days=90)[:4]
+    ctx["featured_upcoming_event"] = _soonest_dated_event(_event_pool, window_days=90)
     ctx["country_slug"] = country  # preserve the URL slug the user hit (e.g. "belgique")
     return render(request, "markets/country_home.html", ctx)
 

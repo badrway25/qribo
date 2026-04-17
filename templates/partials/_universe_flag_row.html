@@ -1,30 +1,31 @@
-{% load i18n %}
+{% load i18n static %}
 {% comment %}
-  M13 — universe shortcut row.
+  M15 — universe shortcut row.
 
-  Replaced emoji flags with circular 2-letter Fraunces marks. Reads
-  premium and on-brand instead of kitschy WhatsApp-style flag glyphs.
-  Variants: ``light`` (default, on sand backgrounds) and ``dark``
-  (inverted, on hero photo overlays).
+  Real national flag SVGs replace the earlier 2-letter Fraunces marks.
+  Oriental keeps a non-flag crescent+star ornament (orient.svg) since
+  "Oriental" is a cultural region, not a country. Variants: ``light``
+  (default, on sand backgrounds) and ``dark`` (inverted, on hero photo
+  overlays).
 {% endcomment %}
 {% with variant=variant|default:"light" %}
 <div class="flex flex-wrap items-center gap-2 {% if variant == 'dark' %}text-sand-100/90{% else %}text-ink-600{% endif %}">
   <span class="text-[0.72rem] uppercase tracking-[0.18em] {% if variant == 'dark' %}text-sand-100/60{% else %}text-ink-400{% endif %}">{% trans "Universes" %}</span>
 
   <a href="/univers/marocain/" class="inline-flex items-center gap-2 ps-1 pe-3 py-1 rounded-full text-[0.82rem] {% if variant == 'dark' %}bg-sand-50/10 hover:bg-sand-50/20 ring-1 ring-inset ring-sand-50/20{% else %}bg-sand-100 hover:bg-sand-200 ring-1 ring-inset ring-ink-100{% endif %} transition-colors">
-    <span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-full font-display text-[0.7rem] font-semibold {% if variant == 'dark' %}bg-accent-500/90 text-primary-900{% else %}bg-primary-800 text-sand-50{% endif %}">MA</span>
+    <img src="{% static 'img/flags/ma.svg' %}" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover ring-1 ring-inset {% if variant == 'dark' %}ring-sand-50/30{% else %}ring-ink-200/60{% endif %} shadow-sm" />
     {% trans "Moroccan" %}
   </a>
   <a href="/univers/algerien/" class="inline-flex items-center gap-2 ps-1 pe-3 py-1 rounded-full text-[0.82rem] {% if variant == 'dark' %}bg-sand-50/10 hover:bg-sand-50/20 ring-1 ring-inset ring-sand-50/20{% else %}bg-sand-100 hover:bg-sand-200 ring-1 ring-inset ring-ink-100{% endif %} transition-colors">
-    <span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-full font-display text-[0.7rem] font-semibold {% if variant == 'dark' %}bg-accent-500/90 text-primary-900{% else %}bg-primary-800 text-sand-50{% endif %}">DZ</span>
+    <img src="{% static 'img/flags/dz.svg' %}" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover ring-1 ring-inset {% if variant == 'dark' %}ring-sand-50/30{% else %}ring-ink-200/60{% endif %} shadow-sm" />
     {% trans "Algerian" %}
   </a>
   <a href="/univers/tunisien/" class="inline-flex items-center gap-2 ps-1 pe-3 py-1 rounded-full text-[0.82rem] {% if variant == 'dark' %}bg-sand-50/10 hover:bg-sand-50/20 ring-1 ring-inset ring-sand-50/20{% else %}bg-sand-100 hover:bg-sand-200 ring-1 ring-inset ring-ink-100{% endif %} transition-colors">
-    <span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-full font-display text-[0.7rem] font-semibold {% if variant == 'dark' %}bg-accent-500/90 text-primary-900{% else %}bg-primary-800 text-sand-50{% endif %}">TN</span>
+    <img src="{% static 'img/flags/tn.svg' %}" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover ring-1 ring-inset {% if variant == 'dark' %}ring-sand-50/30{% else %}ring-ink-200/60{% endif %} shadow-sm" />
     {% trans "Tunisian" %}
   </a>
   <a href="/univers/oriental/" class="inline-flex items-center gap-2 ps-1 pe-3 py-1 rounded-full text-[0.82rem] {% if variant == 'dark' %}bg-sand-50/10 hover:bg-sand-50/20 ring-1 ring-inset ring-sand-50/20{% else %}bg-sand-100 hover:bg-sand-200 ring-1 ring-inset ring-ink-100{% endif %} transition-colors">
-    <span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-full font-display text-[0.7rem] font-semibold {% if variant == 'dark' %}bg-accent-500/90 text-primary-900{% else %}bg-primary-800 text-sand-50{% endif %}">OR</span>
+    <img src="{% static 'img/flags/orient.svg' %}" alt="" aria-hidden="true" class="w-6 h-6 rounded-full object-cover ring-1 ring-inset {% if variant == 'dark' %}ring-sand-50/30{% else %}ring-ink-200/60{% endif %} shadow-sm" />
     {% trans "Oriental" %}
   </a>
 </div>

@@ -1,15 +1,25 @@
 {% load i18n static imagery %}
 {% comment %}
-  M13 — premium dense navbar.
+  M15 — navbar polish pass on top of M13.
 
-  * Two-row chrome on mobile (wordmark+chip+toggle, then full-width search)
-    so search and "where am I" are reachable without opening the sheet.
-  * Single row on desktop with wordmark, Browse mega-panel trigger,
-    centered marketplace search, location chip, account, and a discreet
+  * Browse mega-panel is now a real mega-panel: eyebrow, typographic
+    heading, a featured upcoming event card (image + date + name) in
+    the events column, a tight list below, a tight categories list,
+    and a shortcuts rail.
+  * Desktop language switcher is visible as its own trigger on the top
+    bar (globe + short code) for both anonymous and authenticated
+    visitors — it was previously buried inside the account menu.
+  * Mobile sheet surfaces the language trigger at the top, just below
+    the location trigger, so phone users get the same one-tap language
+    switch.
+
+  M13 legacy:
+  * Two-row chrome on mobile (wordmark+chip+toggle, then full-width
+    search) so search and "where am I" are reachable without opening
+    the sheet.
+  * Single row on desktop with wordmark, Browse trigger, centered
+    marketplace search, location chip, account, and a discreet
     "Devenir prestataire" outline link for self-identifying providers.
-  * Browse panel widens to 3 columns: events, categories, shortcuts —
-    each event/category prefixed with a small image chip so the panel
-    reads like a real marketplace, not a flat bullet list.
 {% endcomment %}
 <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur border-b border-ink-100 transition-shadow duration-200"
         x-data="{ scrolled: false }"
@@ -36,22 +46,45 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" :class="browse ? 'rotate-180' : ''" class="transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div x-show="browse" x-transition.origin.top.left x-cloak
-             class="absolute start-0 top-full mt-2 w-[860px] max-w-[94vw] rounded-2xl border border-ink-100 bg-white shadow-raised p-6 grid grid-cols-3 gap-6 z-50">
+             class="absolute start-0 top-full mt-2 w-[920px] max-w-[94vw] rounded-2xl border border-ink-100 bg-white shadow-raised p-6 grid grid-cols-12 gap-6 z-50">
 
-          {# Events column with image chips on the top 3 #}
-          <div>
-            <p class="text-[0.7rem] uppercase tracking-[0.16em] text-accent-600 font-semibold mb-3">{% trans "By event" %}</p>
-            <ul class="space-y-1 text-[0.9rem]">
-              {% for event in nav_event_groups|default_if_none:'' %}
+          {% comment %}
+            Events column — M15 mega-panel shape: eyebrow, heading, featured
+            event card, tight list below.
+
+            Note (M15 QA): the heading used to read "Upcoming events" but the
+            featured card is sourced from ``nav_event_groups|first`` (an
+            evergreen ordering), not from a dated-in-window feed. Until a real
+            "featured upcoming event" is pushed into context via
+            ``nav_chrome``, we label this non-temporally ("Popular events"
+            / "Événements populaires") so the navbar never claims an
+            evergreen card is "coming up".
+          {% endcomment %}
+          <div class="col-span-5">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-accent-600 font-semibold">{% trans "By moment" %}</p>
+            <h4 class="mt-1 font-display text-[1.05rem] font-semibold text-ink-900 leading-tight">{% trans "Popular events" %}</h4>
+            {% with featured=nav_event_groups|first %}
+              {% if featured %}
+                <a href="{{ featured.get_absolute_url }}"
+                   class="mt-3 block relative overflow-hidden rounded-xl bg-ink-100 aspect-[16/9] group">
+                  <img src="{% topic_image featured.slug %}" alt="" aria-hidden="true" loading="lazy"
+                       class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-ink-900/85 via-ink-900/20 to-transparent"></div>
+                  <span class="absolute top-2.5 start-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-500 text-primary-900 text-[0.68rem] font-semibold uppercase tracking-wider">
+                    {% trans "Featured" %}
+                  </span>
+                  <div class="absolute inset-x-0 bottom-0 p-3 text-sand-50">
+                    <p class="text-[0.68rem] uppercase tracking-widest text-sand-100/80 font-semibold">{% trans "Moment" %}</p>
+                    <p class="mt-0.5 font-display text-[0.95rem] font-semibold leading-tight truncate">{{ featured.name }}</p>
+                  </div>
+                </a>
+              {% endif %}
+            {% endwith %}
+            <ul class="mt-3 space-y-0.5 text-[0.88rem]">
+              {% for event in nav_event_groups|default_if_none:''|slice:"1:7" %}
                 <li>
-                  <a href="{{ event.get_absolute_url }}" class="flex items-center gap-2.5 px-2 py-1.5 rounded-md text-ink-700 hover:bg-sand-100 hover:text-primary-800 transition-colors">
-                    {% if forloop.counter0 < 3 %}
-                      <span class="shrink-0 w-8 h-8 rounded-md overflow-hidden bg-ink-100">
-                        <img src="{% topic_image event.slug %}" alt="" aria-hidden="true" loading="lazy" class="w-full h-full object-cover" />
-                      </span>
-                    {% else %}
-                      <span class="shrink-0 w-1 h-1 rounded-full bg-ink-200 ms-3.5 me-3.5"></span>
-                    {% endif %}
+                  <a href="{{ event.get_absolute_url }}" class="flex items-center gap-2 px-2 py-1.5 rounded-md text-ink-700 hover:bg-sand-100 hover:text-primary-800 transition-colors">
+                    <span class="shrink-0 w-1 h-1 rounded-full bg-ink-300"></span>
                     <span class="truncate">{{ event.name }}</span>
                   </a>
                 </li>
@@ -63,19 +96,20 @@
             </a>
           </div>
 
-          {# Categories column with image chips on the top 3 #}
-          <div>
-            <p class="text-[0.7rem] uppercase tracking-[0.16em] text-accent-600 font-semibold mb-3">{% trans "By category" %}</p>
-            <ul class="space-y-1 text-[0.9rem]">
+          {# ----- Categories column — M15 tight list. #}
+          <div class="col-span-4">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-accent-600 font-semibold">{% trans "By category" %}</p>
+            <h4 class="mt-1 font-display text-[1.05rem] font-semibold text-ink-900 leading-tight">{% trans "Popular crafts" %}</h4>
+            <ul class="mt-3 space-y-1 text-[0.9rem]">
               {% for category in nav_top_categories|default_if_none:'' %}
                 <li>
                   <a href="{{ category.get_absolute_url }}" class="flex items-center gap-2.5 px-2 py-1.5 rounded-md text-ink-700 hover:bg-sand-100 hover:text-primary-800 transition-colors">
-                    {% if forloop.counter0 < 3 %}
-                      <span class="shrink-0 w-8 h-8 rounded-md overflow-hidden bg-ink-100">
+                    {% if forloop.counter0 < 4 %}
+                      <span class="shrink-0 w-7 h-7 rounded-md overflow-hidden bg-ink-100">
                         <img src="{% topic_image category.slug %}" alt="" aria-hidden="true" loading="lazy" class="w-full h-full object-cover" />
                       </span>
                     {% else %}
-                      <span class="shrink-0 w-1 h-1 rounded-full bg-ink-200 ms-3.5 me-3.5"></span>
+                      <span class="shrink-0 w-1 h-1 rounded-full bg-ink-300 ms-3 me-3"></span>
                     {% endif %}
                     <span class="truncate">{{ category.name }}</span>
                   </a>
@@ -89,8 +123,9 @@
           </div>
 
           {# Shortcuts column #}
-          <div class="bg-sand-50 -m-2 p-4 rounded-xl">
-            <p class="text-[0.7rem] uppercase tracking-[0.16em] text-accent-600 font-semibold mb-3">{% trans "Shortcuts" %}</p>
+          <div class="col-span-3 bg-sand-50 -m-2 p-4 rounded-xl">
+            <p class="text-[0.7rem] uppercase tracking-[0.18em] text-accent-600 font-semibold">{% trans "Shortcuts" %}</p>
+            <h4 class="mt-1 font-display text-[1.05rem] font-semibold text-ink-900 leading-tight mb-3">{% trans "Quick links" %}</h4>
             <ul class="space-y-1 text-[0.9rem]">
               {% if remembered_city %}
                 <li>
@@ -152,6 +187,11 @@
         {% include "partials/_location_chip.html" %}
       </div>
 
+      {# ----- Language switcher (desktop) — M15 surfaces this on the top bar so anonymous visitors can change language without opening the account menu. ----- #}
+      <div class="hidden lg:block shrink-0">
+        {% include "partials/_language_switcher.html" %}
+      </div>
+
       {# ----- Provider self-identify outline link (desktop) ----- #}
       {% if not user.is_authenticated %}
         <a href="{% url 'providers:onboarding' %}" class="hidden xl:inline-flex items-center px-3.5 py-2 rounded-full border border-ink-200 text-[0.85rem] text-ink-700 hover:border-primary-700 hover:text-primary-800 transition-colors shrink-0">
@@ -182,8 +222,6 @@
             {% else %}
               <a href="{% url 'providers:onboarding' %}" class="block px-3 py-2 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "Become a provider" %}</a>
             {% endif %}
-            <div class="my-1 border-t border-ink-100"></div>
-            <div class="px-3 py-2">{% include "partials/_language_switcher.html" %}</div>
             <div class="my-1 border-t border-ink-100"></div>
             <form method="post" action="{% url 'account_logout' %}" class="px-1">
               {% csrf_token %}
@@ -233,8 +271,13 @@
     <div id="mobile-menu" class="lg:hidden pb-5" x-show="open" x-transition.origin.top x-cloak>
 
       {# M13 — full-width city picker inside the sheet so phones get a real picker, not just the compact chip in the top bar. #}
-      <div class="mb-3">
+      <div class="mb-2">
         {% include "partials/_location_chip.html" with mobile=True %}
+      </div>
+
+      {# M15 — language trigger sits right under the location trigger at the top of the sheet so it's never buried inside the auth-gated menu below. #}
+      <div class="mb-3 pb-3 border-b border-ink-100 flex justify-end">
+        {% include "partials/_language_switcher.html" %}
       </div>
 
       <div class="grid grid-cols-2 gap-2 mb-3">
@@ -264,7 +307,6 @@
           {% else %}
             <a href="{% url 'providers:onboarding' %}" class="px-3 py-2.5 rounded-lg text-primary-800 font-medium hover:bg-sand-100">{% trans "Become a provider" %}</a>
           {% endif %}
-          <div class="px-3 py-2">{% include "partials/_language_switcher.html" %}</div>
           <form method="post" action="{% url 'account_logout' %}" class="px-1 mt-1">
             {% csrf_token %}
             <button type="submit" class="w-full text-start px-2 py-2.5 rounded-lg text-ink-700 hover:bg-sand-100">{% trans "Log out" %}</button>
@@ -275,7 +317,6 @@
           </a>
           <a href="{% url 'account_signup' %}" class="mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-primary-800 text-sand-50 text-[0.95rem] font-medium hover:bg-primary-900 transition-colors">{% trans "Sign up" %}</a>
           <a href="{% url 'account_login' %}" class="mt-1 px-3 py-2 text-center text-ink-700 hover:text-primary-800">{% trans "Log in" %}</a>
-          <div class="mt-2 px-3 py-2">{% include "partials/_language_switcher.html" %}</div>
         {% endif %}
       </div>
     </div>
