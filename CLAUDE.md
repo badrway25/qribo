@@ -45,6 +45,7 @@ Priority order when given an ambiguous request:
 - **Golden path + one edge case** - test both.
 - **No English leaking** on touched French surfaces. Grep touched templates and views for untranslated literals.
 - **No duplicate images** on a page, no placeholder fallbacks visible in flows a real visitor hits.
+- **i18n test discipline**: if the task touched translated UI (templates, views, forms, error messages) or runs i18n-sensitive tests, run `python manage.py compilemessages -l fr -l it -l ar -l en` **before** pytest. `.mo` files are gitignored and must never be committed — recompile locally each time the `.po` files change. Skip compilemessages only when the task is strictly non-UI and no translated surface is exercised by the tests.
 - **Tests pass** for the app you touched. If you skip tests, say so explicitly in the report.
 - **Diff reviewed** by `souk-qa-reviewer` (agent) before claiming done.
 
@@ -81,6 +82,8 @@ Ask the coordinator first for any task larger than a single surface.
 - Browser work: use the `playwright-cli` skill (`.claude/skills/playwright-cli/SKILL.md`). Prefer snapshots over screenshots for fast iteration.
 - Python/Django: `python manage.py ...` from repo root. SQLite only locally.
 - Do not install packages without justification; local `requirements/` is authoritative.
+- Running tests on Windows: the venv lives one level above the repo. Prefer `C:\tmp\islamMarcket\.venv\Scripts\python.exe -m pytest ...` or `python -m pytest ...` over bare `pytest` so the correct interpreter and site-packages are used.
+- Before any i18n-sensitive pytest run: `python manage.py compilemessages -l fr -l it -l ar -l en`. `.mo` files stay gitignored.
 
 ## 8. Never
 

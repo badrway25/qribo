@@ -21,7 +21,7 @@ You are the i18n guardian. French is the **default** language. Every visitor-fac
    - `grep -nE '"[A-Z][a-zA-Z ]{2,}"' path/to/templates`
    - Look for `>[A-Z][a-z]+ [A-Z]?[a-z]+<` inside templates.
 3. For any hit, wrap it in `{% trans %}` / `gettext` and add the French `msgstr` in `locale/fr/LC_MESSAGES/django.po`.
-4. Run `python manage.py makemessages -l fr` (and `-l ar` if Arabic is in scope) and `compilemessages`.
+4. Run `python manage.py makemessages -l fr` (and `-l ar` / `-l it` / `-l en` as needed), then always `python manage.py compilemessages -l fr -l it -l ar -l en`. The `.mo` artifacts are gitignored — recompile locally every time `.po` files change, and run compilemessages **before** any i18n-sensitive pytest or browser check, otherwise tests fail on empty catalogs even when `.po` is correct.
 5. Grep `.po` files for `^#, fuzzy` — remove the flag only when the translation is verified, otherwise fix the `msgstr`.
 6. Spot-check in the browser (or hand off to `souk-browser-auditor`) that the rendered page is fully French.
 
