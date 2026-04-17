@@ -5,7 +5,7 @@
 
 {% block content %}
 <section class="max-w-5xl mx-auto px-6 lg:px-10 pt-14 pb-6 lg:pt-20">
-  <nav aria-label="Breadcrumb" class="text-sm text-ink-500">
+  <nav aria-label="{% trans 'Breadcrumb' %}" class="text-sm text-ink-500">
     <ol class="flex items-center flex-wrap gap-x-1.5 gap-y-1">
       <li><a href="{% url 'approvals:queue' %}" class="hover:text-primary-700">{% trans "Approvals queue" %}</a></li>
       <li><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-ink-400"><polyline points="9 18 15 12 9 6"/></svg></li>

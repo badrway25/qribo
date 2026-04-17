@@ -21,8 +21,8 @@
       <h3 class="font-display text-lg font-semibold text-ink-900">{% trans "Service focus" %}</h3>
       {% if events_served or categories_served %}
         <div class="mt-3 flex flex-wrap gap-2">
-          {% for e in events_served %}<span class="chip chip-accent">{{ e.name_en }}</span>{% endfor %}
-          {% for c in categories_served %}<span class="chip">{{ c.name_en }}</span>{% endfor %}
+          {% for e in events_served %}<span class="chip chip-accent">{{ e.name }}</span>{% endfor %}
+          {% for c in categories_served %}<span class="chip">{{ c.name }}</span>{% endfor %}
         </div>
       {% else %}
         <p class="mt-2 text-sm text-ink-500">{% trans "No events or categories selected yet." %}</p>

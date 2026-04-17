@@ -251,8 +251,14 @@ class PublicListingDetailView(DetailView):
             .order_by("-updated_at")
         )
 
+        # M13 — each continuation feed drops anything the earlier feed
+        # already rendered so the page never shows the same listing twice.
+        seen_ids: set[int] = set()
+
         # 1. More from this provider — strongest cross-link.
-        ctx["more_from_provider"] = list(siblings.filter(provider=listing.provider)[:3])
+        more_from_provider = list(siblings.filter(provider=listing.provider)[:3])
+        ctx["more_from_provider"] = more_from_provider
+        seen_ids.update(l.id for l in more_from_provider)
 
         # 2. Same universe(s). Match listings tagged with any of *this*
         #    listing's universes OR whose provider is tagged with one.
@@ -265,18 +271,26 @@ class PublicListingDetailView(DetailView):
                 u_q |= Q(universes__icontains=u_slug) | Q(
                     provider__universes__icontains=u_slug
                 )
-            ctx["similar_in_universe"] = list(siblings.filter(u_q).distinct()[:3])
+            similar_in_universe = list(
+                siblings.filter(u_q).exclude(id__in=seen_ids).distinct()[:3]
+            )
         else:
-            ctx["similar_in_universe"] = []
+            similar_in_universe = []
+        ctx["similar_in_universe"] = similar_in_universe
+        seen_ids.update(l.id for l in similar_in_universe)
 
         # 3. Same primary event — useful for "you're shopping for a wedding,
         #    here are other wedding-ready providers".
         primary_event = listing.events.first()
         if primary_event is not None:
-            ctx["related_for_event"] = list(
-                siblings.filter(events=primary_event).distinct()[:3]
+            related_for_event = list(
+                siblings.filter(events=primary_event)
+                .exclude(id__in=seen_ids)
+                .distinct()[:3]
             )
+            ctx["related_for_event"] = related_for_event
             ctx["related_event"] = primary_event
+            seen_ids.update(l.id for l in related_for_event)
         else:
             ctx["related_for_event"] = []
             ctx["related_event"] = None
@@ -291,6 +305,7 @@ class PublicListingDetailView(DetailView):
             )
             ctx["near_anchor"] = list(
                 siblings.filter(provider__service_areas__slug__in=target_slugs)
+                .exclude(id__in=seen_ids)
                 .distinct()[:3]
             )
             ctx["anchor_area"] = anchor_area

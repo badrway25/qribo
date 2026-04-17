@@ -99,11 +99,11 @@ def test_service_offers_list_reflects_toggles():
 
 
 # ---------------------------------------------------------------------------
-# D — Six-pillar completeness (covered by test_onboarding too, sanity check)
+# D — Pillar count matches the rendered missing-bullets list (M13 flatten).
 # ---------------------------------------------------------------------------
-def test_completeness_total_is_six_pillars():
+def test_completeness_total_matches_checklist_length():
     p = ProviderProfileFactory()
-    assert p.completeness()["total"] == 6
+    assert p.completeness()["total"] == 8
 
 
 # ---------------------------------------------------------------------------

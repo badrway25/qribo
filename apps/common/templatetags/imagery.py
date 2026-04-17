@@ -44,6 +44,9 @@ EXACT_MAP: dict[str, str] = {
 
     # -- Top-level event groups (each one distinct) ------------------------
     "wedding":                  "img/curated/weddings/bouquet.jpg",
+    "nikah":                    "img/curated/weddings/nikah.jpg",
+    "walima":                   "img/curated/weddings/walima.jpg",
+    "engagement":               "img/curated/weddings/engagement.jpg",
     "ramadan":                  "img/curated/ramadan/sunset.jpg",
     "eid-al-fitr":              "img/curated/eid/arabian-tea.jpg",
     "eid-al-adha":              "img/curated/eid/qurbani-lamb.jpg",
@@ -53,7 +56,7 @@ EXACT_MAP: dict[str, str] = {
     "quran-milestones":         "img/curated/education/child-quran.jpg",
 
     # -- Education niche (distinct from achievements) ----------------------
-    "islamic-books":            "img/curated/education/library.jpg",
+    "islamic-books":            "img/curated/education/islamic-books.jpg",
     "kids-islamic-books":       "img/curated/education/child-quran.jpg",
     "kids-books":               "img/curated/education/child-quran.jpg",
     "kids-modest-wear":         "img/curated/clothing/prayer-attire.jpg",
@@ -117,11 +120,12 @@ EXACT_MAP: dict[str, str] = {
 # doesn't hit. Put more-specific matches first; keep the chain short.
 # ============================================================================
 FAMILY_RULES: list[tuple[str, str]] = [
-    # Wedding family (all subtypes land on bouquet for cohesion)
-    ("nikah",           "img/curated/weddings/bouquet.jpg"),
-    ("walima",          "img/curated/weddings/bouquet.jpg"),
-    ("engagement",      "img/curated/weddings/bouquet.jpg"),
-    ("khitbah",         "img/curated/weddings/bouquet.jpg"),
+    # Wedding sub-ceremonies — M13 split so nikah/walima/engagement no
+    # longer visually collide with the top-level ``wedding`` tile.
+    ("nikah",           "img/curated/weddings/nikah.jpg"),
+    ("walima",          "img/curated/weddings/walima.jpg"),
+    ("engagement",      "img/curated/weddings/engagement.jpg"),
+    ("khitbah",         "img/curated/weddings/engagement.jpg"),
 
     # Pre-Quran-milestone achievements → child-quran (real achievement photo)
     ("khatm",           "img/curated/education/child-quran.jpg"),

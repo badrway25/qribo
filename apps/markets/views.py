@@ -281,6 +281,19 @@ def universe_hub(request, slug: str):
     # context flows through so the template can render an honest heading.
     from apps.common.city_memory import get_remembered_city
 
+    # M13 dedup — build the products/services split *first* so we can
+    # compute the seen-id set and exclude anything already rendered in
+    # the featured grid from the "near you" row.
+    products = [l for l in listings if l.listing_type == Listing.Type.PRODUCT][:6]
+    services = [l for l in listings if l.listing_type == Listing.Type.SERVICE][:6]
+    # Hybrids fall into the services column by default — they're the
+    # rarer case and grouping them with products reads oddly.
+    services += [l for l in listings if l.listing_type == Listing.Type.HYBRID][:6]
+
+    seen_ids: set[int] = set()
+    seen_ids.update(l.id for l in products)
+    seen_ids.update(l.id for l in services)
+
     remembered_area = get_remembered_city(request)
     near_label = None
     if remembered_area is not None:
@@ -290,11 +303,15 @@ def universe_hub(request, slug: str):
         near_listings = list(
             listings_qs.filter(
                 provider__service_areas__slug__in=target_slugs
-            ).distinct()[:6]
+            )
+            .exclude(id__in=seen_ids)
+            .distinct()[:6]
         )
         near_label = remembered_area.localised_name
     else:
-        near_listings = list(listings_qs.filter(provider__country="be")[:6])
+        near_listings = list(
+            listings_qs.filter(provider__country="be").exclude(id__in=seen_ids)[:6]
+        )
 
     siblings = [u for u in all_universes() if u.slug != universe.slug]
 
@@ -309,12 +326,8 @@ def universe_hub(request, slug: str):
     )
 
     # M10.5 — split the featured grid into products vs services so the
-    # marketplace feel is clearer. Each group caps at 6 to keep the page tight.
-    products = [l for l in listings if l.listing_type == Listing.Type.PRODUCT][:6]
-    services = [l for l in listings if l.listing_type == Listing.Type.SERVICE][:6]
-    # Hybrids fall into the services column by default — they're the
-    # rarer case and grouping them with products reads oddly.
-    services += [l for l in listings if l.listing_type == Listing.Type.HYBRID][:6]
+    # marketplace feel is clearer. Each group caps at 6 to keep the page
+    # tight. Computed above so near_listings can exclude already-rendered IDs.
 
     ctx = {
         "universe": universe,
