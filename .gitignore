@@ -59,3 +59,7 @@ node_modules/
 .playwright-cli/
 /audit-*.png
 /messages.mo
+
+# Claude / Playwright audit artifacts at repo root
+/*.png
+/*.yml
