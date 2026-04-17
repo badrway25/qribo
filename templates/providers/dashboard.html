@@ -143,7 +143,7 @@
       <div class="flex items-center justify-between gap-4 flex-wrap">
         <div class="min-w-0">
           <p class="text-xs uppercase tracking-widest text-ink-400">{% trans "Profile completeness" %}</p>
-          <p class="mt-1 font-display text-xl font-semibold text-ink-900">{% blocktrans with n=completeness.pillars total=completeness.total %}{{ n }} of {{ total }} pillars complete{% endblocktrans %}</p>
+          <p class="mt-1 font-display text-xl font-semibold text-ink-900">{% blocktrans count n=completeness.pillars with total=completeness.total %}{{ n }} of {{ total }} pillar complete{% plural %}{{ n }} of {{ total }} pillars complete{% endblocktrans %}</p>
         </div>
         <span class="font-display text-2xl font-semibold text-primary-700 tabular-nums">{{ completeness.percent }}%</span>
       </div>

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 12:18+0200\n"
+"POT-Creation-Date: 2026-04-17 14:18+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2579,7 +2579,7 @@ msgstr "Enregistrer les modifications"
 
 #: .\templates\approvals\detail.html:4 .\templates\approvals\detail.html:18
 msgid "Approval review"
-msgstr "Écrire un avis"
+msgstr "Examen prestataire"
 
 #: .\templates\approvals\detail.html:8
 #: .\templates\inquiries\provider_inbox.html:8
@@ -2598,7 +2598,7 @@ msgstr "Fil d'Ariane"
 
 #: .\templates\approvals\detail.html:10
 msgid "Approvals queue"
-msgstr "Approuvé"
+msgstr "File de validation"
 
 #: .\templates\approvals\detail.html:30 .\templates\approvals\queue.html:93
 #: .\templates\providers\dashboard.html:236
@@ -2608,7 +2608,7 @@ msgstr "Entreprise"
 
 #: .\templates\approvals\detail.html:37
 msgid "Company number"
-msgstr "numéro d'entreprise"
+msgstr "Numéro d'entreprise"
 
 #: .\templates\approvals\detail.html:45
 #: .\templates\providers\public_detail.html:270
@@ -2625,12 +2625,12 @@ msgstr "Non"
 
 #: .\templates\approvals\detail.html:49
 msgid "Onboarding"
-msgstr "Reprendre l'inscription"
+msgstr "Inscription"
 
 #: .\templates\approvals\detail.html:54
 #: .\templates\providers\public_detail.html:267
 msgid "Languages"
-msgstr "langues parlées"
+msgstr "Langues"
 
 #: .\templates\approvals\detail.html:57
 msgid "Service offers"
@@ -2701,15 +2701,15 @@ msgstr "Délai de réponse déclaré :"
 #: .\templates\providers\onboarding\step_contact.html:147
 #: .\templates\providers\public_detail.html:248
 msgid "Women-only service"
-msgstr "Service sur place"
+msgstr "Service réservé aux femmes"
 
 #: .\templates\approvals\detail.html:109
 msgid "Listings submitted"
-msgstr "Avis envoyé"
+msgstr "Annonces soumises"
 
 #: .\templates\approvals\detail.html:122
 msgid "images"
-msgstr "Images"
+msgstr "images"
 
 #: .\templates\approvals\detail.html:135
 msgid "Moderation action"
@@ -2721,19 +2721,19 @@ msgstr "Les décisions déclenchent un e-mail de notification au prestataire."
 
 #: .\templates\approvals\detail.html:145
 msgid "Approve"
-msgstr "Approuvé"
+msgstr "Approuver"
 
 #: .\templates\approvals\detail.html:156
 msgid "Suspend"
-msgstr "Suspendu"
+msgstr "Suspendre"
 
 #: .\templates\approvals\detail.html:160
 msgid "Back to queue"
-msgstr "Retour à l'accueil"
+msgstr "Retour à la file"
 
 #: .\templates\approvals\queue.html:4 .\templates\approvals\queue.html:12
 msgid "Provider approvals"
-msgstr "Tableau de bord"
+msgstr "Validations prestataires"
 
 #: .\templates\approvals\queue.html:10
 msgid "Staff"
@@ -2749,7 +2749,7 @@ msgstr ""
 
 #: .\templates\approvals\queue.html:21
 msgid "Pending"
-msgstr "Mariage"
+msgstr "En attente"
 
 #: .\templates\approvals\queue.html:33
 msgid "All"
@@ -2770,7 +2770,7 @@ msgstr "Pays"
 
 #: .\templates\approvals\queue.html:55
 msgid "Any country"
-msgstr "Compte"
+msgstr "Tous les pays"
 
 #: .\templates\approvals\queue.html:64 .\templates\approvals\queue.html:73
 msgid "Any"
@@ -2778,15 +2778,15 @@ msgstr "Indifférent"
 
 #: .\templates\approvals\queue.html:71
 msgid "Invoice"
-msgstr "Facturation"
+msgstr "Facture"
 
 #: .\templates\approvals\queue.html:74
 msgid "Available"
-msgstr "facture disponible"
+msgstr "Disponible"
 
 #: .\templates\approvals\queue.html:75
 msgid "Not available"
-msgstr "facture disponible"
+msgstr "Indisponible"
 
 #: .\templates\approvals\queue.html:79
 msgid "Apply"
@@ -2798,7 +2798,7 @@ msgstr "Réinitialiser"
 
 #: .\templates\approvals\queue.html:96
 msgid "Verified"
-msgstr "Prestataire vérifié"
+msgstr "Vérifié"
 
 #: .\templates\approvals\queue.html:97 .\templates\markets\country_city.html:37
 #: .\templates\providers\dashboard.html:266
@@ -2807,7 +2807,7 @@ msgstr "Annonces"
 
 #: .\templates\approvals\queue.html:98
 msgid "Submitted"
-msgstr "Avis envoyé"
+msgstr "Soumis"
 
 #: .\templates\approvals\queue.html:99
 msgid "Action"
@@ -2815,7 +2815,7 @@ msgstr "Action"
 
 #: .\templates\approvals\queue.html:126
 msgid "Review"
-msgstr "Avis"
+msgstr "Examiner"
 
 #: .\templates\approvals\queue.html:134
 msgid "No providers match these filters"
@@ -2866,7 +2866,7 @@ msgstr "Vous recevez cet email parce que vous avez un compte sur Souk."
 
 #: .\templates\emails\inquiry_new.html:5
 msgid "New inquiry"
-msgstr "Envoyer une demande"
+msgstr "Nouvelle demande"
 
 #: .\templates\emails\inquiry_new.html:6
 #, python-format
@@ -2951,7 +2951,7 @@ msgid ""
 "business days."
 msgstr ""
 "Votre boutique est mise en pause — un membre de l'équipe Souk reviendra vers "
-"vous sous 2 jours ouvrés."
+"vous sous 2 jours ouvrables."
 
 #: .\templates\emails\provider_suspended.html:13
 msgid ""
@@ -2967,7 +2967,7 @@ msgid ""
 "business days with the specific reason and the next steps."
 msgstr ""
 "Cette décision est réversible. Un membre de l'équipe Souk reviendra vers "
-"vous sous 2 jours ouvrés avec le motif précis et les prochaines étapes."
+"vous sous 2 jours ouvrables avec le motif précis et les prochaines étapes."
 
 #: .\templates\emails\provider_suspended.html:19
 msgid ""
@@ -3518,7 +3518,7 @@ msgid ""
 msgstr ""
 "Votre profil prestataire est en cours d'examen. Vous pourrez créer et "
 "publier des annonces dès que notre équipe vous aura approuvé — généralement "
-"sous 1 à 2 jours ouvrés."
+"sous 1 à 2 jours ouvrables."
 
 #: .\templates\listings\dashboard_list.html:38
 msgid ""
@@ -4229,8 +4229,10 @@ msgstr "Complétude du profil"
 
 #: .\templates\providers\dashboard.html:147
 #, python-format
-msgid "%(n)s of %(total)s pillars complete"
-msgstr "%(n)s piliers sur %(total)s complétés"
+msgid "%(n)s of %(total)s pillar complete"
+msgid_plural "%(n)s of %(total)s pillars complete"
+msgstr[0] "%(n)s pilier sur %(total)s complété"
+msgstr[1] "%(n)s piliers sur %(total)s complétés"
 
 #: .\templates\providers\dashboard.html:171
 msgid ""
@@ -4509,7 +4511,7 @@ msgstr "Vous soumettez votre profil."
 #: .\templates\providers\onboarding\step_review.html:138
 msgid "Our team reviews your profile — usually within 1–2 business days."
 msgstr ""
-"Notre équipe vérifie votre profil — généralement sous 1 à 2 jours ouvrés."
+"Notre équipe vérifie votre profil — généralement sous 1 à 2 jours ouvrables."
 
 #: .\templates\providers\onboarding\step_review.html:142
 msgid "You receive an email — your storefront goes live automatically."
