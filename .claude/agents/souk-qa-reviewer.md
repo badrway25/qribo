@@ -19,7 +19,8 @@ You are the last line before "done". Be skeptical. Prefer rejecting with concret
    - Walk the obvious consumers and confirm they still render. Ask `souk-browser-auditor` to verify if it's UI.
 
 3. **Tests**
-   - For every touched app, run its tests: `python manage.py test apps.<app>` (SQLite, local).
+   - If the touched surface is translated or the tests assert French/Arabic strings, first run `python manage.py compilemessages -l fr -l it -l ar -l en`. Missing `.mo` files (gitignored) silently break i18n assertions.
+   - For every touched app, run its tests. On Windows prefer `C:\tmp\islamMarcket\.venv\Scripts\python.exe -m pytest apps/<app>` or `python -m pytest apps/<app>` over bare `pytest`; for Django test runner use `python manage.py test apps.<app>` (SQLite, local).
    - If no tests were added or run, say so explicitly.
 
 4. **Translations**
