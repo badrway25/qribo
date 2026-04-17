@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 12:18+0200\n"
+"POT-Creation-Date: 2026-04-17 14:18+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4088,8 +4088,10 @@ msgstr "Completezza profilo"
 
 #: .\templates\providers\dashboard.html:147
 #, python-format
-msgid "%(n)s of %(total)s pillars complete"
-msgstr ""
+msgid "%(n)s of %(total)s pillar complete"
+msgid_plural "%(n)s of %(total)s pillars complete"
+msgstr[0] "%(n)s pilastro su %(total)s completato"
+msgstr[1] "%(n)s pilastri su %(total)s completati"
 
 #: .\templates\providers\dashboard.html:171
 #, fuzzy

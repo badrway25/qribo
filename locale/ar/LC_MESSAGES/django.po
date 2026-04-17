@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 12:18+0200\n"
+"POT-Creation-Date: 2026-04-17 14:18+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4066,8 +4066,14 @@ msgstr "اكتمال الملف"
 
 #: .\templates\providers\dashboard.html:147
 #, python-format
-msgid "%(n)s of %(total)s pillars complete"
-msgstr ""
+msgid "%(n)s of %(total)s pillar complete"
+msgid_plural "%(n)s of %(total)s pillars complete"
+msgstr[0] "لا يوجد ركائز مكتملة من أصل %(total)s"
+msgstr[1] "ركيزة واحدة مكتملة من أصل %(total)s"
+msgstr[2] "ركيزتان مكتملتان من أصل %(total)s"
+msgstr[3] "%(n)s ركائز مكتملة من أصل %(total)s"
+msgstr[4] "%(n)s ركيزة مكتملة من أصل %(total)s"
+msgstr[5] "%(n)s ركيزة مكتملة من أصل %(total)s"
 
 #: .\templates\providers\dashboard.html:171
 #, fuzzy
