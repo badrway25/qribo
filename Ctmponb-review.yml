@@ -1,0 +1,188 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Principal" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+          - img [ref=e7]
+        - button "Parcourir" [ref=e10] [cursor=pointer]:
+          - text: Parcourir
+          - img [ref=e11]
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Requête de recherche
+            - searchbox "Requête de recherche Rechercher" [ref=e16]
+            - img [ref=e17]
+            - button "Rechercher" [ref=e20] [cursor=pointer]
+        - button "Définir votre ville" [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]:
+            - img [ref=e25]
+            - generic [ref=e28]: Définir votre ville
+          - img [ref=e29]
+        - generic [ref=e32]:
+          - link "Tableau de bord" [ref=e33] [cursor=pointer]:
+            - /url: /dashboard/
+            - img [ref=e34]
+            - text: Tableau de bord
+          - button "M" [ref=e39] [cursor=pointer]:
+            - generic [ref=e40]: M
+            - img [ref=e41]
+  - status [ref=e43]:
+    - generic [ref=e44]:
+      - img [ref=e45]
+      - generic [ref=e47]: Connexion avec midonboard-provider@souk.demo réussie.
+  - main [ref=e48]:
+    - generic [ref=e49]:
+      - generic [ref=e50]: Pour les prestataires
+      - heading "Devenir prestataire" [level=1] [ref=e51]
+      - paragraph [ref=e52]: Cinq étapes courtes. Vous pouvez partir et revenir — nous reprendrons où vous en étiez.
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - generic [ref=e55]: Étape 5 sur 5
+          - generic [ref=e56]: 100%
+        - list [ref=e59]:
+          - listitem [ref=e60]:
+            - img [ref=e62]
+            - generic [ref=e64]: L'essentiel de votre activité
+          - listitem [ref=e65]:
+            - img [ref=e67]
+            - generic [ref=e69]: Ce que vous proposez
+          - listitem [ref=e70]:
+            - img [ref=e72]
+            - generic [ref=e74]: Coordonnées
+          - listitem [ref=e75]:
+            - img [ref=e77]
+            - generic [ref=e79]: Votre première annonce
+          - listitem [ref=e80]:
+            - generic [ref=e81]: "5"
+            - generic [ref=e82]: Vérifier et envoyer
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - generic [ref=e85]: Étape 5 sur 5
+          - heading "Vérifier et envoyer" [level=2] [ref=e86]
+          - paragraph [ref=e87]: Un rapide coup d'œil sur tout ce que vous avez saisi. Envoyez quand vous êtes prêt.
+        - generic [ref=e88]:
+          - generic [ref=e89]:
+            - generic [ref=e90]:
+              - heading "Entreprise" [level=3] [ref=e91]
+              - paragraph [ref=e92]: Test Midonboard Provider
+            - link "Modifier" [ref=e93] [cursor=pointer]:
+              - /url: /dashboard/onboarding/business/
+          - generic [ref=e94]:
+            - generic [ref=e95]:
+              - heading "Domaines de service" [level=3] [ref=e96]
+              - paragraph [ref=e97]: Aucun événement ni catégorie sélectionné pour l’instant.
+            - link "Modifier" [ref=e98] [cursor=pointer]:
+              - /url: /dashboard/onboarding/focus/
+          - generic [ref=e99]:
+            - generic [ref=e100]:
+              - heading "Contact" [level=3] [ref=e101]
+              - generic [ref=e102]:
+                - generic [ref=e103]:
+                  - term [ref=e104]: Courriel
+                  - definition [ref=e105]: mid@souk.demo
+                - generic [ref=e106]:
+                  - term [ref=e107]: Téléphone
+                  - definition [ref=e108]: +32 2 000 00 00
+            - link "Modifier" [ref=e109] [cursor=pointer]:
+              - /url: /dashboard/onboarding/contact/
+          - generic [ref=e110]:
+            - generic [ref=e111]:
+              - heading "Première annonce" [level=3] [ref=e112]
+              - paragraph [ref=e113]: Pas encore d’annonce — vous pourrez en ajouter une depuis votre tableau de bord après l’inscription.
+            - link "Modifier" [ref=e114] [cursor=pointer]:
+              - /url: /dashboard/onboarding/listing/
+        - generic [ref=e115]:
+          - generic [ref=e116]:
+            - generic [ref=e117]:
+              - generic [ref=e118]:
+                - img [ref=e120]
+                - heading "Votre boutique est en cours de validation." [level=3] [ref=e123]
+              - paragraph [ref=e124]: Notre équipe examine manuellement chaque nouveau prestataire sous 1 à 2 jours ouvrables. Vous recevrez un email dès validation, et vos annonces publiées passeront automatiquement en ligne.
+            - generic [ref=e125]:
+              - paragraph [ref=e126]: Avis
+              - paragraph [ref=e127]: L'équipe Souk
+              - paragraph [ref=e128]: Délai
+              - paragraph [ref=e129]: 1 à 2 jours ouvrables
+          - generic [ref=e130]:
+            - paragraph [ref=e131]: Avant que vos annonces soient publiques
+            - list [ref=e132]:
+              - listitem [ref=e133]:
+                - img [ref=e134]
+                - generic [ref=e136]: Vérification d'entreprise
+              - listitem [ref=e137]:
+                - img [ref=e138]
+                - generic [ref=e140]: Au moins un événement ou une catégorie est requis.
+              - listitem [ref=e141]:
+                - img [ref=e142]
+                - generic [ref=e144]: Ajoutez au moins une image.
+              - listitem [ref=e145]:
+                - img [ref=e146]
+                - generic [ref=e148]: Courriel public
+              - listitem [ref=e149]:
+                - img [ref=e150]
+                - generic [ref=e152]: Annonces publiées
+        - generic [ref=e153]:
+          - generic [ref=e154]:
+            - img [ref=e156]
+            - generic [ref=e159]:
+              - heading "Prêt à envoyer" [level=3] [ref=e160]
+              - paragraph [ref=e161]: "Voici exactement ce qui se passe ensuite :"
+              - list [ref=e162]:
+                - listitem [ref=e163]:
+                  - generic [ref=e164]: "1"
+                  - generic [ref=e165]: Vous soumettez votre profil.
+                - listitem [ref=e166]:
+                  - generic [ref=e167]: "2"
+                  - generic [ref=e168]: Notre équipe vérifie votre profil — généralement sous 1 à 2 jours ouvrés.
+                - listitem [ref=e169]:
+                  - generic [ref=e170]: "3"
+                  - generic [ref=e171]: Vous recevez un courriel — votre boutique passe en ligne automatiquement.
+          - generic [ref=e172]:
+            - link "Retour" [ref=e173] [cursor=pointer]:
+              - /url: /dashboard/onboarding/listing/
+              - img [ref=e174]
+              - text: Retour
+            - button "Soumettre à validation" [ref=e176] [cursor=pointer]
+  - contentinfo [ref=e177]:
+    - generic [ref=e178]:
+      - generic [ref=e179]:
+        - generic [ref=e180]:
+          - generic [ref=e181]:
+            - img [ref=e183]
+            - generic [ref=e185]: Souk
+          - paragraph [ref=e186]: La place de marché de la communauté maghrébine et musulmane en Belgique, en France et en Italie. Partez du moment — Aqiqa, Nikah, Ramadan, Aïd — et trouvez des prestataires vérifiés près de chez vous.
+          - generic [ref=e187]:
+            - generic [ref=e188]: Langue
+            - button "Français" [ref=e191] [cursor=pointer]:
+              - img [ref=e192]
+              - generic [ref=e195]: Français
+              - img [ref=e196]
+        - navigation "Parcourir" [ref=e198]:
+          - heading "Parcourir" [level=3] [ref=e199]
+          - list [ref=e200]:
+            - listitem [ref=e201]:
+              - link "Événements" [ref=e202] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e203]:
+              - link "Catégories" [ref=e204] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e205]:
+              - link "Villes en Belgique" [ref=e206] [cursor=pointer]:
+                - /url: /belgique/
+            - listitem [ref=e207]:
+              - link "Univers maghrébins" [ref=e208] [cursor=pointer]:
+                - /url: /univers/marocain/
+        - navigation "Pour les prestataires" [ref=e209]:
+          - heading "Pour les prestataires" [level=3] [ref=e210]
+          - list [ref=e211]:
+            - listitem [ref=e212]:
+              - link "Tableau de bord" [ref=e213] [cursor=pointer]:
+                - /url: /dashboard/
+            - listitem [ref=e214]:
+              - link "Mes annonces" [ref=e215] [cursor=pointer]:
+                - /url: /dashboard/listings/
+      - generic [ref=e216]:
+        - paragraph [ref=e217]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e218]: Construit avec soin pour la famille, la foi et la communauté.

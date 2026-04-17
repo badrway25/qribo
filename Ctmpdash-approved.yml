@@ -1,0 +1,174 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Principal" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+          - img [ref=e7]
+        - button "Parcourir" [ref=e10] [cursor=pointer]:
+          - text: Parcourir
+          - img [ref=e11]
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Requête de recherche
+            - searchbox "Requête de recherche Rechercher" [ref=e16]
+            - img [ref=e17]
+            - button "Rechercher" [ref=e20] [cursor=pointer]
+        - button "Définir votre ville" [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]:
+            - img [ref=e25]
+            - generic [ref=e28]: Définir votre ville
+          - img [ref=e29]
+        - generic [ref=e32]:
+          - link "Tableau de bord" [ref=e33] [cursor=pointer]:
+            - /url: /dashboard/
+            - img [ref=e34]
+            - text: Tableau de bord
+          - button "D" [ref=e39] [cursor=pointer]:
+            - generic [ref=e40]: D
+            - img [ref=e41]
+  - status [ref=e43]:
+    - generic [ref=e44]:
+      - img [ref=e45]
+      - generic [ref=e47]: Connexion avec demo-dar-al-walima@souk.demo réussie.
+  - main [ref=e48]:
+    - generic [ref=e50]:
+      - generic [ref=e51]:
+        - generic [ref=e52]: Pour les prestataires
+        - heading "Tableau de bord" [level=1] [ref=e53]
+        - paragraph [ref=e54]: Dar al-Walima Catering
+      - generic [ref=e55]:
+        - generic [ref=e56]: Approuvé
+        - link "Voir la page publique" [ref=e57] [cursor=pointer]:
+          - /url: /providers/demo-dar-al-walima/
+          - text: Voir la page publique
+          - img [ref=e58]
+    - generic [ref=e62]:
+      - generic [ref=e64]:
+        - generic [ref=e65]:
+          - generic [ref=e66]:
+            - img [ref=e68]
+            - heading "Vous êtes approuvé — votre boutique est en ligne." [level=2] [ref=e70]
+          - paragraph [ref=e71]: Les annonces que vous publiez deviennent immédiatement visibles. Les brouillons restent privés jusqu'à leur publication.
+        - generic [ref=e72]:
+          - paragraph [ref=e73]: Avis
+          - paragraph [ref=e74]: L'équipe Souk
+          - paragraph [ref=e75]: Délai
+          - paragraph [ref=e76]: 1 à 2 jours ouvrables
+      - generic [ref=e77]:
+        - img [ref=e79]
+        - paragraph [ref=e82]: Des annonces attendent en brouillon — publiez quand vous serez prêt.
+        - link "Gérer mes annonces" [ref=e83] [cursor=pointer]:
+          - /url: /dashboard/listings/
+    - generic [ref=e85]:
+      - link "Annonces publiées 2 1 brouillon · 0 archivée(s)" [ref=e86] [cursor=pointer]:
+        - /url: /dashboard/listings/
+        - paragraph [ref=e87]: Annonces publiées
+        - paragraph [ref=e88]: "2"
+        - paragraph [ref=e89]: 1 brouillon · 0 archivée(s)
+      - link "Demandes ouvertes 0 Nouvelles et non lues" [ref=e90] [cursor=pointer]:
+        - /url: /dashboard/inquiries/
+        - paragraph [ref=e91]: Demandes ouvertes
+        - paragraph [ref=e92]: "0"
+        - paragraph [ref=e93]: Nouvelles et non lues
+      - link "Demandes de devis 0 En attente de votre réponse" [ref=e94] [cursor=pointer]:
+        - /url: /dashboard/quote-requests/
+        - paragraph [ref=e95]: Demandes de devis
+        - paragraph [ref=e96]: "0"
+        - paragraph [ref=e97]: En attente de votre réponse
+      - link "Note moyenne — 0 avis publié" [ref=e98] [cursor=pointer]:
+        - /url: /dashboard/reviews/
+        - paragraph [ref=e99]: Note moyenne
+        - paragraph [ref=e100]: —
+        - paragraph [ref=e101]: 0 avis publié
+      - link "Statut Approuvé Voir votre page publique →" [ref=e102] [cursor=pointer]:
+        - /url: /providers/demo-dar-al-walima/
+        - paragraph [ref=e103]: Statut
+        - paragraph [ref=e104]: Approuvé
+        - paragraph [ref=e105]: Voir votre page publique →
+    - generic [ref=e107]:
+      - generic [ref=e108]:
+        - heading "Résumé du profil" [level=2] [ref=e109]
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - term [ref=e112]: Entreprise
+            - definition [ref=e113]: Dar al-Walima Catering
+          - generic [ref=e114]:
+            - term [ref=e115]: Courriel public
+            - definition [ref=e116]: hello@dar-al-walima.demo
+          - generic [ref=e117]:
+            - term [ref=e118]: Téléphone public
+            - definition [ref=e119]: +32 2 512 08 00
+          - generic [ref=e120]:
+            - term [ref=e121]: WhatsApp
+            - definition [ref=e122]: +32 470 12 34 56
+          - generic [ref=e123]:
+            - term [ref=e124]: Instagram
+            - definition [ref=e125]: "@dar_al_walima"
+      - generic [ref=e126]:
+        - generic [ref=e127]:
+          - generic [ref=e128]:
+            - heading "Annonces" [level=2] [ref=e129]
+            - link "Gérer mes annonces" [ref=e130] [cursor=pointer]:
+              - /url: /dashboard/listings/
+          - paragraph [ref=e131]: Créez, modifiez et publiez les services ou produits que vous proposez. La publication nécessite l'approbation, au moins une catégorie et au moins une image.
+        - generic [ref=e132]:
+          - generic [ref=e133]:
+            - heading "Dernières demandes" [level=2] [ref=e134]
+            - link "Ouvrir la boîte de réception" [ref=e135] [cursor=pointer]:
+              - /url: /dashboard/inquiries/
+          - paragraph [ref=e136]: Aucune demande pour l'instant. Publiez une annonce pour commencer à en recevoir.
+        - generic [ref=e137]:
+          - generic [ref=e138]:
+            - heading "Derniers devis demandés" [level=2] [ref=e139]
+            - link "Ouvrir les devis" [ref=e140] [cursor=pointer]:
+              - /url: /dashboard/quote-requests/
+          - paragraph [ref=e141]: Aucune demande de devis structurée pour l'instant. Les clients peuvent en envoyer depuis n'importe quelle annonce publiée.
+        - generic [ref=e142]:
+          - generic [ref=e143]:
+            - heading "Derniers avis" [level=2] [ref=e144]
+            - link "Voir les avis" [ref=e145] [cursor=pointer]:
+              - /url: /dashboard/reviews/
+          - paragraph [ref=e146]: Aucun avis pour l'instant. Ils apparaîtront ici dès que des clients partageront leur expérience.
+  - contentinfo [ref=e147]:
+    - generic [ref=e148]:
+      - generic [ref=e149]:
+        - generic [ref=e150]:
+          - generic [ref=e151]:
+            - img [ref=e153]
+            - generic [ref=e155]: Souk
+          - paragraph [ref=e156]: La place de marché de la communauté maghrébine et musulmane en Belgique, en France et en Italie. Partez du moment — Aqiqa, Nikah, Ramadan, Aïd — et trouvez des prestataires vérifiés près de chez vous.
+          - generic [ref=e157]:
+            - generic [ref=e158]: Langue
+            - button "Français" [ref=e161] [cursor=pointer]:
+              - img [ref=e162]
+              - generic [ref=e165]: Français
+              - img [ref=e166]
+        - navigation "Parcourir" [ref=e168]:
+          - heading "Parcourir" [level=3] [ref=e169]
+          - list [ref=e170]:
+            - listitem [ref=e171]:
+              - link "Événements" [ref=e172] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e173]:
+              - link "Catégories" [ref=e174] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e175]:
+              - link "Villes en Belgique" [ref=e176] [cursor=pointer]:
+                - /url: /belgique/
+            - listitem [ref=e177]:
+              - link "Univers maghrébins" [ref=e178] [cursor=pointer]:
+                - /url: /univers/marocain/
+        - navigation "Pour les prestataires" [ref=e179]:
+          - heading "Pour les prestataires" [level=3] [ref=e180]
+          - list [ref=e181]:
+            - listitem [ref=e182]:
+              - link "Tableau de bord" [ref=e183] [cursor=pointer]:
+                - /url: /dashboard/
+            - listitem [ref=e184]:
+              - link "Mes annonces" [ref=e185] [cursor=pointer]:
+                - /url: /dashboard/listings/
+      - generic [ref=e186]:
+        - paragraph [ref=e187]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e188]: Construit avec soin pour la famille, la foi et la communauté.

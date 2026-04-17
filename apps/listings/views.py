@@ -134,6 +134,13 @@ class DashboardListingUpdateView(ProviderRequiredMixin, _ListingFormMixin, Updat
         ctx["publish_ok"], ctx["publish_reasons"] = listing.can_publish()
         return ctx
 
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        # M13 — confirm the save explicitly. Without a flash the page
+        # just re-renders and the provider is left guessing.
+        messages.success(self.request, _("Your listing has been saved."))
+        return response
+
 
 class DashboardListingTransitionView(ProviderRequiredMixin, View):
     """POST-only endpoint that transitions a listing's lifecycle state."""

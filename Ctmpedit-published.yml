@@ -1,0 +1,366 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Principal" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+          - img [ref=e7]
+        - button "Parcourir" [ref=e10] [cursor=pointer]:
+          - text: Parcourir
+          - img [ref=e11]
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Requête de recherche
+            - searchbox "Requête de recherche Rechercher" [ref=e16]
+            - img [ref=e17]
+            - button "Rechercher" [ref=e20] [cursor=pointer]
+        - button "Définir votre ville" [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]:
+            - img [ref=e25]
+            - generic [ref=e28]: Définir votre ville
+          - img [ref=e29]
+        - generic [ref=e32]:
+          - link "Tableau de bord" [ref=e33] [cursor=pointer]:
+            - /url: /dashboard/
+            - img [ref=e34]
+            - text: Tableau de bord
+          - button "D" [ref=e39] [cursor=pointer]:
+            - generic [ref=e40]: D
+            - img [ref=e41]
+  - main [ref=e43]:
+    - generic [ref=e44]:
+      - navigation "Breadcrumb" [ref=e45]:
+        - list [ref=e46]:
+          - listitem [ref=e47]:
+            - link "Tableau de bord" [ref=e48] [cursor=pointer]:
+              - /url: /dashboard/
+          - listitem [ref=e49]:
+            - img [ref=e50]
+          - listitem [ref=e52]:
+            - link "Mes annonces" [ref=e53] [cursor=pointer]:
+              - /url: /dashboard/listings/
+          - listitem [ref=e54]:
+            - img [ref=e55]
+          - listitem [ref=e57]: Traiteur walima signature
+      - generic [ref=e58]:
+        - heading "Modifier l’annonce" [level=1] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Publié
+          - link "Voir la page publique" [ref=e62] [cursor=pointer]:
+            - /url: /listings/demo-walima-signature/
+            - text: Voir la page publique
+            - img [ref=e63]
+    - generic [ref=e67]:
+      - generic [ref=e68]:
+        - group "Titre" [ref=e69]:
+          - generic [ref=e70]: Titre
+          - paragraph [ref=e71]: Le français est la langue principale de Souk. Remplissez au minimum un titre — les champs vides utilisent automatiquement la langue la plus proche.
+          - generic [ref=e72]:
+            - generic [ref=e73]:
+              - generic [ref=e74]: Titre (FR)
+              - textbox "Titre (FR)" [ref=e75]: Traiteur walima signature
+            - generic [ref=e76]:
+              - generic [ref=e77]: Titre (IT)
+              - textbox "Titre (IT)" [ref=e78]: Catering walima signature
+            - generic [ref=e79]:
+              - generic [ref=e80]: Titre (AR)
+              - textbox "Titre (AR)" [ref=e81]: ضيافة وليمة مميزة
+            - generic [ref=e82]:
+              - generic [ref=e83]: Titre (EN)
+              - textbox "Titre (EN)" [ref=e84]: Signature Walima Catering
+            - generic [ref=e85]:
+              - generic [ref=e86]: Titre (ES)
+              - textbox "Titre (ES)" [ref=e87]: Catering walima exclusivo
+        - group "Description" [ref=e88]:
+          - generic [ref=e89]: Description
+          - paragraph [ref=e90]: Français d'abord. Les autres langues sont optionnelles — laissez-les vides si vous n'êtes pas prêt, elles reprendront la traduction la plus proche.
+          - generic [ref=e91]:
+            - generic [ref=e92]:
+              - generic [ref=e93]: Description (FR)
+              - textbox "Description (FR)" [ref=e94]: Service traiteur walima modifié pour test.
+            - generic [ref=e95]:
+              - generic [ref=e96]: Description (IT)
+              - textbox "Description (IT)" [ref=e97]: Servizio di catering walima completo per 80–300 ospiti. Mezze caldi, due secondi, riso aromatico e dolci artigianali. Chef presente durante tutto il servizio.
+            - generic [ref=e98]:
+              - generic [ref=e99]: Description (AR)
+              - textbox "Description (AR)" [ref=e100]
+            - generic [ref=e101]:
+              - generic [ref=e102]: Description (EN)
+              - textbox "Description (EN)" [ref=e103]: Full-service walima catering for 80–300 guests. Hot mezze, two main proteins, aromatic rice, and a handmade dessert table. Chef on-site through service.
+            - generic [ref=e104]:
+              - generic [ref=e105]: Description (ES)
+              - textbox "Description (ES)" [ref=e106]: Servicio completo de catering walima para 80–300 invitados. Mezze calientes, dos carnes, arroz aromático y mesa de postres artesanal. Chef presente durante todo el servicio.
+        - group "Type et tarifs" [ref=e107]:
+          - generic [ref=e108]: Type et tarifs
+          - generic [ref=e109]:
+            - generic [ref=e110]:
+              - generic [ref=e111]: Type
+              - combobox "Type" [ref=e112]:
+                - option "Produit"
+                - option "Service" [selected]
+                - option "Hybride"
+            - generic [ref=e113]:
+              - generic [ref=e114]: Montant du prix
+              - spinbutton "Montant du prix" [ref=e115]: "45.00"
+              - text: Laissez vide pour « Devis sur demande ».
+            - generic [ref=e116]:
+              - generic [ref=e117]: Devise
+              - textbox "Devise" [ref=e118]: EUR
+              - text: Code ISO 4217 (ex. EUR, GBP, USD, AED).
+        - group "Taxonomie" [ref=e119]:
+          - generic [ref=e120]: Taxonomie
+          - generic [ref=e121]:
+            - generic [ref=e122]:
+              - paragraph [ref=e123]: Événements
+              - paragraph [ref=e124]: Sélectionnez chaque événement pertinent pour cette annonce.
+              - listbox [ref=e125]:
+                - option "Birth & Family" [ref=e126]
+                - option "Engagement" [ref=e127]
+                - option "Ramadan" [ref=e128]
+                - option "Eid al-Fitr" [ref=e129]
+                - option "Eid al-Adha / Qurbani" [ref=e130]
+                - option "Community & Guests" [ref=e131]
+                - option "Hajj & Umrah" [ref=e132]
+                - option "Quran milestones" [ref=e133]
+                - option "Newborn welcome" [ref=e134]
+                - option "Aqiqah" [ref=e135]
+                - option "Tahneek gifts" [ref=e136]
+                - option "Khitbah" [ref=e137]
+                - option "Henna night (Engagement)" [ref=e138]
+                - option "Nikah" [ref=e139]
+                - option "Henna night (Wedding)" [ref=e140]
+                - option "Pre-wedding gifts" [ref=e141]
+                - option "Suhoor" [ref=e142]
+                - option "Iftar" [ref=e143]
+                - option "Ramadan decor" [ref=e144]
+                - option "Ramadan gifting" [ref=e145]
+                - option "Taraweeh essentials" [ref=e146]
+                - option "Eid gifts (Fitr)" [ref=e147]
+                - option "Eid outfits (Fitr)" [ref=e148]
+                - option "Eid sweets" [ref=e149]
+                - option "Eid decor (Fitr)" [ref=e150]
+                - option "Qurbani / Udhiya" [ref=e151]
+                - option "Eid gifts (Adha)" [ref=e152]
+                - option "Eid outfits (Adha)" [ref=e153]
+                - option "Family gathering catering" [ref=e154]
+                - option "Majlis / hosting" [ref=e155]
+                - option "Dinner gatherings" [ref=e156]
+                - option "Welcoming guests" [ref=e157]
+                - option "Hajj preparation" [ref=e158]
+                - option "Umrah preparation" [ref=e159]
+                - option "Homecoming celebration" [ref=e160]
+                - option "Khatm celebration" [ref=e161]
+                - option "Hifz celebration" [ref=e162]
+                - option "Ijazah celebration" [ref=e163]
+                - option "Wedding" [selected] [ref=e164]
+                - option "Walima" [selected] [ref=e165]
+              - generic [ref=e167]:
+                - generic [ref=e168] [cursor=pointer]:
+                  - text: Wedding
+                  - link "×" [ref=e169]:
+                    - /url: javascript:void(0)
+                - generic [ref=e170] [cursor=pointer]:
+                  - text: Walima
+                  - link "×" [ref=e171]:
+                    - /url: javascript:void(0)
+                - combobox "Choose events…" [ref=e172]
+            - generic [ref=e173]:
+              - paragraph [ref=e174]: Catégories
+              - paragraph [ref=e175]: Au moins une catégorie est requise pour publier.
+              - listbox [ref=e176]:
+                - option "Food & Catering" [ref=e177]
+                - option "Beauty & Adornment" [ref=e178]
+                - option "Clothing & Attire" [ref=e179]
+                - option "Gifts & Keepsakes" [ref=e180]
+                - option "Home & Decor" [ref=e181]
+                - option "Events & Entertainment" [ref=e182]
+                - option "Education & Faith" [ref=e183]
+                - option "Travel & Logistics" [ref=e184]
+                - option "Islamic Books" [ref=e185]
+                - option "Prayer Essentials" [ref=e186]
+                - option "Sweets & desserts" [ref=e187]
+                - option "Butchery / Qurbani meat" [ref=e188]
+                - option "Iftar boxes" [ref=e189]
+                - option "Dates & Ramadan pantry" [ref=e190]
+                - option "Dessert table specialists" [ref=e191]
+                - option "Henna artists" [ref=e192]
+                - option "Bridal makeup" [ref=e193]
+                - option "Hair styling" [ref=e194]
+                - option "Skincare & perfumes" [ref=e195]
+                - option "Women-only spa & bridal prep" [ref=e196]
+                - option "Modest fashion" [ref=e197]
+                - option "Abayas & jilbabs" [ref=e198]
+                - option "Thobes" [ref=e199]
+                - option "Kids' Eid outfits" [ref=e200]
+                - option "Bridal wear" [ref=e201]
+                - option "Accessories & hijabs" [ref=e202]
+                - option "Children's modest wear" [ref=e203]
+                - option "Islamic calligraphy" [ref=e204]
+                - option "Personalised gifts" [ref=e205]
+                - option "Gift boxes" [ref=e206]
+                - option "Prayer essentials" [ref=e207]
+                - option "Wedding favors" [ref=e208]
+                - option "Event packaging & wraps" [ref=e209]
+                - option "Ramadan decor" [ref=e210]
+                - option "Eid decor" [ref=e211]
+                - option "Wedding decor" [ref=e212]
+                - option "Majlis setup" [ref=e213]
+                - option "Officiants & reciters" [ref=e214]
+                - option "Photography & videography" [ref=e215]
+                - option "Event planning" [ref=e216]
+                - option "DJs / Nasheed performers" [ref=e217]
+                - option "Kids' entertainment" [ref=e218]
+                - option "Invitation design" [ref=e219]
+                - option "Event coordinators" [ref=e220]
+                - option "Imam / Officiant services" [ref=e221]
+                - option "Prayer-space setup" [ref=e222]
+                - option "Event signage & calligraphy" [ref=e223]
+                - option "Quran tutors" [ref=e224]
+                - option "Arabic tutors" [ref=e225]
+                - option "Islamic coaching" [ref=e226]
+                - option "Nikah counselling" [ref=e227]
+                - option "Event transport" [ref=e228]
+                - option "Accommodation for guests" [ref=e229]
+                - option "Umrah essentials" [ref=e230]
+                - option "Hajj essentials" [ref=e231]
+                - option "Children's Islamic books" [ref=e232]
+                - option "Quran stories" [ref=e233]
+                - option "Prophet stories" [ref=e234]
+                - option "Ramadan & Eid activity books" [ref=e235]
+                - option "Qaida & Arabic alphabet" [ref=e236]
+                - option "Learning duas & salah" [ref=e237]
+                - option "Prayer rugs" [ref=e238]
+                - option "Prayer clothes" [ref=e239]
+                - option "Tasbih & dhikr beads" [ref=e240]
+                - option "Qur'an holders / Rehal" [ref=e241]
+                - option "Islamic gift sets" [ref=e242]
+                - option "Full catering" [selected] [ref=e243]
+              - generic [ref=e245]:
+                - generic [ref=e246] [cursor=pointer]:
+                  - text: Full catering
+                  - link "×" [ref=e247]:
+                    - /url: javascript:void(0)
+                - combobox "Choose categories…" [ref=e248]
+          - generic [ref=e249]:
+            - paragraph [ref=e250]: Avis sur cette annonce
+            - paragraph [ref=e251]: Facultatif. Laissez vide pour hériter des zones de votre boutique. À remplir pour restreindre CETTE annonce (par ex. livraison uniquement à Bruxelles).
+            - listbox [ref=e252]
+            - combobox "Tapez le nom d'une ville…" [ref=e255]
+          - generic [ref=e256]:
+            - paragraph [ref=e257]: Univers oriental
+            - paragraph [ref=e258]: Associez cette annonce à un ou deux univers culturels. Les acheteurs qui explorent les univers marocain, algérien, tunisien ou oriental la verront apparaître. Laissez vide pour utiliser le réglage de votre activité.
+            - generic [ref=e259]:
+              - generic [ref=e260] [cursor=pointer]:
+                - checkbox "🇲🇦 Univers marocain" [checked] [ref=e261]
+                - text: 🇲🇦 Univers marocain
+              - generic [ref=e262] [cursor=pointer]:
+                - checkbox "🇩🇿 Univers algérien" [ref=e263]
+                - text: 🇩🇿 Univers algérien
+              - generic [ref=e264] [cursor=pointer]:
+                - checkbox "🇹🇳 Univers tunisien" [ref=e265]
+                - text: 🇹🇳 Univers tunisien
+              - generic [ref=e266] [cursor=pointer]:
+                - checkbox "✧ Univers oriental" [checked] [ref=e267]
+                - text: ✧ Univers oriental
+        - group "Images" [ref=e268]:
+          - generic [ref=e269]: Images
+          - paragraph [ref=e270]: Au moins une image est nécessaire pour publier. Glissez sur le numéro d’ordre pour réorganiser.
+          - generic [ref=e271]:
+            - generic [ref=e273]:
+              - generic [ref=e274]:
+                - generic [ref=e275]: Image
+                - text: "Actuellement:"
+                - link "listings/demo-walima-signature/demo-walima-signature-cover.jpg" [ref=e276] [cursor=pointer]:
+                  - /url: /media/listings/demo-walima-signature/demo-walima-signature-cover.jpg
+                - text: "Modification:"
+                - button "Image" [ref=e277]
+              - generic [ref=e278]:
+                - generic [ref=e279]: Texte alternatif
+                - textbox "Texte alternatif" [ref=e280]: Signature Walima Catering
+              - generic [ref=e281]:
+                - generic [ref=e282]: Ordre
+                - spinbutton "Ordre" [ref=e283]: "0"
+              - generic [ref=e284]:
+                - checkbox "Supprimer" [ref=e285]
+                - text: Supprimer
+            - generic [ref=e287]:
+              - generic [ref=e288]:
+                - generic [ref=e289]: Image
+                - button "Image" [ref=e290]
+              - generic [ref=e291]:
+                - generic [ref=e292]: Texte alternatif
+                - textbox "Texte alternatif" [ref=e293]
+              - generic [ref=e294]:
+                - generic [ref=e295]: Ordre
+                - spinbutton "Ordre" [ref=e296]: "0"
+            - generic [ref=e298]:
+              - generic [ref=e299]:
+                - generic [ref=e300]: Image
+                - button "Image" [ref=e301]
+              - generic [ref=e302]:
+                - generic [ref=e303]: Texte alternatif
+                - textbox "Texte alternatif" [ref=e304]
+              - generic [ref=e305]:
+                - generic [ref=e306]: Ordre
+                - spinbutton "Ordre" [ref=e307]: "0"
+            - generic [ref=e309]:
+              - generic [ref=e310]:
+                - generic [ref=e311]: Image
+                - button "Image" [ref=e312]
+              - generic [ref=e313]:
+                - generic [ref=e314]: Texte alternatif
+                - textbox "Texte alternatif" [ref=e315]
+              - generic [ref=e316]:
+                - generic [ref=e317]: Ordre
+                - spinbutton "Ordre" [ref=e318]: "0"
+        - generic [ref=e319]:
+          - link "Retour aux annonces" [ref=e320] [cursor=pointer]:
+            - /url: /dashboard/listings/
+          - button "Enregistrer les modifications" [ref=e321] [cursor=pointer]
+      - generic [ref=e322]:
+        - heading "Cycle de vie" [level=2] [ref=e323]
+        - generic [ref=e324]:
+          - button "Archiver" [ref=e326] [cursor=pointer]
+          - button "Repasser en brouillon" [ref=e328] [cursor=pointer]
+  - contentinfo [ref=e329]:
+    - generic [ref=e330]:
+      - generic [ref=e331]:
+        - generic [ref=e332]:
+          - generic [ref=e333]:
+            - img [ref=e335]
+            - generic [ref=e337]: Souk
+          - paragraph [ref=e338]: La place de marché de la communauté maghrébine et musulmane en Belgique, en France et en Italie. Partez du moment — Aqiqa, Nikah, Ramadan, Aïd — et trouvez des prestataires vérifiés près de chez vous.
+          - generic [ref=e339]:
+            - generic [ref=e340]: Langue
+            - button "Français" [ref=e343] [cursor=pointer]:
+              - img [ref=e344]
+              - generic [ref=e347]: Français
+              - img [ref=e348]
+        - navigation "Parcourir" [ref=e350]:
+          - heading "Parcourir" [level=3] [ref=e351]
+          - list [ref=e352]:
+            - listitem [ref=e353]:
+              - link "Événements" [ref=e354] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e355]:
+              - link "Catégories" [ref=e356] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e357]:
+              - link "Villes en Belgique" [ref=e358] [cursor=pointer]:
+                - /url: /belgique/
+            - listitem [ref=e359]:
+              - link "Univers maghrébins" [ref=e360] [cursor=pointer]:
+                - /url: /univers/marocain/
+        - navigation "Pour les prestataires" [ref=e361]:
+          - heading "Pour les prestataires" [level=3] [ref=e362]
+          - list [ref=e363]:
+            - listitem [ref=e364]:
+              - link "Tableau de bord" [ref=e365] [cursor=pointer]:
+                - /url: /dashboard/
+            - listitem [ref=e366]:
+              - link "Mes annonces" [ref=e367] [cursor=pointer]:
+                - /url: /dashboard/listings/
+      - generic [ref=e368]:
+        - paragraph [ref=e369]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e370]: Construit avec soin pour la famille, la foi et la communauté.

@@ -76,9 +76,14 @@
       {% trans "Back" %}
     </a>
     <div class="flex items-center gap-3">
+      {% comment %}
+        Always offer a clean exit. The first listing is optional in the
+        wizard — providers can add one from the dashboard once approved.
+      {% endcomment %}
       {% if existing_listings %}
-        {# Already has a listing from a prior visit — let them move on. #}
         <a href="{% url 'providers:onboarding_review' %}" class="btn btn-ghost">{% trans "Skip — I'll add another later" %}</a>
+      {% else %}
+        <a href="{% url 'providers:onboarding_review' %}" class="btn btn-ghost">{% trans "Skip — I'll add my first listing later" %}</a>
       {% endif %}
       <button type="submit" class="btn btn-primary btn-lg">
         {% trans "Save listing & continue" %}
@@ -95,7 +100,7 @@
       {% for l in existing_listings %}
         <li class="inline-flex items-center gap-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-primary-700"><polyline points="20 6 9 17 4 12"/></svg>
-          {{ l.title_en }}
+          {{ l.title }}
         </li>
       {% endfor %}
     </ul>

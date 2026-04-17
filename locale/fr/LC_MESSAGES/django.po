@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-16 23:05+0200\n"
+"POT-Creation-Date: 2026-04-17 00:20+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -100,11 +100,11 @@ msgstr "Bonjour %(name)s,"
 msgid "— The Souk team"
 msgstr "— L’équipe Souk"
 
-#: .\apps\approvals\views.py:126 .\apps\listings\views.py:150
+#: .\apps\approvals\views.py:126 .\apps\listings\views.py:157
 msgid "Unknown target state."
 msgstr "État cible inconnu."
 
-#: .\apps\approvals\views.py:136 .\apps\listings\views.py:159
+#: .\apps\approvals\views.py:136 .\apps\listings\views.py:166
 #, python-format
 msgid "Could not change state: %(detail)s"
 msgstr "Impossible de changer l'état : %(detail)s"
@@ -640,7 +640,7 @@ msgid "inquiries"
 msgstr "demandes"
 
 #: .\apps\inquiries\models.py:91 .\apps\inquiries\models.py:297
-#: .\apps\listings\models.py:308 .\apps\providers\models.py:724
+#: .\apps\listings\models.py:308 .\apps\providers\models.py:729
 #: .\apps\reviews\models.py:121
 #, python-format
 msgid "Cannot transition from %(current)s to %(new)s."
@@ -669,7 +669,7 @@ msgid "Phone"
 msgstr "Téléphone"
 
 #: .\apps\inquiries\models.py:126 .\templates\approvals\detail.html:70
-#: .\templates\providers\dashboard.html:240
+#: .\templates\providers\dashboard.html:249
 #: .\templates\providers\onboarding\step_review.html:41
 #: .\templates\providers\public_detail.html:173
 msgid "WhatsApp"
@@ -913,7 +913,7 @@ msgstr "Tapez le nom d'une ville…"
 
 #: .\apps\listings\forms.py:50
 msgid "Cities this listing serves"
-msgstr "Avis sur cette annonce"
+msgstr "Villes desservies par cette annonce"
 
 #: .\apps\listings\forms.py:52
 msgid ""
@@ -925,7 +925,7 @@ msgstr ""
 
 #: .\apps\listings\forms.py:61
 msgid "Cultural universes"
-msgstr "Univers oriental"
+msgstr "Univers culturels"
 
 #: .\apps\listings\forms.py:65
 msgid ""
@@ -936,6 +936,13 @@ msgstr ""
 "Associez cette annonce à un ou deux univers culturels. Les acheteurs qui "
 "explorent les univers marocain, algérien, tunisien ou oriental la verront "
 "apparaître. Laissez vide pour utiliser le réglage de votre activité."
+
+#: .\apps\listings\forms.py:142
+msgid ""
+"Add a title in at least one language so customers can find your listing."
+msgstr ""
+"Indiquez un titre dans au moins une langue pour que les clients puissent "
+"trouver votre annonce."
 
 #: .\apps\listings\models.py:28 .\templates\partials\_listing_tile.html:77
 msgid "Product"
@@ -1100,12 +1107,16 @@ msgstr "images d’annonces"
 msgid "Your provider profile must be approved before you can do that."
 msgstr "Votre profil prestataire doit être validé avant de pouvoir faire cela."
 
-#: .\apps\listings\views.py:164
+#: .\apps\listings\views.py:141
+msgid "Your listing has been saved."
+msgstr "Votre annonce a été enregistrée."
+
+#: .\apps\listings\views.py:171
 #, python-format
 msgid "Listing is now %(state)s."
 msgstr "L'annonce est maintenant %(state)s."
 
-#: .\apps\listings\views.py:169
+#: .\apps\listings\views.py:176
 #, python-format
 msgid "Listing is already %(state)s."
 msgstr "L’annonce est déjà %(state)s."
@@ -1640,7 +1651,7 @@ msgid "Pending review"
 msgstr "En attente de validation"
 
 #: .\apps\providers\models.py:170 .\templates\approvals\queue.html:25
-#: .\templates\providers\dashboard.html:207
+#: .\templates\providers\dashboard.html:210
 msgid "Approved"
 msgstr "Approuvé"
 
@@ -1938,26 +1949,26 @@ msgstr "Terminez la configuration de votre profil prestataire"
 msgid "Resume onboarding"
 msgstr "Reprendre l'inscription"
 
-#: .\apps\providers\models.py:674
+#: .\apps\providers\models.py:679
 msgid "Your profile is under review — we'll email you once it's approved."
 msgstr ""
 "Votre profil est en cours de vérification — nous vous écrirons dès son "
 "approbation."
 
-#: .\apps\providers\models.py:681
+#: .\apps\providers\models.py:686
 msgid "You're approved — add your first listing to go live."
 msgstr ""
 "Vous êtes approuvé — ajoutez votre première annonce pour passer en ligne."
 
-#: .\apps\providers\models.py:682 .\templates\listings\dashboard_form.html:173
+#: .\apps\providers\models.py:687 .\templates\listings\dashboard_form.html:182
 msgid "Create listing"
 msgstr "Créer une annonce"
 
-#: .\apps\providers\models.py:692
+#: .\apps\providers\models.py:697
 msgid "You have listings waiting in draft — publish when ready."
 msgstr "Des annonces attendent en brouillon — publiez quand vous serez prêt."
 
-#: .\apps\providers\models.py:693 .\templates\providers\dashboard.html:258
+#: .\apps\providers\models.py:698 .\templates\providers\dashboard.html:267
 msgid "Manage listings"
 msgstr "Gérer mes annonces"
 
@@ -1983,8 +1994,7 @@ msgstr "Annonces publiées"
 
 #: .\apps\providers\views.py:149
 msgid "You're approved — your storefront is live."
-msgstr ""
-"Vous êtes approuvé — ajoutez votre première annonce pour passer en ligne."
+msgstr "Vous êtes approuvé — votre boutique est en ligne."
 
 #: .\apps\providers\views.py:150
 msgid ""
@@ -2418,7 +2428,7 @@ msgid "Create account"
 msgstr "Créer un compte"
 
 #: .\templates\account\signup.html:11 .\templates\partials\_header.html:196
-#: .\templates\partials\_header.html:277
+#: .\templates\partials\_header.html:276
 msgid "Sign up"
 msgstr "Créer un compte"
 
@@ -2444,7 +2454,7 @@ msgstr ""
 #: .\templates\favorites\my_favorites.html:8
 #: .\templates\inquiries\my_inquiries.html:8
 #: .\templates\inquiries\my_quote_requests.html:8
-#: .\templates\partials\_header.html:178 .\templates\partials\_header.html:262
+#: .\templates\partials\_header.html:178 .\templates\partials\_header.html:261
 #: .\templates\reviews\my_reviews.html:8
 msgid "My account"
 msgstr "Mon compte"
@@ -2519,7 +2529,7 @@ msgstr "Avis que vous avez rédigés."
 #: .\templates\inquiries\provider_quote_respond.html:10
 #: .\templates\listings\dashboard_form.html:21
 #: .\templates\partials\_footer.html:38 .\templates\partials\_header.html:180
-#: .\templates\partials\_header.html:264 .\templates\providers\dashboard.html:4
+#: .\templates\partials\_header.html:263 .\templates\providers\dashboard.html:4
 #: .\templates\providers\dashboard.html:12
 #: .\templates\reviews\provider_inbox.html:10
 msgid "Provider dashboard"
@@ -2532,8 +2542,8 @@ msgstr ""
 
 #: .\templates\accounts\dashboard.html:83 .\templates\home.html:294
 #: .\templates\partials\_footer.html:41 .\templates\partials\_header.html:158
-#: .\templates\partials\_header.html:183 .\templates\partials\_header.html:266
-#: .\templates\partials\_header.html:275
+#: .\templates\partials\_header.html:183 .\templates\partials\_header.html:265
+#: .\templates\partials\_header.html:274
 #: .\templates\providers\onboarding\_base.html:10
 msgid "Become a provider"
 msgstr "Devenir prestataire"
@@ -2562,7 +2572,7 @@ msgstr ""
 "mettez en favori ou évaluez des annonces."
 
 #: .\templates\accounts\profile_edit.html:17
-#: .\templates\listings\dashboard_form.html:173
+#: .\templates\listings\dashboard_form.html:182
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
@@ -2575,7 +2585,7 @@ msgid "Approvals queue"
 msgstr "Approuvé"
 
 #: .\templates\approvals\detail.html:30 .\templates\approvals\queue.html:93
-#: .\templates\providers\dashboard.html:227
+#: .\templates\providers\dashboard.html:236
 #: .\templates\providers\onboarding\step_review.html:9
 msgid "Business"
 msgstr "Entreprise"
@@ -2622,7 +2632,7 @@ msgid "Contact"
 msgstr "Contact"
 
 #: .\templates\approvals\detail.html:71
-#: .\templates\providers\dashboard.html:246
+#: .\templates\providers\dashboard.html:255
 #: .\templates\providers\onboarding\step_review.html:42
 #: .\templates\providers\public_detail.html:184
 msgid "Instagram"
@@ -2738,7 +2748,7 @@ msgid "Any state"
 msgstr "Tous les états"
 
 #: .\templates\approvals\queue.html:53 .\templates\approvals\queue.html:95
-#: .\templates\partials\_location_chip.html:39
+#: .\templates\partials\_location_chip.html:38
 msgid "Country"
 msgstr "Pays"
 
@@ -2775,7 +2785,7 @@ msgid "Verified"
 msgstr "Prestataire vérifié"
 
 #: .\templates\approvals\queue.html:97 .\templates\markets\country_city.html:37
-#: .\templates\providers\dashboard.html:257
+#: .\templates\providers\dashboard.html:266
 msgid "Listings"
 msgstr "Annonces"
 
@@ -2983,7 +2993,7 @@ msgid "Tap the heart on any listing to save it here for later."
 msgstr "Cliquez sur le cœur d’une annonce pour la retrouver ici plus tard."
 
 #: .\templates\favorites\my_favorites.html:27
-#: .\templates\partials\_header.html:254
+#: .\templates\partials\_header.html:253
 msgid "Browse events"
 msgstr "Parcourir les événements"
 
@@ -3181,7 +3191,7 @@ msgstr ""
 #: .\templates\inquiries\provider_quote_inbox.html:12
 #: .\templates\inquiries\provider_quote_inbox.html:17
 #: .\templates\inquiries\provider_quote_respond.html:12
-#: .\templates\providers\dashboard.html:191
+#: .\templates\providers\dashboard.html:194
 msgid "Quote requests"
 msgstr "Demandes de devis"
 
@@ -3332,79 +3342,93 @@ msgstr "Modifier l’annonce"
 msgid "My listings"
 msgstr "Mes annonces"
 
-#: .\templates\listings\dashboard_form.html:44
+#: .\templates\listings\dashboard_form.html:38
+#: .\templates\listings\dashboard_list.html:112
+#: .\templates\providers\dashboard.html:20
+msgid "View public page"
+msgstr "Voir la page publique"
+
+#: .\templates\listings\dashboard_form.html:52
 msgid "Title"
 msgstr "Titre"
 
-#: .\templates\listings\dashboard_form.html:45
+#: .\templates\listings\dashboard_form.html:53
 msgid ""
-"English is required and is the canonical fallback. Other languages are "
-"optional and will fall back to English when empty."
+"French is Souk's primary language. Fill in at least one title — empty fields "
+"automatically fall back to the closest available language."
 msgstr ""
-"L’anglais est obligatoire et sert de fallback de référence. Les autres "
-"langues sont facultatives et basculeront sur l’anglais si vides."
+"Le français est la langue principale de Souk. Remplissez au minimum un titre "
+"— les champs vides utilisent automatiquement la langue la plus proche."
 
-#: .\templates\listings\dashboard_form.html:58
+#: .\templates\listings\dashboard_form.html:66
 msgid "Description"
 msgstr "Description"
 
-#: .\templates\listings\dashboard_form.html:71
+#: .\templates\listings\dashboard_form.html:67
+msgid ""
+"French first. The other languages are optional — leave them blank if you're "
+"not ready, they'll use the closest available translation."
+msgstr ""
+"Français d'abord. Les autres langues sont optionnelles — laissez-les vides "
+"si vous n'êtes pas prêt, elles reprendront la traduction la plus proche."
+
+#: .\templates\listings\dashboard_form.html:80
 msgid "Type & pricing"
 msgstr "Type et tarifs"
 
-#: .\templates\listings\dashboard_form.html:94
+#: .\templates\listings\dashboard_form.html:103
 msgid "Taxonomy"
 msgstr "Taxonomie"
 
-#: .\templates\listings\dashboard_form.html:135
-#: .\templates\listings\dashboard_list.html:77
+#: .\templates\listings\dashboard_form.html:144
+#: .\templates\listings\dashboard_list.html:78
 msgid "Images"
 msgstr "Images"
 
-#: .\templates\listings\dashboard_form.html:136
+#: .\templates\listings\dashboard_form.html:145
 msgid ""
 "At least one image is required to publish. Drag on order number to reorder."
 msgstr ""
 "Au moins une image est nécessaire pour publier. Glissez sur le numéro "
 "d’ordre pour réorganiser."
 
-#: .\templates\listings\dashboard_form.html:143
+#: .\templates\listings\dashboard_form.html:152
 msgid "Image"
 msgstr "Image"
 
-#: .\templates\listings\dashboard_form.html:148
+#: .\templates\listings\dashboard_form.html:157
 msgid "Alt text"
 msgstr "Texte alternatif"
 
-#: .\templates\listings\dashboard_form.html:152
+#: .\templates\listings\dashboard_form.html:161
 msgid "Order"
 msgstr "Ordre"
 
-#: .\templates\listings\dashboard_form.html:157
+#: .\templates\listings\dashboard_form.html:166
 msgid "Delete"
 msgstr "Supprimer"
 
-#: .\templates\listings\dashboard_form.html:171
+#: .\templates\listings\dashboard_form.html:180
 msgid "Back to listings"
 msgstr "Retour aux annonces"
 
-#: .\templates\listings\dashboard_form.html:180
+#: .\templates\listings\dashboard_form.html:189
 msgid "Lifecycle"
 msgstr "Cycle de vie"
 
-#: .\templates\listings\dashboard_form.html:185
+#: .\templates\listings\dashboard_form.html:194
 msgid "Publish preconditions not met"
 msgstr "Conditions de publication non remplies"
 
-#: .\templates\listings\dashboard_form.html:200
+#: .\templates\listings\dashboard_form.html:209
 msgid "Publish"
 msgstr "Publier"
 
-#: .\templates\listings\dashboard_form.html:201
+#: .\templates\listings\dashboard_form.html:210
 msgid "Archive"
 msgstr "Archiver"
 
-#: .\templates\listings\dashboard_form.html:202
+#: .\templates\listings\dashboard_form.html:211
 msgid "Move to draft"
 msgstr "Repasser en brouillon"
 
@@ -3422,38 +3446,39 @@ msgstr "Nouvelle annonce — en attente d’approbation"
 
 #: .\templates\listings\dashboard_list.html:36
 msgid ""
-"Your provider profile is awaiting approval. You can prepare drafts here, but "
-"creating and publishing new listings unlocks once you're approved."
+"Your provider profile is under review. You'll be able to create and publish "
+"listings as soon as our team approves you — usually within 1–2 business days."
 msgstr ""
-"Votre profil prestataire attend l'approbation. Vous pouvez préparer des "
-"brouillons ici, mais la création et la publication d'annonces se débloquent "
-"à l'approbation."
+"Votre profil prestataire est en cours d'examen. Vous pourrez créer et "
+"publier des annonces dès que notre équipe vous aura approuvé — généralement "
+"sous 1 à 2 jours ouvrés."
 
 #: .\templates\listings\dashboard_list.html:38
 msgid ""
-"Your provider profile is currently suspended. Please contact support to "
-"restore listing access."
+"Your provider profile is currently suspended, so listing access is paused. "
+"Contact our team so we can help you restore it:"
 msgstr ""
-"Votre profil prestataire est actuellement suspendu. Contactez le support "
-"pour réactiver l’accès aux annonces."
+"Votre profil prestataire est actuellement suspendu, l'accès aux annonces "
+"est donc en pause. Contactez notre équipe pour que nous puissions vous "
+"aider à le rétablir :"
 
-#: .\templates\listings\dashboard_list.html:59
+#: .\templates\listings\dashboard_list.html:60
 msgid "Add a cover image"
 msgstr "Ajoutez au moins une image."
 
-#: .\templates\listings\dashboard_list.html:81
+#: .\templates\listings\dashboard_list.html:82
 msgid "Updated"
 msgstr "Mis à jour"
 
-#: .\templates\listings\dashboard_list.html:90
+#: .\templates\listings\dashboard_list.html:91
 msgid "Before publish"
 msgstr "Avant publication"
 
-#: .\templates\listings\dashboard_list.html:103
+#: .\templates\listings\dashboard_list.html:104
 msgid "Ready to publish"
 msgstr "Prêt à publier"
 
-#: .\templates\listings\dashboard_list.html:109
+#: .\templates\listings\dashboard_list.html:110
 #: .\templates\providers\onboarding\step_review.html:15
 #: .\templates\providers\onboarding\step_review.html:31
 #: .\templates\providers\onboarding\step_review.html:45
@@ -3461,24 +3486,19 @@ msgstr "Prêt à publier"
 msgid "Edit"
 msgstr "Modifier"
 
-#: .\templates\listings\dashboard_list.html:111
-#: .\templates\providers\dashboard.html:20
-msgid "View public page"
-msgstr "Voir la page publique"
-
-#: .\templates\listings\dashboard_list.html:122
+#: .\templates\listings\dashboard_list.html:123
 #: .\templates\markets\country_home.html:98
 msgid "No listings yet"
 msgstr "Aucune annonce pour l'instant"
 
-#: .\templates\listings\dashboard_list.html:123
+#: .\templates\listings\dashboard_list.html:124
 msgid ""
 "Create your first listing to start appearing on event and category pages."
 msgstr ""
 "Créez votre première annonce pour commencer à apparaître sur les pages "
 "d'événements et de catégories."
 
-#: .\templates\listings\dashboard_list.html:127
+#: .\templates\listings\dashboard_list.html:128
 msgid "Create a listing"
 msgstr "Créer une annonce"
 
@@ -3655,7 +3675,7 @@ msgid "All providers for this event"
 msgstr "Tous les prestataires pour cet événement"
 
 #: .\templates\listings\public_detail.html:363
-#: .\templates\partials\_header.html:106 .\templates\partials\_header.html:245
+#: .\templates\partials\_header.html:106 .\templates\partials\_header.html:244
 msgid "Near you"
 msgstr "Près de chez vous"
 
@@ -3694,8 +3714,8 @@ msgid ""
 msgid_plural ""
 "%(count)s approved providers serve %(name)s or cover it from a nearby base."
 msgstr[0] ""
-"%(count)s prestataire validé couvre %(name)s, ou s'y déplace depuis une "
-"base proche."
+"%(count)s prestataire validé couvre %(name)s, ou s'y déplace depuis une base "
+"proche."
 msgstr[1] ""
 "%(count)s prestataires validés couvrent %(name)s, ou s'y déplacent depuis "
 "une base proche."
@@ -3978,11 +3998,11 @@ msgstr "Rechercher traiteurs, henné, pâtisseries, cadeaux…"
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: .\templates\partials\_header.html:190 .\templates\partials\_header.html:271
+#: .\templates\partials\_header.html:190 .\templates\partials\_header.html:270
 msgid "Log out"
 msgstr "Se déconnecter"
 
-#: .\templates\partials\_header.html:195 .\templates\partials\_header.html:278
+#: .\templates\partials\_header.html:195 .\templates\partials\_header.html:277
 msgid "Log in"
 msgstr "Se connecter"
 
@@ -3994,12 +4014,12 @@ msgstr "Ouvrir le menu"
 msgid "Search caterers, henna, sweets…"
 msgstr "Traiteurs, henné, pâtisseries…"
 
-#: .\templates\partials\_header.html:249
+#: .\templates\partials\_header.html:248
 #: .\templates\partials\_universe_flag_row.html:12
 msgid "Universes"
 msgstr "Univers"
 
-#: .\templates\partials\_header.html:255
+#: .\templates\partials\_header.html:254
 msgid "Browse categories"
 msgstr "Parcourir les catégories"
 
@@ -4015,23 +4035,23 @@ msgstr "Marquer comme répondu"
 msgid "Set your location"
 msgstr "Définir votre ville"
 
-#: .\templates\partials\_location_chip.html:60
+#: .\templates\partials\_location_chip.html:59
 msgid "Location refused — you can pick a city below."
 msgstr "Position refusée — vous pouvez choisir une ville ci-dessous."
 
-#: .\templates\partials\_location_chip.html:65
+#: .\templates\partials\_location_chip.html:64
 msgid "Locating…"
 msgstr "Localisation…"
 
-#: .\templates\partials\_location_chip.html:65
+#: .\templates\partials\_location_chip.html:64
 msgid "Use my current location"
 msgstr "Utiliser ma position actuelle"
 
-#: .\templates\partials\_location_chip.html:69
+#: .\templates\partials\_location_chip.html:68
 msgid "Or pick a city"
 msgstr "Ou choisissez une ville"
 
-#: .\templates\partials\_location_chip.html:91
+#: .\templates\partials\_location_chip.html:88
 msgid "Clear my location"
 msgstr "Effacer ma position"
 
@@ -4136,7 +4156,7 @@ msgid "Reply to quotes"
 msgstr "Demander un devis"
 
 #: .\templates\providers\dashboard.html:110
-#: .\templates\providers\dashboard.html:267
+#: .\templates\providers\dashboard.html:276
 msgid "Open inbox"
 msgstr "Ouvrir la boîte de réception"
 
@@ -4153,40 +4173,40 @@ msgstr "Complétude du profil"
 msgid "%(n)s of %(total)s pillars complete"
 msgstr "%(n)s piliers sur %(total)s complétés"
 
-#: .\templates\providers\dashboard.html:170
+#: .\templates\providers\dashboard.html:171
 msgid ""
-"Your provider profile is currently suspended. Please contact support so we "
-"can help you restore it."
+"Your provider profile is currently suspended. Contact our team so we can "
+"help you restore it:"
 msgstr ""
-"Votre profil prestataire est actuellement suspendu. Veuillez contacter le "
-"support pour que nous puissions vous aider à le rétablir."
+"Votre profil prestataire est actuellement suspendu. Contactez notre équipe "
+"pour que nous puissions vous aider à le rétablir :"
 
-#: .\templates\providers\dashboard.html:179
+#: .\templates\providers\dashboard.html:182
 msgid "Published listings"
 msgstr "Annonces publiées"
 
-#: .\templates\providers\dashboard.html:182
+#: .\templates\providers\dashboard.html:185
 #, python-format
 msgid "%(d)s draft · %(a)s archived"
 msgstr "%(d)s brouillon · %(a)s archivée(s)"
 
-#: .\templates\providers\dashboard.html:186
+#: .\templates\providers\dashboard.html:189
 msgid "Open inquiries"
 msgstr "Demandes ouvertes"
 
-#: .\templates\providers\dashboard.html:188
+#: .\templates\providers\dashboard.html:191
 msgid "New and unread"
 msgstr "Nouvelles et non lues"
 
-#: .\templates\providers\dashboard.html:193
+#: .\templates\providers\dashboard.html:196
 msgid "Awaiting your response"
 msgstr "En attente de votre réponse"
 
-#: .\templates\providers\dashboard.html:196
+#: .\templates\providers\dashboard.html:199
 msgid "Average rating"
 msgstr "Note moyenne"
 
-#: .\templates\providers\dashboard.html:201
+#: .\templates\providers\dashboard.html:204
 #: .\templates\reviews\provider_inbox.html:34
 #, python-format
 msgid "%(counter)s published review"
@@ -4194,32 +4214,36 @@ msgid_plural "%(counter)s published reviews"
 msgstr[0] "%(counter)s avis publié"
 msgstr[1] "%(counter)s avis publiés"
 
-#: .\templates\providers\dashboard.html:206
-#: .\templates\providers\dashboard.html:212
+#: .\templates\providers\dashboard.html:209
+#: .\templates\providers\dashboard.html:215
 msgid "Status"
 msgstr "Statut"
 
-#: .\templates\providers\dashboard.html:208
+#: .\templates\providers\dashboard.html:211
 msgid "View your public page →"
 msgstr "Voir votre page publique →"
 
-#: .\templates\providers\dashboard.html:214
+#: .\templates\providers\dashboard.html:219
+msgid "Currently paused"
+msgstr "Actuellement en pause"
+
+#: .\templates\providers\dashboard.html:221
 msgid "Awaiting approval"
 msgstr "En attente d'approbation"
 
-#: .\templates\providers\dashboard.html:224
+#: .\templates\providers\dashboard.html:233
 msgid "Profile summary"
 msgstr "Résumé du profil"
 
-#: .\templates\providers\dashboard.html:231
+#: .\templates\providers\dashboard.html:240
 msgid "Public email"
 msgstr "Courriel public"
 
-#: .\templates\providers\dashboard.html:235
+#: .\templates\providers\dashboard.html:244
 msgid "Public phone"
 msgstr "Téléphone public"
 
-#: .\templates\providers\dashboard.html:260
+#: .\templates\providers\dashboard.html:269
 msgid ""
 "Create, edit, and publish the services or products you offer. Publishing "
 "requires approval, at least one category, and at least one image."
@@ -4228,29 +4252,29 @@ msgstr ""
 "publication nécessite l'approbation, au moins une catégorie et au moins une "
 "image."
 
-#: .\templates\providers\dashboard.html:266
+#: .\templates\providers\dashboard.html:275
 msgid "Latest inquiries"
 msgstr "Dernières demandes"
 
-#: .\templates\providers\dashboard.html:286
+#: .\templates\providers\dashboard.html:295
 msgid "No inquiries yet. Publish a listing to start receiving them."
 msgstr ""
 "Aucune demande pour l'instant. Publiez une annonce pour commencer à en "
 "recevoir."
 
-#: .\templates\providers\dashboard.html:293
+#: .\templates\providers\dashboard.html:302
 msgid "Latest quote requests"
 msgstr "Derniers devis demandés"
 
-#: .\templates\providers\dashboard.html:294
+#: .\templates\providers\dashboard.html:303
 msgid "Open quote inbox"
 msgstr "Ouvrir les devis"
 
-#: .\templates\providers\dashboard.html:311
+#: .\templates\providers\dashboard.html:320
 msgid "flex"
 msgstr "flexible"
 
-#: .\templates\providers\dashboard.html:319
+#: .\templates\providers\dashboard.html:328
 msgid ""
 "No structured quote requests yet. Customers can send them from any published "
 "listing page."
@@ -4258,15 +4282,15 @@ msgstr ""
 "Aucune demande de devis structurée pour l'instant. Les clients peuvent en "
 "envoyer depuis n'importe quelle annonce publiée."
 
-#: .\templates\providers\dashboard.html:326
+#: .\templates\providers\dashboard.html:335
 msgid "Latest reviews"
 msgstr "Derniers avis"
 
-#: .\templates\providers\dashboard.html:327
+#: .\templates\providers\dashboard.html:336
 msgid "View reviews"
 msgstr "Voir les avis"
 
-#: .\templates\providers\dashboard.html:346
+#: .\templates\providers\dashboard.html:355
 msgid ""
 "No reviews yet. They'll appear here once customers share their experience."
 msgstr ""
@@ -4358,7 +4382,7 @@ msgstr ""
 #: .\templates\providers\onboarding\step_contact.html:164
 #: .\templates\providers\onboarding\step_focus.html:82
 #: .\templates\providers\onboarding\step_listing.html:76
-#: .\templates\providers\onboarding\step_review.html:137
+#: .\templates\providers\onboarding\step_review.html:151
 msgid "Back"
 msgstr "Retour"
 
@@ -4377,15 +4401,19 @@ msgstr ""
 "JPG ou PNG, au moins 1200 px de large pour un meilleur rendu. Passez si vous "
 "préférez ajouter des photos plus tard."
 
-#: .\templates\providers\onboarding\step_listing.html:81
+#: .\templates\providers\onboarding\step_listing.html:82
 msgid "Skip — I'll add another later"
-msgstr "Passer — j'en ajouterai plus tard"
+msgstr "Passer — j'en ajouterai une autre plus tard"
 
 #: .\templates\providers\onboarding\step_listing.html:84
+msgid "Skip — I'll add my first listing later"
+msgstr "Passer — j'ajouterai ma première annonce plus tard"
+
+#: .\templates\providers\onboarding\step_listing.html:87
 msgid "Save listing & continue"
 msgstr "Enregistrer l’annonce et continuer"
 
-#: .\templates\providers\onboarding\step_listing.html:93
+#: .\templates\providers\onboarding\step_listing.html:96
 msgid "Already added"
 msgstr "Déjà ajouté"
 
@@ -4412,16 +4440,24 @@ msgid "Ready to submit"
 msgstr "Prêt à envoyer"
 
 #: .\templates\providers\onboarding\step_review.html:129
-msgid ""
-"We'll review your profile and notify you once approved — usually within 1–2 "
-"business days. Meanwhile you can keep polishing your listing from the "
-"provider dashboard."
-msgstr ""
-"Nous vérifierons votre profil et vous notifierons dès qu'il sera approuvé — "
-"habituellement dans la journée ouvrable. Vous atterrirez sur le tableau de "
-"bord pour continuer à peaufiner votre annonce."
+msgid "Here's exactly what happens next:"
+msgstr "Voici exactement ce qui se passe ensuite :"
 
-#: .\templates\providers\onboarding\step_review.html:140
+#: .\templates\providers\onboarding\step_review.html:134
+msgid "You submit now."
+msgstr "Vous soumettez votre profil."
+
+#: .\templates\providers\onboarding\step_review.html:138
+msgid "Our team reviews your profile — usually within 1–2 business days."
+msgstr ""
+"Notre équipe vérifie votre profil — généralement sous 1 à 2 jours ouvrés."
+
+#: .\templates\providers\onboarding\step_review.html:142
+msgid "You receive an email — your storefront goes live automatically."
+msgstr ""
+"Vous recevez un courriel — votre boutique passe en ligne automatiquement."
+
+#: .\templates\providers\onboarding\step_review.html:154
 #: .\templates\reviews\create.html:53
 msgid "Submit for review"
 msgstr "Soumettre à validation"
@@ -4863,6 +4899,37 @@ msgstr "Parcourir par catégorie"
 #: .\templates\taxonomy\event_list.html:78
 msgid "No events yet."
 msgstr "Aucun événement pour l'instant."
+
+#~ msgid ""
+#~ "English is required and is the canonical fallback. Other languages are "
+#~ "optional and will fall back to English when empty."
+#~ msgstr ""
+#~ "L’anglais est obligatoire et sert de fallback de référence. Les autres "
+#~ "langues sont facultatives et basculeront sur l’anglais si vides."
+
+#~ msgid ""
+#~ "Your provider profile is awaiting approval. You can prepare drafts here, "
+#~ "but creating and publishing new listings unlocks once you're approved."
+#~ msgstr ""
+#~ "Votre profil prestataire attend l'approbation. Vous pouvez préparer des "
+#~ "brouillons ici, mais la création et la publication d'annonces se "
+#~ "débloquent à l'approbation."
+
+#~ msgid ""
+#~ "Your provider profile is currently suspended. Please contact support to "
+#~ "restore listing access."
+#~ msgstr ""
+#~ "Votre profil prestataire est actuellement suspendu. Contactez le support "
+#~ "pour réactiver l’accès aux annonces."
+
+#~ msgid ""
+#~ "We'll review your profile and notify you once approved — usually within 1–"
+#~ "2 business days. Meanwhile you can keep polishing your listing from the "
+#~ "provider dashboard."
+#~ msgstr ""
+#~ "Nous vérifierons votre profil et vous notifierons dès qu'il sera approuvé "
+#~ "— habituellement dans la journée ouvrable. Vous atterrirez sur le tableau "
+#~ "de bord pour continuer à peaufiner votre annonce."
 
 #~ msgid "Fresh picks around Brussels."
 #~ msgstr "Sélection du moment autour de Bruxelles."

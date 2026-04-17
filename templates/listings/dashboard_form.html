@@ -31,7 +31,15 @@
       {% if is_create %}{% trans "New listing" %}{% else %}{% trans "Edit listing" %}{% endif %}
     </h1>
     {% if not is_create %}
-      <span class="state-badge state-badge-{% if object.state == 'published' %}approved{% elif object.state == 'archived' %}suspended{% else %}pending{% endif %}">{{ object.get_state_display }}</span>
+      <div class="flex items-center gap-3">
+        <span class="state-badge state-badge-{% if object.state == 'published' %}approved{% elif object.state == 'archived' %}suspended{% else %}pending{% endif %}">{{ object.get_state_display }}</span>
+        {% if object.state == 'published' %}
+          <a href="{{ object.get_absolute_url }}" class="btn btn-secondary btn-sm">
+            {% trans "View public page" %}
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        {% endif %}
+      </div>
     {% endif %}
   </div>
 </section>
@@ -42,7 +50,7 @@
 
     <fieldset>
       <legend>{% trans "Title" %}</legend>
-      <p class="text-xs text-ink-500 mb-3">{% trans "English is required and is the canonical fallback. Other languages are optional and will fall back to English when empty." %}</p>
+      <p class="text-xs text-ink-500 mb-3">{% trans "French is Souk's primary language. Fill in at least one title — empty fields automatically fall back to the closest available language." %}</p>
       <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {% for fld in form.title_fields %}
           <div>
@@ -56,6 +64,7 @@
 
     <fieldset>
       <legend>{% trans "Description" %}</legend>
+      <p class="text-xs text-ink-500 mb-3">{% trans "French first. The other languages are optional — leave them blank if you're not ready, they'll use the closest available translation." %}</p>
       <div class="grid gap-5 md:grid-cols-2">
         {% for fld in form.description_fields %}
           <div>

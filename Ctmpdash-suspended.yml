@@ -1,0 +1,201 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Principal" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+          - img [ref=e7]
+        - button "Parcourir" [ref=e10] [cursor=pointer]:
+          - text: Parcourir
+          - img [ref=e11]
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Requête de recherche
+            - searchbox "Requête de recherche Rechercher" [ref=e16]
+            - img [ref=e17]
+            - button "Rechercher" [ref=e20] [cursor=pointer]
+        - button "Définir votre ville" [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]:
+            - img [ref=e25]
+            - generic [ref=e28]: Définir votre ville
+          - img [ref=e29]
+        - generic [ref=e32]:
+          - link "Tableau de bord" [ref=e33] [cursor=pointer]:
+            - /url: /dashboard/
+            - img [ref=e34]
+            - text: Tableau de bord
+          - button "S" [ref=e39] [cursor=pointer]:
+            - generic [ref=e40]: S
+            - img [ref=e41]
+  - status [ref=e43]:
+    - generic [ref=e44]:
+      - img [ref=e45]
+      - generic [ref=e47]: Connexion avec suspended-provider@souk.demo réussie.
+  - main [ref=e48]:
+    - generic [ref=e50]:
+      - generic [ref=e51]:
+        - generic [ref=e52]: Pour les prestataires
+        - heading "Tableau de bord" [level=1] [ref=e53]
+        - paragraph [ref=e54]: Atelier Suspended
+      - generic [ref=e56]: Suspendu
+    - generic [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - generic [ref=e61]:
+              - img [ref=e63]
+              - heading "Votre boutique est en pause." [level=2] [ref=e66]
+            - paragraph [ref=e67]: Un membre de l'équipe Souk vous contactera. Les nouvelles annonces ne seront pas visibles tant que votre compte n'est pas rétabli.
+          - generic [ref=e68]:
+            - paragraph [ref=e69]: Avis
+            - paragraph [ref=e70]: L'équipe Souk
+            - paragraph [ref=e71]: Délai
+            - paragraph [ref=e72]: 1 à 2 jours ouvrables
+        - generic [ref=e73]:
+          - paragraph [ref=e74]: Avant que vos annonces soient publiques
+          - list [ref=e75]:
+            - listitem [ref=e76]:
+              - img [ref=e77]
+              - generic [ref=e79]: Vérification d'entreprise
+            - listitem [ref=e80]:
+              - img [ref=e81]
+              - generic [ref=e83]: Au moins un événement ou une catégorie est requis.
+            - listitem [ref=e84]:
+              - img [ref=e85]
+              - generic [ref=e87]: Ajoutez au moins une image.
+            - listitem [ref=e88]:
+              - img [ref=e89]
+              - generic [ref=e91]: Courriel public
+            - listitem [ref=e92]:
+              - img [ref=e93]
+              - generic [ref=e95]: Annonces publiées
+      - generic [ref=e96]:
+        - generic [ref=e97]:
+          - generic [ref=e98]:
+            - paragraph [ref=e99]: Complétude du profil
+            - paragraph [ref=e100]: 2 piliers sur 6 complétés
+          - generic [ref=e101]: 33%
+        - list [ref=e104]:
+          - listitem [ref=e105]:
+            - img [ref=e106]
+            - generic [ref=e108]: Choisissez les événements ou catégories que vous couvrez
+          - listitem [ref=e109]:
+            - img [ref=e110]
+            - generic [ref=e112]: Renseignez votre numéro KBO / BCE et votre numéro de TVA
+          - listitem [ref=e113]:
+            - img [ref=e114]
+            - generic [ref=e116]: Déclarez les villes ou communes que vous desservez
+          - listitem [ref=e117]:
+            - img [ref=e118]
+            - generic [ref=e120]: Créez votre première annonce
+      - generic [ref=e121]:
+        - img [ref=e122]
+        - generic [ref=e126]:
+          - text: "Votre profil prestataire est actuellement suspendu. Contactez notre équipe pour que nous puissions vous aider à le rétablir :"
+          - link "support@souk.market" [ref=e127] [cursor=pointer]:
+            - /url: mailto:support@souk.market
+    - generic [ref=e129]:
+      - link "Annonces publiées 0 0 brouillon · 0 archivée(s)" [ref=e130] [cursor=pointer]:
+        - /url: /dashboard/listings/
+        - paragraph [ref=e131]: Annonces publiées
+        - paragraph [ref=e132]: "0"
+        - paragraph [ref=e133]: 0 brouillon · 0 archivée(s)
+      - link "Demandes ouvertes 0 Nouvelles et non lues" [ref=e134] [cursor=pointer]:
+        - /url: /dashboard/inquiries/
+        - paragraph [ref=e135]: Demandes ouvertes
+        - paragraph [ref=e136]: "0"
+        - paragraph [ref=e137]: Nouvelles et non lues
+      - link "Demandes de devis 0 En attente de votre réponse" [ref=e138] [cursor=pointer]:
+        - /url: /dashboard/quote-requests/
+        - paragraph [ref=e139]: Demandes de devis
+        - paragraph [ref=e140]: "0"
+        - paragraph [ref=e141]: En attente de votre réponse
+      - link "Note moyenne — 0 avis publié" [ref=e142] [cursor=pointer]:
+        - /url: /dashboard/reviews/
+        - paragraph [ref=e143]: Note moyenne
+        - paragraph [ref=e144]: —
+        - paragraph [ref=e145]: 0 avis publié
+      - generic [ref=e146]:
+        - paragraph [ref=e147]: Statut
+        - paragraph [ref=e148]: Suspendu
+        - paragraph [ref=e149]: Actuellement en pause
+    - generic [ref=e151]:
+      - generic [ref=e152]:
+        - heading "Résumé du profil" [level=2] [ref=e153]
+        - generic [ref=e154]:
+          - generic [ref=e155]:
+            - term [ref=e156]: Entreprise
+            - definition [ref=e157]: Atelier Suspended
+          - generic [ref=e158]:
+            - term [ref=e159]: Courriel public
+            - definition [ref=e160]: suspended@souk.demo
+          - generic [ref=e161]:
+            - term [ref=e162]: Téléphone public
+            - definition [ref=e163]: +32 2 444 55 66
+      - generic [ref=e164]:
+        - generic [ref=e165]:
+          - generic [ref=e166]:
+            - heading "Annonces" [level=2] [ref=e167]
+            - link "Gérer mes annonces" [ref=e168] [cursor=pointer]:
+              - /url: /dashboard/listings/
+          - paragraph [ref=e169]: Créez, modifiez et publiez les services ou produits que vous proposez. La publication nécessite l'approbation, au moins une catégorie et au moins une image.
+        - generic [ref=e170]:
+          - generic [ref=e171]:
+            - heading "Dernières demandes" [level=2] [ref=e172]
+            - link "Ouvrir la boîte de réception" [ref=e173] [cursor=pointer]:
+              - /url: /dashboard/inquiries/
+          - paragraph [ref=e174]: Aucune demande pour l'instant. Publiez une annonce pour commencer à en recevoir.
+        - generic [ref=e175]:
+          - generic [ref=e176]:
+            - heading "Derniers devis demandés" [level=2] [ref=e177]
+            - link "Ouvrir les devis" [ref=e178] [cursor=pointer]:
+              - /url: /dashboard/quote-requests/
+          - paragraph [ref=e179]: Aucune demande de devis structurée pour l'instant. Les clients peuvent en envoyer depuis n'importe quelle annonce publiée.
+        - generic [ref=e180]:
+          - generic [ref=e181]:
+            - heading "Derniers avis" [level=2] [ref=e182]
+            - link "Voir les avis" [ref=e183] [cursor=pointer]:
+              - /url: /dashboard/reviews/
+          - paragraph [ref=e184]: Aucun avis pour l'instant. Ils apparaîtront ici dès que des clients partageront leur expérience.
+  - contentinfo [ref=e185]:
+    - generic [ref=e186]:
+      - generic [ref=e187]:
+        - generic [ref=e188]:
+          - generic [ref=e189]:
+            - img [ref=e191]
+            - generic [ref=e193]: Souk
+          - paragraph [ref=e194]: La place de marché de la communauté maghrébine et musulmane en Belgique, en France et en Italie. Partez du moment — Aqiqa, Nikah, Ramadan, Aïd — et trouvez des prestataires vérifiés près de chez vous.
+          - generic [ref=e195]:
+            - generic [ref=e196]: Langue
+            - button "Français" [ref=e199] [cursor=pointer]:
+              - img [ref=e200]
+              - generic [ref=e203]: Français
+              - img [ref=e204]
+        - navigation "Parcourir" [ref=e206]:
+          - heading "Parcourir" [level=3] [ref=e207]
+          - list [ref=e208]:
+            - listitem [ref=e209]:
+              - link "Événements" [ref=e210] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e211]:
+              - link "Catégories" [ref=e212] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e213]:
+              - link "Villes en Belgique" [ref=e214] [cursor=pointer]:
+                - /url: /belgique/
+            - listitem [ref=e215]:
+              - link "Univers maghrébins" [ref=e216] [cursor=pointer]:
+                - /url: /univers/marocain/
+        - navigation "Pour les prestataires" [ref=e217]:
+          - heading "Pour les prestataires" [level=3] [ref=e218]
+          - list [ref=e219]:
+            - listitem [ref=e220]:
+              - link "Tableau de bord" [ref=e221] [cursor=pointer]:
+                - /url: /dashboard/
+            - listitem [ref=e222]:
+              - link "Mes annonces" [ref=e223] [cursor=pointer]:
+                - /url: /dashboard/listings/
+      - generic [ref=e224]:
+        - paragraph [ref=e225]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e226]: Construit avec soin pour la famille, la foi et la communauté.
