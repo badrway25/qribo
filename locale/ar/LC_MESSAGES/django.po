@@ -146,16 +146,12 @@ msgid "All Belgian cities"
 msgstr "كل المدن البلجيكية"
 
 #: .\apps\common\context_processors.py:93
-#, fuzzy
-#| msgid "All Belgian cities"
 msgid "All French cities"
-msgstr "كل المدن البلجيكية"
+msgstr "كل المدن الفرنسية"
 
 #: .\apps\common\context_processors.py:94
-#, fuzzy
-#| msgid "All Belgian cities"
 msgid "All Italian cities"
-msgstr "كل المدن البلجيكية"
+msgstr "كل المدن الإيطالية"
 
 #: .\apps\common\views.py:42
 msgid "curated event hubs"
@@ -311,10 +307,8 @@ msgid "A fast peek at what buyers nearby are browsing this week."
 msgstr "نظرة سريعة على ما يتصفحه المشترون في بروكسل هذا الأسبوع."
 
 #: .\apps\common\views.py:127
-#, fuzzy
-#| msgid "Popular near you"
 msgid "Popular right now"
-msgstr "الأكثر رواجًا بالقرب منك"
+msgstr "الأكثر رواجًا الآن"
 
 #: .\apps\common\views.py:128
 msgid "Selected right now on Souk."
@@ -3339,14 +3333,12 @@ msgid ""
 msgstr ""
 
 #: .\templates\listings\dashboard_list.html:38
-#, fuzzy
-#| msgid ""
-#| "Your provider profile is currently suspended. Please contact support so "
-#| "we can help you restore it."
 msgid ""
 "Your provider profile is currently suspended, so listing access is paused. "
 "Contact our team so we can help you restore it:"
-msgstr "ملفك كمزود موقوف حاليًا. يُرجى التواصل مع الدعم لمساعدتك في استعادته."
+msgstr ""
+"ملفك كمزود موقوف حاليًا، لذا تم إيقاف الوصول إلى القوائم مؤقتًا. تواصل مع "
+"فريقنا لمساعدتك في استعادته:"
 
 #: .\templates\listings\dashboard_list.html:60
 msgid "Add a cover image"
@@ -3579,32 +3571,28 @@ msgid "Postcode %(pc)s"
 msgstr "الرمز البريدي %(pc)s"
 
 #: .\templates\markets\country_city.html:29
-#, fuzzy, python-format
-#| msgid ""
-#| "%(count)s approved providers who serve %(name)s or cover it from a nearby "
-#| "base."
+#, python-format
 msgid ""
 "%(count)s approved provider serves %(name)s or covers it from a nearby base."
 msgid_plural ""
 "%(count)s approved providers serve %(name)s or cover it from a nearby base."
-msgstr[0] "%(count)s مزودًا معتمدًا يخدمون %(name)s أو يغطونها من قاعدة قريبة."
-msgstr[1] "%(count)s مزودًا معتمدًا يخدمون %(name)s أو يغطونها من قاعدة قريبة."
-msgstr[2] "%(count)s مزودًا معتمدًا يخدمون %(name)s أو يغطونها من قاعدة قريبة."
-msgstr[3] "%(count)s مزودًا معتمدًا يخدمون %(name)s أو يغطونها من قاعدة قريبة."
+msgstr[0] "لا يوجد مزود معتمد يخدم %(name)s أو يغطيها من قاعدة قريبة."
+msgstr[1] "مزود معتمد واحد يخدم %(name)s أو يغطيها من قاعدة قريبة."
+msgstr[2] "مزودان معتمدان يخدمان %(name)s أو يغطيانها من قاعدة قريبة."
+msgstr[3] "%(count)s مزودين معتمدين يخدمون %(name)s أو يغطونها من قاعدة قريبة."
 msgstr[4] "%(count)s مزودًا معتمدًا يخدمون %(name)s أو يغطونها من قاعدة قريبة."
-msgstr[5] "%(count)s مزودًا معتمدًا يخدمون %(name)s أو يغطونها من قاعدة قريبة."
+msgstr[5] "%(count)s مزود معتمد يخدمون %(name)s أو يغطونها من قاعدة قريبة."
 
 #: .\templates\markets\country_city.html:39
-#, fuzzy, python-format
-#| msgid "%(count)s listings for %(name)s"
+#, python-format
 msgid "%(count)s listing for %(name)s"
 msgid_plural "%(count)s listings for %(name)s"
-msgstr[0] "%(count)s قوائم لـ %(name)s"
-msgstr[1] "%(count)s قوائم لـ %(name)s"
-msgstr[2] "%(count)s قوائم لـ %(name)s"
+msgstr[0] "لا توجد قوائم لـ %(name)s"
+msgstr[1] "قائمة واحدة لـ %(name)s"
+msgstr[2] "قائمتان لـ %(name)s"
 msgstr[3] "%(count)s قوائم لـ %(name)s"
-msgstr[4] "%(count)s قوائم لـ %(name)s"
-msgstr[5] "%(count)s قوائم لـ %(name)s"
+msgstr[4] "%(count)s قائمة لـ %(name)s"
+msgstr[5] "%(count)s قائمة لـ %(name)s"
 
 #: .\templates\markets\country_city.html:43
 msgid "Filter further"
@@ -4076,14 +4064,10 @@ msgstr[4] "%(n)s ركيزة مكتملة من أصل %(total)s"
 msgstr[5] "%(n)s ركيزة مكتملة من أصل %(total)s"
 
 #: .\templates\providers\dashboard.html:171
-#, fuzzy
-#| msgid ""
-#| "Your provider profile is currently suspended. Please contact support so "
-#| "we can help you restore it."
 msgid ""
 "Your provider profile is currently suspended. Contact our team so we can "
 "help you restore it:"
-msgstr "ملفك كمزود موقوف حاليًا. يُرجى التواصل مع الدعم لمساعدتك في استعادته."
+msgstr "ملفك كمزود موقوف حاليًا. تواصل مع فريقنا لمساعدتك في استعادته:"
 
 #: .\templates\providers\dashboard.html:182
 msgid "Published listings"
@@ -4128,10 +4112,8 @@ msgid "View your public page →"
 msgstr "عرض صفحتك العامة →"
 
 #: .\templates\providers\dashboard.html:219
-#, fuzzy
-#| msgid "Storefront paused"
 msgid "Currently paused"
-msgstr "متجرك متوقف مؤقتًا."
+msgstr "متوقف حاليًا"
 
 #: .\templates\providers\dashboard.html:221
 msgid "Awaiting approval"
@@ -4295,10 +4277,8 @@ msgid "Skip — I'll add another later"
 msgstr "تخطي — سأضيف لاحقًا"
 
 #: .\templates\providers\onboarding\step_listing.html:87
-#, fuzzy
-#| msgid "Skip — I'll add another later"
 msgid "Skip — I'll add my first listing later"
-msgstr "تخطي — سأضيف لاحقًا"
+msgstr "تخطي — سأضيف قائمتي الأولى لاحقًا"
 
 #: .\templates\providers\onboarding\step_listing.html:90
 msgid "Save listing & continue"
@@ -4341,10 +4321,8 @@ msgid "Our team reviews your profile — usually within 1–2 business days."
 msgstr ""
 
 #: .\templates\providers\onboarding\step_review.html:142
-#, fuzzy
-#| msgid "You're approved — your storefront is live."
 msgid "You receive an email — your storefront goes live automatically."
-msgstr "تم اعتمادك — أضف قائمتك الأولى للظهور."
+msgstr "ستصلك رسالة بريد إلكتروني — وسيتم نشر متجرك تلقائيًا."
 
 #: .\templates\providers\onboarding\step_review.html:154
 #: .\templates\reviews\create.html:53

@@ -145,16 +145,12 @@ msgid "All Belgian cities"
 msgstr "Tutte le città belghe"
 
 #: .\apps\common\context_processors.py:93
-#, fuzzy
-#| msgid "All Belgian cities"
 msgid "All French cities"
-msgstr "Tutte le città belghe"
+msgstr "Tutte le città francesi"
 
 #: .\apps\common\context_processors.py:94
-#, fuzzy
-#| msgid "All Belgian cities"
 msgid "All Italian cities"
-msgstr "Tutte le città belghe"
+msgstr "Tutte le città italiane"
 
 #: .\apps\common\views.py:42
 msgid "curated event hubs"
@@ -313,10 +309,8 @@ msgstr ""
 "questa settimana."
 
 #: .\apps\common\views.py:127
-#, fuzzy
-#| msgid "Popular near you"
 msgid "Popular right now"
-msgstr "Popolare vicino a te"
+msgstr "Popolare in questo momento"
 
 #: .\apps\common\views.py:128
 msgid "Selected right now on Souk."
@@ -3374,16 +3368,12 @@ msgid ""
 msgstr ""
 
 #: .\templates\listings\dashboard_list.html:38
-#, fuzzy
-#| msgid ""
-#| "Your provider profile is currently suspended. Please contact support so "
-#| "we can help you restore it."
 msgid ""
 "Your provider profile is currently suspended, so listing access is paused. "
 "Contact our team so we can help you restore it:"
 msgstr ""
-"Il tuo profilo fornitore è attualmente sospeso. Contatta l'assistenza per "
-"aiutarti a ripristinarlo."
+"Il tuo profilo fornitore è attualmente sospeso, quindi l'accesso agli "
+"annunci è in pausa. Contatta il nostro team per aiutarti a ripristinarlo:"
 
 #: .\templates\listings\dashboard_list.html:60
 msgid "Add a cover image"
@@ -3621,27 +3611,22 @@ msgid "Postcode %(pc)s"
 msgstr "CAP %(pc)s"
 
 #: .\templates\markets\country_city.html:29
-#, fuzzy, python-format
-#| msgid ""
-#| "%(count)s approved providers who serve %(name)s or cover it from a nearby "
-#| "base."
+#, python-format
 msgid ""
 "%(count)s approved provider serves %(name)s or covers it from a nearby base."
 msgid_plural ""
 "%(count)s approved providers serve %(name)s or cover it from a nearby base."
 msgstr[0] ""
-"%(count)s fornitori approvati che servono %(name)s o la coprono da una sede "
-"vicina."
+"%(count)s fornitore approvato copre %(name)s, o la serve da una sede vicina."
 msgstr[1] ""
-"%(count)s fornitori approvati che servono %(name)s o la coprono da una sede "
+"%(count)s fornitori approvati coprono %(name)s, o la servono da una sede "
 "vicina."
 
 #: .\templates\markets\country_city.html:39
-#, fuzzy, python-format
-#| msgid "%(count)s listings for %(name)s"
+#, python-format
 msgid "%(count)s listing for %(name)s"
 msgid_plural "%(count)s listings for %(name)s"
-msgstr[0] "%(count)s annunci per %(name)s"
+msgstr[0] "%(count)s annuncio per %(name)s"
 msgstr[1] "%(count)s annunci per %(name)s"
 
 #: .\templates\markets\country_city.html:43
@@ -4094,16 +4079,12 @@ msgstr[0] "%(n)s pilastro su %(total)s completato"
 msgstr[1] "%(n)s pilastri su %(total)s completati"
 
 #: .\templates\providers\dashboard.html:171
-#, fuzzy
-#| msgid ""
-#| "Your provider profile is currently suspended. Please contact support so "
-#| "we can help you restore it."
 msgid ""
 "Your provider profile is currently suspended. Contact our team so we can "
 "help you restore it:"
 msgstr ""
-"Il tuo profilo fornitore è attualmente sospeso. Contatta l'assistenza per "
-"aiutarti a ripristinarlo."
+"Il tuo profilo fornitore è attualmente sospeso. Contatta il nostro team per "
+"aiutarti a ripristinarlo:"
 
 #: .\templates\providers\dashboard.html:182
 msgid "Published listings"
@@ -4148,10 +4129,8 @@ msgid "View your public page →"
 msgstr "Vedi la tua pagina pubblica →"
 
 #: .\templates\providers\dashboard.html:219
-#, fuzzy
-#| msgid "Storefront paused"
 msgid "Currently paused"
-msgstr "La tua vetrina è in pausa."
+msgstr "Attualmente in pausa"
 
 #: .\templates\providers\dashboard.html:221
 msgid "Awaiting approval"
@@ -4323,10 +4302,8 @@ msgid "Skip — I'll add another later"
 msgstr "Salta — aggiungerò in seguito"
 
 #: .\templates\providers\onboarding\step_listing.html:87
-#, fuzzy
-#| msgid "Skip — I'll add another later"
 msgid "Skip — I'll add my first listing later"
-msgstr "Salta — aggiungerò in seguito"
+msgstr "Salta — aggiungerò il mio primo annuncio più tardi"
 
 #: .\templates\providers\onboarding\step_listing.html:90
 msgid "Save listing & continue"
@@ -4369,10 +4346,8 @@ msgid "Our team reviews your profile — usually within 1–2 business days."
 msgstr ""
 
 #: .\templates\providers\onboarding\step_review.html:142
-#, fuzzy
-#| msgid "You're approved — your storefront is live."
 msgid "You receive an email — your storefront goes live automatically."
-msgstr "Sei approvato — aggiungi il tuo primo annuncio."
+msgstr "Ricevi un'email — la tua vetrina va online automaticamente."
 
 #: .\templates\providers\onboarding\step_review.html:154
 #: .\templates\reviews\create.html:53
@@ -4599,32 +4574,24 @@ msgid "Remove filter"
 msgstr ""
 
 #: .\templates\search\results.html:112
-#, fuzzy
-#| msgid "Clear all filters"
 msgid "Open filters"
-msgstr "Rimuovi tutti i filtri"
+msgstr "Apri i filtri"
 
 #: .\templates\search\results.html:114 .\templates\search\results.html:137
 #: .\templates\search\results.html:149
-#, fuzzy
-#| msgid "Filters:"
 msgid "Filters"
-msgstr "Filtri:"
+msgstr "Filtri"
 
 #: .\templates\search\results.html:153
-#, fuzzy
-#| msgid "Clear all filters"
 msgid "Close filters"
-msgstr "Rimuovi tutti i filtri"
+msgstr "Chiudi i filtri"
 
 #: .\templates\search\results.html:163
-#, fuzzy, python-format
-#| msgid "%(counter)s curated listing"
-#| msgid_plural "%(counter)s curated listings"
+#, python-format
 msgid "Show %(counter)s result"
 msgid_plural "Show %(counter)s results"
-msgstr[0] "%(counter)s annuncio selezionato"
-msgstr[1] "%(counter)s annunci selezionati"
+msgstr[0] "Mostra %(counter)s risultato"
+msgstr[1] "Mostra %(counter)s risultati"
 
 #: .\templates\search\results.html:179
 msgid "Pagination"
