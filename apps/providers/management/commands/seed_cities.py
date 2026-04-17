@@ -37,10 +37,22 @@ SUPPORTED_COUNTRIES = ("BE", "FR", "IT")
 
 def _slugify(name: str) -> str:
     """Accent-strip + lower + hyphenate. Matches ``apps/common/geocoding.py``
-    so Nominatim-detected names land on the same slug we store here."""
-    normalised = unicodedata.normalize("NFKD", name)
+    so Nominatim-detected names land on the same slug we store here.
+
+    We explicitly fold a handful of French ligatures (``œ``, ``æ``) that
+    NFKD does not decompose, then drop any remaining non-ASCII so every
+    persisted slug fits the ``[-a-zA-Z0-9_]+`` URL pattern used in
+    ``apps/markets/urls.py``.
+    """
+    lowered = name.lower()
+    # NFKD does not decompose ``œ`` / ``æ`` — expand them manually before
+    # the combining-character strip so we don't lose letters to the
+    # non-ASCII filter below.
+    lowered = lowered.replace("œ", "oe").replace("æ", "ae")
+    normalised = unicodedata.normalize("NFKD", lowered)
     ascii_only = "".join(c for c in normalised if not unicodedata.combining(c))
-    cleaned = "".join(c if c.isalnum() else "-" for c in ascii_only.lower())
+    ascii_only = ascii_only.encode("ascii", "ignore").decode("ascii")
+    cleaned = "".join(c if c.isalnum() else "-" for c in ascii_only)
     while "--" in cleaned:
         cleaned = cleaned.replace("--", "-")
     return cleaned.strip("-")

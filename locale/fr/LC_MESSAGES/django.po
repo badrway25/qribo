@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 11:36+0200\n"
+"POT-Creation-Date: 2026-04-17 12:18+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -641,7 +641,7 @@ msgid "inquiries"
 msgstr "demandes"
 
 #: .\apps\inquiries\models.py:91 .\apps\inquiries\models.py:297
-#: .\apps\listings\models.py:308 .\apps\providers\models.py:729
+#: .\apps\listings\models.py:308 .\apps\providers\models.py:716
 #: .\apps\reviews\models.py:121
 #, python-format
 msgid "Cannot transition from %(current)s to %(new)s."
@@ -884,7 +884,11 @@ msgstr "Demande de devis marquée %(state)s."
 msgid "Quote request was already %(state)s."
 msgstr "La demande de devis était déjà %(state)s."
 
-#: .\apps\listings\forms.py:29 .\templates\listings\public_detail.html:14
+#: .\apps\listings\forms.py:39 .\apps\providers\forms.py:98
+msgid "Choose events…"
+msgstr "Choisissez des événements…"
+
+#: .\apps\listings\forms.py:40 .\templates\listings\public_detail.html:14
 #: .\templates\partials\_footer.html:27 .\templates\search\_filter_rail.html:41
 #: .\templates\taxonomy\event_detail.html:18
 #: .\templates\taxonomy\event_list.html:4
@@ -892,11 +896,15 @@ msgstr "La demande de devis était déjà %(state)s."
 msgid "Events"
 msgstr "Événements"
 
-#: .\apps\listings\forms.py:30
+#: .\apps\listings\forms.py:41
 msgid "Select every event this listing is relevant for."
 msgstr "Sélectionnez chaque événement pertinent pour cette annonce."
 
-#: .\apps\listings\forms.py:36 .\templates\partials\_footer.html:28
+#: .\apps\listings\forms.py:46 .\apps\providers\forms.py:107
+msgid "Choose categories…"
+msgstr "Choisissez des catégories…"
+
+#: .\apps\listings\forms.py:47 .\templates\partials\_footer.html:28
 #: .\templates\search\_filter_rail.html:67
 #: .\templates\taxonomy\category_detail.html:18
 #: .\templates\taxonomy\category_list.html:4
@@ -904,19 +912,19 @@ msgstr "Sélectionnez chaque événement pertinent pour cette annonce."
 msgid "Categories"
 msgstr "Catégories"
 
-#: .\apps\listings\forms.py:37
+#: .\apps\listings\forms.py:48
 msgid "At least one category is required to publish."
 msgstr "Au moins une catégorie est requise pour publier."
 
-#: .\apps\listings\forms.py:48 .\apps\providers\forms.py:124
+#: .\apps\listings\forms.py:59 .\apps\providers\forms.py:124
 msgid "Type a city name…"
 msgstr "Tapez le nom d'une ville…"
 
-#: .\apps\listings\forms.py:50
+#: .\apps\listings\forms.py:61
 msgid "Cities this listing serves"
 msgstr "Villes desservies par cette annonce"
 
-#: .\apps\listings\forms.py:52
+#: .\apps\listings\forms.py:63
 msgid ""
 "Optional. Leave blank to inherit your storefront's service areas. Set to "
 "narrow where THIS listing is offered (e.g. delivery only in Brussels)."
@@ -924,11 +932,11 @@ msgstr ""
 "Facultatif. Laissez vide pour hériter des zones de votre boutique. À remplir "
 "pour restreindre CETTE annonce (par ex. livraison uniquement à Bruxelles)."
 
-#: .\apps\listings\forms.py:61
+#: .\apps\listings\forms.py:72
 msgid "Cultural universes"
 msgstr "Univers culturels"
 
-#: .\apps\listings\forms.py:65
+#: .\apps\listings\forms.py:76
 msgid ""
 "Tag this listing with one or two cultural universes. Buyers browsing the "
 "Moroccan, Algerian, Tunisian or Oriental hubs will see it surface there. "
@@ -938,7 +946,7 @@ msgstr ""
 "explorent les univers marocain, algérien, tunisien ou oriental la verront "
 "apparaître. Laissez vide pour utiliser le réglage de votre activité."
 
-#: .\apps\listings\forms.py:142
+#: .\apps\listings\forms.py:153
 msgid ""
 "Add a title in at least one language so customers can find your listing."
 msgstr ""
@@ -1329,10 +1337,6 @@ msgstr ""
 "Sélectionnez tous les événements pour lesquels vous seriez prêt à chiffrer. "
 "Modifiable plus tard."
 
-#: .\apps\providers\forms.py:98
-msgid "Choose events…"
-msgstr "Choisissez des événements…"
-
 #: .\apps\providers\forms.py:101
 msgid "Categories you cover"
 msgstr "Catégories que vous couvrez"
@@ -1340,10 +1344,6 @@ msgstr "Catégories que vous couvrez"
 #: .\apps\providers\forms.py:105
 msgid "The broader service areas your business operates in."
 msgstr "Les grands domaines de service dans lesquels vous opérez."
-
-#: .\apps\providers\forms.py:107
-msgid "Choose categories…"
-msgstr "Choisissez des catégories…"
 
 #: .\apps\providers\forms.py:115
 msgid "Cities or communes you serve"
@@ -1910,66 +1910,66 @@ msgstr "Retrait"
 msgid "Delivery"
 msgstr "Livraison"
 
-#: .\apps\providers\models.py:613
+#: .\apps\providers\models.py:624
 msgid "Add your business name"
 msgstr "Ajoutez le nom de votre entreprise"
 
-#: .\apps\providers\models.py:615
+#: .\apps\providers\models.py:625
 msgid "Write a short bio"
 msgstr "Rédigez une courte biographie"
 
-#: .\apps\providers\models.py:624
+#: .\apps\providers\models.py:626
 msgid "Pick the events or categories you serve"
 msgstr "Choisissez les événements ou catégories que vous couvrez"
 
-#: .\apps\providers\models.py:630
+#: .\apps\providers\models.py:627
 msgid "Add a public email"
 msgstr "Ajoutez un e-mail public"
 
-#: .\apps\providers\models.py:632
+#: .\apps\providers\models.py:628
 msgid "Add a public phone"
 msgstr "Ajoutez un téléphone public"
 
-#: .\apps\providers\models.py:637
+#: .\apps\providers\models.py:629
 msgid "Add your KBO / BCE and VAT number"
 msgstr "Renseignez votre numéro KBO / BCE et votre numéro de TVA"
 
-#: .\apps\providers\models.py:643
+#: .\apps\providers\models.py:630
 msgid "Declare the cities or communes you serve"
 msgstr "Déclarez les villes ou communes que vous desservez"
 
-#: .\apps\providers\models.py:649
+#: .\apps\providers\models.py:631
 msgid "Create your first listing"
 msgstr "Créez votre première annonce"
 
-#: .\apps\providers\models.py:667
+#: .\apps\providers\models.py:654
 msgid "Finish setting up your provider profile"
 msgstr "Terminez la configuration de votre profil prestataire"
 
-#: .\apps\providers\models.py:668
+#: .\apps\providers\models.py:655
 msgid "Resume onboarding"
 msgstr "Reprendre l'inscription"
 
-#: .\apps\providers\models.py:679
+#: .\apps\providers\models.py:666
 msgid "Your profile is under review — we'll email you once it's approved."
 msgstr ""
 "Votre profil est en cours de vérification — nous vous écrirons dès son "
 "approbation."
 
-#: .\apps\providers\models.py:686
+#: .\apps\providers\models.py:673
 msgid "You're approved — add your first listing to go live."
 msgstr ""
 "Vous êtes approuvé — ajoutez votre première annonce pour passer en ligne."
 
-#: .\apps\providers\models.py:687 .\templates\listings\dashboard_form.html:182
+#: .\apps\providers\models.py:674 .\templates\listings\dashboard_form.html:182
 msgid "Create listing"
 msgstr "Créer une annonce"
 
-#: .\apps\providers\models.py:697
+#: .\apps\providers\models.py:684
 msgid "You have listings waiting in draft — publish when ready."
 msgstr "Des annonces attendent en brouillon — publiez quand vous serez prêt."
 
-#: .\apps\providers\models.py:698 .\templates\providers\dashboard.html:267
+#: .\apps\providers\models.py:685 .\templates\providers\dashboard.html:267
 msgid "Manage listings"
 msgstr "Gérer mes annonces"
 
@@ -2580,6 +2580,21 @@ msgstr "Enregistrer les modifications"
 #: .\templates\approvals\detail.html:4 .\templates\approvals\detail.html:18
 msgid "Approval review"
 msgstr "Écrire un avis"
+
+#: .\templates\approvals\detail.html:8
+#: .\templates\inquiries\provider_inbox.html:8
+#: .\templates\inquiries\provider_quote_inbox.html:8
+#: .\templates\inquiries\provider_quote_respond.html:8
+#: .\templates\inquiries\quote_request_form.html:21
+#: .\templates\listings\dashboard_form.html:19
+#: .\templates\listings\public_detail.html:12
+#: .\templates\markets\country_city.html:14
+#: .\templates\markets\universe.html:16 .\templates\partials\_breadcrumb.html:8
+#: .\templates\reviews\create.html:8 .\templates\reviews\provider_inbox.html:8
+#: .\templates\taxonomy\category_detail.html:16
+#: .\templates\taxonomy\event_detail.html:16
+msgid "Breadcrumb"
+msgstr "Fil d'Ariane"
 
 #: .\templates\approvals\detail.html:10
 msgid "Approvals queue"
@@ -3553,14 +3568,6 @@ msgstr ""
 #: .\templates\listings\dashboard_list.html:128
 msgid "Create a listing"
 msgstr "Créer une annonce"
-
-#: .\templates\listings\public_detail.html:12
-#: .\templates\markets\country_city.html:14
-#: .\templates\markets\universe.html:16 .\templates\partials\_breadcrumb.html:8
-#: .\templates\taxonomy\category_detail.html:16
-#: .\templates\taxonomy\event_detail.html:16
-msgid "Breadcrumb"
-msgstr "Fil d'Ariane"
 
 #: .\templates\listings\public_detail.html:92
 msgid "by"
@@ -4951,73 +4958,3 @@ msgstr "Parcourir par catégorie"
 #: .\templates\taxonomy\event_list.html:78
 msgid "No events yet."
 msgstr "Aucun événement pour l'instant."
-
-#, python-format
-#~ msgid "Reply from %(name)s on your quote request"
-#~ msgstr "Réponse de %(name)s à votre demande de devis"
-
-#, python-format
-#~ msgid "Welcome aboard, %(name)s."
-#~ msgstr "Bienvenue, %(name)s."
-
-#~ msgid ""
-#~ "Our team has finished reviewing your storefront — it's live on Souk right "
-#~ "now."
-#~ msgstr ""
-#~ "Notre équipe a fini d'examiner votre boutique — elle est en ligne dès "
-#~ "maintenant sur Souk."
-
-#~ msgid ""
-#~ "This is reversible. A Souk team member will be in touch shortly — or you "
-#~ "can reply to this email to reach us directly."
-#~ msgstr ""
-#~ "C'est réversible. Un membre de l'équipe Souk vous contactera sous peu — "
-#~ "ou répondez directement à cet email pour nous joindre."
-
-#, python-format
-#~ msgid "You have a new quote request from <strong>%(name)s</strong> on:"
-#~ msgstr ""
-#~ "Vous avez une nouvelle demande de devis de <strong>%(name)s</strong> sur :"
-
-#~ msgid "Open in my quote inbox"
-#~ msgstr "Ouvrir les devis"
-
-#~ msgid "Open on Souk"
-#~ msgstr "Ouvrir la boîte de réception"
-
-#~ msgid ""
-#~ "English is required and is the canonical fallback. Other languages are "
-#~ "optional and will fall back to English when empty."
-#~ msgstr ""
-#~ "L’anglais est obligatoire et sert de fallback de référence. Les autres "
-#~ "langues sont facultatives et basculeront sur l’anglais si vides."
-
-#~ msgid ""
-#~ "Your provider profile is awaiting approval. You can prepare drafts here, "
-#~ "but creating and publishing new listings unlocks once you're approved."
-#~ msgstr ""
-#~ "Votre profil prestataire attend l'approbation. Vous pouvez préparer des "
-#~ "brouillons ici, mais la création et la publication d'annonces se "
-#~ "débloquent à l'approbation."
-
-#~ msgid ""
-#~ "Your provider profile is currently suspended. Please contact support to "
-#~ "restore listing access."
-#~ msgstr ""
-#~ "Votre profil prestataire est actuellement suspendu. Contactez le support "
-#~ "pour réactiver l’accès aux annonces."
-
-#~ msgid ""
-#~ "We'll review your profile and notify you once approved — usually within 1–"
-#~ "2 business days. Meanwhile you can keep polishing your listing from the "
-#~ "provider dashboard."
-#~ msgstr ""
-#~ "Nous vérifierons votre profil et vous notifierons dès qu'il sera approuvé "
-#~ "— habituellement dans la journée ouvrable. Vous atterrirez sur le tableau "
-#~ "de bord pour continuer à peaufiner votre annonce."
-
-#~ msgid "Fresh picks around Brussels."
-#~ msgstr "Sélection du moment autour de Bruxelles."
-
-#~ msgid "See all Belgian cities"
-#~ msgstr "Voir toutes les villes belges"

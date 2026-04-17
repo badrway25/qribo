@@ -597,61 +597,48 @@ class ProviderProfile(TimeStampedModel):
     def completeness(self) -> dict:
         """Return completion score + missing-field hints for the dashboard.
 
-        M8.5 adds two Belgium-oriented pillars: a verifiable business
-        identity (KBO + VAT) and a service-area declaration. Total pillars
-        is now 6. Rows that are optional on the business side (e.g.
-        ``invoice_available``) intentionally don't move the bar on their
-        own — they're trust signals, not completion blockers.
+        M8.5 added the Belgium-oriented trust pillars (KBO + VAT, service
+        area). M13 flattens the counter so ``pillars`` / ``total`` line up
+        one-for-one with the "missing" bullets rendered underneath —
+        otherwise a provider could stare at "0 of 6" above a list of seven
+        bullets and reasonably doubt the count. Rows that are optional on
+        the business side (e.g. ``invoice_available``) intentionally don't
+        move the bar on their own — they're trust signals, not completion
+        blockers.
         """
-        missing: list[str] = []
-        pillars = 0
-
-        if self.business_name and self.bio.strip():
-            pillars += 1
-        else:
-            if not self.business_name:
-                missing.append(_("Add your business name"))
-            if not self.bio.strip():
-                missing.append(_("Write a short bio"))
-
+        # Each tuple: (label for the "still missing" bullet, done?). Order
+        # mirrors the onboarding wizard so the list reads like a checklist.
+        has_business_name = bool(self.business_name)
+        has_bio = bool(self.bio.strip())
         has_focus = (
             self.pk is not None
             and (self.events_served.exists() or self.categories_served.exists())
         )
-        if has_focus:
-            pillars += 1
-        else:
-            missing.append(_("Pick the events or categories you serve"))
-
-        if self.public_email and self.public_phone:
-            pillars += 1
-        else:
-            if not self.public_email:
-                missing.append(_("Add a public email"))
-            if not self.public_phone:
-                missing.append(_("Add a public phone"))
-
-        if self.has_business_verification:
-            pillars += 1
-        else:
-            missing.append(_("Add your KBO / BCE and VAT number"))
-
+        has_public_email = bool(self.public_email)
+        has_public_phone = bool(self.public_phone)
+        has_kbo_vat = self.has_business_verification
         has_areas = self.pk is not None and self.service_areas.exists()
-        if has_areas:
-            pillars += 1
-        else:
-            missing.append(_("Declare the cities or communes you serve"))
-
         has_listing = self.pk is not None and self.listings.exists()
-        if has_listing:
-            pillars += 1
-        else:
-            missing.append(_("Create your first listing"))
+
+        items = [
+            (_("Add your business name"), has_business_name),
+            (_("Write a short bio"), has_bio),
+            (_("Pick the events or categories you serve"), has_focus),
+            (_("Add a public email"), has_public_email),
+            (_("Add a public phone"), has_public_phone),
+            (_("Add your KBO / BCE and VAT number"), has_kbo_vat),
+            (_("Declare the cities or communes you serve"), has_areas),
+            (_("Create your first listing"), has_listing),
+        ]
+
+        missing = [label for label, done in items if not done]
+        total = len(items)
+        pillars = total - len(missing)
 
         return {
             "pillars": pillars,
-            "total": 6,
-            "percent": int(round(pillars * 100 / 6)),
+            "total": total,
+            "percent": int(round(pillars * 100 / total)) if total else 0,
             "missing": missing,
         }
 

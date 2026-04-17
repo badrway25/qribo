@@ -45,10 +45,14 @@ _CACHE_MAX = 500
 def _slugify(name: str) -> str:
     """Cheap accent-strip + lower + hyphenate — matches how ServiceArea
     slugs were generated in the data migration, so a Nominatim "Liège" maps
-    cleanly to our ``liege`` row."""
-    normalised = unicodedata.normalize("NFKD", name)
+    cleanly to our ``liege`` row. Mirrors ``seed_cities._slugify`` (French
+    ligatures expanded, non-ASCII dropped) so reverse-geocoded names hit
+    the same slugs the seed wrote."""
+    lowered = name.lower().replace("œ", "oe").replace("æ", "ae")
+    normalised = unicodedata.normalize("NFKD", lowered)
     ascii_only = "".join(c for c in normalised if not unicodedata.combining(c))
-    cleaned = "".join(c if c.isalnum() else "-" for c in ascii_only.lower())
+    ascii_only = ascii_only.encode("ascii", "ignore").decode("ascii")
+    cleaned = "".join(c if c.isalnum() else "-" for c in ascii_only)
     # Collapse runs of dashes + trim leading/trailing ones.
     while "--" in cleaned:
         cleaned = cleaned.replace("--", "-")

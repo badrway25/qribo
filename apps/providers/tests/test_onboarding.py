@@ -309,8 +309,9 @@ def test_step_posts_only_touch_current_users_profile(client, wedding_event):
 # Completeness + next-action helpers.
 # ---------------------------------------------------------------------------
 def test_completeness_tracks_six_pillars(wedding_event):
-    """M8.5: six pillars — identity, focus, contact, business verification,
-    service areas, first listing."""
+    """M13 flattens the counter so every missing-bullet maps 1:1 to a
+    pillar slot. Identity/focus/contact/KBO+VAT/areas/listing — each
+    broken into its own row — total eight items."""
     profile = ProviderProfileFactory(
         business_name="Biz",
         bio="A short bio.",
@@ -319,18 +320,18 @@ def test_completeness_tracks_six_pillars(wedding_event):
         onboarding_step=3,
     )
     score = profile.completeness()
-    assert score["total"] == 6
-    # Identity + contact filled → 2 of 6.
-    assert score["pillars"] == 2
-    assert score["percent"] == 33
+    assert score["total"] == 8
+    # Business name + bio + public email + public phone = 4 of 8.
+    assert score["pillars"] == 4
+    assert score["percent"] == 50
 
     profile.events_served.add(wedding_event)
-    assert profile.completeness()["pillars"] == 3  # focus now satisfied
+    assert profile.completeness()["pillars"] == 5  # focus now satisfied
 
     profile.company_number = "0811234567"
     profile.vat_number = "BE0811234567"
     profile.save()
-    assert profile.completeness()["pillars"] == 4  # verification satisfied
+    assert profile.completeness()["pillars"] == 6  # verification satisfied
 
 
 def test_next_action_hints_at_onboarding_for_unfinished_profile():

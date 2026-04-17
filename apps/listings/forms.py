@@ -1,6 +1,6 @@
 from django import forms
 from django.forms import inlineformset_factory
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import get_language, gettext_lazy as _
 
 from apps.markets.universes import all_universes
 from apps.providers.models import ServiceArea
@@ -15,6 +15,17 @@ def _universe_choices() -> list[tuple[str, str]]:
     return [(u.slug, f"{u.country_chip} {u.label}") for u in all_universes()]
 
 
+class _LocalizedLabelField(forms.ModelMultipleChoiceField):
+    """Render ``<option>`` labels with the current language's translated
+    name rather than the canonical ``name_en``. The ``__str__`` of
+    ``Event``/``Category`` intentionally stays English (admin + logs rely
+    on it); this helper keeps the fix scoped to the wizard form."""
+
+    def label_from_instance(self, obj):
+        lang = (get_language() or "fr").split("-")[0]
+        return getattr(obj, f"name_{lang}", None) or obj.name_en
+
+
 class ListingForm(forms.ModelForm):
     """Single-form provider-dashboard CRUD.
 
@@ -22,17 +33,17 @@ class ListingForm(forms.ModelForm):
     state-transition view so ``can_publish`` preconditions are enforced.
     """
 
-    events = forms.ModelMultipleChoiceField(
+    events = _LocalizedLabelField(
         queryset=Event.objects.filter(is_active=True).order_by("group__order", "group__name_en", "order", "name_en"),
         required=False,
-        widget=forms.SelectMultiple(attrs={"class": "tom-select", "data-placeholder": "Choose events…"}),
+        widget=forms.SelectMultiple(attrs={"class": "tom-select", "data-placeholder": _("Choose events…")}),
         label=_("Events"),
         help_text=_("Select every event this listing is relevant for."),
     )
-    categories = forms.ModelMultipleChoiceField(
+    categories = _LocalizedLabelField(
         queryset=Category.objects.filter(is_active=True).order_by("parent__order", "parent__name_en", "order", "name_en"),
         required=False,
-        widget=forms.SelectMultiple(attrs={"class": "tom-select", "data-placeholder": "Choose categories…"}),
+        widget=forms.SelectMultiple(attrs={"class": "tom-select", "data-placeholder": _("Choose categories…")}),
         label=_("Categories"),
         help_text=_("At least one category is required to publish."),
     )

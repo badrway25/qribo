@@ -18,11 +18,11 @@ pytestmark = pytest.mark.django_db
 # A — Imagery resolution for new families
 # ---------------------------------------------------------------------------
 def test_islamic_books_families_resolve_to_education_photos():
-    """M11.8 splits the education family into two literal shots:
-    adult ``islamic-books`` keeps the library shelves; kids-oriented
-    sub-families (kids-books, quran-stories, prophet-stories) get the
-    child-reading-Quran photo — both Pexels, both dedicated."""
-    assert "curated/education/library" in topic_image("islamic-books")
+    """M13 splits ``islamic-books`` onto its own dedicated shot so the
+    category tile no longer collides with ``education-and-faith`` on the
+    library photo. Kids-oriented sub-families keep the child-reading-Quran
+    photo — both Pexels, both dedicated."""
+    assert "curated/education/islamic-books" in topic_image("islamic-books")
     assert "curated/education/child-quran" in topic_image("kids-islamic-books")
     assert "curated/education/child-quran" in topic_image("quran-stories")
     assert "curated/education/child-quran" in topic_image("prophet-stories")
