@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 00:20+0200\n"
+"POT-Creation-Date: 2026-04-17 11:36+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,32 +71,33 @@ msgstr "profil utilisateur"
 msgid "user profiles"
 msgstr "profils utilisateurs"
 
-#: .\apps\approvals\notifications.py:39
+#: .\apps\approvals\notifications.py:57
 #: .\templates\emails\provider_approved.html:4
 msgid "Your Souk storefront is approved"
 msgstr "Votre boutique Souk est approuvée"
 
-#: .\apps\approvals\notifications.py:42
+#: .\apps\approvals\notifications.py:60
 #: .\templates\emails\provider_suspended.html:4
 msgid "Your Souk storefront is paused"
 msgstr "Votre boutique Souk est mise en pause"
 
-#: .\apps\approvals\notifications.py:47
+#: .\apps\approvals\notifications.py:65
 msgid "Your Souk profile is back under review"
 msgstr "Votre profil Souk repasse en vérification"
 
-#: .\apps\approvals\notifications.py:51
+#: .\apps\approvals\notifications.py:69
 msgid "Your provider profile has been moved back into the review queue."
 msgstr "Votre profil prestataire a été replacé dans la file de vérification."
 
-#: .\apps\approvals\notifications.py:80 .\templates\emails\inquiry_new.html:9
-#: .\templates\emails\provider_suspended.html:9
-#: .\templates\emails\quote_new.html:9 .\templates\emails\quote_replied.html:9
+#: .\apps\approvals\notifications.py:98 .\templates\emails\inquiry_new.html:10
+#: .\templates\emails\provider_suspended.html:10
+#: .\templates\emails\quote_new.html:10
+#: .\templates\emails\quote_replied.html:10
 #, python-format
 msgid "Hi %(name)s,"
 msgstr "Bonjour %(name)s,"
 
-#: .\apps\approvals\notifications.py:84
+#: .\apps\approvals\notifications.py:102
 msgid "— The Souk team"
 msgstr "— L’équipe Souk"
 
@@ -539,7 +540,7 @@ msgstr ""
 "Expliquez au prestataire ce que vous préparez — date, nombre d'invités, "
 "lieu, tout ce qui l'aide à établir un devis précis."
 
-#: .\apps\inquiries\forms.py:40 .\apps\inquiries\signals.py:89
+#: .\apps\inquiries\forms.py:40 .\apps\inquiries\signals.py:132
 #: .\templates\inquiries\my_quote_requests.html:34
 #: .\templates\inquiries\provider_quote_inbox.html:42
 #: .\templates\inquiries\provider_quote_respond.html:35
@@ -550,7 +551,7 @@ msgstr "Événement"
 msgid "Which moment is this for?"
 msgstr "Pour quel moment ?"
 
-#: .\apps\inquiries\forms.py:49 .\apps\inquiries\signals.py:91
+#: .\apps\inquiries\forms.py:49 .\apps\inquiries\signals.py:134
 #: .\apps\providers\forms.py:285
 #: .\templates\inquiries\my_quote_requests.html:35
 #: .\templates\inquiries\provider_quote_inbox.html:43
@@ -777,19 +778,19 @@ msgstr "demandes de devis"
 msgid "Max budget must be greater than or equal to min budget."
 msgstr "Le budget maximum doit être supérieur ou égal au budget minimum."
 
-#: .\apps\inquiries\signals.py:64 .\templates\emails\inquiry_new.html:4
+#: .\apps\inquiries\signals.py:103 .\templates\emails\inquiry_new.html:4
 #, python-format
 msgid "New inquiry on your listing: %(title)s"
 msgstr "Nouvelle demande sur votre annonce : %(title)s"
 
-#: .\apps\inquiries\signals.py:95 .\apps\inquiries\signals.py:98
+#: .\apps\inquiries\signals.py:138 .\apps\inquiries\signals.py:141
 #: .\templates\inquiries\my_quote_requests.html:36
 #: .\templates\inquiries\provider_quote_inbox.html:44
 #: .\templates\inquiries\provider_quote_respond.html:36
 msgid "flexible"
 msgstr "flexible"
 
-#: .\apps\inquiries\signals.py:96 .\apps\inquiries\signals.py:98
+#: .\apps\inquiries\signals.py:139 .\apps\inquiries\signals.py:141
 #: .\templates\inquiries\my_quote_requests.html:36
 #: .\templates\inquiries\my_quote_requests.html:37
 #: .\templates\inquiries\provider_quote_inbox.html:44
@@ -798,14 +799,14 @@ msgstr "flexible"
 msgid "Date"
 msgstr "Date"
 
-#: .\apps\inquiries\signals.py:100
+#: .\apps\inquiries\signals.py:143
 #: .\templates\inquiries\my_quote_requests.html:38
 #: .\templates\inquiries\provider_quote_inbox.html:46
 #: .\templates\inquiries\provider_quote_respond.html:37
 msgid "Guests"
 msgstr "Invités"
 
-#: .\apps\inquiries\signals.py:102
+#: .\apps\inquiries\signals.py:145
 #: .\templates\inquiries\my_quote_requests.html:39
 #: .\templates\inquiries\provider_quote_inbox.html:47
 #: .\templates\inquiries\provider_quote_respond.html:38
@@ -813,23 +814,23 @@ msgstr "Invités"
 msgid "Budget"
 msgstr "Budget"
 
-#: .\apps\inquiries\signals.py:104
+#: .\apps\inquiries\signals.py:147
 #: .\templates\inquiries\provider_quote_inbox.html:49
 #: .\templates\inquiries\provider_quote_respond.html:39
 msgid "Preferred contact"
 msgstr "Contact préféré"
 
-#: .\apps\inquiries\signals.py:108 .\templates\emails\quote_new.html:4
+#: .\apps\inquiries\signals.py:151 .\templates\emails\quote_new.html:4
 #, python-format
 msgid "New quote request: %(title)s"
 msgstr "Nouvelle demande de devis : %(title)s"
 
-#: .\apps\inquiries\signals.py:144 .\templates\emails\quote_replied.html:4
+#: .\apps\inquiries\signals.py:191 .\templates\emails\quote_replied.html:4
 #, python-format
-msgid "Reply from %(name)s on your quote request"
-msgstr "Réponse de %(name)s à votre demande de devis"
+msgid "%(name)s replied to your quote request"
+msgstr "%(name)s a répondu à votre demande de devis"
 
-#: .\apps\inquiries\signals.py:145
+#: .\apps\inquiries\signals.py:192
 msgid "Sent a reply"
 msgstr "Réponse envoyée"
 
@@ -2833,18 +2834,18 @@ msgstr ""
 "Des prestataires vérifiés pour chaque événement musulman et maghrébin, près "
 "de chez vous."
 
-#: .\templates\emails\_base.html:21
+#: .\templates\emails\_base.html:29
 msgid "A note from Souk"
 msgstr "Un mot de Souk"
 
-#: .\templates\emails\_base.html:37
+#: .\templates\emails\_base.html:45
 msgid ""
 "Souk — the event-first local marketplace for the Muslim & Arab community."
 msgstr ""
 "Souk — la place de marché locale pour les événements de la communauté "
 "musulmane et arabe."
 
-#: .\templates\emails\_base.html:40
+#: .\templates\emails\_base.html:48
 msgid "You received this email because you have an account on Souk."
 msgstr "Vous recevez cet email parce que vous avez un compte sur Souk."
 
@@ -2852,62 +2853,75 @@ msgstr "Vous recevez cet email parce que vous avez un compte sur Souk."
 msgid "New inquiry"
 msgstr "Envoyer une demande"
 
-#: .\templates\emails\inquiry_new.html:12
+#: .\templates\emails\inquiry_new.html:6
 #, python-format
-msgid "You have a new inquiry from <strong>%(email)s</strong> on:"
-msgstr "Vous avez une nouvelle demande de <strong>%(email)s</strong> sur :"
+msgid "A new inquiry on %(title)s."
+msgstr "Nouvelle demande sur %(title)s."
 
-#: .\templates\emails\inquiry_new.html:17 .\templates\emails\quote_new.html:30
+#: .\templates\emails\inquiry_new.html:13
+msgid "A new buyer inquiry just landed for:"
+msgstr "Une nouvelle demande d'acheteur vient d'arriver pour :"
+
+#: .\templates\emails\inquiry_new.html:19
+#, python-format
+msgid "From <strong>%(email)s</strong>"
+msgstr "De la part de <strong>%(email)s</strong>"
+
+#: .\templates\emails\inquiry_new.html:21 .\templates\emails\quote_new.html:34
 msgid "Their message"
-msgstr "Traité"
+msgstr "Leur message"
 
-#: .\templates\emails\inquiry_new.html:21
+#: .\templates\emails\inquiry_new.html:24
+msgid "Buyers typically expect a reply within 24 hours."
+msgstr "Les acheteurs attendent généralement une réponse sous 24 heures."
+
+#: .\templates\emails\inquiry_new.html:28
 msgid "Reply from my inbox"
 msgstr "Répondre depuis ma boîte"
 
 #: .\templates\emails\provider_approved.html:5
 msgid "Storefront approved"
-msgstr "Boutique"
+msgstr "Boutique validée"
 
-#: .\templates\emails\provider_approved.html:9
+#: .\templates\emails\provider_approved.html:6
+msgid "Your storefront is approved and live on Souk."
+msgstr "Votre boutique est validée et visible sur Souk."
+
+#: .\templates\emails\provider_approved.html:10
 #, python-format
-msgid "Welcome aboard, %(name)s."
-msgstr "Bienvenue, %(name)s."
+msgid "Your Souk storefront is live, %(name)s."
+msgstr "Votre boutique Souk est en ligne, %(name)s."
 
-#: .\templates\emails\provider_approved.html:12
-msgid ""
-"Our team has finished reviewing your storefront — it's live on Souk right "
-"now."
-msgstr ""
-"Notre équipe a fini d'examiner votre boutique — elle est en ligne dès "
-"maintenant sur Souk."
+#: .\templates\emails\provider_approved.html:13
+msgid "Your storefront has been reviewed and is now live on Souk."
+msgstr "Votre boutique a été validée et est désormais visible sur Souk."
 
-#: .\templates\emails\provider_approved.html:14
+#: .\templates\emails\provider_approved.html:15
 msgid "What changes for you"
 msgstr "Ce qui change pour vous"
 
-#: .\templates\emails\provider_approved.html:16
+#: .\templates\emails\provider_approved.html:17
 msgid "Listings you publish go public immediately."
 msgstr ""
 "Les annonces que vous publiez deviennent immédiatement visibles. Les "
 "brouillons restent privés jusqu'à leur publication."
 
-#: .\templates\emails\provider_approved.html:17
+#: .\templates\emails\provider_approved.html:18
 msgid "Buyers can send inquiries and quote requests."
 msgstr "Les acheteurs peuvent envoyer des demandes de contact et de devis."
 
-#: .\templates\emails\provider_approved.html:18
+#: .\templates\emails\provider_approved.html:19
 msgid ""
 "Your storefront page, cover photo and universe tags are visible to everyone."
 msgstr ""
 "Votre page boutique, votre photo de couverture et vos univers sont visibles "
 "de tous."
 
-#: .\templates\emails\provider_approved.html:22
+#: .\templates\emails\provider_approved.html:23
 msgid "View my public storefront"
 msgstr "Visiter la boutique"
 
-#: .\templates\emails\provider_approved.html:26
+#: .\templates\emails\provider_approved.html:27
 msgid "Manage your listings and inquiries from the provider dashboard:"
 msgstr ""
 "Gérez vos annonces et vos messages depuis le tableau de bord prestataire :"
@@ -2916,65 +2930,103 @@ msgstr ""
 msgid "Storefront paused"
 msgstr "Boutique en pause"
 
-#: .\templates\emails\provider_suspended.html:12
+#: .\templates\emails\provider_suspended.html:6
 msgid ""
-"Your provider storefront has been paused. It no longer appears on Souk, and "
-"your published listings are temporarily hidden."
+"Your storefront is paused — a Souk team member will follow up within 2 "
+"business days."
 msgstr ""
-"Votre boutique est en pause. Elle n'apparaît plus sur Souk et vos annonces "
-"publiées sont temporairement masquées."
+"Votre boutique est mise en pause — un membre de l'équipe Souk reviendra vers "
+"vous sous 2 jours ouvrés."
 
-#: .\templates\emails\provider_suspended.html:15
+#: .\templates\emails\provider_suspended.html:13
 msgid ""
-"This is reversible. A Souk team member will be in touch shortly — or you can "
-"reply to this email to reach us directly."
+"Your Souk storefront is paused. It no longer appears publicly, and your "
+"published listings are temporarily hidden."
 msgstr ""
-"C'est réversible. Un membre de l'équipe Souk vous contactera sous peu — ou "
-"répondez directement à cet email pour nous joindre."
+"Votre boutique Souk est mise en pause. Elle n'apparaît plus publiquement, et "
+"vos annonces publiées sont temporairement masquées."
+
+#: .\templates\emails\provider_suspended.html:16
+msgid ""
+"This is reversible. A member of the Souk team will follow up within 2 "
+"business days with the specific reason and the next steps."
+msgstr ""
+"Cette décision est réversible. Un membre de l'équipe Souk reviendra vers "
+"vous sous 2 jours ouvrés avec le motif précis et les prochaines étapes."
 
 #: .\templates\emails\provider_suspended.html:19
-msgid "Open my dashboard"
-msgstr "Tableau de bord"
+msgid ""
+"You can also reach us directly by replying to this email — please keep this "
+"message so we can track your case quickly."
+msgstr ""
+"Vous pouvez aussi nous joindre directement en répondant à cet e-mail — merci "
+"de conserver ce message afin que nous puissions traiter votre dossier "
+"rapidement."
 
 #: .\templates\emails\provider_suspended.html:23
+msgid "Open my dashboard"
+msgstr "Ouvrir mon tableau de bord"
+
+#: .\templates\emails\provider_suspended.html:27
+msgid ""
+"If you believe this pause is a mistake, reply to this email and we will "
+"review it in priority."
+msgstr ""
+"Si vous pensez qu'il s'agit d'une erreur, répondez à cet e-mail et nous "
+"examinerons votre dossier en priorité."
+
+#: .\templates\emails\provider_suspended.html:30
 msgid "Your listings and data are safe. Nothing has been deleted."
 msgstr "Vos annonces et données sont en sécurité. Rien n'a été supprimé."
 
 #: .\templates\emails\quote_new.html:5
 msgid "New quote request"
-msgstr "Demandes de devis"
+msgstr "Nouvelle demande de devis"
 
-#: .\templates\emails\quote_new.html:12
+#: .\templates\emails\quote_new.html:6
 #, python-format
-msgid "You have a new quote request from <strong>%(name)s</strong> on:"
-msgstr ""
-"Vous avez une nouvelle demande de devis de <strong>%(name)s</strong> sur :"
+msgid "A new quote request on %(title)s."
+msgstr "Nouvelle demande de devis sur %(title)s."
+
+#: .\templates\emails\quote_new.html:13
+msgid "A new quote request just landed for:"
+msgstr "Une nouvelle demande de devis vient d'arriver pour :"
 
 #: .\templates\emails\quote_new.html:19
+#, python-format
+msgid "From <strong>%(name)s</strong>."
+msgstr "De la part de <strong>%(name)s</strong>."
+
+#: .\templates\emails\quote_new.html:23
 msgid "Key facts"
 msgstr "Faits clés"
 
-#: .\templates\emails\quote_new.html:35
-msgid "Open in my quote inbox"
-msgstr "Ouvrir les devis"
+#: .\templates\emails\quote_new.html:39
+msgid "Reply to this quote"
+msgstr "Répondre à ce devis"
 
 #: .\templates\emails\quote_replied.html:5
 msgid "Quote reply"
-msgstr "Mis à jour"
+msgstr "Réponse au devis"
 
-#: .\templates\emails\quote_replied.html:12
+#: .\templates\emails\quote_replied.html:6
 #, python-format
-msgid "<strong>%(name)s</strong> replied to your quote request on:"
-msgstr "<strong>%(name)s</strong> a répondu à votre demande de devis sur :"
+msgid "%(name)s has sent you a reply on Souk."
+msgstr "%(name)s vous a envoyé une réponse sur Souk."
 
-#: .\templates\emails\quote_replied.html:30
+#: .\templates\emails\quote_replied.html:13
+#, python-format
+msgid "<strong>%(name)s</strong> replied to your quote request for:"
+msgstr "<strong>%(name)s</strong> a répondu à votre demande de devis pour :"
+
+#: .\templates\emails\quote_replied.html:31
 #, python-format
 msgid "They plan to follow up by <strong>%(date)s</strong>."
 msgstr "Ils prévoient de revenir vers vous d'ici <strong>%(date)s</strong>."
 
-#: .\templates\emails\quote_replied.html:36
-msgid "Open on Souk"
-msgstr "Ouvrir la boîte de réception"
+#: .\templates\emails\quote_replied.html:37
+msgid "View the full reply"
+msgstr "Voir la réponse complète"
 
 #: .\templates\errors\_shell.html:16
 msgid "Search listings"
@@ -3458,9 +3510,9 @@ msgid ""
 "Your provider profile is currently suspended, so listing access is paused. "
 "Contact our team so we can help you restore it:"
 msgstr ""
-"Votre profil prestataire est actuellement suspendu, l'accès aux annonces "
-"est donc en pause. Contactez notre équipe pour que nous puissions vous "
-"aider à le rétablir :"
+"Votre profil prestataire est actuellement suspendu, l'accès aux annonces est "
+"donc en pause. Contactez notre équipe pour que nous puissions vous aider à "
+"le rétablir :"
 
 #: .\templates\listings\dashboard_list.html:60
 msgid "Add a cover image"
@@ -4401,19 +4453,19 @@ msgstr ""
 "JPG ou PNG, au moins 1200 px de large pour un meilleur rendu. Passez si vous "
 "préférez ajouter des photos plus tard."
 
-#: .\templates\providers\onboarding\step_listing.html:82
+#: .\templates\providers\onboarding\step_listing.html:85
 msgid "Skip — I'll add another later"
 msgstr "Passer — j'en ajouterai une autre plus tard"
 
-#: .\templates\providers\onboarding\step_listing.html:84
+#: .\templates\providers\onboarding\step_listing.html:87
 msgid "Skip — I'll add my first listing later"
 msgstr "Passer — j'ajouterai ma première annonce plus tard"
 
-#: .\templates\providers\onboarding\step_listing.html:87
+#: .\templates\providers\onboarding\step_listing.html:90
 msgid "Save listing & continue"
 msgstr "Enregistrer l’annonce et continuer"
 
-#: .\templates\providers\onboarding\step_listing.html:96
+#: .\templates\providers\onboarding\step_listing.html:99
 msgid "Already added"
 msgstr "Déjà ajouté"
 
@@ -4899,6 +4951,39 @@ msgstr "Parcourir par catégorie"
 #: .\templates\taxonomy\event_list.html:78
 msgid "No events yet."
 msgstr "Aucun événement pour l'instant."
+
+#, python-format
+#~ msgid "Reply from %(name)s on your quote request"
+#~ msgstr "Réponse de %(name)s à votre demande de devis"
+
+#, python-format
+#~ msgid "Welcome aboard, %(name)s."
+#~ msgstr "Bienvenue, %(name)s."
+
+#~ msgid ""
+#~ "Our team has finished reviewing your storefront — it's live on Souk right "
+#~ "now."
+#~ msgstr ""
+#~ "Notre équipe a fini d'examiner votre boutique — elle est en ligne dès "
+#~ "maintenant sur Souk."
+
+#~ msgid ""
+#~ "This is reversible. A Souk team member will be in touch shortly — or you "
+#~ "can reply to this email to reach us directly."
+#~ msgstr ""
+#~ "C'est réversible. Un membre de l'équipe Souk vous contactera sous peu — "
+#~ "ou répondez directement à cet email pour nous joindre."
+
+#, python-format
+#~ msgid "You have a new quote request from <strong>%(name)s</strong> on:"
+#~ msgstr ""
+#~ "Vous avez une nouvelle demande de devis de <strong>%(name)s</strong> sur :"
+
+#~ msgid "Open in my quote inbox"
+#~ msgstr "Ouvrir les devis"
+
+#~ msgid "Open on Souk"
+#~ msgstr "Ouvrir la boîte de réception"
 
 #~ msgid ""
 #~ "English is required and is the canonical fallback. Other languages are "

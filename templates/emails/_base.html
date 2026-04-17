@@ -3,9 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
   <title>{% block subject %}Souk{% endblock %}</title>
 </head>
 <body style="margin:0;padding:0;background:#FDFAF3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1C1711;line-height:1.55;">
+  <span style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#FDFAF3;">
+    {% block preheader %}{% endblock %}
+  </span>
   <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background:#FDFAF3;">
     <tr>
       <td align="center" style="padding:32px 16px;">
@@ -13,10 +19,12 @@
           {# --- Header -------------------------------------------------- #}
           <tr>
             <td style="padding:28px 32px 4px 32px;border-bottom:1px solid #F7F0DF;">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span style="font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;color:#1C3E2D;letter-spacing:-0.01em;">Souk</span>
-                <span style="display:inline-block;width:4px;height:4px;border-radius:999px;background:#BE9140;margin-top:6px;"></span>
-              </div>
+              <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                <tr>
+                  <td style="font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;color:#1C3E2D;letter-spacing:-0.01em;vertical-align:middle;">Souk</td>
+                  <td style="color:#BE9140;font-size:22px;font-weight:600;vertical-align:middle;padding-left:6px;">&bull;</td>
+                </tr>
+              </table>
               <p style="margin:6px 0 16px 0;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#A07430;">
                 {% block eyebrow %}{% trans "A note from Souk" %}{% endblock %}
               </p>

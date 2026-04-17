@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-17 00:20+0200\n"
+"POT-Creation-Date: 2026-04-17 11:36+0200\n"
 "PO-Revision-Date: 2026-04-14 11:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -72,32 +72,33 @@ msgstr ""
 msgid "user profiles"
 msgstr ""
 
-#: .\apps\approvals\notifications.py:39
+#: .\apps\approvals\notifications.py:57
 #: .\templates\emails\provider_approved.html:4
 msgid "Your Souk storefront is approved"
 msgstr "متاح بمجرد اعتماد ملفك كمزود."
 
-#: .\apps\approvals\notifications.py:42
+#: .\apps\approvals\notifications.py:60
 #: .\templates\emails\provider_suspended.html:4
 msgid "Your Souk storefront is paused"
 msgstr "متجرك متوقف مؤقتًا."
 
-#: .\apps\approvals\notifications.py:47
+#: .\apps\approvals\notifications.py:65
 msgid "Your Souk profile is back under review"
 msgstr ""
 
-#: .\apps\approvals\notifications.py:51
+#: .\apps\approvals\notifications.py:69
 msgid "Your provider profile has been moved back into the review queue."
 msgstr "يجب اعتماد ملفك كمزود قبل أن تتمكن من فعل ذلك."
 
-#: .\apps\approvals\notifications.py:80 .\templates\emails\inquiry_new.html:9
-#: .\templates\emails\provider_suspended.html:9
-#: .\templates\emails\quote_new.html:9 .\templates\emails\quote_replied.html:9
+#: .\apps\approvals\notifications.py:98 .\templates\emails\inquiry_new.html:10
+#: .\templates\emails\provider_suspended.html:10
+#: .\templates\emails\quote_new.html:10
+#: .\templates\emails\quote_replied.html:10
 #, python-format
 msgid "Hi %(name)s,"
 msgstr "مرحبًا %(name)s،"
 
-#: .\apps\approvals\notifications.py:84
+#: .\apps\approvals\notifications.py:102
 msgid "— The Souk team"
 msgstr ""
 
@@ -532,7 +533,7 @@ msgid ""
 "anything that helps them quote."
 msgstr ""
 
-#: .\apps\inquiries\forms.py:40 .\apps\inquiries\signals.py:89
+#: .\apps\inquiries\forms.py:40 .\apps\inquiries\signals.py:132
 #: .\templates\inquiries\my_quote_requests.html:34
 #: .\templates\inquiries\provider_quote_inbox.html:42
 #: .\templates\inquiries\provider_quote_respond.html:35
@@ -543,7 +544,7 @@ msgstr "المناسبة"
 msgid "Which moment is this for?"
 msgstr ""
 
-#: .\apps\inquiries\forms.py:49 .\apps\inquiries\signals.py:91
+#: .\apps\inquiries\forms.py:49 .\apps\inquiries\signals.py:134
 #: .\apps\providers\forms.py:285
 #: .\templates\inquiries\my_quote_requests.html:35
 #: .\templates\inquiries\provider_quote_inbox.html:43
@@ -762,19 +763,19 @@ msgstr ""
 msgid "Max budget must be greater than or equal to min budget."
 msgstr ""
 
-#: .\apps\inquiries\signals.py:64 .\templates\emails\inquiry_new.html:4
+#: .\apps\inquiries\signals.py:103 .\templates\emails\inquiry_new.html:4
 #, python-format
 msgid "New inquiry on your listing: %(title)s"
 msgstr ""
 
-#: .\apps\inquiries\signals.py:95 .\apps\inquiries\signals.py:98
+#: .\apps\inquiries\signals.py:138 .\apps\inquiries\signals.py:141
 #: .\templates\inquiries\my_quote_requests.html:36
 #: .\templates\inquiries\provider_quote_inbox.html:44
 #: .\templates\inquiries\provider_quote_respond.html:36
 msgid "flexible"
 msgstr "مرن"
 
-#: .\apps\inquiries\signals.py:96 .\apps\inquiries\signals.py:98
+#: .\apps\inquiries\signals.py:139 .\apps\inquiries\signals.py:141
 #: .\templates\inquiries\my_quote_requests.html:36
 #: .\templates\inquiries\my_quote_requests.html:37
 #: .\templates\inquiries\provider_quote_inbox.html:44
@@ -783,14 +784,14 @@ msgstr "مرن"
 msgid "Date"
 msgstr "التاريخ"
 
-#: .\apps\inquiries\signals.py:100
+#: .\apps\inquiries\signals.py:143
 #: .\templates\inquiries\my_quote_requests.html:38
 #: .\templates\inquiries\provider_quote_inbox.html:46
 #: .\templates\inquiries\provider_quote_respond.html:37
 msgid "Guests"
 msgstr "عدد الضيوف"
 
-#: .\apps\inquiries\signals.py:102
+#: .\apps\inquiries\signals.py:145
 #: .\templates\inquiries\my_quote_requests.html:39
 #: .\templates\inquiries\provider_quote_inbox.html:47
 #: .\templates\inquiries\provider_quote_respond.html:38
@@ -798,23 +799,23 @@ msgstr "عدد الضيوف"
 msgid "Budget"
 msgstr "الميزانية"
 
-#: .\apps\inquiries\signals.py:104
+#: .\apps\inquiries\signals.py:147
 #: .\templates\inquiries\provider_quote_inbox.html:49
 #: .\templates\inquiries\provider_quote_respond.html:39
 msgid "Preferred contact"
 msgstr "طريقة التواصل المفضّلة"
 
-#: .\apps\inquiries\signals.py:108 .\templates\emails\quote_new.html:4
+#: .\apps\inquiries\signals.py:151 .\templates\emails\quote_new.html:4
 #, python-format
 msgid "New quote request: %(title)s"
 msgstr ""
 
-#: .\apps\inquiries\signals.py:144 .\templates\emails\quote_replied.html:4
+#: .\apps\inquiries\signals.py:191 .\templates\emails\quote_replied.html:4
 #, python-format
-msgid "Reply from %(name)s on your quote request"
+msgid "%(name)s replied to your quote request"
 msgstr ""
 
-#: .\apps\inquiries\signals.py:145
+#: .\apps\inquiries\signals.py:192
 msgid "Sent a reply"
 msgstr ""
 
@@ -2696,136 +2697,181 @@ msgstr "سوق — المتجر المغاربي والمسلم"
 msgid "Vetted providers for every Muslim and Maghrebi event, near you."
 msgstr "مزوّدون موثوقون لكل مناسبة إسلامية ومغاربية، بالقرب منك."
 
-#: .\templates\emails\_base.html:21
+#: .\templates\emails\_base.html:29
 msgid "A note from Souk"
 msgstr "رسالة من سوق"
 
-#: .\templates\emails\_base.html:37
+#: .\templates\emails\_base.html:45
 msgid ""
 "Souk — the event-first local marketplace for the Muslim & Arab community."
 msgstr "سوق — المتجر المحلي الذي يركّز على المناسبات في المجتمع المسلم والعربي."
 
-#: .\templates\emails\_base.html:40
+#: .\templates\emails\_base.html:48
 msgid "You received this email because you have an account on Souk."
 msgstr "تلقّيت هذه الرسالة لأن لديك حسابًا على سوق."
 
 #: .\templates\emails\inquiry_new.html:5
 msgid "New inquiry"
-msgstr "إرسال استفسار"
+msgstr ""
 
-#: .\templates\emails\inquiry_new.html:12
+#: .\templates\emails\inquiry_new.html:6
 #, python-format
-msgid "You have a new inquiry from <strong>%(email)s</strong> on:"
-msgstr "لديك استفسار جديد من <strong>%(email)s</strong> على:"
+msgid "A new inquiry on %(title)s."
+msgstr ""
 
-#: .\templates\emails\inquiry_new.html:17 .\templates\emails\quote_new.html:30
+#: .\templates\emails\inquiry_new.html:13
+msgid "A new buyer inquiry just landed for:"
+msgstr ""
+
+#: .\templates\emails\inquiry_new.html:19
+#, python-format
+msgid "From <strong>%(email)s</strong>"
+msgstr ""
+
+#: .\templates\emails\inquiry_new.html:21 .\templates\emails\quote_new.html:34
 msgid "Their message"
-msgstr "معالج"
+msgstr ""
 
-#: .\templates\emails\inquiry_new.html:21
+#: .\templates\emails\inquiry_new.html:24
+msgid "Buyers typically expect a reply within 24 hours."
+msgstr ""
+
+#: .\templates\emails\inquiry_new.html:28
 msgid "Reply from my inbox"
 msgstr "الرد من صندوق الوارد"
 
 #: .\templates\emails\provider_approved.html:5
 msgid "Storefront approved"
-msgstr "المتجر"
+msgstr ""
 
-#: .\templates\emails\provider_approved.html:9
+#: .\templates\emails\provider_approved.html:6
+msgid "Your storefront is approved and live on Souk."
+msgstr ""
+
+#: .\templates\emails\provider_approved.html:10
 #, python-format
-msgid "Welcome aboard, %(name)s."
-msgstr "مرحبًا، %(name)s."
+msgid "Your Souk storefront is live, %(name)s."
+msgstr ""
 
-#: .\templates\emails\provider_approved.html:12
-msgid ""
-"Our team has finished reviewing your storefront — it's live on Souk right "
-"now."
-msgstr "أنهى فريقنا مراجعة متجرك — هو نشط الآن على سوق."
+#: .\templates\emails\provider_approved.html:13
+msgid "Your storefront has been reviewed and is now live on Souk."
+msgstr ""
 
-#: .\templates\emails\provider_approved.html:14
+#: .\templates\emails\provider_approved.html:15
 msgid "What changes for you"
 msgstr "ما الذي يتغيّر لك"
 
-#: .\templates\emails\provider_approved.html:16
+#: .\templates\emails\provider_approved.html:17
 msgid "Listings you publish go public immediately."
 msgstr "الإعلانات التي تنشرها تصبح عامة فورًا. تبقى المسودات خاصة حتى تنشرها."
 
-#: .\templates\emails\provider_approved.html:17
+#: .\templates\emails\provider_approved.html:18
 msgid "Buyers can send inquiries and quote requests."
 msgstr "يمكن للمشترين إرسال الاستفسارات وطلبات عروض الأسعار."
 
-#: .\templates\emails\provider_approved.html:18
+#: .\templates\emails\provider_approved.html:19
 msgid ""
 "Your storefront page, cover photo and universe tags are visible to everyone."
 msgstr "صفحة متجرك وصورة الغلاف وعلامات العوالم مرئية للجميع."
 
-#: .\templates\emails\provider_approved.html:22
+#: .\templates\emails\provider_approved.html:23
 msgid "View my public storefront"
 msgstr "زيارة المتجر"
 
-#: .\templates\emails\provider_approved.html:26
+#: .\templates\emails\provider_approved.html:27
 msgid "Manage your listings and inquiries from the provider dashboard:"
 msgstr "أدِر إعلاناتك واستفساراتك من لوحة تحكم المزود:"
 
 #: .\templates\emails\provider_suspended.html:5
 msgid "Storefront paused"
-msgstr "متجرك متوقف مؤقتًا."
-
-#: .\templates\emails\provider_suspended.html:12
-msgid ""
-"Your provider storefront has been paused. It no longer appears on Souk, and "
-"your published listings are temporarily hidden."
-msgstr "تم تعليق متجرك. لم يعد يظهر على سوق، وإعلاناتك المنشورة مخفية مؤقتًا."
-
-#: .\templates\emails\provider_suspended.html:15
-msgid ""
-"This is reversible. A Souk team member will be in touch shortly — or you can "
-"reply to this email to reach us directly."
 msgstr ""
-"هذا قابل للرجوع. سيتواصل معك أحد أعضاء فريق سوق قريبًا — أو رُدّ على هذه "
-"الرسالة للوصول إلينا مباشرة."
+
+#: .\templates\emails\provider_suspended.html:6
+msgid ""
+"Your storefront is paused — a Souk team member will follow up within 2 "
+"business days."
+msgstr ""
+
+#: .\templates\emails\provider_suspended.html:13
+msgid ""
+"Your Souk storefront is paused. It no longer appears publicly, and your "
+"published listings are temporarily hidden."
+msgstr ""
+
+#: .\templates\emails\provider_suspended.html:16
+msgid ""
+"This is reversible. A member of the Souk team will follow up within 2 "
+"business days with the specific reason and the next steps."
+msgstr ""
 
 #: .\templates\emails\provider_suspended.html:19
-msgid "Open my dashboard"
-msgstr "لوحة تحكم المزود"
+msgid ""
+"You can also reach us directly by replying to this email — please keep this "
+"message so we can track your case quickly."
+msgstr ""
 
 #: .\templates\emails\provider_suspended.html:23
+msgid "Open my dashboard"
+msgstr ""
+
+#: .\templates\emails\provider_suspended.html:27
+msgid ""
+"If you believe this pause is a mistake, reply to this email and we will "
+"review it in priority."
+msgstr ""
+
+#: .\templates\emails\provider_suspended.html:30
 msgid "Your listings and data are safe. Nothing has been deleted."
 msgstr "إعلاناتك وبياناتك آمنة. لم يُحذف شيء."
 
 #: .\templates\emails\quote_new.html:5
 msgid "New quote request"
-msgstr "طلبات الأسعار"
+msgstr ""
 
-#: .\templates\emails\quote_new.html:12
+#: .\templates\emails\quote_new.html:6
 #, python-format
-msgid "You have a new quote request from <strong>%(name)s</strong> on:"
-msgstr "لديك طلب عرض سعر جديد من <strong>%(name)s</strong> على:"
+msgid "A new quote request on %(title)s."
+msgstr ""
+
+#: .\templates\emails\quote_new.html:13
+msgid "A new quote request just landed for:"
+msgstr ""
 
 #: .\templates\emails\quote_new.html:19
+#, python-format
+msgid "From <strong>%(name)s</strong>."
+msgstr ""
+
+#: .\templates\emails\quote_new.html:23
 msgid "Key facts"
 msgstr "أبرز المعطيات"
 
-#: .\templates\emails\quote_new.html:35
-msgid "Open in my quote inbox"
-msgstr "فتح طلبات الأسعار"
+#: .\templates\emails\quote_new.html:39
+msgid "Reply to this quote"
+msgstr ""
 
 #: .\templates\emails\quote_replied.html:5
 msgid "Quote reply"
-msgstr "تم التحديث"
+msgstr ""
 
-#: .\templates\emails\quote_replied.html:12
+#: .\templates\emails\quote_replied.html:6
 #, python-format
-msgid "<strong>%(name)s</strong> replied to your quote request on:"
-msgstr "ردّ <strong>%(name)s</strong> على طلب عرض السعر على:"
+msgid "%(name)s has sent you a reply on Souk."
+msgstr ""
 
-#: .\templates\emails\quote_replied.html:30
+#: .\templates\emails\quote_replied.html:13
+#, python-format
+msgid "<strong>%(name)s</strong> replied to your quote request for:"
+msgstr ""
+
+#: .\templates\emails\quote_replied.html:31
 #, python-format
 msgid "They plan to follow up by <strong>%(date)s</strong>."
 msgstr "يخطّطون للمتابعة بحلول <strong>%(date)s</strong>."
 
-#: .\templates\emails\quote_replied.html:36
-msgid "Open on Souk"
-msgstr "فتح البريد"
+#: .\templates\emails\quote_replied.html:37
+msgid "View the full reply"
+msgstr ""
 
 #: .\templates\errors\_shell.html:16
 msgid "Search listings"
@@ -4231,21 +4277,21 @@ msgstr ""
 "JPG أو PNG، بعرض 1200 بيكسل على الأقل للحصول على أفضل مظهر. تخطَّ إذا كنت تفضل "
 "الإضافة لاحقًا."
 
-#: .\templates\providers\onboarding\step_listing.html:82
+#: .\templates\providers\onboarding\step_listing.html:85
 msgid "Skip — I'll add another later"
 msgstr "تخطي — سأضيف لاحقًا"
 
-#: .\templates\providers\onboarding\step_listing.html:84
+#: .\templates\providers\onboarding\step_listing.html:87
 #, fuzzy
 #| msgid "Skip — I'll add another later"
 msgid "Skip — I'll add my first listing later"
 msgstr "تخطي — سأضيف لاحقًا"
 
-#: .\templates\providers\onboarding\step_listing.html:87
+#: .\templates\providers\onboarding\step_listing.html:90
 msgid "Save listing & continue"
 msgstr ""
 
-#: .\templates\providers\onboarding\step_listing.html:96
+#: .\templates\providers\onboarding\step_listing.html:99
 msgid "Already added"
 msgstr "مضاف بالفعل"
 
@@ -4729,6 +4775,32 @@ msgstr ""
 #: .\templates\taxonomy\event_list.html:78
 msgid "No events yet."
 msgstr "لا توجد أحداث بعد."
+
+#, python-format
+#~ msgid "Welcome aboard, %(name)s."
+#~ msgstr "مرحبًا، %(name)s."
+
+#~ msgid ""
+#~ "Our team has finished reviewing your storefront — it's live on Souk right "
+#~ "now."
+#~ msgstr "أنهى فريقنا مراجعة متجرك — هو نشط الآن على سوق."
+
+#~ msgid ""
+#~ "This is reversible. A Souk team member will be in touch shortly — or you "
+#~ "can reply to this email to reach us directly."
+#~ msgstr ""
+#~ "هذا قابل للرجوع. سيتواصل معك أحد أعضاء فريق سوق قريبًا — أو رُدّ على هذه "
+#~ "الرسالة للوصول إلينا مباشرة."
+
+#, python-format
+#~ msgid "You have a new quote request from <strong>%(name)s</strong> on:"
+#~ msgstr "لديك طلب عرض سعر جديد من <strong>%(name)s</strong> على:"
+
+#~ msgid "Open in my quote inbox"
+#~ msgstr "فتح طلبات الأسعار"
+
+#~ msgid "Open on Souk"
+#~ msgstr "فتح البريد"
 
 #~ msgid "Fresh picks around Brussels."
 #~ msgstr "اختيارات جديدة حول بروكسل."
