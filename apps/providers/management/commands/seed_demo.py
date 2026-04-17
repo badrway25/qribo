@@ -51,11 +51,11 @@ User = get_user_model()
 PROVIDERS: list[dict] = [
     {
         "slug": "demo-dar-al-walima",
-        "business_name": "Dar al-Walima Catering",
+        "business_name": "Dar al-Walima — Traiteur",
         "bio": (
-            "Chef-led walima and iftar catering rooted in Shami and North African kitchens. "
-            "Every mezze, rice, and dessert is prepped the day of service — nothing from a freezer. "
-            "Based in Brussels, service across Wallonia and Flanders."
+            "Traiteur walima et iftar piloté par un chef, nourri des cuisines du Levant et du Maghreb. "
+            "Chaque mezze, riz et dessert est préparé le jour même — rien ne sort du congélateur. "
+            "Basé à Bruxelles, nous intervenons en Wallonie et en Flandre."
         ),
         "public_email": "hello@dar-al-walima.demo",
         "public_phone": "+32 2 512 08 00",
@@ -73,7 +73,7 @@ PROVIDERS: list[dict] = [
         "offers_pickup": True,
         "offers_delivery": True,
         # M8.7 practical info
-        "opening_hours": "Tue–Sat 10:00–19:00, closed Sun–Mon",
+        "opening_hours": "Mar.–sam. 10h–19h · fermé dim. et lun.",
         "appointment_only": False,
         "lead_time_days": 14,
         "minimum_notice_days": 7,
@@ -85,11 +85,11 @@ PROVIDERS: list[dict] = [
     },
     {
         "slug": "demo-zahra-henna",
-        "business_name": "Zahra Henna Atelier",
+        "business_name": "Atelier Zahra Henné",
         "bio": (
-            "Fine-line bridal henna in Brussels and Antwerp. Booking for Nikah week "
-            "fills up 3 months ahead — early dates get priority on intricate Moroccan-Khaleeji "
-            "patterns."
+            "Henné de mariée au trait fin, à Bruxelles et Anvers. Les semaines de nikah "
+            "se réservent trois mois à l'avance — les dates précoces sont privilégiées pour "
+            "les motifs marocains-khaleejis les plus travaillés."
         ),
         "public_email": "studio@zahra-henna.demo",
         "public_phone": "+32 2 555 22 07",
@@ -107,7 +107,7 @@ PROVIDERS: list[dict] = [
         "offers_pickup": False,
         "offers_delivery": False,
         # M8.7 practical info — bridal henna is appointment-only and women-only.
-        "opening_hours": "By appointment — Wed/Fri/Sat, evenings + weekends",
+        "opening_hours": "Sur rendez-vous — mer./ven./sam., soirées et week-ends",
         "appointment_only": True,
         "lead_time_days": 90,
         "minimum_notice_days": 30,
@@ -119,10 +119,10 @@ PROVIDERS: list[dict] = [
     },
     {
         "slug": "demo-layla-couture",
-        "business_name": "Layla Couture Modest",
+        "business_name": "Maison Layla Couture",
         "bio": (
-            "Modest-first couture atelier. Silk-lined abayas, bespoke walima gowns, "
-            "and hand-finished hijabs. Ateliers in Brussels (Ixelles) and Liège."
+            "Atelier de couture pudique avant tout. Abayas doublées soie, tenues de walima "
+            "sur mesure et hijabs finis à la main. Ateliers à Bruxelles (Ixelles) et à Liège."
         ),
         "public_email": "atelier@layla-couture.demo",
         "public_phone": "+32 2 260 13 90",
@@ -145,10 +145,11 @@ PROVIDERS: list[dict] = [
     },
     {
         "slug": "demo-nour-photography",
-        "business_name": "Nour Wedding Photography",
+        "business_name": "Studio Nour — Photographie de mariage",
         "bio": (
-            "Quiet, documentary-style nikah and walima photography. Two photographers, "
-            "unhurried coverage, same-week preview gallery. Based in Brussels, travelling across Belgium."
+            "Photographie de nikah et de walima en approche documentaire, tout en retenue. "
+            "Deux photographes, une couverture sans précipitation et une galerie d'aperçu dans la semaine. "
+            "Basés à Bruxelles, nous nous déplaçons dans toute la Belgique."
         ),
         "public_email": "studio@nour-photo.demo",
         "public_phone": "+32 2 794 13 01",
@@ -171,10 +172,11 @@ PROVIDERS: list[dict] = [
     },
     {
         "slug": "demo-bayt-al-iftar",
-        "business_name": "Bayt al-Iftar Gifting",
+        "business_name": "Bayt al-Iftar — Coffrets",
         "bio": (
-            "Curated Ramadan and Eid gift boxes. Medjool dates, oud atar, calligraphy notebooks. "
-            "Shipping across Belgium and the EU from mid-Shaban onwards."
+            "Coffrets Ramadan et Eid composés avec soin. Dattes Medjool, oud en attar, "
+            "carnets de calligraphie. Expéditions en Belgique et dans toute l'Union européenne "
+            "dès la mi-Shaabane."
         ),
         "public_email": "salam@bayt-al-iftar.demo",
         "public_phone": "+32 2 388 46 10",
@@ -213,8 +215,8 @@ LISTINGS: list[dict] = [
             "aromatic rice, and a handmade dessert table. Chef on-site through service."
         ),
         "description_fr": (
-            "Service traiteur walima pour 80–300 invités. Mezze chauds, deux viandes, "
-            "riz parfumé et buffet de desserts artisanaux. Chef sur place."
+            "Service traiteur walima à partir de 45 €/personne, pour 80–300 invités. "
+            "Mezze chauds, deux viandes, riz parfumé et buffet de desserts artisanaux. Chef sur place."
         ),
         "description_it": (
             "Servizio di catering walima completo per 80–300 ospiti. Mezze caldi, due secondi, "
@@ -259,7 +261,7 @@ LISTINGS: list[dict] = [
         "cover": "curated/food/eid-dates.jpg",
         "event_slugs": ["eid-al-fitr"],
         "category_slugs": ["sweets-and-desserts"],
-        "universes": "oriental,tunisien",
+        "universes": "marocain,oriental",
     },
     # Zahra Henna
     {
@@ -423,7 +425,7 @@ LISTINGS: list[dict] = [
         ),
         "description_fr": (
             "Dattes Medjool, miel du Yémen, safran et un oud pressé à la main — le tout dans "
-            "un coffret gravé à l'or. Livraison gratuite au Royaume-Uni pendant Ramadan."
+            "un coffret gravé à l'or. Livraison offerte en Belgique et dans l'Union européenne pendant Ramadan."
         ),
         "listing_type": "product",
         "price_amount": "58",
