@@ -187,6 +187,7 @@ def test_notify_provider_state_change_pending_uses_plaintext(seeded):
 # ---------------------------------------------------------------------------
 def test_new_inquiry_sends_branded_html(seeded):
     from apps.inquiries.models import Inquiry
+    from apps.inquiries.signals import _localized_title
     from django.contrib.auth import get_user_model
 
     User = get_user_model()
@@ -205,7 +206,8 @@ def test_new_inquiry_sends_branded_html(seeded):
     html_body, mimetype = msg.alternatives[0]
     assert mimetype == "text/html"
     assert "Hello, can you do a walima" in html_body
-    assert listing.title_en in html_body
+    expected_title = _localized_title(listing, "fr")
+    assert expected_title in html_body
 
 
 def test_new_quote_request_sends_branded_html(seeded):

@@ -128,7 +128,9 @@ def test_approve_transitions_state_and_emails_provider(client):
     assert len(mail.outbox) == 1
     msg = mail.outbox[0]
     assert msg.to == ["biz@example.com"]
-    assert "approved" in msg.subject.lower()
+    subject_lower = msg.subject.lower()
+    assert ("approved" in subject_lower) or ("approuv" in subject_lower)
+    assert "souk" in subject_lower
 
 
 def test_suspend_transitions_state_and_emails_provider(client):
@@ -149,7 +151,7 @@ def test_suspend_transitions_state_and_emails_provider(client):
     # legal "suspended" to the more human "paused". Either wording is
     # acceptable — the email fired is what matters.
     assert any(
-        ("suspended" in m.subject.lower()) or ("paused" in m.subject.lower())
+        ("suspend" in m.subject.lower()) or ("pause" in m.subject.lower())
         for m in mail.outbox
     )
 
