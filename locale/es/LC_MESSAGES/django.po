@@ -142,7 +142,7 @@ msgstr "Italia"
 #: .\apps\common\context_processors.py:92
 #: .\apps\common\context_processors.py:99 .\templates\home.html:182
 msgid "All Belgian cities"
-msgstr ""
+msgstr "Todas las ciudades belgas"
 
 #: .\apps\common\context_processors.py:93
 msgid "All French cities"
@@ -2323,7 +2323,7 @@ msgstr ""
 #: .\templates\account\signup.html:37 .\templates\allauth\layouts\base.html:8
 #: .\templates\home.html:295 .\templates\partials\_footer.html:42
 msgid "Create account"
-msgstr ""
+msgstr "Crear cuenta"
 
 #: .\templates\account\signup.html:11 .\templates\partials\_header.html:196
 #: .\templates\partials\_header.html:276
@@ -2694,7 +2694,7 @@ msgstr ""
 
 #: .\templates\base.html:7 .\templates\home.html:4
 msgid "The marketplace for Maghrebi and Muslim providers near you"
-msgstr ""
+msgstr "El mercado de proveedores magrebíes y musulmanes cerca de ti"
 
 #: .\templates\base.html:8
 msgid ""
@@ -2875,17 +2875,19 @@ msgstr "Ver eventos"
 
 #: .\templates\home.html:27
 msgid "Local marketplace · Maghrebi & Muslim"
-msgstr ""
+msgstr "Mercado local · Magrebí y musulmán"
 
 #: .\templates\home.html:30
 msgid "Find your providers, near you."
-msgstr ""
+msgstr "Encuentra tus proveedores, cerca de ti."
 
 #: .\templates\home.html:33
 msgid ""
 "Catering, henna, modest fashion, sweets, gifts — vetted Moroccan, Algerian, "
 "Tunisian and Oriental providers across Belgium, France and Italy."
 msgstr ""
+"Cáterin, henna, moda modesta, dulces, regalos — proveedores verificados "
+"marroquíes, argelinos, tunecinos y orientales en Bélgica, Francia e Italia."
 
 #: .\templates\home.html:46
 msgid "What are you looking for?"
@@ -2893,11 +2895,11 @@ msgstr "Lo que buscas"
 
 #: .\templates\home.html:48
 msgid "Caterers, henna, sweets, gifts…"
-msgstr ""
+msgstr "Cáterin, henna, dulces, regalos…"
 
 #: .\templates\home.html:60
 msgid "All cities"
-msgstr ""
+msgstr "Todas las ciudades"
 
 #: .\templates\home.html:68 .\templates\partials\_header.html:145
 #: .\templates\partials\_header.html:227 .\templates\search\results.html:6
@@ -2907,7 +2909,7 @@ msgstr "Buscar"
 
 #: .\templates\home.html:74
 msgid "Popular:"
-msgstr ""
+msgstr "Populares:"
 
 #: .\templates\home.html:75 .\templates\partials\_header.html:61
 #: .\templates\taxonomy\category_detail.html:138
@@ -2921,7 +2923,7 @@ msgstr "Ver todas las categorías"
 
 #: .\templates\home.html:79
 msgid "Belgian cities"
-msgstr ""
+msgstr "Ciudades belgas"
 
 #: .\templates\home.html:101 .\templates\partials\_header.html:43
 msgid "By event"
@@ -2938,29 +2940,31 @@ msgstr "Categoría"
 
 #: .\templates\home.html:216
 msgid "More near you"
-msgstr ""
+msgstr "Más cerca de ti"
 
 #: .\templates\home.html:244
 msgid "Quality and cultural fluency, by design."
-msgstr ""
+msgstr "Calidad y sensibilidad cultural, por diseño."
 
 #: .\templates\home.html:247
 msgid ""
 "We manually review every provider. No generic marketplace noise — just "
 "people who understand the moments you're building toward."
 msgstr ""
+"Revisamos manualmente a cada proveedor. Sin ruido de mercado genérico — solo "
+"personas que entienden los momentos que estás preparando."
 
 #: .\templates\home.html:256
 msgid "Every provider is manually approved before they appear."
-msgstr ""
+msgstr "Cada proveedor se aprueba manualmente antes de aparecer."
 
 #: .\templates\home.html:263
 msgid "Discovery starts with the event — Nikah, Eid, Ramadan."
-msgstr ""
+msgstr "El descubrimiento empieza por el evento — Nikah, Eid, Ramadán."
 
 #: .\templates\home.html:270
 msgid "Providers who serve your area surface first."
-msgstr ""
+msgstr "Los proveedores que cubren tu zona aparecen primero."
 
 #: .\templates\home.html:283 .\templates\inquiries\provider_inbox.html:15
 #: .\templates\inquiries\provider_quote_inbox.html:15
@@ -2974,11 +2978,11 @@ msgstr "Para proveedores"
 
 #: .\templates\home.html:285
 msgid "Reach families ready to book — at the right moment."
-msgstr ""
+msgstr "Llega a familias listas para contratar — en el momento oportuno."
 
 #: .\templates\home.html:288
 msgid "List once, get found for every event that fits your craft."
-msgstr ""
+msgstr "Publica una vez y aparece en cada evento que encaje con tu oficio."
 
 #: .\templates\inquiries\my_inquiries.html:23
 #: .\templates\inquiries\provider_inbox.html:30
@@ -3816,7 +3820,7 @@ msgstr ""
 
 #: .\templates\partials\_header.html:93 .\templates\search\results.html:79
 msgid "Shortcuts"
-msgstr ""
+msgstr "Accesos directos"
 
 #: .\templates\partials\_header.html:99
 #, python-format
@@ -3834,7 +3838,7 @@ msgstr ""
 #: .\templates\partials\_header.html:137 .\templates\partials\_header.html:219
 #: .\templates\search\results.html:41 .\templates\search\results.html:44
 msgid "Search query"
-msgstr ""
+msgstr "Consulta de búsqueda"
 
 #: .\templates\partials\_header.html:139
 msgid "Search caterers, henna, sweets, gifts…"
@@ -4477,12 +4481,12 @@ msgstr "Borrar todos los filtros"
 #: .\templates\search\results.html:5
 #, python-format
 msgid "Search: %(q)s"
-msgstr ""
+msgstr "Búsqueda: %(q)s"
 
 #: .\templates\search\results.html:17
 #, python-format
 msgid "Results for \"%(q)s\""
-msgstr ""
+msgstr "Resultados para \"%(q)s\""
 
 #: .\templates\search\results.html:19
 msgid "Browse all listings"
@@ -4492,12 +4496,13 @@ msgstr "Todos los anuncios"
 #, python-format
 msgid "%(counter)s result"
 msgid_plural "%(counter)s results"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(counter)s resultado"
+msgstr[1] "%(counter)s resultados"
+msgstr[2] "%(counter)s resultados"
 
 #: .\templates\search\results.html:43
 msgid "Search providers, listings, events…"
-msgstr ""
+msgstr "Busca proveedores, anuncios, eventos…"
 
 #: .\templates\search\results.html:53
 msgid "Filters:"
@@ -4513,7 +4518,7 @@ msgstr "recordada"
 
 #: .\templates\search\results.html:67
 msgid "Remove filter"
-msgstr ""
+msgstr "Quitar filtro"
 
 #: .\templates\search\results.html:112
 msgid "Open filters"
@@ -4538,35 +4543,37 @@ msgstr[2] "Mostrar %(counter)s resultados"
 
 #: .\templates\search\results.html:179
 msgid "Pagination"
-msgstr ""
+msgstr "Paginación"
 
 #: .\templates\search\results.html:181
 #, python-format
 msgid "Page %(current)s of %(total)s"
-msgstr ""
+msgstr "Página %(current)s de %(total)s"
 
 #: .\templates\search\results.html:185
 msgid "Previous"
-msgstr ""
+msgstr "Anterior"
 
 #: .\templates\search\results.html:188
 msgid "Next"
-msgstr ""
+msgstr "Siguiente"
 
 #: .\templates\search\results.html:202
 #, python-format
 msgid "No results for \"%(q)s\""
-msgstr ""
+msgstr "Sin resultados para \"%(q)s\""
 
 #: .\templates\search\results.html:204
 msgid "No results"
-msgstr ""
+msgstr "Sin resultados"
 
 #: .\templates\search\results.html:208
 msgid ""
 "Try a different word, clear your filters, or explore one of the suggestions "
 "below."
 msgstr ""
+"Prueba con otra palabra, borra tus filtros o explora una de las sugerencias "
+"de abajo."
 
 #: .\templates\search\results.html:214
 msgid "Browse popular events"
@@ -4574,7 +4581,7 @@ msgstr "Eventos populares"
 
 #: .\templates\search\results.html:223
 msgid "Or by category"
-msgstr ""
+msgstr "O por categoría"
 
 #: .\templates\taxonomy\category_detail.html:48
 msgid "Sub-categories"
