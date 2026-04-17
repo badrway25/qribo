@@ -57,6 +57,8 @@ node_modules/
 
 # --- Audit artifacts (never commit) ---
 .playwright-cli/
+.playwright-mcp/
+/audit-*/
 /audit-*.png
 /messages.mo
 
