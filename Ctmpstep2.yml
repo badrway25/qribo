@@ -1,0 +1,275 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation "Principal" [ref=e3]:
+      - generic [ref=e4]:
+        - link "Souk" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: Souk
+          - img [ref=e7]
+        - button "Parcourir" [ref=e10] [cursor=pointer]:
+          - text: Parcourir
+          - img [ref=e11]
+        - search [ref=e13]:
+          - generic [ref=e14]:
+            - generic [ref=e15]: Requête de recherche
+            - searchbox "Requête de recherche Rechercher" [ref=e16]
+            - img [ref=e17]
+            - button "Rechercher" [ref=e20] [cursor=pointer]
+        - button "Définir votre ville" [ref=e23] [cursor=pointer]:
+          - generic [ref=e24]:
+            - img [ref=e25]
+            - generic [ref=e28]: Définir votre ville
+          - img [ref=e29]
+        - generic [ref=e32]:
+          - link "Tableau de bord" [ref=e33] [cursor=pointer]:
+            - /url: /dashboard/
+            - img [ref=e34]
+            - text: Tableau de bord
+          - button "M" [ref=e39] [cursor=pointer]:
+            - generic [ref=e40]: M
+            - img [ref=e41]
+  - main [ref=e43]:
+    - generic [ref=e44]:
+      - generic [ref=e45]: Pour les prestataires
+      - heading "Devenir prestataire" [level=1] [ref=e46]
+      - paragraph [ref=e47]: Cinq étapes courtes. Vous pouvez partir et revenir — nous reprendrons où vous en étiez.
+      - generic [ref=e48]:
+        - generic [ref=e49]:
+          - generic [ref=e50]: Étape 2 sur 5
+          - generic [ref=e51]: 40%
+        - list [ref=e54]:
+          - listitem [ref=e55]:
+            - img [ref=e57]
+            - generic [ref=e59]: L'essentiel de votre activité
+          - listitem [ref=e60]:
+            - generic [ref=e61]: "2"
+            - generic [ref=e62]: Ce que vous proposez
+          - listitem [ref=e63]:
+            - generic [ref=e64]: "3"
+            - generic [ref=e65]: Coordonnées
+          - listitem [ref=e66]:
+            - generic [ref=e67]: "4"
+            - generic [ref=e68]: Votre première annonce
+          - listitem [ref=e69]:
+            - generic [ref=e70]: "5"
+            - generic [ref=e71]: Vérifier et envoyer
+      - generic [ref=e72]:
+        - generic [ref=e73]:
+          - generic [ref=e74]: Étape 2 sur 5
+          - heading "Ce que vous proposez" [level=2] [ref=e75]
+          - paragraph [ref=e76]: Choisissez les événements et catégories où vous excellez — nous vous y mettrons en avant.
+        - generic [ref=e77]:
+          - generic [ref=e78]:
+            - generic [ref=e79]:
+              - generic [ref=e80]: Événements que vous pouvez couvrir
+              - listbox [ref=e81]:
+                - option "Birth & Family" [ref=e82]
+                - option "Engagement" [ref=e83]
+                - option "Wedding" [ref=e84]
+                - option "Ramadan" [ref=e85]
+                - option "Eid al-Fitr" [ref=e86]
+                - option "Eid al-Adha / Qurbani" [ref=e87]
+                - option "Community & Guests" [ref=e88]
+                - option "Hajj & Umrah" [ref=e89]
+                - option "Quran milestones" [ref=e90]
+                - option "Newborn welcome" [ref=e91]
+                - option "Aqiqah" [ref=e92]
+                - option "Tahneek gifts" [ref=e93]
+                - option "Khitbah" [ref=e94]
+                - option "Henna night (Engagement)" [ref=e95]
+                - option "Nikah" [ref=e96]
+                - option "Walima" [ref=e97]
+                - option "Henna night (Wedding)" [ref=e98]
+                - option "Pre-wedding gifts" [ref=e99]
+                - option "Suhoor" [ref=e100]
+                - option "Iftar" [ref=e101]
+                - option "Ramadan decor" [ref=e102]
+                - option "Ramadan gifting" [ref=e103]
+                - option "Taraweeh essentials" [ref=e104]
+                - option "Eid gifts (Fitr)" [ref=e105]
+                - option "Eid outfits (Fitr)" [ref=e106]
+                - option "Eid sweets" [ref=e107]
+                - option "Eid decor (Fitr)" [ref=e108]
+                - option "Qurbani / Udhiya" [ref=e109]
+                - option "Eid gifts (Adha)" [ref=e110]
+                - option "Eid outfits (Adha)" [ref=e111]
+                - option "Family gathering catering" [ref=e112]
+                - option "Majlis / hosting" [ref=e113]
+                - option "Dinner gatherings" [ref=e114]
+                - option "Welcoming guests" [ref=e115]
+                - option "Hajj preparation" [ref=e116]
+                - option "Umrah preparation" [ref=e117]
+                - option "Homecoming celebration" [ref=e118]
+                - option "Khatm celebration" [ref=e119]
+                - option "Hifz celebration" [ref=e120]
+                - option "Ijazah celebration" [ref=e121]
+              - combobox "Événements que vous pouvez couvrir" [ref=e124]
+              - text: Sélectionnez tous les événements pour lesquels vous seriez prêt à chiffrer. Modifiable plus tard.
+            - generic [ref=e125]:
+              - generic [ref=e126]: Catégories que vous couvrez
+              - listbox [ref=e127]:
+                - option "Food & Catering" [ref=e128]
+                - option "Beauty & Adornment" [ref=e129]
+                - option "Clothing & Attire" [ref=e130]
+                - option "Gifts & Keepsakes" [ref=e131]
+                - option "Home & Decor" [ref=e132]
+                - option "Events & Entertainment" [ref=e133]
+                - option "Education & Faith" [ref=e134]
+                - option "Travel & Logistics" [ref=e135]
+                - option "Islamic Books" [ref=e136]
+                - option "Prayer Essentials" [ref=e137]
+                - option "Sweets & desserts" [ref=e138]
+                - option "Full catering" [ref=e139]
+                - option "Butchery / Qurbani meat" [ref=e140]
+                - option "Iftar boxes" [ref=e141]
+                - option "Dates & Ramadan pantry" [ref=e142]
+                - option "Dessert table specialists" [ref=e143]
+                - option "Henna artists" [ref=e144]
+                - option "Bridal makeup" [ref=e145]
+                - option "Hair styling" [ref=e146]
+                - option "Skincare & perfumes" [ref=e147]
+                - option "Women-only spa & bridal prep" [ref=e148]
+                - option "Modest fashion" [ref=e149]
+                - option "Abayas & jilbabs" [ref=e150]
+                - option "Thobes" [ref=e151]
+                - option "Kids' Eid outfits" [ref=e152]
+                - option "Bridal wear" [ref=e153]
+                - option "Accessories & hijabs" [ref=e154]
+                - option "Children's modest wear" [ref=e155]
+                - option "Islamic calligraphy" [ref=e156]
+                - option "Personalised gifts" [ref=e157]
+                - option "Gift boxes" [ref=e158]
+                - option "Prayer essentials" [ref=e159]
+                - option "Wedding favors" [ref=e160]
+                - option "Event packaging & wraps" [ref=e161]
+                - option "Ramadan decor" [ref=e162]
+                - option "Eid decor" [ref=e163]
+                - option "Wedding decor" [ref=e164]
+                - option "Majlis setup" [ref=e165]
+                - option "Officiants & reciters" [ref=e166]
+                - option "Photography & videography" [ref=e167]
+                - option "Event planning" [ref=e168]
+                - option "DJs / Nasheed performers" [ref=e169]
+                - option "Kids' entertainment" [ref=e170]
+                - option "Invitation design" [ref=e171]
+                - option "Event coordinators" [ref=e172]
+                - option "Imam / Officiant services" [ref=e173]
+                - option "Prayer-space setup" [ref=e174]
+                - option "Event signage & calligraphy" [ref=e175]
+                - option "Quran tutors" [ref=e176]
+                - option "Arabic tutors" [ref=e177]
+                - option "Islamic coaching" [ref=e178]
+                - option "Nikah counselling" [ref=e179]
+                - option "Event transport" [ref=e180]
+                - option "Accommodation for guests" [ref=e181]
+                - option "Umrah essentials" [ref=e182]
+                - option "Hajj essentials" [ref=e183]
+                - option "Children's Islamic books" [ref=e184]
+                - option "Quran stories" [ref=e185]
+                - option "Prophet stories" [ref=e186]
+                - option "Ramadan & Eid activity books" [ref=e187]
+                - option "Qaida & Arabic alphabet" [ref=e188]
+                - option "Learning duas & salah" [ref=e189]
+                - option "Prayer rugs" [ref=e190]
+                - option "Prayer clothes" [ref=e191]
+                - option "Tasbih & dhikr beads" [ref=e192]
+                - option "Qur'an holders / Rehal" [ref=e193]
+                - option "Islamic gift sets" [ref=e194]
+              - combobox "Catégories que vous couvrez" [ref=e197]
+              - text: Les grands domaines de service dans lesquels vous opérez.
+            - generic [ref=e198]:
+              - generic [ref=e199]: Villes ou communes desservies
+              - listbox [ref=e200]
+              - combobox "Villes ou communes desservies" [ref=e203]
+              - text: Commencez à taper le nom d'une ville. La Belgique, la France et l'Italie sont prises en charge — les clients filtrent les annonces par zone.
+            - group "Langues parlées avec les clients" [ref=e205]:
+              - generic [ref=e206]: Langues parlées avec les clients
+              - generic [ref=e207]:
+                - generic [ref=e208]:
+                  - checkbox "Français" [checked] [ref=e209]
+                  - text: Français
+                - generic [ref=e210]:
+                  - checkbox "Néerlandais" [ref=e211]
+                  - text: Néerlandais
+                - generic [ref=e212]:
+                  - checkbox "Anglais" [ref=e213]
+                  - text: Anglais
+                - generic [ref=e214]:
+                  - checkbox "Arabe" [ref=e215]
+                  - text: Arabe
+                - generic [ref=e216]:
+                  - checkbox "Italien" [ref=e217]
+                  - text: Italien
+                - generic [ref=e218]:
+                  - checkbox "Espagnol" [ref=e219]
+                  - text: Espagnol
+              - text: Au moins une. Le français et le néerlandais sont courants en Belgique.
+            - group "Univers culturels qui vous correspondent" [ref=e221]:
+              - generic [ref=e222]: Univers culturels qui vous correspondent
+              - generic [ref=e223]:
+                - generic [ref=e224] [cursor=pointer]:
+                  - checkbox "🇲🇦 Univers marocain" [ref=e225]
+                  - text: 🇲🇦 Univers marocain
+                - generic [ref=e226] [cursor=pointer]:
+                  - checkbox "🇩🇿 Univers algérien" [ref=e227]
+                  - text: 🇩🇿 Univers algérien
+                - generic [ref=e228] [cursor=pointer]:
+                  - checkbox "🇹🇳 Univers tunisien" [ref=e229]
+                  - text: 🇹🇳 Univers tunisien
+                - generic [ref=e230] [cursor=pointer]:
+                  - checkbox "✧ Univers oriental" [ref=e231]
+                  - text: ✧ Univers oriental
+              - text: Choisissez-en un ou deux. C'est ainsi que les acheteurs vous trouvent dans les univers marocain, algérien, tunisien ou oriental. Laissez vide si votre activité est universelle.
+            - generic [ref=e232]:
+              - generic [ref=e233]: Boutique
+              - button "Boutique" [ref=e234]
+              - text: Optionnel. Bannière large affichée sur votre boutique publique — 1600×800 ou plus pour un meilleur rendu. Modifiable à tout moment.
+          - generic [ref=e235]:
+            - link "Retour" [ref=e236] [cursor=pointer]:
+              - /url: /dashboard/onboarding/business/
+              - img [ref=e237]
+              - text: Retour
+            - button "Continuer" [ref=e239] [cursor=pointer]:
+              - text: Continuer
+              - img [ref=e240]
+  - contentinfo [ref=e242]:
+    - generic [ref=e243]:
+      - generic [ref=e244]:
+        - generic [ref=e245]:
+          - generic [ref=e246]:
+            - img [ref=e248]
+            - generic [ref=e250]: Souk
+          - paragraph [ref=e251]: La place de marché de la communauté maghrébine et musulmane en Belgique, en France et en Italie. Partez du moment — Aqiqa, Nikah, Ramadan, Aïd — et trouvez des prestataires vérifiés près de chez vous.
+          - generic [ref=e252]:
+            - generic [ref=e253]: Langue
+            - button "Français" [ref=e256] [cursor=pointer]:
+              - img [ref=e257]
+              - generic [ref=e260]: Français
+              - img [ref=e261]
+        - navigation "Parcourir" [ref=e263]:
+          - heading "Parcourir" [level=3] [ref=e264]
+          - list [ref=e265]:
+            - listitem [ref=e266]:
+              - link "Événements" [ref=e267] [cursor=pointer]:
+                - /url: /events/
+            - listitem [ref=e268]:
+              - link "Catégories" [ref=e269] [cursor=pointer]:
+                - /url: /categories/
+            - listitem [ref=e270]:
+              - link "Villes en Belgique" [ref=e271] [cursor=pointer]:
+                - /url: /belgique/
+            - listitem [ref=e272]:
+              - link "Univers maghrébins" [ref=e273] [cursor=pointer]:
+                - /url: /univers/marocain/
+        - navigation "Pour les prestataires" [ref=e274]:
+          - heading "Pour les prestataires" [level=3] [ref=e275]
+          - list [ref=e276]:
+            - listitem [ref=e277]:
+              - link "Tableau de bord" [ref=e278] [cursor=pointer]:
+                - /url: /dashboard/
+            - listitem [ref=e279]:
+              - link "Mes annonces" [ref=e280] [cursor=pointer]:
+                - /url: /dashboard/listings/
+      - generic [ref=e281]:
+        - paragraph [ref=e282]: © 2026 Souk. Tous droits réservés.
+        - paragraph [ref=e283]: Construit avec soin pour la famille, la foi et la communauté.

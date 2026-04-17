@@ -104,6 +104,16 @@ class ListingForm(forms.ModelForm):
         if instance and instance.pk and instance.universes:
             self.fields["universes"].initial = instance.universe_slugs
 
+        # M13 — French-first positioning: no single language is required at
+        # the form level. We validate "at least one title" in ``clean`` and
+        # copy the first available title into ``title_en`` on save to keep
+        # the model's canonical column populated (it backs slug, __str__,
+        # and legacy fallbacks).
+        for code in Listing.LANGS:
+            title_field = f"title_{code}"
+            if title_field in self.fields:
+                self.fields[title_field].required = False
+
         # M12.5 — keep the city <select> small on load. On POST we need
         # the full active queryset so any submitted PK validates; on GET
         # we narrow to just the user's current selection so the browser
@@ -116,11 +126,36 @@ class ListingForm(forms.ModelForm):
         else:
             self.fields["service_areas"].queryset = ServiceArea.objects.none()
 
+    def clean(self):
+        cleaned = super().clean()
+        # M13 — require at least one title. French providers can submit
+        # ``title_fr`` alone; English-speaking providers keep using
+        # ``title_en``. Either way ``title_en`` is back-filled on save so
+        # the model's required column stays populated.
+        titles = [
+            (cleaned.get(f"title_{code}") or "").strip()
+            for code in Listing.LANGS
+            if f"title_{code}" in self.fields
+        ]
+        if not any(titles):
+            raise forms.ValidationError(
+                _("Add a title in at least one language so customers can find your listing.")
+            )
+        return cleaned
+
     def save(self, commit: bool = True):
         instance: Listing = super().save(commit=False)
         # M11.5 — flatten checkbox list into the CSV column.
         universes = self.cleaned_data.get("universes") or []
         instance.universes = ",".join(universes)
+        # M13 — back-fill ``title_en`` (required on the model) from the
+        # first non-empty title so French-only submissions still save.
+        if not (instance.title_en or "").strip():
+            for code in Listing.LANGS:
+                candidate = (self.cleaned_data.get(f"title_{code}") or "").strip()
+                if candidate:
+                    instance.title_en = candidate
+                    break
         if commit:
             instance.save()
             self.save_m2m()

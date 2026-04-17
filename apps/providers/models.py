@@ -668,6 +668,11 @@ class ProviderProfile(TimeStampedModel):
                 "cta": _("Resume onboarding"),
                 "url_name": "providers:onboarding",
             }
+        # Suspended profiles already get the full approval-status card +
+        # dedicated suspension flash above; a second "pending" banner would
+        # just confuse the provider. Let the approval card own that state.
+        if self.verification_state == self.VerificationState.SUSPENDED:
+            return None
         if not self.is_approved:
             return {
                 "kind": "pending",

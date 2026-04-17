@@ -15,7 +15,7 @@ def unique_slugify(
     appending an incrementing ``-N`` suffix. Excludes the instance itself when
     updating an existing row.
     """
-    base = slugify(value, allow_unicode=True) or "item"
+    base = slugify(value) or "item"
     slug = base
     manager = instance.__class__._default_manager
     qs = queryset if queryset is not None else manager.all()
