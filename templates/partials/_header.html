@@ -167,7 +167,7 @@
 
       {# ----- Centred marketplace search (desktop) ----- #}
       <form action="{% url 'search:search' %}" method="get" role="search"
-            class="hidden lg:flex flex-1 max-w-xl mx-auto">
+            class="hidden lg:flex flex-1 max-w-md lg:max-w-2xl xl:max-w-xl mx-auto">
         <label class="relative block w-full">
           <span class="sr-only">{% trans "Search query" %}</span>
           <input type="search" name="q" value="{{ request.GET.q|default:'' }}"

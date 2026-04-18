@@ -99,6 +99,11 @@ EXACT_MAP: dict[str, str] = {
     "bridal-makeup":            "img/curated/beauty/bridal.jpg",
     "bridal-wear":               "img/curated/beauty/bridal.jpg",
 
+    # -- Clothing niche — dedicated hijab/accessories shot so this
+    # sub-category no longer collides with the generic `rack.jpg` used
+    # by abayas / thobes / modest-fashion / kids-eid-outfits. -----------
+    "accessories-and-hijabs":   "img/curated/clothing/hijab-accessories.jpg",
+
     # -- M15 intent-chip FR slugs (home hero shortcuts). These must resolve
     # to images that do NOT collide with the top-level category tiles rendered
     # in the same home section; each chip gets a distinct Maghrebi-coded shot.
