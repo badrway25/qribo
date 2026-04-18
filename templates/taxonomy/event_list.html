@@ -74,9 +74,14 @@
       </div>
     </div>
   {% else %}
-    {% trans "No events yet." as empty_title %}
-    {% trans "Seed the taxonomy to get started." as empty_message %}
+    {% trans "Bientôt disponible." as empty_title %}
+    {% trans "Les événements arrivent très bientôt." as empty_message %}
     {% include "partials/_empty_state.html" with title=empty_title message=empty_message %}
+    <div class="mt-6 text-center">
+      <a href="{% url 'home' %}" class="inline-flex items-center gap-2 font-semibold text-primary-700 hover:text-primary-800 underline">
+        {% trans "Retour à l'accueil" %}
+      </a>
+    </div>
   {% endif %}
 </section>
 {% endblock %}
