@@ -7,7 +7,7 @@
   * When a detected_city_note is present, the geolocation snap fell back
     to a nearest seeded city (the detected city is not seeded yet). We
     surface BOTH names, because lying about the user's city is a bigger
-    trust hit than admitting the gap. The "Request X on Souk" CTA is
+    trust hit than admitting the gap. The "Request X on Qribo" CTA is
     promoted to a small filled button — it carries real product signal.
   * When no note is set, the remembered city is either the manually-
     picked one OR a geolocation snap that matched a seeded market
@@ -35,7 +35,7 @@
           <button type="button" @click="asking = !asking" x-show="!asking"
                   class="inline-flex items-center gap-1.5 rounded-full bg-primary-700 px-3 py-1 text-xs font-semibold text-sand-50 hover:bg-primary-800 transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            {% blocktrans with city=detected_city_note %}Request {{ city }} on Souk{% endblocktrans %}
+            {% blocktrans with city=detected_city_note %}Request {{ city }} on Qribo{% endblocktrans %}
           </button>
           <form method="post" action="{% url 'request_city' %}" class="inline-flex items-center gap-2" x-show="asking" x-cloak>
             {% csrf_token %}

@@ -17,7 +17,7 @@
   Uses SVG flag assets under static/img/flags/, listbox semantics, and
   Alpine keyboard navigation (Escape closes, arrow keys roam, Enter
   submits the focused language). French is always the first item and
-  is rendered with an explicit "default" badge so the fact that Souk
+  is rendered with an explicit "default" badge so the fact that Qribo
   defaults to FR is visible even when another language is active.
 {% endcomment %}
 <form method="post" action="{% url 'set_language' %}" class="relative"
@@ -77,7 +77,7 @@
               class="w-full text-left flex items-center gap-2.5 px-3 py-1.5 text-sm hover:bg-primary-50 hover:text-primary-700 transition-colors focus:outline-none focus:bg-primary-50 focus:text-primary-700 {% if LANGUAGE_CODE == 'fr' %}font-semibold text-primary-700{% else %}text-ink-700{% endif %}">
         <img src="{% static 'img/flags/fr.svg' %}" alt="" aria-hidden="true" class="h-4 w-5 rounded-sm shadow-sm object-cover" />
         <span class="flex-1">Français</span>
-        <span class="uppercase tracking-wider text-[0.65rem] font-semibold text-emerald-600 bg-emerald-50 rounded px-1.5 py-0.5">{% trans 'Default' %}</span>
+        <span class="uppercase tracking-wider text-[0.65rem] font-semibold text-primary-700 bg-primary-50 rounded px-1.5 py-0.5">{% trans 'Default' %}</span>
       </button>
     </li>
     <li role="presentation">

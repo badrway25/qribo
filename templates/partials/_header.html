@@ -30,12 +30,9 @@
     {# ====================================================== TOP ROW #}
     <div class="flex items-center gap-3 lg:gap-6 h-14 lg:h-[4.5rem]">
 
-      {# ----- Wordmark + arabesque accent (M13) ----- #}
-      <a href="{% url 'home' %}" class="flex items-center gap-1.5 group shrink-0">
-        <span class="font-display text-[1.5rem] lg:text-[1.65rem] font-semibold text-primary-800 leading-none tracking-tight">Souk</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="text-accent-500 -mt-2">
-          <path d="M12 2l1.6 5.3L19 9l-4.4 3.2L16.2 18 12 14.8 7.8 18l1.6-5.8L5 9l5.4-1.7L12 2z"/>
-        </svg>
+      {# ----- Wordmark (M15 — Qribo logo) ----- #}
+      <a href="{% url 'home' %}" class="flex items-center group shrink-0">
+        <img src="{% static 'img/brand/logoQribo.png' %}" alt="Qribo" class="h-7 lg:h-9 w-auto" />
       </a>
 
       {# ----- Browse mega-panel trigger (desktop) ----- #}

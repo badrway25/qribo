@@ -150,7 +150,7 @@ def build_approval_status(profile) -> dict:
         helper = _("Listings you publish go public immediately. Drafts stay private until you publish them.")
     elif state == profile.VerificationState.SUSPENDED:
         headline = _("Your storefront is paused.")
-        helper = _("A Souk team member will be in touch. New listings will not appear publicly until you're restored.")
+        helper = _("A Qribo team member will be in touch. New listings will not appear publicly until you're restored.")
     else:
         headline = _("Your storefront is under review.")
         helper = _(

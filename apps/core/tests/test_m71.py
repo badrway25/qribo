@@ -142,7 +142,7 @@ def test_public_provider_page_shows_trust_strip(client):
     middot-separated line. The "Manually approved" pill is gone — the
     "verified" signal now lives as a small lock icon next to the listing
     title and as the "Verified business" mention in the hero footer when
-    business verification is set. ``On Souk since`` and the listing count
+    business verification is set. ``On Qribo since`` and the listing count
     remain — they're the load-bearing trust signals."""
     p = ProviderProfileFactory(
         verification_state=ProviderProfile.VerificationState.APPROVED
@@ -151,7 +151,7 @@ def test_public_provider_page_shows_trust_strip(client):
     _publish(ListingFactory(provider=p))
     resp = client.get(p.get_absolute_url())
     assert resp.status_code == 200
-    assert b"On Souk since" in resp.content
+    assert b"On Qribo since" in resp.content
     assert b"2 listings" in resp.content
 
 

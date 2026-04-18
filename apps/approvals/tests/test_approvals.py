@@ -130,7 +130,7 @@ def test_approve_transitions_state_and_emails_provider(client):
     assert msg.to == ["biz@example.com"]
     subject_lower = msg.subject.lower()
     assert ("approved" in subject_lower) or ("approuv" in subject_lower)
-    assert "souk" in subject_lower
+    assert "qribo" in subject_lower
 
 
 def test_suspend_transitions_state_and_emails_provider(client):

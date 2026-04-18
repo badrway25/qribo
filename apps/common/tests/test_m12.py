@@ -230,7 +230,7 @@ def test_html_email_confirmation_template_renders_with_code():
     assert "Confirm" in body or "Confirmez" in body
     assert "123456" in body
     # The serif wordmark + arabesque identity are part of the base email template.
-    assert "Souk" in body
+    assert "Qribo" in body
 
 
 def test_html_email_confirmation_template_renders_with_link():
@@ -240,9 +240,9 @@ def test_html_email_confirmation_template_renders_with_link():
     user = User(email="test@example.com")
     body = render_to_string(
         "account/email/email_confirmation_message.html",
-        {"user": user, "activate_url": "https://souk.local/verify/abc123"},
+        {"user": user, "activate_url": "https://qribo.local/verify/abc123"},
     )
-    assert "https://souk.local/verify/abc123" in body
+    assert "https://qribo.local/verify/abc123" in body
     assert ("Confirm my email" in body or "Confirmer mon email" in body)
 
 
@@ -250,7 +250,7 @@ def test_email_base_template_has_premium_layout():
     body = render_to_string("emails/_base.html", {})
     # Inline styles (Gmail-safe) + rounded card + colors
     assert "border-radius" in body
-    assert "Souk" in body
+    assert "Qribo" in body
     assert "#1C3E2D" in body or "#1C1711" in body
 
 

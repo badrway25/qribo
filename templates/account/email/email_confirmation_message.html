@@ -2,12 +2,12 @@
 {% load i18n account %}
 {% user_display user as user_display %}
 
-{% block subject %}{% trans "Confirm your email address" %} — Souk{% endblock %}
+{% block subject %}{% trans "Confirm your email address" %} — Qribo{% endblock %}
 {% block eyebrow %}{% trans "Email confirmation" %}{% endblock %}
 
 {% block body %}
 <h1 style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:600;color:#1C1711;letter-spacing:-0.01em;">
-  {% blocktrans %}Welcome to Souk, {{ user_display }}.{% endblocktrans %}
+  {% blocktrans %}Welcome to Qribo, {{ user_display }}.{% endblocktrans %}
 </h1>
 
 <p style="margin:0 0 18px 0;">
@@ -18,12 +18,12 @@
   <p style="margin:0 0 10px 0;">
     {% trans "Your verification code is:" %}
   </p>
-  <p style="margin:0 0 22px 0;font-family:'SFMono-Regular',Consolas,Menlo,monospace;font-size:28px;font-weight:700;letter-spacing:0.18em;color:#1C3E2D;background:#F3F8F5;border:1px solid #C3DDCE;border-radius:10px;padding:16px 20px;display:inline-block;">
+  <p style="margin:0 0 22px 0;font-family:'SFMono-Regular',Consolas,Menlo,monospace;font-size:28px;font-weight:700;letter-spacing:0.18em;color:#0D3F4B;background:#EEF7F9;border:1px solid #A9D3DD;border-radius:10px;padding:16px 20px;display:inline-block;">
     {{ code }}
   </p>
 {% else %}
   <p style="margin:0 0 22px 0;">
-    <a href="{{ activate_url }}" style="display:inline-block;background:#1C3E2D;color:#FDFAF3;font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:10px;">
+    <a href="{{ activate_url }}" style="display:inline-block;background:#0D3F4B;color:#FDFAF3;font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:10px;">
       {% trans "Confirm my email" %}
     </a>
   </p>
@@ -31,11 +31,11 @@
     {% trans "If the button doesn't work, copy and paste this link into your browser:" %}
   </p>
   <p style="margin:0 0 22px 0;font-size:13px;word-break:break-all;">
-    <a href="{{ activate_url }}" style="color:#26513A;text-decoration:underline;">{{ activate_url }}</a>
+    <a href="{{ activate_url }}" style="color:#114F5E;text-decoration:underline;">{{ activate_url }}</a>
   </p>
 {% endif %}
 
 <p style="margin:22px 0 0 0;font-size:13px;color:#6D6457;">
-  {% blocktrans %}You received this because someone gave your email when creating an account on Souk. If that wasn't you, ignore this email — nothing will happen.{% endblocktrans %}
+  {% blocktrans %}You received this because someone gave your email when creating an account on Qribo. If that wasn't you, ignore this email — nothing will happen.{% endblocktrans %}
 </p>
 {% endblock %}

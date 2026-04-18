@@ -200,7 +200,7 @@ class HomeView(TemplateView):
         )
         ctx["moments"] = _moments_mosaic()
 
-        ctx["eyebrow_trust"] = _("Why Souk")
+        ctx["eyebrow_trust"] = _("Why Qribo")
         ctx["trust_title"] = _("Quality, community, and cultural fluency.")
         ctx["trust_description"] = _(
             "We manually review every provider. No generic marketplace noise — "
@@ -259,7 +259,7 @@ class HomeView(TemplateView):
             # fallback inside _popular_near_city) but the heading above
             # must stay location-neutral and honest.
             ctx["eyebrow_near_you"] = _("Popular right now")
-            ctx["near_you_title"] = _("Selected right now on Souk.")
+            ctx["near_you_title"] = _("Selected right now on Qribo.")
             ctx["near_you_description"] = _(
                 "Pick a city to see what's trending near you."
             )
@@ -817,7 +817,7 @@ def _moments_mosaic() -> list[dict]:
 
 
 def _quality_pillars() -> list[dict]:
-    """SVG icons + copy for the 'Why Souk' block."""
+    """SVG icons + copy for the 'Why Qribo' block."""
     check = mark_safe(
         '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" '
         'viewBox="0 0 24 24" fill="none" stroke="currentColor" '
