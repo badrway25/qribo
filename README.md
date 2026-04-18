@@ -173,6 +173,22 @@ export DJANGO_SETTINGS_MODULE=souk_muslim_marketplace.settings.prod
 
 ---
 
+## Release launch bootstrap
+
+A fresh production DB is empty. The correct launch sequence is:
+
+```bash
+export DJANGO_SETTINGS_MODULE=souk_muslim_marketplace.settings.prod
+python manage.py collectstatic --noinput
+python manage.py bootstrap_launch          # migrate + taxonomy + cities
+# optional demo content for pre-launch review environments only:
+python manage.py bootstrap_launch --with-demo
+```
+
+`bootstrap_launch` is idempotent — re-running it is safe. It skips `seed_demo` unless `--with-demo` is passed, so production stays free of demo providers.
+
+---
+
 ## Assumptions for M0 / M1
 
 - **Python 3.12** is the target runtime. Django 5.2 supports 3.10+, but pinning ruff's `target-version = "py312"` keeps linting consistent.

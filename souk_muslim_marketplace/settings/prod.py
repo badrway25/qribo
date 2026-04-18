@@ -8,7 +8,10 @@ DEBUG = False
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 
 # ---- Security hardening ----
-SECURE_SSL_REDIRECT = True
+# Default ON in production. Env-overridable so a staging box or a local
+# release-profile audit can exercise the rest of prod.py over http without
+# touching this file.
+SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30
