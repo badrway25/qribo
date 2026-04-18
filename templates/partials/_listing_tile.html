@@ -28,13 +28,30 @@
     {% endwith %}
 
     {# Subtle bottom gradient so the city pill keeps contrast on any cover. #}
-    {% with area=listing.provider.primary_service_area %}
-      {% if area %}
+    {% comment %}
+      M15 — when the proximity layer annotated this listing with a distance
+      label + nearest-serviced city, prefer that over the provider's
+      primary_service_area pill. The nearest area is the one actually
+      closest to the visitor's reference point, so "~12 km · Anvers" is
+      a truer signal than "Based in Brussels" when the provider serves
+      both cities. Falls back to primary_service_area when no reference
+      point was supplied (no detected coords + no chosen city).
+    {% endcomment %}
+    {% with nearest=listing.nearest_area distance=listing.distance_label area=listing.provider.primary_service_area %}
+      {% if nearest or area %}
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink-900/55 via-ink-900/15 to-transparent"></div>
-        <span class="absolute bottom-2 start-2 inline-flex items-center gap-1 ps-1.5 pe-2 py-0.5 rounded-full bg-sand-50/95 backdrop-blur ring-1 ring-inset ring-ink-900/10 text-[0.7rem] font-medium text-ink-800 max-w-[8rem]">
-          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-primary-700"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span class="truncate">{{ area.localised_name }}</span>
-        </span>
+        {% if distance and nearest %}
+          <span class="absolute bottom-2 start-2 inline-flex items-center gap-1 ps-1.5 pe-2 py-0.5 rounded-full bg-sand-50/95 backdrop-blur ring-1 ring-inset ring-ink-900/10 text-[0.7rem] font-medium text-ink-800 max-w-[11rem]"
+                title="{% load i18n %}{% trans 'Approximate distance from the city centre.' %}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-primary-700"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="truncate">{{ distance }} · {{ nearest.localised_name }}</span>
+          </span>
+        {% else %}
+          <span class="absolute bottom-2 start-2 inline-flex items-center gap-1 ps-1.5 pe-2 py-0.5 rounded-full bg-sand-50/95 backdrop-blur ring-1 ring-inset ring-ink-900/10 text-[0.7rem] font-medium text-ink-800 max-w-[8rem]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0 text-primary-700"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="truncate">{{ area.localised_name }}</span>
+          </span>
+        {% endif %}
       {% endif %}
     {% endwith %}
 

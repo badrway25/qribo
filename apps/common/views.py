@@ -227,9 +227,18 @@ class HomeView(TemplateView):
 
         # M10.5 — local-marketplace feed teasers.
         # M11 — slide the "near you" feed to the remembered city when present.
+        # M15 — when we have a detected coordinate reference, rank by
+        # actual city-centroid distance so the "near you" row reflects
+        # physical proximity rather than a coarse slug match.
+        from apps.common.user_reference import get_user_reference
+
         remembered = get_remembered_city(self.request)
+        user_ref = get_user_reference(self.request)
         ctx["belgium_cities"] = _belgium_city_shortcuts()
-        ctx["popular_near_you"] = _popular_near_city(remembered=remembered)
+        ctx["popular_near_you"] = _popular_near_city(
+            remembered=remembered, user_reference=user_ref
+        )
+        ctx["user_reference"] = user_ref
         ctx["eyebrow_cities"] = _("Browse by city")
         ctx["cities_title"] = _("Wherever you're based in Belgium.")
         ctx["cities_description"] = _(
@@ -288,7 +297,7 @@ def _belgium_city_shortcuts() -> list[dict]:
     return out
 
 
-def _popular_near_city(remembered=None) -> list[Listing]:
+def _popular_near_city(remembered=None, user_reference=None) -> list[Listing]:
     """Six most-recent published listings whose provider serves the
     remembered city, or — when nothing is remembered — a technical
     content fallback so the grid isn't empty.
@@ -298,6 +307,9 @@ def _popular_near_city(remembered=None) -> list[Listing]:
     M13: the Brussels-triad stays as a *content* fallback but the UI
     above no longer claims "around Brussels" when we don't know the
     visitor's city — see ``HomeView`` where the title goes generic.
+    M15: when ``user_reference`` is provided we re-rank the shortlist by
+    city-centroid distance and stamp ``.distance_label`` on each tile so
+    the home grid can surface honest "~12 km" sub-labels.
     """
     if remembered is not None:
         target_slugs = [remembered.slug]
@@ -308,17 +320,50 @@ def _popular_near_city(remembered=None) -> list[Listing]:
         # Technical fallback — purely to keep the grid populated on a
         # first-visit. The visible heading stays location-neutral.
         target_slugs = ["brussels", "ixelles", "schaerbeek"]
-    return list(
+
+    listings = list(
         Listing.objects.filter(
             state=Listing.State.PUBLISHED,
             provider__verification_state=ProviderProfile.VerificationState.APPROVED,
             provider__service_areas__slug__in=target_slugs,
         )
         .select_related("provider")
-        .prefetch_related("images", "categories", "events")
+        .prefetch_related("images", "categories", "events", "provider__service_areas")
         .order_by("-updated_at")
-        .distinct()[:6]
+        .distinct()[:24]  # wider shortlist — we may re-rank below
     )
+
+    if user_reference is not None:
+        from apps.geo.distance import format_distance_km, haversine_km, same_city_label
+
+        ref_lat, ref_lng = user_reference.lat, user_reference.lng
+        for listing in listings:
+            best_km = None
+            best_area = None
+            for area in listing.provider.service_areas.all():
+                coords = area.coords
+                if coords is None:
+                    continue
+                d = haversine_km(ref_lat, ref_lng, coords[0], coords[1])
+                if best_km is None or d < best_km:
+                    best_km = d
+                    best_area = area
+            listing.distance_km = best_km
+            listing.nearest_area = best_area
+            if best_km is None:
+                listing.distance_label = None
+            elif best_km < 1.0:
+                listing.distance_label = same_city_label()
+            else:
+                listing.distance_label = format_distance_km(best_km)
+        listings.sort(
+            key=lambda lst: (
+                lst.distance_km is None,
+                lst.distance_km if lst.distance_km is not None else float("inf"),
+            )
+        )
+
+    return listings[:6]
 
 
 # ---------------------------------------------------------------------------
@@ -331,6 +376,11 @@ def forget_city_view(request):
     forget_city(response)
     # M11.8 — also drop the detected-note cookie so the ribbon clears fully.
     response.delete_cookie(CITY_NOTE_COOKIE, path="/")
+    # M15 — drop the short-TTL coords cookie too; once the visitor actively
+    # clears their city we shouldn't keep using yesterday's coords to rank
+    # nearby results. They can re-opt-in via "Use my current location".
+    from apps.common.user_reference import forget_coords
+    forget_coords(response)
     return response
 
 
@@ -574,6 +624,12 @@ def snap_city_view(request):
     response = HttpResponseRedirect(next_url)
     if resolved_slug:
         remember_city(response, resolved_slug)
+        # M15 — also stamp the short-TTL coords cookie so the proximity
+        # layer can flag this session as ``mode=detected`` and compute
+        # honest "near me" distances. Coords are rounded to 3 decimals
+        # inside ``remember_coords`` for privacy.
+        from apps.common.user_reference import remember_coords
+        remember_coords(response, lat, lng)
         if note_slug and note_slug != resolved_slug:
             response.set_cookie(
                 CITY_NOTE_COOKIE,

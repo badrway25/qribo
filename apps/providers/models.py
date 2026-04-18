@@ -117,6 +117,32 @@ class ServiceArea(TimeStampedModel):
             "leave blank for larger regions."
         ),
     )
+    # M15 — city-centroid coordinates, seeded from GeoNames. Nullable because
+    # older ServiceArea rows may predate the coords column; search + distance
+    # helpers treat a ``None`` pair as "no proximity signal available". No
+    # per-listing coords — this is deliberate. See ``apps.geo.distance``.
+    latitude = models.DecimalField(
+        _("latitude"),
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+        help_text=_(
+            "City-centroid latitude. Used for approximate distance signals "
+            "only — we never claim per-listing precision."
+        ),
+    )
+    longitude = models.DecimalField(
+        _("longitude"),
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+        help_text=_(
+            "City-centroid longitude. Used for approximate distance signals "
+            "only — we never claim per-listing precision."
+        ),
+    )
     parent = models.ForeignKey(
         "self",
         on_delete=models.SET_NULL,
@@ -137,6 +163,18 @@ class ServiceArea(TimeStampedModel):
 
     def __str__(self) -> str:
         return f"{self.name} ({self.get_country_display()})"
+
+    @property
+    def coords(self) -> tuple[float, float] | None:
+        """Return ``(lat, lng)`` as floats, or ``None`` when either is unset.
+
+        Centralised so callers don't each have to reason about the
+        Decimal → float conversion or the partial-nullability case (we
+        only expose a pair; one missing side means "no coords").
+        """
+        if self.latitude is None or self.longitude is None:
+            return None
+        return (float(self.latitude), float(self.longitude))
 
     @property
     def localised_name(self) -> str:
