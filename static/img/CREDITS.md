@@ -190,6 +190,21 @@ communicate the product's identity strongly enough).
 
 Sourced via `scripts/pexels_fetch.py`; Pexels licence.
 
+## Curated — real photography (M15 — accessories & hijabs dedup)
+
+One photo added during M15 so `accessories-and-hijabs` no longer shares
+`curated/clothing/rack.jpg` with the other five clothing sub-categories
+(`abayas-and-jilbabs`, `thobes`, `modest-fashion`, `kids-eid-outfits`,
+plus the `clothing-and-attire` parent tile). Warm-toned mosque interior
+with three women in varied-colour hijabs (orange, white, teal) — reads
+unambiguously as modest-women's styling rather than generic fashion.
+
+| File path                                   | Pexels photo ID  | Photographer   | Surface                                       |
+|---------------------------------------------|------------------|----------------|-----------------------------------------------|
+| `curated/clothing/hijab-accessories.jpg`    | 8164804          | Alena Darmel   | `accessories-and-hijabs` category tile + hero |
+
+Pexels licence. Source page: https://www.pexels.com/photo/8164804/
+
 ## Demo fixtures (M8) — reuse of the M7.25 photo set
 
 The M8 `seed_demo` management command (`apps/providers/management/commands/seed_demo.py`)
