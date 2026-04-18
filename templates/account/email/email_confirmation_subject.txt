@@ -1,1 +1,1 @@
-{% load i18n %}{% trans "Confirm your email — Souk" %}
+{% load i18n %}{% trans "Confirm your email — Qribo" %}

@@ -54,15 +54,15 @@ def notify_provider_state_change(profile: ProviderProfile, new_state: str) -> No
     language = _recipient_language(profile.user)
     with translation.override(language):
         if new_state == ProviderProfile.VerificationState.APPROVED:
-            subject = _("Your Souk storefront is approved")
+            subject = _("Your Qribo storefront is approved")
             template_name = "emails/provider_approved.html"
         elif new_state == ProviderProfile.VerificationState.SUSPENDED:
-            subject = _("Your Souk storefront is paused")
+            subject = _("Your Qribo storefront is paused")
             template_name = "emails/provider_suspended.html"
         elif new_state == ProviderProfile.VerificationState.PENDING:
             # Not currently reachable through the state machine, but kept for
             # completeness if the lifecycle is ever extended.
-            subject = _("Your Souk profile is back under review")
+            subject = _("Your Qribo profile is back under review")
             # Fall through with a plaintext-only message — no HTML template
             # needed for this rare transition.
             _send_plaintext_state_message(profile, subject, _(
@@ -99,7 +99,7 @@ def _send_plaintext_state_message(profile: ProviderProfile, subject, line: str) 
         "",
         str(line),
         "",
-        _("— The Souk team"),
+        _("— The Qribo team"),
     ]
     send_mail(
         str(subject),

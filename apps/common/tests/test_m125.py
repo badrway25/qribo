@@ -116,13 +116,13 @@ def test_provider_approved_email_template_renders(seeded):
         "emails/provider_approved.html",
         {
             "profile": profile,
-            "public_url": "https://souk.local/providers/x/",
-            "dashboard_url": "https://souk.local/dashboard/",
+            "public_url": "https://qribo.local/providers/x/",
+            "dashboard_url": "https://qribo.local/dashboard/",
         },
     )
     assert "approved" in body.lower() or "approuvé" in body.lower()
-    assert "https://souk.local/providers/x/" in body
-    assert "Souk" in body  # brand wordmark from the base
+    assert "https://qribo.local/providers/x/" in body
+    assert "Qribo" in body  # brand wordmark from the base
 
 
 def test_provider_suspended_email_template_renders(seeded):
@@ -131,8 +131,8 @@ def test_provider_suspended_email_template_renders(seeded):
         "emails/provider_suspended.html",
         {
             "profile": profile,
-            "public_url": "https://souk.local/providers/x/",
-            "dashboard_url": "https://souk.local/dashboard/",
+            "public_url": "https://qribo.local/providers/x/",
+            "dashboard_url": "https://qribo.local/dashboard/",
         },
     )
     assert "paused" in body.lower() or "pause" in body.lower()
@@ -153,7 +153,7 @@ def test_notify_provider_state_change_sends_multipart_email(seeded):
     assert msg.alternatives
     html_body, mimetype = msg.alternatives[0]
     assert mimetype == "text/html"
-    assert "Souk" in html_body
+    assert "Qribo" in html_body
 
 
 def test_notify_provider_state_change_suspended_uses_html(seeded):

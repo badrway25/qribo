@@ -1,25 +1,25 @@
 {% extends "emails/_base.html" %}
 {% load i18n %}
 
-{% block subject %}{% trans "Your Souk storefront is paused" %}{% endblock %}
+{% block subject %}{% trans "Your Qribo storefront is paused" %}{% endblock %}
 {% block eyebrow %}{% trans "Storefront paused" %}{% endblock %}
-{% block preheader %}{% trans "Your storefront is paused — a Souk team member will follow up within 2 business days." %}{% endblock %}
+{% block preheader %}{% trans "Your storefront is paused — a Qribo team member will follow up within 2 business days." %}{% endblock %}
 
 {% block body %}
 <h1 style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:600;color:#1C1711;letter-spacing:-0.01em;">
   {% blocktrans with name=profile.business_name %}Hi {{ name }},{% endblocktrans %}
 </h1>
 <p style="margin:0 0 18px 0;">
-  {% trans "Your Souk storefront is paused. It no longer appears publicly, and your published listings are temporarily hidden." %}
+  {% trans "Your Qribo storefront is paused. It no longer appears publicly, and your published listings are temporarily hidden." %}
 </p>
 <p style="margin:0 0 18px 0;">
-  {% trans "This is reversible. A member of the Souk team will follow up within 2 business days with the specific reason and the next steps." %}
+  {% trans "This is reversible. A member of the Qribo team will follow up within 2 business days with the specific reason and the next steps." %}
 </p>
 <p style="margin:0 0 18px 0;">
   {% trans "You can also reach us directly by replying to this email — please keep this message so we can track your case quickly." %}
 </p>
 <p style="margin:0 0 10px 0;">
-  <a href="{{ dashboard_url }}" style="display:inline-block;background:#1C3E2D;color:#FDFAF3;font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:10px;">
+  <a href="{{ dashboard_url }}" style="display:inline-block;background:#0D3F4B;color:#FDFAF3;font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:10px;">
     {% trans "Open my dashboard" %}
   </a>
 </p>

@@ -3,7 +3,7 @@
 
 {% block subject %}{% blocktrans with name=provider.business_name %}{{ name }} replied to your quote request{% endblocktrans %}{% endblock %}
 {% block eyebrow %}{% trans "Quote reply" %}{% endblock %}
-{% block preheader %}{% blocktrans with name=provider.business_name %}{{ name }} has sent you a reply on Souk.{% endblocktrans %}{% endblock %}
+{% block preheader %}{% blocktrans with name=provider.business_name %}{{ name }} has sent you a reply on Qribo.{% endblocktrans %}{% endblock %}
 
 {% block body %}
 <h1 style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;color:#1C1711;letter-spacing:-0.01em;">
@@ -12,13 +12,13 @@
 <p style="margin:0 0 16px 0;">
   {% blocktrans with name=provider.business_name %}<strong>{{ name }}</strong> replied to your quote request for:{% endblocktrans %}
 </p>
-<p style="margin:0 0 20px 0;padding:12px 14px;background:#F3F8F5;border-left:3px solid #26513A;border-radius:0 8px 8px 0;font-weight:600;color:#1C3E2D;">
+<p style="margin:0 0 20px 0;padding:12px 14px;background:#EEF7F9;border-left:3px solid #114F5E;border-radius:0 8px 8px 0;font-weight:600;color:#0D3F4B;">
   {{ display_title }}
 </p>
 
 {% if response_label %}
   <p style="margin:0 0 8px 0;">
-    <span style="display:inline-block;background:#E1EEE6;color:#1C3E2D;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;">
+    <span style="display:inline-block;background:#D5EAEF;color:#0D3F4B;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;">
       {{ response_label }}
     </span>
   </p>
@@ -33,7 +33,7 @@
 {% endif %}
 
 <p style="margin:0 0 4px 0;">
-  <a href="{{ url }}" style="display:inline-block;background:#1C3E2D;color:#FDFAF3;font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:10px;">
+  <a href="{{ url }}" style="display:inline-block;background:#0D3F4B;color:#FDFAF3;font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:10px;">
     {% trans "View the full reply" %}
   </a>
 </p>

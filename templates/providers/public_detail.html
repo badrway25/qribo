@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n static %}
 
-{% block title %}{{ profile.business_name }} — Souk{% endblock %}
+{% block title %}{{ profile.business_name }} — Qribo{% endblock %}
 
 {% block content %}
 {% comment %}
@@ -80,7 +80,7 @@
         {% blocktrans count counter=listings_count %}{{ counter }} listing{% plural %}{{ counter }} listings{% endblocktrans %}
         <span class="text-sand-100/40">·</span>
       {% endif %}
-      {% blocktrans with year=profile.created_at|date:"Y" %}On Souk since {{ year }}{% endblocktrans %}
+      {% blocktrans with year=profile.created_at|date:"Y" %}On Qribo since {{ year }}{% endblocktrans %}
       {% if profile.has_business_verification %}
         <span class="text-sand-100/40">·</span>
         <span class="inline-flex items-center gap-1" title="{% trans 'KBO/BCE and VAT number verified' %}">

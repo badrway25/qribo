@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% load i18n static %}
 
-{% block title %}{% trans "Request a quote" %} — {{ listing.title }} — Souk{% endblock %}
+{% block title %}{% trans "Request a quote" %} — {{ listing.title }} — Qribo{% endblock %}
 
 {% block extra_head %}
   <link rel="stylesheet" href="{% static 'vendor/tom-select/tom-select.min.css' %}" />
   <link rel="stylesheet" href="{% static 'vendor/flatpickr/flatpickr.min.css' %}" />
   <style>
     .ts-control { min-height: 2.6rem; border-color: #D8D1C3 !important; border-radius: 0.5rem !important; }
-    .ts-wrapper.focus .ts-control { border-color: #26513A !important; box-shadow: 0 0 0 3px rgba(38,81,58,0.12); }
+    .ts-wrapper.focus .ts-control { border-color: #114F5E !important; box-shadow: 0 0 0 3px rgba(17,79,94,0.12); }
     .ts-dropdown { border-radius: 0.75rem !important; border-color: #D8D1C3 !important; }
     .flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange {
-      background: #26513A; border-color: #26513A;
+      background: #114F5E; border-color: #114F5E;
     }
   </style>
 {% endblock %}

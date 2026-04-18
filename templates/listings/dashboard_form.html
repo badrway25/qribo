@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% load i18n static %}
 
-{% block title %}{% if is_create %}{% trans "New listing" %}{% else %}{% trans "Edit listing" %}{% endif %} — Souk{% endblock %}
+{% block title %}{% if is_create %}{% trans "New listing" %}{% else %}{% trans "Edit listing" %}{% endif %} — Qribo{% endblock %}
 
 {% block extra_head %}
   <link rel="stylesheet" href="{% static 'vendor/tom-select/tom-select.min.css' %}" />
   <style>
     /* Bring Tom Select's default shell closer to our form-elegant inputs. */
     .ts-control { min-height: 2.6rem; border-color: #D8D1C3 !important; border-radius: 0.5rem !important; }
-    .ts-wrapper.focus .ts-control { border-color: #26513A !important; box-shadow: 0 0 0 3px rgba(38,81,58,0.12); }
+    .ts-wrapper.focus .ts-control { border-color: #114F5E !important; box-shadow: 0 0 0 3px rgba(17,79,94,0.12); }
     .ts-dropdown { border-radius: 0.75rem !important; border-color: #D8D1C3 !important; }
-    .ts-wrapper .item { background: #E1EEE6 !important; color: #26513A !important; border-radius: 9999px; padding: 0.15rem 0.6rem !important; }
+    .ts-wrapper .item { background: #D5EAEF !important; color: #114F5E !important; border-radius: 9999px; padding: 0.15rem 0.6rem !important; }
   </style>
 {% endblock %}
 
@@ -50,7 +50,7 @@
 
     <fieldset>
       <legend>{% trans "Title" %}</legend>
-      <p class="text-xs text-ink-500 mb-3">{% trans "French is Souk's primary language. Fill in at least one title — empty fields automatically fall back to the closest available language." %}</p>
+      <p class="text-xs text-ink-500 mb-3">{% trans "French is Qribo's primary language. Fill in at least one title — empty fields automatically fall back to the closest available language." %}</p>
       <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {% for fld in form.title_fields %}
           <div>
