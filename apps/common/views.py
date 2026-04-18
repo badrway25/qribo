@@ -176,9 +176,9 @@ class HomeView(TemplateView):
             "The Muslim and Arab calendar is full of defining events. "
             "Start with the moment, and let the right providers come to you."
         )
-        ctx["empty_events_title"] = _("Taxonomy not seeded yet")
+        ctx["empty_events_title"] = _("Bientôt disponible")
         ctx["empty_events_message"] = _(
-            "Run python manage.py seed_taxonomy to populate the event hubs."
+            "Les événements arrivent très bientôt."
         )
 
         ctx["eyebrow_cats"] = _("Explore by need")
@@ -187,9 +187,9 @@ class HomeView(TemplateView):
             "Browse by category when you already know what you're after — food, "
             "beauty, attire, decor, gifts, or the people who make events happen."
         )
-        ctx["empty_cats_title"] = _("No categories yet")
+        ctx["empty_cats_title"] = _("Bientôt disponible")
         ctx["empty_cats_message"] = _(
-            "Run python manage.py seed_taxonomy to see the category tree."
+            "Nos catégories seront publiées très prochainement."
         )
 
         ctx["eyebrow_moments"] = _("Moments that matter")
