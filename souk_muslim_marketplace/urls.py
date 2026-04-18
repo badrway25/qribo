@@ -6,12 +6,19 @@ auth routes under ``/accounts/``; the customer dashboard lives under ``/me/``.
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.templatetags.static import static as static_url
 from django.urls import include, path
+from django.views.generic.base import RedirectView
 
 from apps.common.views import HomeView, cities_api, forget_city_view, request_city_view, snap_city_view
 
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
+    # 302 so prod ManifestStaticFilesStorage hash changes aren't frozen by browser cache.
+    path(
+        "favicon.ico",
+        RedirectView.as_view(url=static_url("img/favicon/favicon.ico"), permanent=False),
+    ),
     # M12 — city autocomplete JSON API for the onboarding picker.
     path("api/cities/", cities_api, name="cities_api"),
     # M11 — clears the city-memory cookie. POST-only (CSRF-protected),
