@@ -8,6 +8,7 @@ from __future__ import annotations
 from apps.providers.models import ServiceArea
 
 from .city_memory import get_remembered_city
+from .user_reference import get_user_reference
 
 # Six BE cities surfaced in the navbar location chip dropdown. Match the
 # home strip + search quick-pick set so the user sees the same "shortcut"
@@ -51,9 +52,13 @@ def city_memory(request) -> dict:
     if detected:
         parts = [p[:1].upper() + p[1:] if p else "" for p in detected.split("-")]
         pretty_note = "-".join(parts)
+    # M15 — expose the proximity reference so templates (mainly the
+    # location chip) can label the mode honestly as "détectée" or "choisie"
+    # instead of lying about a precision we don't have.
     return {
         "remembered_city": get_remembered_city(request),
         "detected_city_note": pretty_note,
+        "user_reference": get_user_reference(request),
     }
 
 

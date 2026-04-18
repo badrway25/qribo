@@ -13,17 +13,25 @@ beyond this module.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Optional
 
-from django.db.models import Case, IntegerField, Q, QuerySet, Value, When
+from django.db.models import Case, IntegerField, Prefetch, Q, QuerySet, Value, When
 
+from apps.geo.distance import haversine_km
 from apps.listings.models import Listing
-from apps.providers.models import ProviderProfile
+from apps.providers.models import ProviderProfile, ServiceArea
 
 # Score weights — declarative + testable from outside.
 SCORE_TITLE_EXACT = 100
 SCORE_TITLE_PARTIAL = 50
 SCORE_DESCRIPTION = 25
 SCORE_PROVIDER_NAME = 10
+
+
+#: Radius steps surfaced in the segmented pill. Any value outside this set
+#: is silently dropped by ``_parse_params`` so the UI never displays a
+#: distance bucket the designer didn't anticipate.
+ALLOWED_RADII_KM = (5, 10, 25, 50, 100)
 
 
 @dataclass
@@ -41,6 +49,14 @@ class SearchParams:
     city_slugs: list[str] = field(default_factory=list)
     country: str = ""
     universe_slugs: list[str] = field(default_factory=list)
+    # M15 — proximity dimension. ``ref_lat`` / ``ref_lng`` are the visitor's
+    # reference coords (either detected geolocation or the centroid of their
+    # chosen city) and are resolved by the view from ``UserReference``.
+    # ``radius_km`` is an optional hard filter: when set, results whose
+    # nearest serviced city is further than ``radius_km`` are dropped.
+    ref_lat: Optional[float] = None
+    ref_lng: Optional[float] = None
+    radius_km: Optional[int] = None
 
     @property
     def has_facets(self) -> bool:
@@ -51,11 +67,16 @@ class SearchParams:
             or self.city_slugs
             or self.country
             or self.universe_slugs
+            or self.radius_km is not None
         )
 
     @property
     def has_query(self) -> bool:
         return bool(self.q.strip())
+
+    @property
+    def has_reference_point(self) -> bool:
+        return self.ref_lat is not None and self.ref_lng is not None
 
 
 def _published_visible_qs() -> QuerySet[Listing]:
@@ -112,8 +133,27 @@ def search_listings(params: SearchParams) -> QuerySet[Listing]:
     Returns a `QuerySet` (not a list) so the view can paginate cheaply.
     `.distinct()` is applied because M2M joins on events/categories
     duplicate rows.
+
+    Note: the proximity dimension (``radius_km`` / ``ref_lat`` / ``ref_lng``)
+    is handled *outside* this function by ``apply_proximity``. This keeps
+    the pure-DB path testable in isolation — the proximity pass collapses
+    the queryset into a list by design (Python post-filter + sort).
     """
-    qs = _published_visible_qs().select_related("provider").prefetch_related("images")
+    qs = _published_visible_qs().select_related("provider").prefetch_related(
+        "images",
+        # Prefetch only the seeded-coords service areas — the proximity
+        # post-filter walks them in Python, so we want them ready without
+        # an extra query per listing.
+        Prefetch(
+            "provider__service_areas",
+            queryset=ServiceArea.objects.filter(
+                is_active=True,
+                latitude__isnull=False,
+                longitude__isnull=False,
+            ),
+            to_attr="_coord_areas",
+        ),
+    )
 
     if params.has_query:
         q = params.q.strip()
@@ -151,3 +191,82 @@ def search_listings(params: SearchParams) -> QuerySet[Listing]:
         qs = qs.filter(u_q)
 
     return qs.order_by(*ordering).distinct()
+
+
+def apply_proximity(listings: list[Listing], params: SearchParams) -> list[Listing]:
+    """Annotate every listing with ``.distance_km`` + ``.nearest_area`` and
+    (optionally) drop rows outside ``radius_km``.
+
+    Honesty model:
+
+    * Distance is *city-centroid ↔ reference point* — never per-listing
+      precision. We iterate the provider's active service areas, pick the
+      closest one that has coords seeded, and stamp the pair.
+    * When a listing has no coord-bearing service area, ``.distance_km``
+      stays ``None`` and the UI falls back to the text-only city pill.
+    * ``radius_km`` drops listings whose *nearest* service area is
+      further than the radius. A listing with a single 200km-away area
+      but a 3km-away secondary area stays in the 5km filter.
+
+    Returns the mutated list in proximity order when a reference exists
+    (and radius or not); otherwise the input list unchanged. We always
+    return a list — this is the post-DB layer, pagination happens
+    downstream with a ``Paginator`` that's fine with a list.
+    """
+    if not params.has_reference_point:
+        # No reference point = no distance signal. Leave listings alone.
+        # Callers can still read ``.distance_km`` (set to ``None`` below)
+        # without having to branch on whether proximity ran.
+        for listing in listings:
+            listing.distance_km = None
+            listing.nearest_area = None
+        return listings
+
+    ref_lat = float(params.ref_lat)
+    ref_lng = float(params.ref_lng)
+
+    annotated: list[Listing] = []
+    for listing in listings:
+        # The prefetch stamps ``_coord_areas``; fall back to a live fetch
+        # for direct callers that skipped the prefetch (tests, etc.).
+        areas = getattr(listing.provider, "_coord_areas", None)
+        if areas is None:
+            areas = [
+                a for a in listing.provider.service_areas.filter(
+                    is_active=True,
+                    latitude__isnull=False,
+                    longitude__isnull=False,
+                )
+            ]
+        best_km: Optional[float] = None
+        best_area: Optional[ServiceArea] = None
+        for area in areas:
+            coords = area.coords
+            if coords is None:
+                continue
+            d = haversine_km(ref_lat, ref_lng, coords[0], coords[1])
+            if best_km is None or d < best_km:
+                best_km = d
+                best_area = area
+        listing.distance_km = best_km
+        listing.nearest_area = best_area
+
+        # Radius filter: drop rows whose nearest coord-bearing city is
+        # further than the radius. A listing with NO coord-bearing areas
+        # is also dropped because we can't honestly place it — surfacing
+        # it inside a "25 km" filter would be a lie.
+        if params.radius_km is not None:
+            if best_km is None or best_km > params.radius_km:
+                continue
+        annotated.append(listing)
+
+    # Sort by proximity ascending, with ``None`` (no coords) pinned to the
+    # bottom. We only reach this branch when a reference point exists, so
+    # there's a meaningful ordering to apply.
+    annotated.sort(
+        key=lambda listing: (
+            listing.distance_km is None,
+            listing.distance_km if listing.distance_km is not None else float("inf"),
+        )
+    )
+    return annotated

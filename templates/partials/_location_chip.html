@@ -72,6 +72,18 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{% if hero %}text-accent-400{% else %}text-primary-700{% endif %} shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       {% if remembered_city %}
         <span class="font-medium {% if hero %}text-sand-50{% else %}text-ink-800{% endif %} truncate">{{ remembered_city.localised_name }}</span>
+        {% comment %}
+          M15 — honest mode marker next to the city.
+          * "détectée"  → lat/lng came from the browser this session.
+          * "choisie"   → user tapped a city in the picker.
+          Hidden in compact mode (mobile top row stays tight).
+        {% endcomment %}
+        {% if user_reference and not compact %}
+          <span class="text-[0.65rem] uppercase tracking-widest font-semibold {% if hero %}text-sand-100/70{% else %}text-ink-400{% endif %} shrink-0"
+                title="{% if user_reference.is_detected %}{% trans 'Approximate location used to rank nearby results.' %}{% else %}{% trans 'Distance approximate from the city centre.' %}{% endif %}">
+            · {% if user_reference.is_detected %}{% trans 'detected' %}{% else %}{% trans 'chosen' %}{% endif %}
+          </span>
+        {% endif %}
       {% else %}
         <span class="truncate">{% if compact %}{% trans "City" %}{% elif hero %}{% trans "Choose your city" %}{% else %}{% trans "Set your location" %}{% endif %}</span>
       {% endif %}

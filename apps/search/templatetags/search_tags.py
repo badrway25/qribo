@@ -27,6 +27,10 @@ def facet_toggle_url(request, key: str, value: str) -> str:
     country = request.GET.get("country")
     if country:
         params.append(("country", country))
+    # M15 — preserve the radius_km pill across facet toggles.
+    radius = request.GET.get("radius_km")
+    if radius:
+        params.append(("radius_km", radius))
 
     for facet in ("event", "category", "type", "city", "universe"):
         for v in request.GET.getlist(facet):
@@ -65,6 +69,9 @@ def dismiss_implicit_city_url(request) -> str:
     country = request.GET.get("country")
     if country:
         params.append(("country", country))
+    radius = request.GET.get("radius_km")
+    if radius:
+        params.append(("radius_km", radius))
     for facet in ("event", "category", "type", "universe"):
         for v in request.GET.getlist(facet):
             params.append((facet, v))
@@ -87,8 +94,43 @@ def page_url(request, page_number) -> str:
     country = request.GET.get("country")
     if country:
         params.append(("country", country))
+    radius = request.GET.get("radius_km")
+    if radius:
+        params.append(("radius_km", radius))
     for facet in ("event", "category", "type", "city", "universe"):
         for v in request.GET.getlist(facet):
             params.append((facet, v))
     params.append(("page", str(page_number)))
     return f"?{urlencode(params, doseq=True)}"
+
+
+@register.simple_tag
+def radius_toggle_url(request, value) -> str:
+    """Querystring that flips ``radius_km=`` to ``value``, or clears it when
+    the current value already equals ``value`` (so clicking the active pill
+    switches it off). ``value`` may be an int or ``""`` to explicitly force
+    the "no limit" state.
+
+    Preserves the free-text query, country scope, every facet, and the
+    implicit-city sentinel — matches ``facet_toggle_url`` semantics.
+    """
+    params: list[tuple[str, str]] = []
+    q = request.GET.get("q")
+    if q:
+        params.append(("q", q))
+    country = request.GET.get("country")
+    if country:
+        params.append(("country", country))
+    for facet in ("event", "category", "type", "city", "universe"):
+        for v in request.GET.getlist(facet):
+            params.append((facet, v))
+
+    current = request.GET.get("radius_km", "")
+    target = "" if value == "" or value is None else str(value)
+    # Toggle: if already selected, clicking the pill clears the radius.
+    if current == target and target != "":
+        pass  # leave radius_km off
+    elif target:
+        params.append(("radius_km", target))
+    qs = urlencode(params, doseq=True)
+    return f"?{qs}" if qs else "?"

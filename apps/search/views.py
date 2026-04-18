@@ -11,21 +11,26 @@ from apps.markets.universes import UNIVERSES, all_universes
 from apps.providers.models import Country, ServiceArea
 from apps.taxonomy.models import Category, Event
 
-from .queries import SearchParams, search_listings
+from .queries import ALLOWED_RADII_KM, SearchParams, apply_proximity, search_listings
 
 PAGE_SIZE = 24
 ALLOWED_TYPES = {choice for choice, _label in Listing.Type.choices}
 ALLOWED_COUNTRIES = {code for code, _label in Country.choices}
 ALLOWED_UNIVERSES = set(UNIVERSES.keys())
+ALLOWED_RADII = set(ALLOWED_RADII_KM)
 
 
-def _parse_params(request) -> tuple[SearchParams, "ServiceArea | None"]:
+def _parse_params(request) -> tuple[SearchParams, "ServiceArea | None", "object | None"]:
     """Pull and normalise query params from the request.
 
-    Returns ``(params, implicit_city)``. ``implicit_city`` is the
-    ``ServiceArea`` resolved from the ``souk_city`` cookie when no ``city=``
-    param is in the URL — the view applies it as a soft filter and renders
-    a "remembered" chip the user can dismiss.
+    Returns ``(params, implicit_city, user_reference)``. ``implicit_city``
+    is the ``ServiceArea`` resolved from the ``souk_city`` cookie when no
+    ``city=`` param is in the URL — the view applies it as a soft filter
+    and renders a "remembered" chip the user can dismiss.
+
+    ``user_reference`` is the M15 proximity reference (detected coords or
+    chosen city centroid). We pass it back so the template can render the
+    "distance approximate from <city>" helper correctly labelled.
 
     Sentinel: an explicit ``?city=`` (empty value) in the URL means the
     user removed the remembered chip on this query — in that case we
@@ -33,6 +38,7 @@ def _parse_params(request) -> tuple[SearchParams, "ServiceArea | None"]:
     (so other surfaces still know the user's preferred city).
     """
     from apps.common.city_memory import get_remembered_city
+    from apps.common.user_reference import get_user_reference
 
     country = (request.GET.get("country") or "").strip().lower()
     if country not in ALLOWED_COUNTRIES:
@@ -50,6 +56,24 @@ def _parse_params(request) -> tuple[SearchParams, "ServiceArea | None"]:
     if implicit_city is not None and implicit_city.slug not in city_slugs:
         city_slugs.append(implicit_city.slug)
 
+    # M15 — radius filter. Strictly values from the segmented pill so the
+    # URL can't smuggle "radius_km=3.7" through and cause a weird label.
+    radius_raw = (request.GET.get("radius_km") or "").strip()
+    radius_km: int | None = None
+    try:
+        candidate = int(radius_raw)
+    except (TypeError, ValueError):
+        candidate = None
+    if candidate is not None and candidate in ALLOWED_RADII:
+        radius_km = candidate
+
+    # M15 — proximity reference. ``None`` when the visitor has neither
+    # detected coords nor a chosen city; the radius filter is silently
+    # ignored in that case since we've got nothing to measure against.
+    user_reference = get_user_reference(request)
+    ref_lat = user_reference.lat if user_reference is not None else None
+    ref_lng = user_reference.lng if user_reference is not None else None
+
     return (
         SearchParams(
             q=(request.GET.get("q") or "").strip(),
@@ -61,8 +85,12 @@ def _parse_params(request) -> tuple[SearchParams, "ServiceArea | None"]:
             universe_slugs=[
                 u for u in request.GET.getlist("universe") if u in ALLOWED_UNIVERSES
             ],
+            ref_lat=ref_lat,
+            ref_lng=ref_lng,
+            radius_km=radius_km,
         ),
         implicit_city,
+        user_reference,
     )
 
 
@@ -125,10 +153,24 @@ def _querystring_for_filter(request, **overrides) -> str:
 
 
 def search_view(request):
-    params, implicit_city = _parse_params(request)
+    params, implicit_city, user_reference = _parse_params(request)
     qs = search_listings(params)
 
-    paginator = Paginator(qs, PAGE_SIZE)
+    # M15 — proximity pass. When a reference point exists we materialise the
+    # queryset up to a generous cap so the Python post-filter can annotate
+    # distance + drop rows outside the radius. The cap keeps worst-case
+    # memory bounded on a search with no facets — we never want to load
+    # 10k listings just because someone passed ``radius_km=100``.
+    proximity_applied = params.has_reference_point
+    if proximity_applied:
+        # Materialise up to 600 rows (25 pages at PAGE_SIZE=24). Rare in
+        # practice since facets + city slug usually narrow hard first; the
+        # cap is a soft safety net, not a performance knob.
+        raw_listings = list(qs[:600])
+        listings = apply_proximity(raw_listings, params)
+        paginator = Paginator(listings, PAGE_SIZE)
+    else:
+        paginator = Paginator(qs, PAGE_SIZE)
     page_number = request.GET.get("page") or 1
     page = paginator.get_page(page_number)
 
@@ -167,6 +209,22 @@ def search_view(request):
                 {"key": "universe", "value": slug, "label": f"{u.country_chip} {u.label}"}
             )
 
+    # M15 — pre-format per-result distance labels so the template stays
+    # declarative. ``format_distance_km`` is localisable — gettext runs on
+    # the active request thread.
+    from apps.geo.distance import format_distance_km, same_city_label
+
+    for listing in page.object_list:
+        distance_km = getattr(listing, "distance_km", None)
+        if distance_km is None:
+            listing.distance_label = None
+        elif distance_km < 1.0:
+            # City-centroid ↔ itself — the honest label is "same city",
+            # never "0 km".
+            listing.distance_label = same_city_label()
+        else:
+            listing.distance_label = format_distance_km(distance_km)
+
     ctx = {
         "params": params,
         "page": page,
@@ -186,6 +244,10 @@ def search_view(request):
         "suggestions": _suggestions() if paginator.count == 0 else None,
         "query_for_form": params.q,
         "implicit_city": implicit_city,
+        # M15 proximity context.
+        "user_reference": user_reference,
+        "radius_options": ALLOWED_RADII_KM,
+        "proximity_applied": proximity_applied,
     }
     return render(request, "search/results.html", ctx)
 

@@ -72,6 +72,40 @@
     </div>
   {% endif %}
 
+  {% comment %}M15 — proximity radius pill. Rendered only when the visitor has a
+     coordinate reference (detected geolocation OR a chosen city with
+     centroid coords). Otherwise we'd be offering a filter we can't
+     honestly compute.{% endcomment %}
+  {% if user_reference %}
+    <div class="mt-4 -mx-4 sm:mx-0 overflow-x-auto scroll-x-clean">
+      <div class="flex items-center gap-2 px-4 sm:px-0 pb-1 whitespace-nowrap">
+        <span class="text-[0.7rem] uppercase tracking-widest text-ink-400 me-1 shrink-0 inline-flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="text-primary-700"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {% if user_reference.is_detected %}
+            {% blocktrans with city=user_reference.city.localised_name|default:"—" %}Around {{ city }} · detected{% endblocktrans %}
+          {% else %}
+            {% blocktrans with city=user_reference.city.localised_name %}Around {{ city }} · chosen{% endblocktrans %}
+          {% endif %}
+        </span>
+        {% for r in radius_options %}
+          <a href="{% radius_toggle_url request r %}"
+             class="inline-flex items-center ps-3 pe-3 py-1.5 rounded-full text-xs font-medium ring-1 ring-inset transition-colors shrink-0 min-h-[2.25rem]
+                    {% if params.radius_km == r %}bg-primary-700 text-sand-50 ring-primary-700{% else %}bg-sand-50 text-ink-800 ring-ink-200 hover:bg-primary-50 hover:text-primary-700 hover:ring-primary-200{% endif %}">
+            {% blocktrans with r=r %}{{ r }} km{% endblocktrans %}
+          </a>
+        {% endfor %}
+        <a href="{% radius_toggle_url request '' %}"
+           class="inline-flex items-center ps-3 pe-3 py-1.5 rounded-full text-xs font-medium ring-1 ring-inset transition-colors shrink-0 min-h-[2.25rem]
+                  {% if not params.radius_km %}bg-primary-700 text-sand-50 ring-primary-700{% else %}bg-sand-50 text-ink-800 ring-ink-200 hover:bg-primary-50 hover:text-primary-700 hover:ring-primary-200{% endif %}">
+          {% trans "Any distance" %}
+        </a>
+        <span class="text-[0.7rem] text-ink-400 ms-2 shrink-0 whitespace-normal">
+          {% trans "Approximate distance from the city centre." %}
+        </span>
+      </div>
+    </div>
+  {% endif %}
+
   {# M13 — quick-filter strip: one compact horizontal-scroll row, no fold burn. #}
   <div class="mt-5 -mx-4 sm:mx-0 overflow-x-auto scroll-x-clean">
     <div class="flex items-center gap-2 px-4 sm:px-0 pb-1 whitespace-nowrap">
