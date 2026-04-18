@@ -25,8 +25,8 @@
     <img src="{% static 'img/curated/hero/moroccan-tea.jpg' %}" alt="" aria-hidden="true" loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-r from-ink-900/95 via-ink-900/82 to-ink-900/55"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-transparent to-transparent"></div>
-    {# M15 — corner ornament only. No arabesque blend over the photo. #}
-    {% include "partials/_hero_identity.html" with variant="corner" %}
+    {# M16 — two-corner ornament treatment (promoted from single corner). #}
+    {% include "partials/_hero_identity.html" with variant="two-corner" %}
   </div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-20 lg:pt-24 lg:pb-28 text-sand-50">
@@ -81,10 +81,12 @@
   M13 — collapsed three former sections (events, categories, themed-now strip)
   into one two-column "Browse" mosaic. The marketplace's two primary axes
   sit side by side instead of being separated by 800px of scroll.
+  M16 — wrapped in ``band-sand`` tonal band + gold hairline under the H1.
 {% endcomment %}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+<section class="band band-sand">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
   <div class="flex items-end justify-between gap-4 flex-wrap mb-8 lg:mb-10">
-    {% include "partials/_section_header.html" with eyebrow=eyebrow_events title=events_title align="left" %}
+    {% include "partials/_section_header.html" with eyebrow=eyebrow_events title=events_title align="left" rule=True %}
   </div>
 
   <div class="grid gap-10 lg:gap-12 lg:grid-cols-12">
@@ -129,6 +131,51 @@
       {% endif %}
     </div>
   </div>
+</div>
+</section>
+
+{# ============================================================ M16 — EDITORIAL STORY BAND (dark teal) #}
+{% comment %}
+  M16 — a single editorial interlude that reframes the marketplace as a
+  story ("Trouvez — Contactez — Célébrez") rather than an index. Dark
+  teal band + arabesque watermark (via ``.band-primary``). No
+  testimonials, no CMS — 3 lines of copy + 3 micro-steps, static.
+
+  Reveal-on-scroll via ``.qribo-reveal`` (IntersectionObserver in
+  base.html). Respects ``prefers-reduced-motion``.
+{% endcomment %}
+<section class="band band-primary">
+  <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24 text-center qribo-reveal">
+    <span class="eyebrow text-accent-400">{% trans "La voie Qribo" %}</span>
+    <h2 class="mt-4 font-display text-3xl lg:text-[2.4rem] font-semibold tracking-tight leading-[1.15]">
+      {# Single translatable unit; translators keep the <em> around the middle verb. #}
+      {% blocktrans %}Trouvez, <em class="not-italic text-accent-400 font-normal italic">contactez</em>, célébrez.{% endblocktrans %}
+    </h2>
+    <div class="qribo-rule mx-auto justify-center max-w-xs" aria-hidden="true">
+      <span class="qribo-rule-mark"></span>
+    </div>
+    <p class="mt-5 text-base lg:text-lg text-sand-100/85 leading-relaxed max-w-2xl mx-auto">
+      {% trans "Une place de marché pensée pour les familles maghrébines et musulmanes. Chaque prestataire est vérifié, chaque moment est cadré avec soin." %}
+    </p>
+
+    <ol class="mt-10 grid gap-5 sm:gap-6 sm:grid-cols-3 text-start">
+      <li class="relative rounded-2xl bg-white/5 border border-white/10 p-6">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-accent-400 text-ink-900 font-display font-semibold text-base">1</span>
+        <h3 class="mt-4 font-display text-lg font-semibold text-sand-50">{% trans "Trouvez" %}</h3>
+        <p class="mt-2 text-[0.9rem] text-sand-100/80 leading-relaxed">{% trans "Cherchez par événement, par ville ou par spécialité — traiteur, henné, pâtisserie, décoration." %}</p>
+      </li>
+      <li class="relative rounded-2xl bg-white/5 border border-white/10 p-6">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-accent-400 text-ink-900 font-display font-semibold text-base">2</span>
+        <h3 class="mt-4 font-display text-lg font-semibold text-sand-50">{% trans "Contactez" %}</h3>
+        <p class="mt-2 text-[0.9rem] text-sand-100/80 leading-relaxed">{% trans "Un message direct au prestataire. Pas d'intermédiaire, pas de commission cachée." %}</p>
+      </li>
+      <li class="relative rounded-2xl bg-white/5 border border-white/10 p-6">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-accent-400 text-ink-900 font-display font-semibold text-base">3</span>
+        <h3 class="mt-4 font-display text-lg font-semibold text-sand-50">{% trans "Célébrez" %}</h3>
+        <p class="mt-2 text-[0.9rem] text-sand-100/80 leading-relaxed">{% trans "Nikah, Aïd, Ramadan, Aqiqa ou walima — chaque détail préparé, chaque invité honoré." %}</p>
+      </li>
+    </ol>
+  </div>
 </section>
 
 {# ============================================================ UNIVERSES BAND #}
@@ -138,9 +185,9 @@
   OR/MA/DZ/TN chip + photo carry the cultural cue). One eyebrow, no
   extra paragraph.
 {% endcomment %}
-<section class="bg-sand-100/70 border-y border-ink-100">
+<section class="band band-sand-strong">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
-    {% include "partials/_section_header.html" with eyebrow=eyebrow_universes title=universes_title align="left" %}
+    {% include "partials/_section_header.html" with eyebrow=eyebrow_universes title=universes_title align="left" rule=True %}
 
     <div class="mt-8 lg:mt-10 grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-4">
       {% for u in universes %}
@@ -182,10 +229,12 @@
   Replaces the previous "Browse by city" + "Popular near you" two-section
   bounce. Imagery on city pills uses topic_image with a city-relevant
   slug fallback so each pill carries a small cultural cue.
+  M16 — promoted to the clay (warm terracotta) accent band.
 {% endcomment %}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
+<section class="band band-clay">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
   <div class="flex items-end justify-between gap-4 flex-wrap mb-8 lg:mb-10">
-    {% include "partials/_section_header.html" with eyebrow=eyebrow_cities title=cities_title align="left" %}
+    {% include "partials/_section_header.html" with eyebrow=eyebrow_cities title=cities_title align="left" rule=True %}
     <a href="{% url 'markets:country_home' country='belgique' %}" class="text-[0.85rem] font-semibold text-primary-700 hover:text-primary-900 inline-flex items-center gap-1.5">
       {% trans "All Belgian cities" %}
       <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -232,6 +281,36 @@
       </div>
     </div>
   {% endif %}
+</div>
+</section>
+
+{# ============================================================ M16 — PHOTO BREAK (full-bleed) #}
+{% comment %}
+  M16 — one strong editorial image break between the directory grids
+  and the trust + provider CTA. Full-bleed, teal-scrimmed, with a short
+  editorial line and no CTA button (this is a rhythm beat, not a
+  conversion moment). Reuses an image that already ships with the
+  build; the image-curator may swap the source later without touching
+  this markup.
+
+  Reveal-on-scroll via ``.qribo-reveal`` (IntersectionObserver).
+{% endcomment %}
+<section class="band band-photo qribo-reveal">
+  <img class="band-photo-img"
+       src="{% static 'img/curated/decor/moroccan-interior.jpg' %}"
+       alt="" aria-hidden="true" loading="lazy" />
+  <div class="band-photo-scrim"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-20 lg:py-28">
+    <div class="max-w-xl">
+      <span class="eyebrow text-accent-400">{% trans "À deux pas" %}</span>
+      <p class="mt-4 font-display text-2xl lg:text-[1.9rem] font-semibold leading-[1.2] tracking-tight">
+        {% trans "Des artisans, des traiteurs et des familles à quelques rues de vous — jamais plus loin." %}
+      </p>
+      <div class="qribo-rule max-w-xs" aria-hidden="true">
+        <span class="qribo-rule-mark"></span>
+      </div>
+    </div>
+  </div>
 </section>
 
 {# ============================================================ TRUST + PROVIDER CTA combined #}
@@ -241,7 +320,7 @@
   page) is gone — it's already implicit via the language switcher and the
   Arab/Maghrebi positioning.
 {% endcomment %}
-<section class="bg-sand-100/70 border-y border-ink-100">
+<section class="band band-sand-strong">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20">
     <div class="grid gap-10 lg:gap-12 lg:grid-cols-12 items-stretch">
 

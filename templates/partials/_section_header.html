@@ -1,16 +1,26 @@
 {% comment %}
   Usage:
-    {% include "partials/_section_header.html" with eyebrow="Events" title="Start from a moment" description="…" align="center" %}
+    {% include "partials/_section_header.html" with eyebrow="Events" title="Start from a moment" description="…" align="center" rule=True %}
   Args:
     eyebrow     — small uppercase label (optional)
     title       — section title (required)
     description — supporting paragraph (optional)
     align       — "left" (default) or "center"
+    rule        — boolean (M16). When true, draws the gold ``qribo-rule``
+                  hairline under the H1. Use only at the start of a new
+                  tonal band (see ``.band-*`` classes).
+    on_dark     — boolean (M16). When true, the title renders in sand so
+                  the header reads on ``band-primary`` / ``band-photo``.
 {% endcomment %}
 <div class="{% if align == 'center' %}text-center mx-auto max-w-2xl{% else %}max-w-3xl{% endif %}">
   {% if eyebrow %}<span class="eyebrow">{{ eyebrow }}</span>{% endif %}
-  <h2 class="mt-3 font-display text-3xl lg:text-4xl font-semibold tracking-tight text-ink-900">{{ title }}</h2>
+  <h2 class="mt-3 font-display text-3xl lg:text-4xl font-semibold tracking-tight {% if on_dark %}text-sand-50{% else %}text-ink-900{% endif %}">{{ title }}</h2>
+  {% if rule %}
+    <div class="qribo-rule {% if align == 'center' %}mx-auto justify-center max-w-xs{% endif %}" aria-hidden="true">
+      <span class="qribo-rule-mark"></span>
+    </div>
+  {% endif %}
   {% if description %}
-    <p class="mt-4 text-base lg:text-lg leading-relaxed text-ink-500">{{ description }}</p>
+    <p class="mt-4 text-base lg:text-lg leading-relaxed {% if on_dark %}text-sand-100/80{% else %}text-ink-500{% endif %}">{{ description }}</p>
   {% endif %}
 </div>
