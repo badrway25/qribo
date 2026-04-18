@@ -205,6 +205,37 @@ unambiguously as modest-women's styling rather than generic fashion.
 
 Pexels licence. Source page: https://www.pexels.com/photo/8164804/
 
+## Curated — real photography (M16 — hero + universe coherence)
+
+Three photos swapped in M16 to make the top-of-homepage read embodied
+(people + craft in action) instead of still-life, and to break both
+Algeria and Tunisia universe tiles away from food-only imagery so the
+4-up "Par univers" row no longer reads homogeneous. All sourced via
+`scripts/pexels_fetch.py`; Pexels licence
+(https://www.pexels.com/license/). Fetched on 2026-04-19.
+
+| File path                              | Pexels photo ID | Photographer      | Source / surface                                           |
+|----------------------------------------|-----------------|-------------------|------------------------------------------------------------|
+| `curated/hero/moroccan-tea.jpg`        | 30563520        | Moussa Idrissi    | Moroccan wood-carver hands shaping an arabesque panel (Fès workshop); replaces the silver-teapot still-life that echoed the Maroc universe tile. Lives on the homepage hero and anywhere `topic_image` falls back on the hero. Source page: https://www.pexels.com/photo/intricate-wood-carving-in-fes-morocco-workshop-30563520/ |
+| `curated/universes/algeria.jpg`        | 12559391        | Samer Bououd      | Algerian woman in traditional karakou attire with gold coin-veil and embroidered caftan, seated on steps against an ochre door; replaces the couscous bowl. Homepage universe 4-up + `/univers/algerien/` hero. Source page: https://www.pexels.com/photo/woman-wearing-ornate-algerian-outfit-sitting-on-stairs-12559391/ |
+| `curated/universes/tunisia.jpg`        | 32494417        | Reyyan            | Sidi Bou Said blue moucharabieh balcony with pink bougainvillea; replaces the baklava tray. Homepage universe 4-up + `/univers/tunisien/` hero. Source page: https://www.pexels.com/photo/charming-blue-balconies-of-sidi-bou-said-32494417/ |
+
+Filenames preserved on purpose: every template reference
+(`static 'img/curated/hero/moroccan-tea.jpg'`,
+`static 'img/curated/universes/algeria.jpg'`,
+`static 'img/curated/universes/tunisia.jpg'`) continues to resolve. No
+settings, view, or model churn — purely a file-content swap. The
+previous hero (Moussa Idrissi ID 30726848, still-life teapot) now lives
+only at `curated/universes/morocco.jpg`, which was its intended home.
+The former Algeria (couscous) and Tunisia (baklava) photos are not
+retained on disk — they were displaced by files with the same name, and
+no other surface referenced them.
+
+Images processed before commit: EXIF stripped via Pillow, re-saved as
+sRGB progressive JPEG, longest-edge clamped to ~1200 px for tiles and
+~2000 px for the hero, quality tuned so tiles ≤ 200 KB and hero ≤ 350
+KB.
+
 ## Demo fixtures (M8) — reuse of the M7.25 photo set
 
 The M8 `seed_demo` management command (`apps/providers/management/commands/seed_demo.py`)
