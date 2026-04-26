@@ -10,10 +10,18 @@ from django.templatetags.static import static as static_url
 from django.urls import include, path
 from django.views.generic.base import RedirectView
 
-from apps.common.views import HomeView, cities_api, forget_city_view, request_city_view, snap_city_view
+from apps.common.views import (
+    HomeView,
+    LabV2HomeView,
+    cities_api,
+    forget_city_view,
+    request_city_view,
+    snap_city_view,
+)
 
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
+    path("lab/v2/", LabV2HomeView.as_view(), name="lab_v2_home"),
     # 302 so prod ManifestStaticFilesStorage hash changes aren't frozen by browser cache.
     path(
         "favicon.ico",

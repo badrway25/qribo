@@ -882,3 +882,17 @@ def _quality_pillars() -> list[dict]:
             ),
         },
     ]
+
+
+class LabV2HomeView(TemplateView):
+    """Isolated `/lab/v2/` — "Atrium Profondo" concept. Deep-ink chrome
+    as frame, ivory search console floating at fold centre, zellige/
+    moucharabieh/arch system as structural ornament. No hero photo, no
+    geo, no magazine logic. Marketplace-first, search-first.
+
+    Fully standalone: no base.html, no tailwind.css, no ``q-*`` classes,
+    no ``lab-*`` (v1) classes. Own prefix ``atr-*``. Dummy data only —
+    the concept is judgable as a fresh binary.
+    """
+
+    template_name = "lab/v2/home.html"
