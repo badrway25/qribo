@@ -1,0 +1,118 @@
+{% load i18n static imagery %}
+{% comment %}
+  Marketplace card v2 — first controlled propagation of the /lab/v2/
+  visual language onto the search/results grid (Pass 1).
+
+  Coexists with the legacy ``partials/_listing_tile.html`` — does NOT
+  replace it. Only the search/results grid swaps to this partial in
+  Pass 1. Other surfaces (favorites, country pages, provider detail,
+  category detail, etc.) continue to render the legacy tile until a
+  future controlled pass migrates them.
+
+  Class namespace: ``mp-*`` (marketplace). Fully isolated from
+  ``static/lab/v2/atrium.css`` — design tokens are duplicated, not
+  shared, so the /lab/v2/ baseline is never coupled to this surface.
+
+  Inputs
+  ------
+    ``listing``        — Listing instance (required).
+    ``show_provider``  — optional, default True. Set to False when
+                         rendering inside a provider's own page.
+
+  Data fields used (all on master HEAD ``e4632a6``):
+    listing.title, listing.get_absolute_url, listing.cover_image,
+    listing.listing_type, listing.has_price, listing.display_price,
+    listing.universe_labels, listing.categories.first,
+    listing.events.first, listing.nearest_area, listing.distance_label,
+    listing.distance_mode (last three are runtime annotations from
+    apps/search/views.py — only present in the search/results grid).
+    listing.provider.business_name, listing.provider.primary_service_area,
+    listing.provider.women_only_service.
+{% endcomment %}
+<a href="{{ listing.get_absolute_url }}" class="mp-card">
+
+  <div class="mp-card-media">
+    {% with cover=listing.cover_image %}
+      {% if cover %}
+        <img src="{{ cover.image.url }}"
+             alt="{{ cover.alt_text|default:listing.title }}"
+             loading="lazy" />
+      {% else %}
+        {% with primary_cat=listing.categories.first primary_ev=listing.events.first %}
+          <img src="{% if primary_cat %}{% topic_image primary_cat.slug %}{% elif primary_ev %}{% topic_image primary_ev.slug %}{% else %}{% static 'img/curated/hero/moroccan-tea.jpg' %}{% endif %}"
+               alt="" aria-hidden="true" loading="lazy" />
+        {% endwith %}
+      {% endif %}
+    {% endwith %}
+
+    {% if listing.listing_type %}
+      <span class="mp-card-tag">
+        {% if listing.listing_type == 'product' %}{% trans "Produit" %}
+        {% elif listing.listing_type == 'service' %}{% trans "Service" %}
+        {% elif listing.listing_type == 'hybrid' %}{% trans "Hybride" %}
+        {% elif listing.listing_type == 'package' %}{% trans "Forfait" %}
+        {% endif %}
+      </span>
+    {% endif %}
+
+    {% with ulabels=listing.universe_labels %}
+      {% if ulabels %}
+        {% with first=ulabels|first %}
+          <span class="mp-card-flag"
+                title="{{ first.1 }}"
+                aria-label="{{ first.1 }}">
+            <span aria-hidden="true">{{ first.2 }}</span>
+          </span>
+        {% endwith %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <div class="mp-card-body">
+
+    {% with primary_cat=listing.categories.first %}
+      {% if primary_cat %}
+        <span class="mp-card-eyebrow">{{ primary_cat.name }}</span>
+      {% endif %}
+    {% endwith %}
+
+    <h3 class="mp-card-title">{{ listing.title }}</h3>
+
+    {% with nearest=listing.nearest_area area=listing.provider.primary_service_area mode=listing.distance_mode %}
+      {% with city_label=nearest.localised_name|default:area.localised_name %}
+        {% if city_label %}
+          <p class="mp-card-meta">
+            <svg class="mp-card-meta-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 7-8 12-8 12s-8-5-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="mp-card-meta-city">{{ city_label }}</span>
+            {% if mode == "near_km" and listing.distance_label %}
+              <span class="mp-card-meta-dot" aria-hidden="true"></span>
+              <span class="mp-card-meta-distance" title="{% trans 'Approximate distance from the city centre.' %}">{{ listing.distance_label }}</span>
+            {% endif %}
+          </p>
+        {% endif %}
+      {% endwith %}
+    {% endwith %}
+
+    {% if listing.provider.women_only_service %}
+      <div class="mp-card-trust">
+        <span class="mp-card-trust-note" title="{% trans 'Service offert à une clientèle féminine uniquement.' %}">
+          {% trans "Femme-seule" %}
+        </span>
+      </div>
+    {% endif %}
+
+    <div class="mp-card-foot">
+      {% if show_provider|default_if_none:True %}
+        <span class="mp-card-provider">
+          <span class="mp-card-provider-name">{{ listing.provider.business_name }}</span>
+        </span>
+      {% endif %}
+      {% if listing.has_price %}
+        <span class="mp-card-price"><bdi>{{ listing.display_price }}</bdi></span>
+      {% else %}
+        <span class="mp-card-price mp-card-price--quote">{% trans "Sur devis" %}</span>
+      {% endif %}
+    </div>
+
+  </div>
+</a>

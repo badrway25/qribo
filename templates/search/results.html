@@ -6,6 +6,19 @@
   {% else %}{% trans "Search" %}{% endif %} — Qribo
 {% endblock %}
 
+{% block extra_head %}
+  {% comment %}
+    Pass 1 — propagation of /lab/v2/ language onto the search/results
+    provider grid. Loads the Fraunces + Inter pairing and the isolated
+    `mp-*` card stylesheet. Search header / filter rail / pagination
+    keep the legacy styling; only the cards switch.
+  {% endcomment %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,0..100;1,9..144,400..600,0..100&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{% static 'marketplace/cards.css' %}" />
+{% endblock %}
+
 {% block content %}
 {# ---- Hero: tight header + search bar, one compact quick-filter strip ---- #}
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-8 lg:pt-12 pb-4">
@@ -202,9 +215,13 @@
     {# ---- Results grid ---- #}
     <div class="min-w-0 flex-1 w-full">
       {% if results %}
-        <div class="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {% comment %}
+          Pass 1 — provider grid uses the new `mp-card` partial (v2-compatible);
+          gap nudged from gap-3/sm:gap-4 → gap-4/sm:gap-5 for premium breath.
+        {% endcomment %}
+        <div class="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {% for listing in results %}
-            {% include "partials/_listing_tile.html" with listing=listing %}
+            {% include "marketplace/_provider_card.html" with listing=listing %}
           {% endfor %}
         </div>
 
