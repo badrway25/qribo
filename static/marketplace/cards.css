@@ -509,3 +509,176 @@
     transform: none;
   }
 }
+
+/* =====================================================================
+   SEARCH SHELL — body.mp-search-page scope overrides (Pass 3, Commit A)
+   ---------------------------------------------------------------------
+   Frame-only propagation of the warm-mineral language onto the search
+   shell: header rhythm, search bar, active filters, radius row, plus
+   scoped softening of the legacy navbar CTAs and a hidden geo banner
+   on /search/. No global template edits — every selector is gated
+   on `body.mp-search-page` so other surfaces stay untouched.
+   ===================================================================== */
+
+/* hide the global remembered-city banner only on /search/ — it carries
+   redundant signal once the radius row + active filter chips do their
+   job, and reads as legacy chrome above the v2 shell. */
+body.mp-search-page > .bg-primary-50.border-b.border-primary-100 {
+  display: none !important;
+}
+
+/* search header — quieter rhythm, mp-fg ink, fraunces medium weight */
+body.mp-search-page main > section:first-of-type {
+  padding-top: 2.5rem;
+  padding-bottom: 1.25rem;
+}
+@media (min-width: 1024px) {
+  body.mp-search-page main > section:first-of-type {
+    padding-top: 4rem;
+  }
+}
+body.mp-search-page main > section:first-of-type h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--mp-fg);
+}
+body.mp-search-page main > section:first-of-type .eyebrow {
+  color: var(--mp-bronze);
+  letter-spacing: 0.18em;
+}
+body.mp-search-page main > section:first-of-type p.text-ink-500 {
+  color: var(--mp-fg-mute);
+}
+
+/* search form: warm ivory input, gold-tinted ivory submit (no dark-teal) */
+body.mp-search-page .mp-search-form input[type="search"] {
+  background: var(--mp-card-bg);
+  border: 1px solid var(--mp-line);
+  color: var(--mp-fg);
+  border-radius: 999px;
+  height: 2.5rem;
+  padding-inline: 1rem;
+  transition: border-color 220ms var(--mp-ease-out),
+              box-shadow 220ms var(--mp-ease-out);
+}
+body.mp-search-page .mp-search-form input[type="search"]::placeholder {
+  color: var(--mp-fg-mute);
+  opacity: 0.7;
+}
+body.mp-search-page .mp-search-form input[type="search"]:focus {
+  outline: none;
+  border-color: var(--mp-gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 95, 0.18);
+}
+body.mp-search-page .mp-search-form button[type="submit"] {
+  background: var(--mp-bronze-deep) !important;
+  color: var(--mp-card-bg) !important;
+  border: 1px solid var(--mp-bronze-deep) !important;
+  border-radius: 999px;
+  height: 2.5rem;
+  padding-inline: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 2px rgba(95, 69, 39, 0.18),
+              inset 0 0 0 1px rgba(252, 246, 234, 0.08);
+  transition: background-color 220ms var(--mp-ease-out),
+              border-color 220ms var(--mp-ease-out),
+              color 220ms var(--mp-ease-out);
+}
+body.mp-search-page .mp-search-form button[type="submit"]:hover {
+  background: var(--mp-ink-rise) !important;
+  border-color: var(--mp-ink-rise) !important;
+  color: var(--mp-card-bg) !important;
+}
+
+/* active filter row: paper-tinted chips, hairline bronze, no dark-teal hover */
+body.mp-search-page .mp-active-filters > span:first-child {
+  color: var(--mp-bronze);
+}
+body.mp-search-page .mp-active-filters .chip {
+  background: var(--mp-paper) !important;
+  color: var(--mp-fg) !important;
+  border: 1px solid var(--mp-line) !important;
+  border-radius: 999px !important;
+  padding: 0.25rem 0.7rem !important;
+  font-weight: 500;
+  box-shadow: none;
+  transition: background-color 200ms var(--mp-ease-out),
+              border-color 200ms var(--mp-ease-out),
+              color 200ms var(--mp-ease-out);
+}
+body.mp-search-page .mp-active-filters .chip:hover {
+  background: var(--mp-ivory) !important;
+  border-color: var(--mp-bronze) !important;
+  color: var(--mp-ink-rise) !important;
+}
+body.mp-search-page .mp-active-filters a.bg-primary-50 {
+  background: var(--mp-paper) !important;
+  color: var(--mp-bronze-deep) !important;
+  border: 1px solid var(--mp-line) !important;
+}
+body.mp-search-page .mp-active-filters a.bg-primary-50:hover {
+  background: var(--mp-ivory) !important;
+  border-color: var(--mp-bronze) !important;
+}
+
+/* radius row: warm-mineral pill, gold-tinted ivory active (NOT dark-teal) */
+body.mp-search-page .mp-radius-row > div > span:first-child {
+  color: var(--mp-bronze);
+}
+body.mp-search-page .mp-radius-row a {
+  background: var(--mp-card-bg) !important;
+  color: var(--mp-fg) !important;
+  border: none !important;
+  box-shadow: inset 0 0 0 1px var(--mp-line) !important;
+  border-radius: 999px !important;
+  font-weight: 500;
+  transition: background-color 200ms var(--mp-ease-out),
+              box-shadow 200ms var(--mp-ease-out),
+              color 200ms var(--mp-ease-out);
+}
+body.mp-search-page .mp-radius-row a:hover {
+  background: var(--mp-paper) !important;
+  box-shadow: inset 0 0 0 1px var(--mp-line-strong) !important;
+  color: var(--mp-ink-rise) !important;
+}
+body.mp-search-page .mp-radius-row a.bg-primary-700 {
+  background: var(--mp-ivory) !important;
+  color: var(--mp-bronze-deep) !important;
+  box-shadow: inset 0 0 0 1px var(--mp-line-strong),
+              inset 0 0 0 3px var(--mp-card-bg),
+              inset 0 0 0 4px var(--mp-line-gold) !important;
+}
+
+/* scoped navbar softening: legacy dark-teal CTAs surrender the page on
+   /search/. Markup is untouched — selectors target the rendered classes.
+   The navbar carries the page's *secondary* search; the page-level search
+   bar is primary. So the navbar submit drops to a hairline ghost (icon
+   weight only), and the sign-up pill drops to a quiet outline. We avoid
+   "teal turned black" — solid dark just shifts the hue without softening
+   the weight, which is the exact failure to dodge. */
+body.mp-search-page header form[role="search"] button[type="submit"] {
+  background: transparent !important;
+  color: var(--mp-bronze-deep) !important;
+  box-shadow: inset 0 0 0 1px var(--mp-line) !important;
+  font-weight: 600 !important;
+  transition: background-color 200ms var(--mp-ease-out),
+              box-shadow 200ms var(--mp-ease-out),
+              color 200ms var(--mp-ease-out) !important;
+}
+body.mp-search-page header form[role="search"] button[type="submit"]:hover {
+  background: var(--mp-paper) !important;
+  box-shadow: inset 0 0 0 1px var(--mp-line-strong) !important;
+  color: var(--mp-ink-rise) !important;
+}
+body.mp-search-page header a.bg-primary-800 {
+  background: transparent !important;
+  color: var(--mp-fg) !important;
+  box-shadow: inset 0 0 0 1px var(--mp-line-strong) !important;
+}
+body.mp-search-page header a.bg-primary-800:hover {
+  background: var(--mp-ivory) !important;
+  color: var(--mp-ink-rise) !important;
+  box-shadow: inset 0 0 0 1px var(--mp-bronze) !important;
+}

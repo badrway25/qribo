@@ -97,7 +97,7 @@
 
   {% block extra_head %}{% endblock %}
 </head>
-<body class="min-h-screen flex flex-col bg-sand-50 text-ink-900 font-sans antialiased">
+<body class="min-h-screen flex flex-col bg-sand-50 text-ink-900 font-sans antialiased{% block body_class %}{% endblock %}">
 
   {% include "partials/_header.html" %}
   {% include "partials/_remembered_city_strip.html" %}
