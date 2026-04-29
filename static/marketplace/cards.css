@@ -313,17 +313,199 @@
   color: var(--mp-bronze);
 }
 
+/* =====================================================================
+   QUICK-FILTER CHIP RAIL (Pass 2 + 2B refinement)
+   ---------------------------------------------------------------------
+   Replaces the legacy Tailwind utility stack on the search/results
+   quick-filter strip. v2-coherent warm-mineral material:
+     * inactive  — warm ivory paper, hairline bronze 22%, fg-mute text
+                   inset paper highlight 1px (subtle depth at rest)
+     * hover     — bg → ivory-deep, border → gold 45%, color → ink
+     * active    — gold-tinted ivory + double-filet (inset+outer gold)
+                   + bronze-deep text. Sober, not casino-button.
+     * :active   — scale(0.98) for ~120ms (tactile push)
+     * focus-vis — outline 2px gold offset 2px
+
+   The rail container uses a horizontal mask-image fade and hidden
+   scrollbar so the row reads as a contained ribbon, not a HTML
+   `<scrollbar>`. Universe flag emoji are visually hidden (kept in DOM
+   for screen readers via the parent's text content) — premium look
+   without committing to per-country SVG flag assets in this pass.
+   ===================================================================== */
+
+/* Outer row — eyebrow lives OUTSIDE the masked rail so it never fades. */
+.mp-chiprail-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+/* Rail container — horizontal fade-mask + hidden scrollbar.
+   `min-width: 0` lets the flex parent constrain the rail so the mask
+   actually covers the visible track instead of overflowing the row. */
+.mp-chiprail {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 4%,
+    black 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 4%,
+    black 96%,
+    transparent 100%
+  );
+  scrollbar-width: none; /* Firefox */
+  padding-block: 6px;
+}
+.mp-chiprail::-webkit-scrollbar {
+  display: none;
+}
+.mp-chiprail-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  padding-inline: 0.5rem;
+}
+
+.mp-chip-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mp-bronze);
+  margin-right: 0.4rem;
+}
+
+.mp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 6px 13px;
+  background: var(--mp-card-bg);
+  color: var(--mp-fg-mute);
+  border: 1px solid rgba(138, 107, 62, 0.22);
+  border-radius: 999px;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  /* subtle paper depth at rest — same vocabulary as Pass 1 cards */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: background 220ms var(--mp-ease-out),
+              border-color 220ms var(--mp-ease-out),
+              color 220ms var(--mp-ease-out),
+              transform 120ms var(--mp-ease-out),
+              box-shadow 220ms var(--mp-ease-out);
+  /* prevent text/icon vertical drift across states */
+  min-height: 30px;
+}
+.mp-chip:hover {
+  background: var(--mp-ivory-deep);
+  border-color: rgba(201, 162, 95, 0.45);
+  color: var(--mp-fg);
+}
+.mp-chip:focus-visible {
+  outline: 2px solid var(--mp-gold);
+  outline-offset: 2px;
+}
+/* tactile push on click */
+.mp-chip:active {
+  transform: scale(0.98);
+}
+
+/* selected state — gold-tinted ivory, double-filet inner+outer gold,
+   bronze-deep text. Warm-mineral premium, not casino button. */
+.mp-chip--active {
+  background: linear-gradient(
+    180deg,
+    rgba(230, 194, 122, 0.20) 0%,
+    rgba(201, 162, 95, 0.10) 100%
+  );
+  color: var(--mp-bronze-deep);
+  border-color: var(--mp-gold);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 0 0 1px rgba(201, 162, 95, 0.35);
+}
+.mp-chip--active:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(230, 194, 122, 0.28) 0%,
+    rgba(201, 162, 95, 0.14) 100%
+  );
+  border-color: var(--mp-gold-hi);
+  color: var(--mp-ink);
+}
+
+/* universe flag character — emoji feels cheap, hide visually but keep
+   the element so future SVG flag swap-in stays a CSS-only change */
+.mp-chip-flag {
+  display: none;
+}
+
+/* compact icon variant (used by city chips with map-pin) */
+.mp-chip-icon {
+  width: 11px;
+  height: 11px;
+  color: var(--mp-bronze);
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+.mp-chip--active .mp-chip-icon {
+  color: var(--mp-bronze-deep);
+  opacity: 1;
+}
+
+/* city chips — same material, hairline pill */
+.mp-chip--city {
+  padding-left: 11px;
+}
+
+/* divider between universe chips and city chips — thinner gold filet */
+.mp-chip-divider {
+  display: inline-block;
+  width: 1px;
+  height: 18px;
+  margin: 0 0.4rem;
+  background: linear-gradient(180deg,
+    transparent,
+    rgba(201, 162, 95, 0.45) 25%,
+    rgba(201, 162, 95, 0.45) 75%,
+    transparent);
+  flex-shrink: 0;
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .mp-card,
   .mp-card-media img,
-  .mp-card::after {
+  .mp-card::after,
+  .mp-chip {
     transition: none !important;
   }
   .mp-card:hover {
     transform: none;
   }
   .mp-card:hover .mp-card-media img {
+    transform: none;
+  }
+  .mp-chip:active {
     transform: none;
   }
 }
