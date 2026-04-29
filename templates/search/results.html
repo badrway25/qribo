@@ -163,7 +163,7 @@
          x-data="{ drawer: false }">
 
   {# Mobile filter bar — sticky CTA that opens the drawer. #}
-  <div class="lg:hidden sticky top-14 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 flex items-center justify-between gap-3 py-3 bg-sand-50/95 backdrop-blur border-b border-ink-100 mb-4">
+  <div class="mp-mobile-filterbar lg:hidden sticky top-14 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 flex items-center justify-between gap-3 py-3 bg-sand-50/95 backdrop-blur border-b border-ink-100 mb-4">
     <button type="button"
             @click="drawer = true"
             class="inline-flex items-center gap-2 rounded-full bg-white ring-1 ring-inset ring-ink-200 px-4 py-2 text-sm font-medium text-ink-800 hover:ring-primary-700 hover:text-primary-700 transition-colors shadow-soft"
@@ -181,7 +181,7 @@
 
   <div class="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
     {# ---- Filter rail (desktop inline / mobile drawer) ---- #}
-    <aside class="hidden lg:block w-[220px] shrink-0"
+    <aside class="mp-rail hidden lg:block w-[220px] shrink-0"
            x-data="{ openEvents: true, openCats: true, openTypes: true, openCities: true }">
       {% include "search/_filter_rail.html" %}
     </aside>
@@ -196,7 +196,7 @@
       <div class="absolute inset-0 bg-ink-900/40"
            @click="drawer = false"
            x-transition.opacity></div>
-      <div class="absolute inset-y-0 end-0 w-[88%] max-w-sm bg-sand-50 shadow-raised flex flex-col"
+      <div class="mp-drawer-panel absolute inset-y-0 end-0 w-[88%] max-w-sm bg-sand-50 shadow-raised flex flex-col"
            x-transition:enter="transition ease-out duration-200"
            x-transition:enter-start="translate-x-full"
            x-transition:enter-end="translate-x-0"
@@ -212,7 +212,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
-        <div class="flex-1 overflow-y-auto px-5 py-5"
+        <div class="mp-rail flex-1 overflow-y-auto px-5 py-5"
              x-data="{ openEvents: true, openCats: true, openTypes: true, openCities: true }">
           {% include "search/_filter_rail.html" %}
         </div>
@@ -238,7 +238,7 @@
         </div>
 
         {% if page.paginator.num_pages > 1 %}
-          <nav class="mt-10 flex items-center justify-between gap-3" aria-label="{% trans 'Pagination' %}">
+          <nav class="mp-pagination mt-10 flex items-center justify-between gap-3" aria-label="{% trans 'Pagination' %}">
             <p class="text-sm text-ink-500">
               {% blocktrans with current=page.number total=page.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktrans %}
             </p>

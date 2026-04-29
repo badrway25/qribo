@@ -682,3 +682,161 @@ body.mp-search-page header a.bg-primary-800:hover {
   color: var(--mp-ink-rise) !important;
   box-shadow: inset 0 0 0 1px var(--mp-bronze) !important;
 }
+
+/* =====================================================================
+   FILTER RAIL · PAGINATION · MOBILE CONTROLS — Commit B
+   ---------------------------------------------------------------------
+   Continues the warm-mineral grammar onto the desktop rail, the mobile
+   drawer, the sticky filter trigger, and the pagination. Hooks are
+   added on existing wrappers in `templates/search/results.html` only —
+   the rail partial `_filter_rail.html` is untouched.
+   ===================================================================== */
+
+/* rail: section headings (small uppercase eyebrow style, warm bronze) */
+body.mp-search-page .mp-rail button > span.font-display {
+  color: var(--mp-bronze) !important;
+  letter-spacing: 0.18em !important;
+  font-size: 0.7rem !important;
+}
+body.mp-search-page .mp-rail button > svg {
+  color: var(--mp-bronze) !important;
+}
+
+/* rail: facet rows — quiet ground, warm hover, no dark-teal active */
+body.mp-search-page .mp-rail a {
+  border-radius: 6px;
+  transition: background-color 180ms var(--mp-ease-out),
+              color 180ms var(--mp-ease-out),
+              box-shadow 180ms var(--mp-ease-out);
+}
+body.mp-search-page .mp-rail a.text-ink-700 {
+  color: var(--mp-fg) !important;
+}
+body.mp-search-page .mp-rail a.hover\:bg-sand-100:hover {
+  background-color: var(--mp-paper) !important;
+  color: var(--mp-ink-rise) !important;
+}
+body.mp-search-page .mp-rail a.bg-primary-50 {
+  background-color: var(--mp-ivory) !important;
+  color: var(--mp-bronze-deep) !important;
+  box-shadow: inset 0 0 0 1px var(--mp-line) !important;
+}
+body.mp-search-page .mp-rail a.bg-primary-50:hover {
+  background-color: var(--mp-ivory-deep) !important;
+}
+
+/* rail: checkbox boxes — bronze fill on check, hairline on rest */
+body.mp-search-page .mp-rail span.border-ink-300 {
+  border-color: var(--mp-line-strong) !important;
+  background-color: var(--mp-card-bg);
+}
+body.mp-search-page .mp-rail span.bg-primary-700.border-primary-700 {
+  background-color: var(--mp-bronze-deep) !important;
+  border-color: var(--mp-bronze-deep) !important;
+}
+
+/* rail: counts — discreet tabular ink-mute */
+body.mp-search-page .mp-rail span.text-ink-400 {
+  color: var(--mp-fg-mute) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* rail: section dividers — warm hairline */
+body.mp-search-page .mp-rail .h-px.bg-ink-100 {
+  background-color: var(--mp-line) !important;
+}
+
+/* rail: clear-all link — bronze ghost pill */
+body.mp-search-page .mp-rail a.btn-ghost {
+  color: var(--mp-bronze) !important;
+  background: transparent !important;
+  font-weight: 500;
+  padding: 0.4rem 0.7rem !important;
+  border-radius: 999px !important;
+  transition: color 180ms var(--mp-ease-out),
+              background-color 180ms var(--mp-ease-out);
+}
+body.mp-search-page .mp-rail a.btn-ghost:hover {
+  color: var(--mp-ink-rise) !important;
+  background: var(--mp-paper) !important;
+}
+
+/* pagination: discreet counter, warm-mineral pills */
+body.mp-search-page .mp-pagination > p {
+  color: var(--mp-fg-mute) !important;
+  font-variant-numeric: tabular-nums;
+}
+body.mp-search-page .mp-pagination .btn {
+  background: var(--mp-card-bg) !important;
+  color: var(--mp-fg) !important;
+  border: 1px solid var(--mp-line-strong) !important;
+  border-radius: 999px !important;
+  padding: 0.4rem 1rem !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: background-color 200ms var(--mp-ease-out),
+              border-color 200ms var(--mp-ease-out),
+              color 200ms var(--mp-ease-out) !important;
+}
+body.mp-search-page .mp-pagination .btn:hover {
+  background: var(--mp-paper) !important;
+  border-color: var(--mp-bronze) !important;
+  color: var(--mp-ink-rise) !important;
+}
+
+/* mobile sticky filter bar — warm ground, bronze-deep count badge */
+body.mp-search-page .mp-mobile-filterbar {
+  background: rgba(252, 246, 234, 0.96) !important;
+  border-color: var(--mp-line) !important;
+}
+body.mp-search-page .mp-mobile-filterbar > button {
+  background: var(--mp-card-bg) !important;
+  color: var(--mp-fg) !important;
+  box-shadow: inset 0 0 0 1px var(--mp-line) !important;
+  font-weight: 600;
+  transition: box-shadow 180ms var(--mp-ease-out),
+              color 180ms var(--mp-ease-out);
+}
+body.mp-search-page .mp-mobile-filterbar > button:hover {
+  box-shadow: inset 0 0 0 1px var(--mp-bronze) !important;
+  color: var(--mp-ink-rise) !important;
+}
+body.mp-search-page .mp-mobile-filterbar > button > span.bg-primary-700 {
+  background: var(--mp-bronze-deep) !important;
+  color: var(--mp-card-bg) !important;
+}
+body.mp-search-page .mp-mobile-filterbar > p {
+  color: var(--mp-fg-mute) !important;
+}
+
+/* mobile drawer panel — paper ground, warm hairline dividers */
+body.mp-search-page .mp-drawer-panel {
+  background: var(--mp-paper) !important;
+}
+body.mp-search-page .mp-drawer-panel .border-ink-100 {
+  border-color: var(--mp-line) !important;
+}
+body.mp-search-page .mp-drawer-panel > div.bg-white {
+  background: var(--mp-paper) !important;
+}
+body.mp-search-page .mp-drawer-panel h2.font-display {
+  color: var(--mp-fg) !important;
+  font-weight: 500;
+}
+body.mp-search-page .mp-drawer-panel button.hover\:bg-ink-100:hover {
+  background: var(--mp-ivory) !important;
+}
+/* drawer footer CTA — same bronze-deep grammar as the page search button */
+body.mp-search-page .mp-drawer-panel .btn-primary {
+  background: var(--mp-bronze-deep) !important;
+  color: var(--mp-card-bg) !important;
+  border: 1px solid var(--mp-bronze-deep) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 2px rgba(95, 69, 39, 0.18) !important;
+  transition: background-color 200ms var(--mp-ease-out) !important;
+}
+body.mp-search-page .mp-drawer-panel .btn-primary:hover {
+  background: var(--mp-ink-rise) !important;
+}
